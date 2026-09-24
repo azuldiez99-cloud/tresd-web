@@ -20,7 +20,7 @@
 | PH-010 | Dominio del sitio | Canonical, OG, sitemap | PH | `https://tresd.example` | |
 | PH-011 | Años de experiencia | Quiénes somos | PH | — | No mostrar número hasta confirmar |
 | PH-012 | Cantidad de proyectos / unidades amobladas | Experiencia | PH | — | Idem |
-| PH-013 | Caso 20 departamentos: nombre, ubicación, año, constructora, alcance | Proyecto destacado, `/proyectos/...` | PH | "Edificio residencial · ~20 unidades" | Pedir permiso para nombrar a la constructora |
+| PH-013 | Caso multi-unidad: nombre, ubicación, año, constructora | Proyecto destacado, `/proyectos/...` | PH | "Edificio residencial · 85 unidades" | **OK (usuaria, 2026-09-24):** 85 departamentos; alcance: cocinas, vanitorys, placares y parte del equipamiento de oficinas. Falta el resto. Pedir permiso para nombrar a la constructora |
 | PH-014 | Fotos reales de obras | Todo el sitio | PH | Imágenes generadas/placeholder | Ver `docs/11` |
 | PH-015 | Fotos/video del taller y maquinaria | Fabricación propia | PH | Placeholder | Confirmar qué máquinas hay (¿CNC? ¿escuadradora? ¿canteadora?) |
 | PH-016 | Catálogo de placas (marcas, nombres, códigos, espesores) | `/materiales` | PH | Nombres genéricos ("Madera clara 01") | **No usar nombres comerciales reales hasta confirmar** |

@@ -149,7 +149,7 @@ Emails: adaptador `@payloadcms/email-resend` con dominio verificado; plantillas 
 
 ## 8. Seed y migraciones
 
-- `pnpm seed` (`src/seed/index.ts`): idempotente, borra y recrea solo documentos con `esPlaceholder: true`. Carga: globals completos, 7 tipologías, 4 proyectos (uno `multi-unidad` conceptual de ~20 unidades), 4 categorías de material, ~24 materiales genéricos ("Madera clara 01", "Liso gris 02"…), media placeholder.
+- `pnpm seed` (`src/seed/index.ts`): idempotente, borra y recrea solo documentos con `esPlaceholder: true`. Carga: globals completos, 7 tipologías, 4 proyectos (uno `multi-unidad` de 85 unidades con imágenes ilustrativas; nombre, constructora, año y ubicación como placeholder), 4 categorías de material, ~24 materiales genéricos ("Madera clara 01", "Liso gris 02"…), media placeholder.
 - Esquema: en desarrollo `push`; en producción **migraciones** (`payload migrate:create` al cambiar colecciones, commitear la migración).
 - Después de cambiar colecciones: `pnpm payload generate:types` y `pnpm payload generate:importmap` si se agregan componentes de admin.
 

@@ -80,7 +80,7 @@ Si un paso es demasiado grande para una sesión, dividilo en sub-pasos (`3.2a`, 
 ## 5. Reglas de oro (no negociables)
 
 1. **No inventar datos de TRES D.** Teléfonos, direcciones, años de experiencia, cantidad de obras, clientes, nombres/marcas/modelos de placas, testimonios, precios, certificaciones: si no están confirmados, van como **placeholder marcado** (ver `docs/11` §Placeholders). Nunca como dato real.
-2. **No presentar imágenes generadas como fotos documentales** de proyectos reales. El caso "20 departamentos" es una **demostración conceptual** hasta tener fotos reales.
+2. **No presentar imágenes generadas como fotos documentales** de proyectos reales. El caso "85 departamentos" es real, pero sus imágenes son una **demostración conceptual** hasta tener fotos reales.
 3. **Contenido separado del diseño.** Ningún texto, imagen, dato de contacto, CTA o metadato SEO queda hardcodeado en un componente: todo sale del CMS (Payload) o de un seed. Ver `docs/05`.
 4. **No WordPress, no Elementor, no page builders.** El CMS es Payload, embebido en la app Next.js.
 5. **Anti "AI slop".** Nada de: hero genérico + 3 cards + stats + testimonios + CTA; todas las secciones con imagen izquierda/texto derecha; todo en cards; íconos de Lucide para representar conceptos que una foto representa mejor; gradientes decorativos; glassmorphism; sombras pesadas; botones pill en todo; títulos gigantes sin propósito. Ver `docs/02` §Anti-patrones.

@@ -83,7 +83,7 @@ Estado: Vigente · Fecha: 2026-09-23 · Paso: 1.8
 Decisión: **CSS primero** (transiciones, `@starting-style`, scroll-driven animations donde haya soporte con fallback) + **Motion** (`motion/react`) para reveals, secuencias y gestos. **GSAP + ScrollTrigger solo** si una sección concreta (p. ej. el Proceso) no se resuelve bien con lo anterior, justificándolo acá. Sin librerías de smooth-scroll que secuestran el scroll nativo.
 
 ### D-012 — Titular del hero (preliminar)
-Estado: Propuesta · Paso: 0.2 (se valida ahí)
+Estado: Reemplazada por D-016 · Paso: 0.2
 Decisión preliminar: **"Fabricamos el mobiliario de tu proyecto."** + bajada con qué/para quién/dónde (p. ej. "Muebles a medida en melamina para casas, departamentos y obras. Diseño, fabricación propia e instalación en [PH-ZONA]").
 Motivo: tiene objeto concreto (mobiliario), pone la fabricación propia en el verbo y "tu proyecto" le habla igual a un particular que a una constructora. "Diseñamos, fabricamos e instalamos" queda como línea de apoyo (no tiene objeto). "Del diseño al espacio terminado" queda como titular de la sección Proceso.
 
@@ -96,6 +96,33 @@ Decisión: dos filtros combinables: **familia** (Maderas · Lisos · Texturados 
 Estado: Vigente · Fecha: 2026-09-23 · Paso: 0.4
 Decisión: tipologías bajo **`/muebles-a-medida/<tipología>`** (p. ej. `/muebles-a-medida/cocinas`). Páginas por tipo de cliente en la raíz: `/constructoras`, `/arquitectos`.
 Motivo: la carpeta contiene la búsqueda principal del rubro ("muebles a medida") y deja libre `/servicios` si en el futuro hiciera falta.
+
+### D-016 — Titular y bajada del hero
+Estado: Propuesta · Fecha: 2026-09-23 · Paso: 0.2 · Reemplaza: D-012
+Contexto: el titular tiene que entenderse en 5 s sin contexto, hablarle a B2B y a B2C, y no usar datos sin confirmar. La idea central de marca es "se hacen cargo" (docs/01 §3.1).
+Decisión: **"Diseñamos, fabricamos e instalamos muebles a medida."** Bajada: "Cocinas, placares y dormitorios para casas, departamentos y edificios en {PH-005 zona}. Taller propio y un solo responsable de principio a fin."
+Por qué: dice qué hace (muebles a medida) y la cadena completa de responsabilidad en tres verbos. "Fabricamos" es la prueba de taller propio e "instalamos" marca la diferencia con el mueble en caja (R-19). Tiene 7 palabras y contiene la búsqueda principal del rubro. La bajada suma la escala ("edificios"), la zona y el diferencial "un solo responsable", todo confirmado.
+Alternativas evaluadas:
+- "Fabricamos el mobiliario de tu proyecto." (D-012): no dice "a medida" ni "instalamos". "Mobiliario" y "proyecto" son abstractos para un particular y la prueba de 5 s queda a medias.
+- "Nos hacemos cargo del mobiliario de tu obra.": es la mejor frase de posicionamiento, pero "obra" deja afuera al particular. Pasa a ser el mensaje clave de `/constructoras`.
+- "Muebles a medida, del taller a tu obra.": tiene carácter, pero tiene el mismo problema con "obra" y no nombra el diseño.
+- "Del plano al mueble instalado.": abstracta sin contexto y no nombra el producto.
+Riesgo: "diseñamos, fabricamos e instalamos" es una fórmula que usan otros talleres. Lo distintivo tiene que venir de la imagen del hero y de la prueba de las secciones siguientes (taller, caso multi-unidad), no del titular. Se acepta a cambio de claridad (docs/09 §1, etapa "Entender").
+Consecuencias: la zona se muestra desde el CMS (PH-005). "Diseñamos, fabricamos e instalamos" deja de usarse como frase de apoyo en otras secciones para no repetirla.
+
+### D-017 — Acceso B2B desde el hero en lugar de "Conocé TRES D"
+Estado: Propuesta · Fecha: 2026-09-23 · Paso: 0.2
+Contexto: B2B es la prioridad comercial 1, pero el home habla a todos. El CTA secundario previsto ("Conocé TRES D") es de exploración y no deriva a nadie: el scroll ya lleva a Quiénes somos.
+Decisión: debajo del CTA primario, una línea de texto con link (no un segundo botón): "¿Sos constructora o desarrolladora? **Cotizá tu obra**" → `/constructoras`. "Conocé TRES D" pasa a la sección Quiénes somos.
+Alternativas descartadas: dos botones (rompe "un primario por pantalla"); nada B2B en el hero (la constructora tendría que adivinar que hay una landing para ella).
+Consecuencias: la landing `/constructoras` tiene que mostrar prueba antes del formulario, porque el link promete cotizar y lleva al inicio de la landing, no al `#cotizar`.
+
+### D-018 — Textos de CTA en imperativo con voseo
+Estado: Propuesta · Fecha: 2026-09-23 · Paso: 0.2
+Contexto: los docs mezclaban infinitivos ("Solicitar presupuesto", "Ver proyectos") con voseo ("Conocé TRES D"). La marca es cercana y no corporativa (regla de oro 9).
+Decisión: todos los CTA en imperativo con voseo, verbo + objeto, ≤ 4 palabras. Primario: **"Pedí tu presupuesto"** (header mobile: "Presupuesto"). B2B: **"Cotizá tu obra"**. Contextual por tipología: **"Cotizá tu {tipología}"**. Lista completa en docs/09 §2.
+Alternativas descartadas: "Solicitar presupuesto" (formal y en infinitivo); "Solicitá tu presupuesto" (voseo, pero "solicitar" suena a trámite; "pedí presupuesto" es como se dice en el habla cotidiana argentina).
+Consecuencias: el botón de envío de formularios queda como "Enviar consulta" (acción del sistema, no invitación). Los textos son editables en el CMS; esto fija los valores del seed.
 
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
