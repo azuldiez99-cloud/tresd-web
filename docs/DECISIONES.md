@@ -124,6 +124,13 @@ Decisión: todos los CTA en imperativo con voseo, verbo + objeto, ≤ 4 palabras
 Alternativas descartadas: "Solicitar presupuesto" (formal y en infinitivo); "Solicitá tu presupuesto" (voseo, pero "solicitar" suena a trámite; "pedí presupuesto" es como se dice en el habla cotidiana argentina).
 Consecuencias: el botón de envío de formularios queda como "Enviar consulta" (acción del sistema, no invitación). Los textos son editables en el CMS; esto fija los valores del seed.
 
+### D-019 — Criterio de lanzamiento con placeholders
+Estado: Propuesta · Fecha: 2026-09-24 · Paso: 0.3
+Contexto: TRES D todavía no tiene fotos profesionales ni varios datos. Hay que definir de antemano qué frena el lanzamiento y qué no, para no publicar datos de ejemplo en producción ni frenar el sitio por detalles.
+Decisión: cada placeholder tiene prioridad en `docs/PLACEHOLDERS.md`. **P1** bloquea el deploy de producción (Paso 4.7). **P2** no bloquea: la sección que depende del dato se oculta (`oculto: true`) o sale con imágenes ilustrativas y su aviso, **nunca** con datos de ejemplo presentados como reales. **P3** va al backlog (Paso 5.1). Casos concretos: sin catálogo real (PH-016), `/materiales` no se publica y el home oculta el adelanto; sin fotos reales del taller (PH-015), Fabricación no usa imágenes generadas de maquinaria.
+Alternativas descartadas: esperar a tener todo (el lanzamiento depende de terceros sin fecha); publicar con placeholders visibles (resta confianza, justo lo que el sitio tiene que construir).
+Consecuencias: el Paso 4.6 verifica que no quede ningún P1 abierto y que las secciones P2 sin dato estén ocultas o con aviso.
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.

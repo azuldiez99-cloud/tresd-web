@@ -79,7 +79,7 @@ Idea central que todo el sitio tiene que dejar: **"Se hacen cargo."** (B2B: *"Pu
 | **Empresas** | **"Oficinas y locales a medida, con un solo interlocutor."** | "Diseñamos según cómo trabaja tu equipo." · "Fabricamos e instalamos sin sumar proveedores." | Proyectos de oficinas (cuando haya) | "Equipá tu oficina" |
 | **Particulares** | **"Tu cocina o tu placard, a la medida de tu casa y colocados por nosotros."** | "Nos contás qué necesitás y te acompañamos hasta la instalación." · "Lo fabricamos en nuestro taller y lo instalamos nosotros." | Ambientes terminados, proceso en 5 pasos, WhatsApp directo | "Pedí tu presupuesto" / WhatsApp |
 
-Nota: "Resolvemos los encuentros… en taller" y "Diseñamos según cómo trabaja tu equipo" describen el oficio de un fabricante a medida y no afirman ningún número, pero **no están en la fuente**: TRES D tiene que validarlas antes del Paso 2.3. Hasta entonces se usan solo los mensajes clave y los apoyos confirmados.
+Nota: "Resolvemos los encuentros… en taller" y "Diseñamos según cómo trabaja tu equipo" describen el oficio de un fabricante a medida y no afirman ningún número, pero **no están en la fuente**: TRES D tiene que validarlas antes del Paso 2.3 (PH-043). Hasta entonces se usan solo los mensajes clave y los apoyos confirmados.
 
 ### 3.4 Frases conductoras por sección
 
@@ -105,7 +105,7 @@ Nunca: "precios bajos", "el mejor precio", "mejoramos cualquier presupuesto" (ve
 | Estado | Afirmaciones |
 |---|---|
 | **Afirmable** | Diseñamos, fabricamos en taller propio en Neuquén e instalamos · muebles en melamina y placas · cocinas, bajo mesadas, alacenas, placares, dormitorios, living, escritorios, oficinas · experiencia con constructoras · un edificio de **85 departamentos** con cocinas, vanitorys, placares y parte del equipamiento de oficinas (sin nombre de la obra ni de la constructora, sin fotos) · coordinamos trabajos complementarios · adaptamos la solución si la obra difiere del plano · trato directo · distintos medios de pago |
-| **Solo con dato confirmado** (placeholder hasta entonces) | Zona exacta (PH-005) · años de experiencia (PH-011) · cantidad de obras (PH-012) · nombre de la obra, constructora, ubicación y año del caso (PH-013) · maquinaria operativa (PH-015) · garantía (PH-018) · plazos (PH-019) · plazo de respuesta a consultas · si la instalación la hace equipo propio · si se entregan renders · si se entregan muestras de material a estudios |
+| **Solo con dato confirmado** (placeholder hasta entonces) | Zona exacta (PH-005) · años de experiencia (PH-011) · cantidad de obras (PH-012) · nombre de la obra, constructora, ubicación y año del caso (PH-013) · maquinaria operativa (PH-015) · garantía (PH-018) · plazos (PH-019) · plazo de respuesta a consultas (PH-023) · si la instalación la hace equipo propio (PH-027) · medición en casa/obra (PH-029) · si se entregan renders (PH-030) · si se entregan muestras de material a estudios (PH-031) · frases de apoyo sin validar (PH-043) |
 | **Futuro: no afirmar** | CNC y seccionadora nuevas hasta que estén operativas · capacidad de ~1.200 m lineales/año · ampliación del taller · venta a todo el país · tienda online |
 | **Cierto pero no se publica** | Capacidad actual en metros lineales/año: es una métrica interna que no le dice nada a un cliente y, sin contexto, puede achicar la percepción de capacidad. La prueba de capacidad es el caso multi-unidad. Posicionamiento de precio "medio-alto": criterio interno, no copy. |
 
