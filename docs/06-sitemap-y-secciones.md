@@ -6,32 +6,133 @@
 
 ---
 
-## 1. Sitemap (v1)
+## 1. Sitemap (v1 · confirmado en el Paso 0.4)
 
-| Ruta | Página | Intención principal | Prioridad |
-|---|---|---|---|
-| `/` | Inicio | Entender qué hace TRES D y consultar | ★★★ |
-| `/muebles-a-medida` | Qué fabricamos (hub de tipologías) | "muebles a medida", "amoblamientos" | ★★★ |
-| `/muebles-a-medida/cocinas` | Cocinas | "muebles de cocina a medida" | ★★★ |
-| `/muebles-a-medida/placares` | Placares | "placares a medida" | ★★★ |
-| `/muebles-a-medida/dormitorios` | Dormitorios | "muebles de dormitorio" | ★★ |
-| `/muebles-a-medida/living` | Living | "muebles de living / racks" | ★★ |
-| `/muebles-a-medida/oficinas` | Oficinas y empresas | "muebles de oficina a medida" | ★★ |
-| `/muebles-a-medida/mobiliario-para-obras` | Mobiliario para obras | "mobiliario para obras", "amoblamiento de departamentos" | ★★★ |
-| `/muebles-a-medida/proyectos-personalizados` | Proyectos personalizados | "carpintería a medida", "fabricación de muebles" | ★★ |
-| `/constructoras` | Constructoras y desarrolladoras | "amoblamientos para constructoras", "mobiliario para proyectos" | ★★★ (B2B) |
-| `/arquitectos` | Arquitectos y estudios | "fabricación de muebles para arquitectos" | ★★ (puede ir en Fase 5) |
-| `/proyectos` | Proyectos | ver capacidad | ★★★ |
-| `/proyectos/[slug]` | Detalle / caso de estudio | confianza | ★★★ |
-| `/materiales` | Catálogo de placas | "muebles en melamina", elegir material | ★★★ |
-| `/fabricacion` | Fabricación propia / taller | diferenciarse de revendedores | ★★ |
-| `/nosotros` | Quiénes somos | confianza | ★★ |
-| `/presupuesto` | Solicitar presupuesto | conversión | ★★★ |
-| `/contacto` | Contacto y ubicación | conversión + SEO local | ★★★ |
-| `/politica-de-privacidad` · `/terminos` | Legales | cumplimiento | — |
-| `/productos` | Productos (D-008, oculta) | — | Fase 5 |
+Decisiones que lo sostienen: **D-020** (tipologías y unificación de obras en `/constructoras`), **D-021** (navegación), **D-022** (un solo formulario general), D-009 (catálogo en una sola página), D-015 (URLs de tipologías).
 
-Ver **D-007** (Servicios por cliente ≠ Qué fabricamos por tipología).
+### 1.1 Árbol
+
+```
+Inicio (/)
+├── Muebles a medida (/muebles-a-medida) ─ hub de tipologías
+│   ├── Cocinas (/muebles-a-medida/cocinas)
+│   ├── Placares (/muebles-a-medida/placares)
+│   ├── Baños y vanitorys (/muebles-a-medida/banos)
+│   ├── Dormitorios (/muebles-a-medida/dormitorios)
+│   ├── Living (/muebles-a-medida/living)
+│   ├── Oficinas y locales (/muebles-a-medida/oficinas)
+│   └── Proyectos personalizados (/muebles-a-medida/proyectos-personalizados)
+├── Constructoras y desarrolladoras (/constructoras) ─ landing B2B, formulario #cotizar
+├── Proyectos (/proyectos) ─ filtro ?tipo= (canonical a /proyectos)
+│   └── [Proyecto] (/proyectos/[slug]) ─ incluye el caso de 85 departamentos
+├── Materiales (/materiales) ─ vista ampliada ?placa= (canonical a /materiales)
+├── Fabricación (/fabricacion)
+├── Nosotros (/nosotros)
+├── Presupuesto (/presupuesto) ─ formulario general único
+├── Contacto (/contacto) ─ datos, zona, mapa, canales
+└── Política de privacidad (/politica-de-privacidad)
+
+Fuera de la v1: /arquitectos (Fase 5, D-020) · /productos (Fase 5, D-008) · /guias/[slug] (Fase 5, paso 5.4) · /terminos (con la tienda)
+Técnicas: 404 · /dev/estilos (solo desarrollo) · /admin · /api
+```
+
+Profundidad máxima: 2 niveles. Toda página está a ≤ 2 clics del inicio.
+
+### 1.2 Mapa de URLs e intención
+
+Cada ruta tiene **una** intención. La columna "Búsqueda objetivo" es la familia de consultas que esa página, y ninguna otra, intenta posicionar (modificador local vía `/contacto` y schema, docs/08 §5).
+
+| Ruta | Página | Tipo de intención | Búsqueda objetivo / trabajo de la página | CTA primario | Indexa | Migas | Schema | Prio |
+|---|---|---|---|---|---|---|---|---|
+| `/` | Inicio | Marca + local + conversión | "TRES D amoblamientos", "muebles a medida en Neuquén" | Pedí tu presupuesto | Sí | — | Organization, HomeAndConstructionBusiness, WebSite | ★★★ |
+| `/muebles-a-medida` | Muebles a medida (hub) | Búsqueda + navegación | "amoblamientos a medida", "tipos de muebles a medida" | Pedí tu presupuesto | Sí | Sí | BreadcrumbList, ItemList | ★★★ |
+| `/muebles-a-medida/cocinas` | Cocinas | Búsqueda transaccional | "muebles de cocina a medida", "amoblamientos de cocina", "bajo mesadas y alacenas" | Cotizá tu cocina | Sí | Sí | Service, BreadcrumbList, FAQPage* | ★★★ |
+| `/muebles-a-medida/placares` | Placares | Búsqueda transaccional | "placares a medida", "vestidores a medida"** | Cotizá tu placard | Sí | Sí | Service, BreadcrumbList, FAQPage* | ★★★ |
+| `/muebles-a-medida/banos` | Baños y vanitorys | Búsqueda transaccional | "vanitory a medida", "muebles de baño a medida" | Cotizá tu vanitory | Sí | Sí | Service, BreadcrumbList, FAQPage* | ★★ |
+| `/muebles-a-medida/dormitorios` | Dormitorios | Búsqueda transaccional | "muebles de dormitorio a medida", "respaldos y mesas de luz a medida"** | Cotizá tu dormitorio | Sí | Sí | Service, BreadcrumbList, FAQPage* | ★★ |
+| `/muebles-a-medida/living` | Living | Búsqueda transaccional | "rack de TV a medida", "muebles de living a medida" | Cotizá tu living | Sí | Sí | Service, BreadcrumbList, FAQPage* | ★★ |
+| `/muebles-a-medida/oficinas` | Oficinas y locales | Búsqueda transaccional (B2B chico) | "muebles de oficina a medida", "mobiliario para locales comerciales" | Cotizá tu oficina | Sí | Sí | Service, BreadcrumbList, FAQPage* | ★★ |
+| `/muebles-a-medida/proyectos-personalizados` | Proyectos personalizados | Búsqueda transaccional (cola larga) | "mueble a medida especial", "carpintería en melamina a medida" (lo que no entra en otra tipología) | Cotizá tu proyecto | Sí | Sí | Service, BreadcrumbList | ★★ |
+| `/constructoras` | Constructoras y desarrolladoras | B2B: búsqueda + conversión | "amoblamiento de departamentos", "mobiliario para obras / edificios", "amoblamientos para constructoras" | Cotizá tu obra (#cotizar) | Sí | — | Service, BreadcrumbList | ★★★ |
+| `/proyectos` | Proyectos | Prueba / navegación | "trabajos de TRES D" (marca), apoyo de todas las tipologías | Pedí tu presupuesto | Sí | — | ItemList | ★★★ |
+| `/proyectos/[slug]` | Proyecto / caso | Prueba | Nombre del proyecto; el caso multi-unidad apoya a `/constructoras` | Cotizá una obra similar (multi-unidad) / Pedí tu presupuesto | Sí (no si `esPlaceholder`) | Sí | CreativeWork/ImageGallery, BreadcrumbList | ★★★ |
+| `/materiales` | Materiales | Búsqueda informacional + elección | "melaminas Faplac colores", "colores de melamina para muebles" | Consultá por este material (WhatsApp) | Sí | — | — (placas sin schema propio) | ★★★ |
+| `/fabricacion` | Fabricación | Confianza (sin búsqueda propia) | Diferenciarse de revendedores; apoyo de `/constructoras` | Pedí tu presupuesto | Sí | — | — | ★★ |
+| `/nosotros` | Nosotros | Confianza + marca | "TRES D amoblamientos Plottier" (marca) | Pedí tu presupuesto | Sí | — | — (Organization en layout) | ★★ |
+| `/presupuesto` | Presupuesto | Conversión | "presupuesto de muebles a medida" | Enviar consulta | Sí | — | — | ★★★ |
+| `/contacto` | Contacto | Conversión + SEO local | "TRES D teléfono / dirección", "carpintería de muebles Plottier" | WhatsApp / Pedí tu presupuesto | Sí | — | HomeAndConstructionBusiness | ★★★ |
+| `/politica-de-privacidad` | Privacidad | Cumplimiento | — | — | `noindex, follow`, fuera del sitemap | — | — | — |
+| 404 | No encontrada | Recuperación | — | Volvé al inicio / Pedí tu presupuesto | No (status 404) | — | — | — |
+
+\* `FAQPage` solo con preguntas y respuestas reales (docs/08 §4).
+\** Subtemas a confirmar con TRES D antes de redactar la página (no se promete lo que no hacen).
+
+**Chequeo de duplicados (criterio de aceptación):**
+- Obras: antes competían `/muebles-a-medida/mobiliario-para-obras` y `/constructoras`. **Unificado en `/constructoras`** (D-020).
+- Inicio vs. hub: el inicio apunta a marca + búsqueda local; el hub, a "amoblamientos a medida" y a la navegación por tipología. El H1 del hub no repite el del inicio.
+- Presupuesto vs. contacto: un solo formulario general en `/presupuesto`; `/contacto` es información y canales (D-022).
+- Empresas vs. oficinas: "Empresas" es un público (sección Servicios del home), no una página; su destino es `/muebles-a-medida/oficinas`.
+- Filtros de `/proyectos` y `/materiales`: por parámetro, con canonical a la página base (sin páginas por filtro).
+- Localidades: sin páginas por ciudad (docs/08 §5).
+
+### 1.3 Mapa visual y zonas de navegación
+
+```mermaid
+graph TD
+    subgraph Header
+        H_MAM[Muebles a medida ▾]
+        H_CON[Constructoras]
+        H_PRO[Proyectos]
+        H_MAT[Materiales]
+        H_FAB[Fabricación]
+        H_CTO[Contacto]
+        H_CTA[[Pedí tu presupuesto]]
+    end
+    HOME[Inicio] --> H_MAM & H_CON & H_PRO & H_MAT & H_FAB & H_CTO
+    H_MAM --> T1[Cocinas] & T2[Placares] & T3[Baños y vanitorys] & T4[Dormitorios] & T5[Living] & T6[Oficinas y locales] & T7[Personalizados]
+    H_PRO --> P1[Caso 85 departamentos] & P2[Otros proyectos]
+    P1 -.->|Cotizá una obra similar| H_CON
+    H_FAB -.-> H_CON
+    T1 & T2 & T3 -.->|proyectos relacionados| P1
+    subgraph Footer
+        F_NOS[Nosotros]
+        F_PRIV[Privacidad]
+    end
+    HOME --> F_NOS
+    H_CTA --> PRES[/presupuesto/]
+```
+
+### 1.4 Navegación
+
+**Header (D-021)** — de izquierda a derecha: logo (→ `/`) · **Muebles a medida ▾** · **Constructoras** · **Proyectos** · **Materiales** · **Fabricación** · **Contacto** · CTA **Pedí tu presupuesto**. Seis ítems + CTA.
+- Submenú de "Muebles a medida": las 7 tipologías en el orden del árbol + "Ver todo" (→ hub) + un acceso "¿Es para una obra? → Constructoras". Desktop: panel con imagen que cambia al pasar (§3). Mobile: lista simple.
+- En `/constructoras`, el CTA del header apunta a `#cotizar` (docs/09 §2).
+- Menú mobile: los seis ítems + **Nosotros**, y al pie teléfono, WhatsApp y el CTA.
+
+**Footer** — ver §12.
+
+**Migas de pan (breadcrumbs)** — visibles y con `BreadcrumbList` en las páginas de 2.º nivel: tipologías (`Inicio › Muebles a medida › Cocinas`) y proyectos (`Inicio › Proyectos › <Nombre>`). En `/constructoras` y en `/muebles-a-medida` solo el schema (`Inicio › Constructoras`), sin miga visible. Reflejan la URL; todos los tramos son links salvo el actual. En mobile se muestra solo el tramo padre ("‹ Muebles a medida").
+
+### 1.5 Enlazado interno
+
+| Página | Recibe links de | Enlaza a |
+|---|---|---|
+| Hub `/muebles-a-medida` | Header, footer, home (Qué fabricamos), migas de cada tipología | Las 7 tipologías + `/constructoras` (tarjeta "Obras de múltiples unidades") |
+| Cada tipología | Hub, header (submenú), footer, home, proyectos que la incluyen, `/materiales` (vista ampliada: "Usala en cocinas…") | Proyectos relacionados, materiales sugeridos, `/presupuesto?tipologia=`, otras 2 tipologías afines (cocinas↔baños↔placares; dormitorios↔placares↔living) |
+| `/constructoras` | Header, hero del home (D-017), submenú, hub, caso 85, `/fabricacion`, `/muebles-a-medida/oficinas` | Caso 85, `/fabricacion`, cocinas, placares, baños, `/materiales` |
+| Caso 85 departamentos | Home (Proyecto destacado), `/proyectos`, `/constructoras`, cocinas, placares, baños | `/constructoras#cotizar`, tipologías del alcance |
+| `/materiales` | Header, home, cada tipología (materiales sugeridos), `/constructoras` | Tipologías donde se usa cada placa, WhatsApp |
+| `/fabricacion` | Header, home, `/nosotros`, `/constructoras` | `/constructoras`, `/proyectos`, `/presupuesto` |
+| `/nosotros` | Footer, menú mobile, home (Quiénes somos) | `/fabricacion`, `/proyectos`, `/contacto` |
+| `/contacto` | Header, footer, 404 | `/presupuesto`, WhatsApp, Google Maps |
+
+Reglas: ninguna página huérfana; anclas descriptivas ("mirá cocinas a medida", nunca "click acá"); los links internos a tipologías y proyectos salen de relaciones del CMS, no se escriben a mano.
+
+### 1.6 Redirecciones
+
+Sitio nuevo: no hay URLs viejas conocidas. **Si TRES D tiene un sitio o dominio anterior (PH-010), antes del Paso 4.7 se mapean sus URLs a 301.** Cambios de slug en el CMS → 301 automática (docs/08 §1).
+
+Ver también **D-007** (Servicios por cliente ≠ Qué fabricamos por tipología), actualizada por D-020.
 
 ---
 
@@ -59,7 +160,7 @@ Reglas: nunca dos secciones seguidas con el mismo patrón o el mismo fondo; cada
 ## 3. Header
 
 - **Objetivo:** orientar y dar acceso inmediato a consultar.
-- Contenido: logo (wordmark, SVG) · Muebles a medida · Proyectos · Materiales · Fabricación · Nosotros · CTA **"Pedí tu presupuesto"** (mobile: "Presupuesto"; textos en docs/09 §2).
+- Contenido: logo (wordmark, SVG) · Muebles a medida · Constructoras · Proyectos · Materiales · Fabricación · Contacto · CTA **"Pedí tu presupuesto"** (mobile: "Presupuesto"; textos en docs/09 §2). Orden y submenú en §1.4 (D-021).
 - Sobre el hero: transparente con texto `on-dark`; al scrollear > 80 px: fondo `crema`, alto reducido (de 88 a 64 px desktop), transición de 200 ms. Se oculta al bajar y reaparece al subir (solo desktop y tablet; en mobile queda fijo y compacto).
 - Mobile: logo + botón "Menú" (texto, no solo ícono hamburguesa) → panel a pantalla completa con links grandes en Fraunces, datos de contacto y CTA + WhatsApp al pie.
 - Submenú de "Muebles a medida": panel con las tipologías en texto + una imagen que cambia al pasar (desktop); lista simple en mobile.
@@ -94,9 +195,9 @@ Reglas: nunca dos secciones seguidas con el mismo patrón o el mismo fondo; cada
 - **No:** grilla uniforme; fila de estadísticas inventadas.
 
 ### 4.5 Qué fabricamos
-- **Para qué:** mostrar la amplitud (cocinas, placares, dormitorios, living, oficinas, obras, personalizados) con imágenes potentes; es la puerta a las páginas SEO de tipología.
+- **Para qué:** mostrar la amplitud (cocinas, placares, baños y vanitorys, dormitorios, living, oficinas y locales, personalizados) con imágenes potentes; es la puerta a las páginas SEO de tipología. Una tarjeta más, **"Obras de múltiples unidades"**, lleva a `/constructoras` (D-020).
 - **Composición:** `P-MOSAIC` editorial: 1 imagen grande (cocinas) + medianas + chicas, tamaños distintos, nombre en caption mono/sans debajo o superpuesto en esquina. Hover: la imagen escala 1.03 y aparece "Ver →". Mobile: lista vertical alternando imagen completa y pares.
-- **No:** 7 cards iguales.
+- **No:** 8 cards iguales.
 
 ### 4.6 Materiales (adelanto)
 - **Para qué:** mostrar que TRES D domina materiales y llevar al catálogo.
@@ -130,17 +231,17 @@ Reglas: nunca dos secciones seguidas con el mismo patrón o el mismo fondo; cada
 
 ### 4.11 Contacto
 - **Para qué:** facilitar el contacto a quien ya decidió.
-- **Contenido:** formulario corto (o link a `/presupuesto`), WhatsApp, teléfono, email, ubicación/zona, horarios, mapa estático liviano (imagen que abre Google Maps; no iframe en el home).
+- **Contenido:** botón a `/presupuesto` (sin formulario en el home, D-022), WhatsApp, teléfono, email, ubicación/zona, horarios, mapa estático liviano (imagen que abre Google Maps; no iframe en el home).
 
 ---
 
 ## 5. Página de tipología (`/muebles-a-medida/[slug]`)
 
-Estructura: breadcrumbs → hero de tipología (titular con keyword natural, p. ej. "Cocinas a medida", bajada, imagen) → qué resolvemos (texto breve + galería `P-MOSAIC`) → materiales sugeridos (muestras) → proceso resumido (3 pasos + link al proceso completo) → proyectos relacionados → preguntas frecuentes (acordeón, schema `FAQPage` solo si son reales) → CTA contextual ("Pedí presupuesto para tu cocina") con WhatsApp precargado con la tipología.
+Estructura: breadcrumbs → hero de tipología (titular con keyword natural, p. ej. "Cocinas a medida", bajada, imagen) → qué resolvemos (texto breve + galería `P-MOSAIC`) → materiales sugeridos (muestras) → proceso resumido (3 pasos + link al proceso completo) → proyectos relacionados → preguntas frecuentes (acordeón, schema `FAQPage` solo si son reales) → tipologías afines (2 links, §1.5) → CTA contextual ("Cotizá tu cocina", docs/09 §2) con WhatsApp precargado con la tipología.
 
 ## 6. Constructoras (`/constructoras`)
 
-Hablarle a quien decide compras de obra: hero B2B ("Mobiliario para obras de múltiples unidades") → qué resolvemos (cocinas, placares, vanitorys, en serie con un mismo estándar) → capacidad (fabricación propia, planificación por etapas, instalación por unidad) → caso de estudio → cómo trabajamos con obras (relevamiento, prototipo/unidad modelo, producción, cronograma de instalación, posventa) → materiales → formulario B2B (`#cotizar`) con campos de obra.
+Hablarle a quien decide compras de obra. Es también la página de la búsqueda "mobiliario para obras / amoblamiento de departamentos" (D-020): H1 "Mobiliario para obras de múltiples unidades" → bajada "Nos hacemos cargo del mobiliario de tu obra." → qué resolvemos (cocinas, placares, vanitorys, en serie con un mismo estándar) → capacidad (fabricación propia, planificación por etapas, instalación por unidad) → caso de estudio → cómo trabajamos con obras (relevamiento, prototipo/unidad modelo, producción, cronograma de instalación, posventa) → materiales → formulario B2B (`#cotizar`) con campos de obra.
 
 ## 7. Proyectos
 
@@ -163,13 +264,15 @@ Titular + manifiesto breve (quiénes, qué hacen, cómo trabajan) → equipo/tal
 Versión extendida de la sección del home: recorrido por el taller en etapas (placas → corte → canteado → CNC → armado → control → embalaje → instalación), cada una con imagen y una frase; maquinaria solo la confirmada (PH-015).
 
 ## 11. Presupuesto y contacto
-Ver `docs/09` §4.
+- `/presupuesto`: el **único formulario general** (D-022). Incluye la opción "Otra consulta" para lo que no sea un pedido de presupuesto. Campos en `docs/09` §4.1.
+- `/contacto`: sin formulario propio. Datos NAP, zona de trabajo con la lista de localidades (PH-005), horarios si hay atención al público, mapa liviano (imagen que abre Google Maps), WhatsApp, teléfono, email, Instagram y botón "Pedí tu presupuesto".
+- `/constructoras#cotizar`: formulario B2B (docs/09 §4.2), el único otro formulario del sitio.
 
 ## 12. Footer
 
 - **Bloque superior:** frase + CTA "Pedí tu presupuesto" + WhatsApp.
-- **Columnas:** TRES D AMOBLAMIENTOS (wordmark + frase corta) · Navegación (Nosotros, Muebles a medida, Proyectos, Productos — solo si está activo —, Materiales, Contacto) · Muebles a medida (tipologías) · Contacto (WhatsApp, teléfono, email, ubicación, Instagram, horarios).
-- **Base:** © año TRES D AMOBLAMIENTOS · Política de privacidad · Términos (si corresponden) · razón social/CUIT (PH-020).
+- **Columnas:** TRES D AMOBLAMIENTOS (wordmark + frase corta) · **Muebles a medida** (las 7 tipologías) · **Empresa** (Constructoras, Proyectos, Materiales, Fabricación, Nosotros; Productos solo si está activo) · **Contacto** (WhatsApp, teléfono, email, taller en Plottier, zona "Neuquén y Río Negro" → `/contacto`, Instagram, horarios si hay).
+- **Base:** © año TRES D AMOBLAMIENTOS · Política de privacidad. Titular y CUIT (PH-020) van **solo en la política de privacidad**, no en el footer: es una persona humana y se evita exponer el dato en cada página. Confirmar con el contador de TRES D si alguna obligación fiscal exige mostrarlo en el sitio (y revisarlo sí o sí si se activa la tienda, Fase 5).
 - Todo desde los globals `footer`, `navegacion` y `contacto`.
 
 ## 13. 404 y legales

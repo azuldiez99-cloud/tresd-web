@@ -5,7 +5,7 @@
 
 **Leyenda:** `[ ]` pendiente · `[~]` en curso (ver nota) · `[x]` terminado · `[!]` bloqueado (motivo) · `[-]` descartado (motivo)
 
-**Paso actual:** `0.4`
+**Paso actual:** `1.1`
 **Última actualización:** 2026-09-24
 
 ---
@@ -40,7 +40,7 @@ Si un paso se divide, se agregan sub-pasos `X.Ya`, `X.Yb` debajo, con el mismo f
   Entrega: `docs/PLACEHOLDERS.md` actualizado con todo dato que el sitio necesita, estado (confirmado / placeholder) y responsable.
   Acepta si: cada placeholder tiene ID (`PH-XXX`) y la usuaria puede ver de un vistazo qué falta pedirle a TRES D.
 
-- [ ] 0.4  Sitemap y arquitectura de información final
+- [x] 0.4  Sitemap y arquitectura de información final
   Docs: 06, 08 · Skills: site-architecture · Depende de: 0.2
   Entrega: `docs/06` §1 confirmado (rutas, jerarquía, navegación, breadcrumbs); decisiones en `DECISIONES.md`.
   Acepta si: cada ruta tiene intención de búsqueda o de conversión asignada; no hay páginas duplicadas en intención.
@@ -121,7 +121,7 @@ Criterios comunes a 2.2–2.10: cumple la ficha de la sección en `docs/06`; tod
 - [ ] 3.2  Landing para constructoras y desarrolladoras
   Docs: 01, 06 §6, 09 · Skills: cro, copywriting, tres-d-marketing
   Acepta si: responde capacidad, plazos, proceso para obras y cómo pedir cotización de un proyecto de múltiples unidades; formulario B2B con campos propios.
-  - [ ] 3.2b `/arquitectos` (opcional; puede pasar a Fase 5 si no hay contenido específico)
+  - [-] 3.2b `/arquitectos` — movido a la Fase 5 (paso 5.6) por D-020
 - [ ] 3.3  Proyectos: listado, detalle y caso de estudio
   Docs: 06 §7, 11 §4
   Acepta si: filtro por tipo de proyecto; el caso de 85 departamentos se muestra con imágenes ilustrativas (aviso visible mientras `esPlaceholder`).
@@ -161,6 +161,7 @@ Criterios comunes a 2.2–2.10: cumple la ficha de la sección en `docs/06`; tod
 - [ ] 5.3  Productos / tienda B2C (evaluar; ver D-008)
 - [ ] 5.4  Contenido SEO de largo plazo (guías: "cómo elegir melamina", "placares a medida: medidas estándar", etc.)
 - [ ] 5.5  Video del caso de estudio cuando haya material real
+- [ ] 5.6  Landing `/arquitectos` (render, muestras, Faplac, Häfele/Grupo Euro como argumentos; D-020)
 
 ---
 
@@ -173,3 +174,4 @@ Criterios comunes a 2.2–2.10: cumple la ficha de la sección en `docs/06`; tod
 | 2026-09-24 | 0.2 (ajuste) | La usuaria confirmó el caso: **85 departamentos** (no ~20) con cocinas, vanitorys, placares y parte del equipamiento de oficinas, y que la renta temporaria no se ofrece por ahora. Actualizados docs/01, 05, 06, 11, PLACEHOLDERS (PH-013 parcial), CLAUDE.md y PROGRESO. | idem | **Para 0.4:** los vanitorys/baños son parte del caso insignia pero no tienen tipología propia; evaluar si suman una. El contexto de marketing de la skill `tres-d-marketing` todavía dice "~20 departamentos, cocinas y dormitorios": conviene actualizarlo en su origen. |
 | 2026-09-24 | 0.3 | Inventario completo en `docs/PLACEHOLDERS.md`: 44 IDs (21 existentes + 23 nuevos), con estado, prioridad P1/P2/P3 y quién lo aporta. Resumen de 20 preguntas para TRES D ordenadas por prioridad, tabla de datos confirmados con fuente y sección N/A. D-019: criterio de lanzamiento con placeholders. IDs nuevos enlazados en docs/01 §3.6 y docs/09 §4.1. | `docs/PLACEHOLDERS.md`, `docs/DECISIONES.md` | 7 P1 dependen de TRES D y 3 de la usuaria (dominio, hosting, cuentas). La política de privacidad (PH-042) conviene que la revise un profesional. |
 | 2026-09-24 | 0.3 (respuestas) | Incorporada la primera ronda de respuestas de TRES D: teléfono, dirección (Plottier), zona, titular/CUIT, logos, Faplac, maquinaria **operativa** (seccionadora, CNC…), instalación con equipo propio, medición sin costo, render, pagos, garantía, muestras, herrajes, cómputo por tipología, Instagram. docs/01 actualizado (afirmaciones, apoyos, argumentos de valor) y docs/06 §4.7. Logos SVG commiteados; PDFs de Faplac ignorados en git. | `docs/PLACEHOLDERS.md`, `docs/01`, `.gitignore`, `images/` | Logos: son PNG dentro de SVG, pedir vector (PH-021). La skill `tres-d-marketing` quedó desactualizada en maquinaria, caso y zona. |
+| 2026-09-24 | 0.4 | Sitemap final en docs/06 §1: árbol, mapa de URLs con intención/CTA/indexación/migas/schema, chequeo de duplicados, diagrama Mermaid, navegación, enlazado interno, redirecciones. Baños y vanitorys como tipología (`/muebles-a-medida/banos`); obras unificado en `/constructoras` (D-020); header con Constructoras y Contacto (D-021); un solo formulario general (D-022). Sin `/terminos` en la v1. Consistencia en docs/03, 05, 08, 09 y PLACEHOLDERS. | `docs/06` §1, §3, §4.5, §5, §6, §11, §12 · `docs/DECISIONES.md` · `docs/08` §2–3 | Sin datos de volumen de búsqueda: las familias de búsqueda son criterio, conviene validarlas con Search Console después del lanzamiento. Subtemas marcados ** en docs/06 §1.2 (vestidores, respaldos) a confirmar con TRES D antes del Paso 3.1. Confirmar con el contador si el CUIT debe figurar en el sitio. |

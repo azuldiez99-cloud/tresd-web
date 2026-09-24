@@ -104,7 +104,7 @@
 | ID | Dato | Dónde se usa | Estado | Prio | Lo aporta | Valor | Notas |
 |---|---|---|---|---|---|---|---|
 | PH-020 | Razón social y CUIT | Footer, política de privacidad | OK | P1 | TRES D | Emanuel Fabián Diez · CUIT 23-39458948-9 | Usuaria, 2026-09-24. Persona humana: figura como responsable del tratamiento de datos |
-| PH-042 | Política de privacidad y términos | `/politica-de-privacidad`, `/terminos`, consentimiento de formularios | PH | P1 | Desarrollo (borrador) · TRES D (valida) | — | Borrador basado en la Ley 25.326. **Recomendado:** revisión de un profesional antes de publicar |
+| PH-042 | Política de privacidad | `/politica-de-privacidad`, consentimiento de formularios (términos: Fase 5, con la tienda) | PH | P1 | Desarrollo (borrador) · TRES D (valida) | — | Borrador basado en la Ley 25.326. **Recomendado:** revisión de un profesional antes de publicar |
 | PH-011 | Año de inicio de TRES D | Quiénes somos, `/nosotros` | PH | P2 | TRES D | — | Se pide el **año**, no "años de experiencia", así el número se calcula solo. No mostrar hasta confirmar |
 | PH-025 | Quiénes están al frente (nombres, roles, fotos) y cómo empezó (2–3 frases) | `/nosotros`, Quiénes somos | PH | P2 | TRES D | — | Fotos solo con autorización. Sin historia cronológica larga (docs/01 §3.8) |
 | PH-012 | Cantidad de proyectos / unidades amobladas | Experiencia | PH | P3 | TRES D | — | No mostrar número hasta confirmar. El caso de 85 departamentos ya funciona como prueba |

@@ -25,7 +25,7 @@ Cada página interna repite el ciclo en miniatura: qué es → ejemplos → prue
 | Nivel | Texto | Destino | Estilo |
 |---|---|---|---|
 | **Primario** | "Pedí tu presupuesto" (header mobile: "Presupuesto") | `/presupuesto` (con `?origen=` y tipología precargada si aplica) | Botón primario (cobre) |
-| **Primario contextual** | "Cotizá tu {tipología}" (cocina, placard, dormitorio, living, oficina, proyecto) | `/presupuesto?tipologia=<slug>&origen=<ruta>` | Botón primario en páginas de tipología |
+| **Primario contextual** | "Cotizá tu {tipología}" (cocina, placard, vanitory, dormitorio, living, oficina, proyecto) | `/presupuesto?tipologia=<slug>&origen=<ruta>` | Botón primario en páginas de tipología |
 | **Alternativo directo** | "Escribinos por WhatsApp" / ícono WhatsApp + "WhatsApp" | `wa.me` con mensaje precargado | Botón secundario o link con ícono |
 | **Exploración** | "Mirá los proyectos" · "Mirá qué fabricamos" · "Conocé TRES D" · "Conocé el taller" · "Explorá los materiales" | páginas internas | Link/botón secundario |
 | **B2B** | "Cotizá tu obra" | `/constructoras` desde fuera de la landing · `#cotizar` dentro de ella | Primario en páginas B2B |
@@ -56,9 +56,9 @@ Reglas:
 | Home · Proceso | — (sin CTA; la sección siguiente cierra) | — | — |
 | Home · Proyecto destacado | Mirá el caso completo · Cotizá una obra similar | Exploración + B2B | `/proyectos/<slug>` · `/constructoras#cotizar` |
 | Home · CTA final | Pedí tu presupuesto · Escribinos por WhatsApp | Primario + directo | `/presupuesto?origen=/` · `wa.me` General |
-| Home · Contacto | Formulario corto / WhatsApp / teléfono / email | Directo | `/presupuesto` · `wa.me` · `tel:` · `mailto:` |
+| Home · Contacto | Pedí tu presupuesto / WhatsApp / teléfono / email (sin formulario, D-022) | Directo | `/presupuesto` · `wa.me` · `tel:` · `mailto:` |
+| `/contacto` | Pedí tu presupuesto · Escribinos por WhatsApp · Cómo llegar | Primario + directo | `/presupuesto?origen=/contacto` · `wa.me` General · Google Maps |
 | Tipología | Cotizá tu {tipología} · WhatsApp | Primario contextual + directo | `/presupuesto?tipologia=<slug>&origen=<ruta>` · `wa.me` mensaje Tipología |
-| Tipología "Mobiliario para obras" | Cotizá tu obra (excepción: es B2B) | Primario B2B | `/constructoras#cotizar` |
 | Tipología (materiales sugeridos) | Explorá los materiales | Exploración | `/materiales` |
 | `/constructoras` | Cotizá tu obra | Primario B2B | `#cotizar` |
 | `/proyectos/<slug>` | Cotizá una obra similar (multi-unidad) · Pedí tu presupuesto (resto) | Primario | `/constructoras#cotizar` · `/presupuesto?origen=<ruta>` |
@@ -86,11 +86,11 @@ Reglas:
 
 ## 4. Formularios
 
-### 4.1 `/presupuesto` (particulares y general)
+### 4.1 `/presupuesto` (formulario general único, D-022)
 Objetivo: **completarlo en menos de 1 minuto.**
 
 Paso único, campos en este orden:
-1. ¿Qué necesitás? — selección múltiple visual de tipologías (chips con texto; opcional "Otro")
+1. ¿Qué necesitás? — selección múltiple visual de tipologías (chips con texto) + "Otro mueble" + **"Otra consulta"** (para lo que no es un presupuesto: proveedores, trabajo, consultas generales; si se elige, el texto del paso 6 pasa a ser obligatorio)
 2. Nombre
 3. WhatsApp o teléfono
 4. Email (opcional si hay teléfono; al menos uno obligatorio)

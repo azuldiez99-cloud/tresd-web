@@ -92,7 +92,7 @@ Fijar versiones exactas en `package.json` (sin `^` para `next`, `payload` y `@pa
 │  │  │  ├─ materiales/page.tsx
 │  │  │  ├─ fabricacion/page.tsx
 │  │  │  ├─ presupuesto/page.tsx · contacto/page.tsx
-│  │  │  ├─ politica-de-privacidad/page.tsx · terminos/page.tsx
+│  │  │  ├─ politica-de-privacidad/page.tsx  (terminos: Fase 5, con la tienda)
 │  │  │  ├─ dev/estilos/page.tsx  solo en desarrollo (noindex)
 │  │  │  ├─ not-found.tsx · error.tsx
 │  │  │  ├─ sitemap.ts · robots.ts · opengraph-image.tsx

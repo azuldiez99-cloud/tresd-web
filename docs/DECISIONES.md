@@ -59,7 +59,7 @@ Decisión: **Fraunces** (display editorial: H1, H2, citas) + **Inter Tight** (H3
 Alternativa: si se prefiere un tono más arquitectónico que editorial, H1/H2 en Inter Tight 500–600 con tracking negativo y Fraunces solo para citas. Cambiar es un token (`--font-display`).
 
 ### D-007 — "Servicios" vs. "Qué fabricamos"
-Estado: Vigente · Fecha: 2026-09-23 · Paso: 0.4
+Estado: Reemplazada por D-020 · Fecha: 2026-09-23 · Paso: 0.4
 Contexto: el brief lista Cocinas/Placares/Dormitorios/Living/Oficinas/Obras/Personalizados como "Servicios" y además pide una sección "Qué fabricamos": contenido duplicado.
 Decisión: **Servicios = cómo trabajamos según el cliente** (Particulares · Arquitectos y estudios · Constructoras y desarrolladoras · Empresas y oficinas). **Qué fabricamos = tipologías** (Cocinas, Placares, Dormitorios, Living, Oficinas, Mobiliario para obras, Proyectos personalizados), cada una con imagen potente y página propia.
 Consecuencias: mejor para SEO (páginas por tipología) y para B2B (prioridad comercial 1).
@@ -130,6 +130,27 @@ Contexto: TRES D todavía no tiene fotos profesionales ni varios datos. Hay que 
 Decisión: cada placeholder tiene prioridad en `docs/PLACEHOLDERS.md`. **P1** bloquea el deploy de producción (Paso 4.7). **P2** no bloquea: la sección que depende del dato se oculta (`oculto: true`) o sale con imágenes ilustrativas y su aviso, **nunca** con datos de ejemplo presentados como reales. **P3** va al backlog (Paso 5.1). Casos concretos: sin catálogo real (PH-016), `/materiales` no se publica y el home oculta el adelanto; sin fotos reales del taller (PH-015), Fabricación no usa imágenes generadas de maquinaria.
 Alternativas descartadas: esperar a tener todo (el lanzamiento depende de terceros sin fecha); publicar con placeholders visibles (resta confianza, justo lo que el sitio tiene que construir).
 Consecuencias: el Paso 4.6 verifica que no quede ningún P1 abierto y que las secciones P2 sin dato estén ocultas o con aviso.
+
+### D-020 — Tipologías finales y unificación de obras en `/constructoras`
+Estado: Vigente · Fecha: 2026-09-24 · Paso: 0.4 · Reemplaza: D-007
+Contexto: D-007 separaba Servicios (por cliente) de Qué fabricamos (por tipología) e incluía "Mobiliario para obras" como tipología. Esa página y `/constructoras` apuntaban a la misma búsqueda ("mobiliario para obras", "amoblamiento de departamentos"), y docs/08 §3 no permite dos páginas por intención. Además, la usuaria pidió que Baños y vanitorys tenga página propia (2026-09-24): es parte del caso de 85 departamentos.
+Decisión: se mantiene el criterio de D-007 (Servicios = por cliente, Qué fabricamos = por tipología). **Tipologías con página propia (7):** Cocinas · Placares · Baños y vanitorys (`/muebles-a-medida/banos`) · Dormitorios · Living · Oficinas y locales · Proyectos personalizados. **"Mobiliario para obras" deja de ser tipología:** su búsqueda la toma `/constructoras`, y en "Qué fabricamos" y en el submenú aparece como tarjeta/acceso que lleva ahí. `/arquitectos` queda para la Fase 5.
+Alternativas descartadas: mantener las dos páginas de obras (se canibalizan y dividen los links); fusionar `/constructoras` dentro de la tipología (se pierde la landing B2B con formulario propio, que es la prioridad 1); slug `vanitorys` o `banos-y-vanitorys` (`banos` es más corto y coincide con la etiqueta del menú; la palabra "vanitory" va en el H1 y el title).
+Consecuencias: la colección `tipologias` tiene 7 documentos; el bloque `queFabricamos` suma una tarjeta opcional hacia `/constructoras` (docs/05). Orden por prioridad comercial y de búsqueda: cocinas, placares y baños primero (son el alcance del caso de 85 departamentos).
+
+### D-021 — Navegación principal
+Estado: Propuesta · Fecha: 2026-09-24 · Paso: 0.4
+Contexto: B2B es la prioridad 1 y el header no tenía acceso a `/constructoras` (R-12). Para un negocio local, "Contacto" es donde se buscan la dirección y el teléfono.
+Decisión: header con 6 ítems + CTA: **Muebles a medida ▾ · Constructoras · Proyectos · Materiales · Fabricación · Contacto** · [Pedí tu presupuesto]. "Nosotros" pasa al footer y al menú mobile. Migas de pan visibles en las páginas de 2.º nivel (tipologías y proyectos); en mobile, solo el tramo padre.
+Alternativas descartadas: 7 ítems con Nosotros (no entra bien a 1024 px con el CTA); sacar Fabricación (contradice R-06: el taller es el diferencial); "Obras" como etiqueta en vez de "Constructoras" (menos claro sobre para quién es).
+Consecuencias: el home y `/fabricacion` tienen que enlazar a `/nosotros` para que no pierda visibilidad.
+
+### D-022 — Un solo formulario general
+Estado: Propuesta · Fecha: 2026-09-24 · Paso: 0.4
+Contexto: el plan tenía formularios en `/presupuesto`, en `/contacto` y en el home: tres puntos con la misma intención, más mantenimiento y consultas duplicadas.
+Decisión: **dos formularios en todo el sitio**: el general en `/presupuesto` (con la opción "Otra consulta") y el B2B en `/constructoras#cotizar`. `/contacto` y la sección Contacto del home muestran datos, mapa y canales, y llevan a `/presupuesto`.
+Alternativas descartadas: formulario corto en `/contacto` (compite con `/presupuesto` y parte las métricas de conversión).
+Consecuencias: `/contacto` se optimiza para SEO local y NAP (docs/08 §5). En los formularios, `consultas.tipo` suma el valor `otra`.
 
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7

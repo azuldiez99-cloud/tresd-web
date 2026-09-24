@@ -34,7 +34,8 @@ Helper único `buildMetadata({ title, description, path, image, noindex })` en `
 
 ### Patrones de title (punto de partida, validar en 0.2/4.1)
 - Home: `TRES D Amoblamientos · Muebles a medida en [PH-ZONA]`
-- Tipología: `Cocinas a medida en melamina` · `Placares a medida` · `Mobiliario para obras y departamentos`
+- Tipología: `Cocinas a medida en melamina` · `Placares a medida` · `Vanitorys y muebles de baño a medida`
+- Constructoras (absorbe la búsqueda de obras, D-020): `Mobiliario para obras y departamentos · Constructoras`
 - Constructoras: `Amoblamientos para constructoras y desarrolladoras`
 - Proyecto: `<Nombre del proyecto> · Proyecto de <tipo>`
 - Materiales: `Catálogo de placas y melaminas`
@@ -46,13 +47,18 @@ Helper único `buildMetadata({ title, description, path, image, noindex })` en `
 
 | Búsqueda (familia) | Página objetivo | Apoyo |
 |---|---|---|
-| muebles a medida, amoblamientos, carpintería, fabricación de muebles | `/` y `/muebles-a-medida` | `/fabricacion`, `/nosotros` |
-| muebles de cocina (a medida) | `/muebles-a-medida/cocinas` | proyectos con cocina |
-| placares (a medida) | `/muebles-a-medida/placares` | |
+| marca + muebles a medida con modificador local | `/` | `/nosotros`, `/contacto` |
+| amoblamientos a medida, tipos de muebles a medida | `/muebles-a-medida` | `/fabricacion` |
+| muebles de cocina (a medida), bajo mesadas, alacenas | `/muebles-a-medida/cocinas` | proyectos con cocina |
+| placares (a medida) | `/muebles-a-medida/placares` | proyectos con placares |
+| vanitory, muebles de baño (a medida) | `/muebles-a-medida/banos` | caso 85 departamentos |
 | muebles de dormitorio | `/muebles-a-medida/dormitorios` | |
-| muebles en melamina | `/materiales` + tipologías | |
-| mobiliario para obras, amoblamiento de departamentos | `/muebles-a-medida/mobiliario-para-obras` | caso de estudio |
-| amoblamientos para constructoras, mobiliario para proyectos | `/constructoras` | caso de estudio, `/proyectos` |
+| rack de TV, muebles de living | `/muebles-a-medida/living` | |
+| muebles de oficina, mobiliario para locales | `/muebles-a-medida/oficinas` | |
+| colores de melamina, melaminas Faplac | `/materiales` | tipologías |
+| mobiliario para obras, amoblamiento de departamentos, amoblamientos para constructoras | `/constructoras` | caso 85 departamentos, `/fabricacion` |
+
+Mapa completo de rutas e intención (con duplicados resueltos): `docs/06` §1.2.
 | + modificador local ("en Neuquén", etc.) | todas, vía SEO local (§5) | `/contacto` |
 
 Reglas de redacción:
