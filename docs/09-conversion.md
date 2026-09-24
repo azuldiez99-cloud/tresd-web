@@ -99,7 +99,7 @@ Paso único, campos en este orden:
 7. Adjuntar planos o fotos (opcional)
 8. Consentimiento (checkbox con link a privacidad)
 
-Botón: "Enviar consulta". Debajo: "Te respondemos en [PH plazo de respuesta]. ¿Preferís WhatsApp? Escribinos acá."
+Botón: "Enviar consulta". Debajo: "Te respondemos en {plazo de respuesta, PH-023}. ¿Preferís WhatsApp? Escribinos acá."
 Columna lateral (desktop) o bloque debajo (mobile): qué pasa después (3 pasos del proceso), datos de contacto.
 
 ### 4.2 Formulario B2B (`/constructoras#cotizar`)

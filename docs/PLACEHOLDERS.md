@@ -1,31 +1,164 @@
 # PLACEHOLDERS — Datos pendientes de TRES D
 
 > Todo dato que el sitio muestra y que **no está confirmado** vive acá con un ID.
-> En el CMS, el registro correspondiente tiene `esPlaceholder: true`. Reglas en `docs/11` §5.
-> Se completa en el Paso 0.3 y se va vaciando en el Paso 5.1.
+> En el CMS, el registro correspondiente tiene `esPlaceholder: true` (documentos) o `confirmado: false` (datos de globals). Reglas en `docs/11` §5.
+> Inventario completo hecho en el Paso 0.3 (2026-09-24). Se va vaciando en el Paso 5.1. **Los IDs no se reutilizan ni se renumeran.**
 
-**Estados:** `PH` placeholder · `OK` confirmado (anotar fuente/fecha) · `N/A` no se usará
+**Estados:** `PH` placeholder · `PARCIAL` confirmado en parte (ver notas) · `OK` confirmado (con fuente y fecha) · `N/A` no se usará
+**Prioridad:** `P1` bloquea el lanzamiento · `P2` necesario para la confianza (se puede lanzar con la sección oculta, pero pierde fuerza) · `P3` puede esperar al post-lanzamiento
+**Lo aporta:** `TRES D` (dato de la empresa) · `Usuaria` (decisión o gestión de la usuaria) · `Desarrollo` (lo resuelve el desarrollo, con validación de TRES D)
 
-| ID | Dato | Dónde se usa | Estado | Valor provisorio | Notas |
-|---|---|---|---|---|---|
-| PH-001 | Teléfono | Footer, contacto, schema | PH | `+54 9 299 000-0000` | No publicar en schema mientras sea PH |
-| PH-002 | WhatsApp (número) | CTA flotante, contacto | PH | `5492990000000` | Formato internacional sin `+` para `wa.me` |
-| PH-003 | Email comercial | Footer, contacto, notificaciones | PH | `contacto@ejemplo.com` | |
-| PH-004 | Dirección del taller / showroom | Contacto, schema, mapa | PH | "Neuquén, Argentina" | Confirmar si se publica dirección exacta |
-| PH-005 | Zona de trabajo | Hero (bajada), SEO local, schema `areaServed` | PH | "Neuquén y Alto Valle" | Confirmar alcance real (¿Patagonia? ¿país?) |
-| PH-006 | Horarios de atención | Contacto, schema | PH | — | |
-| PH-007 | Instagram (URL) | Footer, schema `sameAs` | PH | — | |
-| PH-008 | Otras redes (Facebook, LinkedIn…) | Footer, schema | PH | — | LinkedIn relevante para B2B |
-| PH-009 | Perfil de Google Business | Contacto, schema | PH | — | |
-| PH-010 | Dominio del sitio | Canonical, OG, sitemap | PH | `https://tresd.example` | |
-| PH-011 | Años de experiencia | Quiénes somos | PH | — | No mostrar número hasta confirmar |
-| PH-012 | Cantidad de proyectos / unidades amobladas | Experiencia | PH | — | Idem |
-| PH-013 | Caso multi-unidad: nombre, ubicación, año, constructora | Proyecto destacado, `/proyectos/...` | PH | "Edificio residencial · 85 unidades" | **OK (usuaria, 2026-09-24):** 85 departamentos; alcance: cocinas, vanitorys, placares y parte del equipamiento de oficinas. Falta el resto. Pedir permiso para nombrar a la constructora |
-| PH-014 | Fotos reales de obras | Todo el sitio | PH | Imágenes generadas/placeholder | Ver `docs/11` |
-| PH-015 | Fotos/video del taller y maquinaria | Fabricación propia | PH | Placeholder | Confirmar qué máquinas hay (¿CNC? ¿escuadradora? ¿canteadora?) |
-| PH-016 | Catálogo de placas (marcas, nombres, códigos, espesores) | `/materiales` | PH | Nombres genéricos ("Madera clara 01") | **No usar nombres comerciales reales hasta confirmar** |
-| PH-017 | Testimonios / clientes que autorizan ser mencionados | Confianza | PH | — | No inventar. Si no hay, la sección no se muestra |
-| PH-018 | Garantía ofrecida | Confianza, FAQ | PH | — | |
-| PH-019 | Plazos típicos de fabricación/instalación | Proceso, B2B | PH | — | |
-| PH-020 | Razón social / CUIT para legales | Footer, privacidad | PH | — | |
-| PH-021 | Logo en SVG (positivo y negativo) | Header, footer, OG | PH | Wordmark de texto provisorio | Está en Drive → carpeta `tresd/Logos`; pedir SVG |
+---
+
+## Qué falta pedirle a TRES D (resumen para copiar)
+
+> Actualizado el 2026-09-24 con la primera ronda de respuestas. Las respuestas ya recibidas están en el registro.
+
+**P1 — sin esto no se publica**
+1. ¿El WhatsApp es el mismo número que el teléfono (299 595-8060)? (PH-002)
+2. Email comercial para el sitio y email que recibe las consultas, si es otro (PH-003, PH-024).
+3. Dirección: ¿"Pellegrini 1367, esquina Maitén, Plottier" es la forma correcta? ¿Atienden al público en el taller? Si sí, ¿en qué horarios? (PH-004, PH-006)
+4. Zona: ¿la lista de Río Negro está completa (Cipolletti, Roca, Catriel, Allen)? ¿Les sirve resumirla como "Neuquén y Río Negro" en los textos cortos? (PH-005)
+5. Logo **vectorial**: el archivo original del diseño (AI, PDF o EPS) o el nombre de la tipografía del logo. Los SVG recibidos tienen adentro una imagen PNG (PH-021).
+6. Catálogo Faplac: ¿trabajan con todas las líneas de los catálogos o con algunas? ¿Qué espesores usan habitualmente? ¿Se pueden usar las imágenes de Faplac en el sitio? (PH-016, PH-037)
+
+**P2 — para que el sitio convenza**
+7. Fotos del edificio de 85 departamentos, **aunque sean de celular**, y si se puede volver a fotografiar alguna unidad. Nombre de la obra, localidad, año y si autorizan nombrar a la constructora (PH-013, PH-014).
+8. Fotos del taller trabajando: seccionadora, CNC, pegadora de cantos, armado (PH-015).
+9. Plazos típicos: de la consulta al presupuesto, de la seña a la instalación (una cocina, un placard) y, en obra, por etapa o por unidad (PH-019, PH-023).
+10. Otros 2–3 proyectos terminados con fotos (casas, oficinas, baños) para `/proyectos` (PH-034).
+11. En qué año empezó TRES D y quiénes están al frente, con foto si aceptan (PH-011, PH-025, PH-038).
+
+**P3 — puede esperar**
+12. Otras redes (Facebook, LinkedIn) y perfil de Google Business (PH-008, PH-009).
+13. Testimonios reales con permiso y logos de clientes autorizados (PH-017, PH-036).
+14. Superficie del taller y si usan optimizador de corte (PH-026, PH-032).
+15. Duración de la garantía, si quieren publicarla (PH-018).
+
+**Decisiones de la usuaria (no de TRES D):** dominio (PH-010), hosting (PH-040, D-013), cuentas de email transaccional y analytics (PH-041).
+
+---
+
+## Datos confirmados
+
+| Dato | Valor | Fuente · fecha |
+|---|---|---|
+| Nombre comercial | TRES D AMOBLAMIENTOS | Brief · 2026-09-23 |
+| Titular | Emanuel Fabián Diez · CUIT 23-39458948-9 | Usuaria · 2026-09-24 (PH-020) |
+| Taller | Plottier, provincia de Neuquén | Usuaria · 2026-09-24 (PH-004) |
+| Qué hace | Diseña, fabrica en taller propio e instala mobiliario a medida y modular en melamina/placas | Brief + contexto de marketing · 2026-09-23 |
+| Productos | Cocinas, bajo mesadas, alacenas, placares, dormitorios, living, baños/vanitorys, escritorios, oficinas, muebles a medida | Contexto de marketing · 2026-09-23 + usuaria · 2026-09-24 |
+| Maquinaria operativa | Seccionadora · CNC · pegadora de cantos · perforadora · lijadoras · compresores | Usuaria · 2026-09-24 (PH-015). **Reemplaza** lo que decía el contexto de marketing (maquinaria "en proyecto") |
+| Instalación | Con equipo propio | Usuaria · 2026-09-24 (PH-027) |
+| Medición | La hace TRES D, sin costo | Usuaria · 2026-09-24 (PH-029) |
+| Render antes de fabricar | Sí, se entrega render | Usuaria · 2026-09-24 (PH-030) |
+| Materiales | Placas **Faplac** (catálogos en `images/`, fuera del repo) | Usuaria · 2026-09-24 (PH-016) |
+| Herrajes | Häfele y Grupo Euro | Usuaria · 2026-09-24 (PH-033) |
+| Muestras de material | Sí, tienen muestras | Usuaria · 2026-09-24 (PH-031) |
+| Cómputo por tipología en obras | Sí: detalle de cuánto mobiliario lleva cada tipo de unidad o modelo de ambiente (no incluye el detalle de materiales) | Usuaria · 2026-09-24 (PH-032) |
+| Formas de pago | Seña · tarjeta de crédito sin interés · e-check · contado | Usuaria · 2026-09-24 (PH-028) |
+| Trabajos complementarios que coordina | Colocación de mesadas, pintura, paredes, conexiones de agua | Contexto de marketing · 2026-09-23 |
+| Caso multi-unidad: tamaño y alcance | 85 departamentos · cocinas, vanitorys, placares y parte del equipamiento de oficinas · cliente: una constructora | Usuaria · 2026-09-24 |
+| Frases de apoyo de docs/01 §3.3 | Validadas | Usuaria · 2026-09-24 (PH-043) |
+| Instagram | @tresdamoblamientos | Usuaria · 2026-09-24 (PH-007) |
+| Alquiler temporario (Airbnb) | No se ofrece por ahora | Usuaria · 2026-09-24 |
+| Capacidad en metros lineales/año | Existe, pero **no se publica** (docs/01 §3.6) | Paso 0.2 |
+
+### Textos confirmados
+
+**Garantía (PH-018)** — texto de TRES D, 2026-09-24. Se usa en la FAQ; se puede editar el estilo, no el alcance:
+> Todos nuestros muebles cuentan con la garantía legal correspondiente y el respaldo de TRES D frente a defectos de fabricación e instalación. La garantía cubre fallas atribuibles a la fabricación, los materiales o la instalación realizada por nuestro equipo, de acuerdo con las condiciones establecidas en cada presupuesto y comprobante de compra. No cubre, por ejemplo: golpes o roturas producidas por el usuario; uso inadecuado; modificaciones o reparaciones realizadas por terceros; daños producidos por humedad, filtraciones o condiciones del ambiente ajenas al producto; desgaste normal de determinados componentes.
+
+**Zona de trabajo (PH-005)** — lista de TRES D, 2026-09-24:
+- **Neuquén:** Plottier, Neuquén Capital, Senillosa, Centenario, Zapala, Caviahue, Copahue, Las Ovejas, Añelo, Rincón de los Sauces, Loncopué.
+- **Río Negro:** Cipolletti, General Roca, Catriel, Allen (a confirmar si falta alguna).
+
+---
+
+## Registro
+
+### A. Contacto y ubicación
+
+| ID | Dato | Dónde se usa | Estado | Prio | Lo aporta | Valor | Notas |
+|---|---|---|---|---|---|---|---|
+| PH-001 | Teléfono | Footer, contacto, schema | OK | P1 | TRES D | `299 595-8060` · `tel:+5492995958060` | Usuaria, 2026-09-24 |
+| PH-002 | WhatsApp (número) | CTA flotante, todos los links `wa.me` | PH | P1 | TRES D | `5492995958060` (supuesto) | Se asume el mismo número que el teléfono hasta que lo confirmen |
+| PH-003 | Email comercial | Footer, contacto, schema | PH | P1 | TRES D | `contacto@ejemplo.com` | Ideal: con el dominio propio (PH-010) |
+| PH-024 | Email que recibe las consultas | Notificación de formularios (`CONTACT_NOTIFY_EMAIL`) | PH | P1 | TRES D | — | Puede ser el mismo que PH-003. Alguien tiene que leerlo todos los días |
+| PH-004 | Dirección del taller | Contacto, schema `address`, mapa | PARCIAL | P1 | TRES D | "Pellegrini y Maitén 1367, Plottier, Neuquén" | Usuaria, 2026-09-24. Falta: forma exacta para Google Maps (¿número sobre Pellegrini o sobre Maitén?), coordenadas y si atienden al público. Si no atienden, se publica solo la localidad y la zona |
+| PH-005 | Zona de trabajo | Bajada del hero, `/contacto`, SEO local, schema `areaServed` | PARCIAL | P1 | TRES D | Lista completa en "Textos confirmados" · frase corta propuesta: "Neuquén y Río Negro" | Lista OK (usuaria, 2026-09-24). Falta confirmar si la lista de Río Negro está completa y validar la frase corta. No incluye toda la provincia: el detalle va en `/contacto` y schema |
+| PH-006 | Horarios de atención | Contacto, schema | PH | P2 | TRES D | — | Solo si hay atención al público o horario de respuesta |
+| PH-023 | Plazo de respuesta a consultas | Éxito del formulario, `/presupuesto` (docs/09 §4.1) | PH | P2 | TRES D | — | Solo publicar un plazo que se pueda cumplir siempre |
+| PH-009 | Perfil de Google Business | Contacto, schema `hasMap`/`sameAs` | PH | P3 | TRES D / Usuaria | — | Si no existe, conviene crearlo (SEO local), con la dirección de PH-004 |
+
+### B. Marca y redes
+
+| ID | Dato | Dónde se usa | Estado | Prio | Lo aporta | Valor | Notas |
+|---|---|---|---|---|---|---|---|
+| PH-021 | Logo vectorial (positivo y negativo) | Header, footer, OG, favicon | PARCIAL | P1 | TRES D | `images/Logo_claro.svg` (carbón, fondo transparente) · `images/Logo_oscuro.svg` (crema sobre carbón) | Recibidos 2026-09-24, pero son **PNG de ~1190 px dentro de un SVG** (60–100 KB, no escalan como vector). Sirven de provisorios. Pedir el original vectorial o el nombre de la tipografía (grotesca extendida) para reconstruirlo. Plan B: vectorizarlo en el Paso 1.2 |
+| PH-007 | Instagram | Footer, schema `sameAs` | OK | P3 | TRES D | `https://www.instagram.com/tresdamoblamientos/` | Usuaria, 2026-09-24 |
+| PH-008 | Otras redes (Facebook, LinkedIn…) | Footer, schema | PH | P3 | TRES D | — | LinkedIn relevante para B2B |
+
+### C. Empresa y legales
+
+| ID | Dato | Dónde se usa | Estado | Prio | Lo aporta | Valor | Notas |
+|---|---|---|---|---|---|---|---|
+| PH-020 | Razón social y CUIT | Footer, política de privacidad | OK | P1 | TRES D | Emanuel Fabián Diez · CUIT 23-39458948-9 | Usuaria, 2026-09-24. Persona humana: figura como responsable del tratamiento de datos |
+| PH-042 | Política de privacidad y términos | `/politica-de-privacidad`, `/terminos`, consentimiento de formularios | PH | P1 | Desarrollo (borrador) · TRES D (valida) | — | Borrador basado en la Ley 25.326. **Recomendado:** revisión de un profesional antes de publicar |
+| PH-011 | Año de inicio de TRES D | Quiénes somos, `/nosotros` | PH | P2 | TRES D | — | Se pide el **año**, no "años de experiencia", así el número se calcula solo. No mostrar hasta confirmar |
+| PH-025 | Quiénes están al frente (nombres, roles, fotos) y cómo empezó (2–3 frases) | `/nosotros`, Quiénes somos | PH | P2 | TRES D | — | Fotos solo con autorización. Sin historia cronológica larga (docs/01 §3.8) |
+| PH-012 | Cantidad de proyectos / unidades amobladas | Experiencia | PH | P3 | TRES D | — | No mostrar número hasta confirmar. El caso de 85 departamentos ya funciona como prueba |
+
+### D. Operación, capacidad y condiciones
+
+| ID | Dato | Dónde se usa | Estado | Prio | Lo aporta | Valor | Notas |
+|---|---|---|---|---|---|---|---|
+| PH-015 | Maquinaria operativa + fotos/video del taller | Fabricación, `/fabricacion` | PARCIAL | P2 | TRES D | Máquinas: ver "Datos confirmados" | Maquinaria OK (usuaria, 2026-09-24). Faltan fotos: sin fotos reales, la sección no usa imágenes generadas de máquinas (docs/11 §4.5) |
+| PH-027 | Instalación: equipo propio o tercerizado | Proceso paso 04, `/constructoras`, FAQ | OK | P2 | TRES D | Equipo propio | Usuaria, 2026-09-24. Copy: "la instala nuestro equipo" |
+| PH-019 | Plazos típicos (B2C por tipología; B2B por etapa/unidad) | Proceso, `/constructoras`, FAQ | PH | P2 | TRES D | — | Rangos, no promesas exactas |
+| PH-018 | Garantía ofrecida | Confianza, FAQ | PARCIAL | P2 | TRES D | Texto en "Textos confirmados" | Alcance y exclusiones OK (usuaria, 2026-09-24). No indica duración: se remite a la garantía legal y a cada presupuesto. No se inventa un plazo |
+| PH-028 | Formas de pago publicables | FAQ, `/presupuesto` | OK | P2 | TRES D | Seña · tarjeta de crédito sin interés · e-check · contado | Usuaria, 2026-09-24. Se informa en la FAQ, nunca como gancho (docs/01 §3.5) |
+| PH-029 | Medición en casa/obra | Proceso paso 01–02, FAQ, tipologías | OK | P2 | TRES D | La hace TRES D, sin costo | Usuaria, 2026-09-24 |
+| PH-030 | Render antes de fabricar | Proceso paso 02, estudios, FAQ | OK | P2 | TRES D | Sí | Usuaria, 2026-09-24. Pedir 2–3 renders de ejemplo para mostrar "render vs. resultado" |
+| PH-043 | Validar apoyos de docs/01 §3.3 (arquitectos y empresas) | Home Servicios, landings | OK | P2 | TRES D | Validados | Usuaria, 2026-09-24 |
+| PH-026 | Superficie del taller (m²) | Fabricación, `/constructoras` | PH | P3 | TRES D | — | Solo si el número suma (R-14) |
+| PH-032 | Optimizador de corte / cómputo por tipología en obras | `/constructoras` | PARCIAL | P3 | TRES D | Cómputo por tipología: sí | Usuaria, 2026-09-24: cómputo del mobiliario por tipo de unidad, sin detalle de materiales. Falta: optimizador de corte |
+| PH-031 | Muestras de material | Arquitectos, `/materiales` | OK | P3 | TRES D | Sí | Usuaria, 2026-09-24. Habilita "Pedí muestras" |
+| PH-033 | Herrajes que usan | Detalle de terminaciones, arquitectos | OK | P3 | TRES D | Häfele · Grupo Euro | Usuaria, 2026-09-24 |
+
+### E. Proyectos, fotos y prueba social
+
+| ID | Dato | Dónde se usa | Estado | Prio | Lo aporta | Valor | Notas |
+|---|---|---|---|---|---|---|---|
+| PH-013 | Caso multi-unidad: nombre, localidad, año, constructora | Proyecto destacado, `/proyectos/...`, `/constructoras` | PARCIAL | P2 | TRES D | "Edificio residencial · 85 unidades" | **OK (usuaria, 2026-09-24):** 85 departamentos; cocinas, vanitorys, placares y parte del equipamiento de oficinas. Falta el resto. Pedir permiso para nombrar a la constructora |
+| PH-014 | Fotos reales de obras (incluido el caso de 85 departamentos) | Todo el sitio | PH | P2 | TRES D | Imágenes generadas con aviso "Imágenes ilustrativas" | Sirven fotos de celular del caso (se editan) o una nueva sesión en alguna unidad. Guía de tomas en docs/11 §7 |
+| PH-034 | Otros proyectos terminados (2–3) con datos básicos y fotos | `/proyectos`, Experiencia, tipologías | PH | P2 | TRES D | 3 proyectos de ejemplo con `esPlaceholder` | Tipo, localidad aproximada, alcance, fotos. Sin fotos, el proyecto no se publica |
+| PH-038 | Fotos del equipo | `/nosotros` | PH | P2 | TRES D | Placeholder técnico | Con autorización de cada persona |
+| PH-017 | Testimonios de clientes que autorizan ser mencionados | Confianza | PH | P3 | TRES D | — | No inventar. Si no hay, la sección no se muestra |
+| PH-036 | Logos de clientes autorizados | `/constructoras` | PH | P3 | TRES D | — | Solo con permiso y junto a su obra (docs/01 §4.2) |
+| PH-039 | Video del taller o del caso | Fabricación, caso de estudio | PH | P3 | TRES D | Poster "Video próximamente" | Opcional (docs/11 §3) |
+
+### F. Catálogo de materiales
+
+| ID | Dato | Dónde se usa | Estado | Prio | Lo aporta | Valor | Notas |
+|---|---|---|---|---|---|---|---|
+| PH-016 | Catálogo de placas (líneas, nombres, códigos, espesores, formatos, acabados) | `/materiales`, home 4.6, tipologías | PARCIAL | P1 | TRES D | Marca: Faplac. Catálogos: Línea Táctil 2025, General 2026, Imperial 2026 (`images/`, fuera del repo) | Usuaria, 2026-09-24. Falta: qué líneas o colores trabajan y qué espesores. La carga del catálogo real se hace en el Paso 5.2 (o antes si está listo) |
+| PH-037 | Imágenes de textura de cada placa y permiso de uso | `/materiales` | PH | P1 | TRES D | Texturas genéricas | Si se usan las imágenes de Faplac, confirmar el permiso (con Faplac o con el distribuidor). Alternativa: fotografiar las muestras propias (PH-031, docs/11 §7) |
+| PH-044 | Descripción de uso por placa (una línea, R-02) | Vista ampliada de `/materiales` | PH | P3 | Desarrollo (borrador) · TRES D (valida) | — | Se puede redactar a partir de los catálogos Faplac |
+
+### G. Infraestructura y cuentas
+
+| ID | Dato | Dónde se usa | Estado | Prio | Lo aporta | Valor | Notas |
+|---|---|---|---|---|---|---|---|
+| PH-010 | Dominio del sitio (y acceso al DNS) | Canonical, OG, sitemap, email | PH | P1 | Usuaria | `https://tresd.example` | ¿Ya existe un dominio? ¿Quién lo administra? |
+| PH-040 | Hosting | Deploy (Paso 4.7) | PH | P1 | Usuaria | — | Ver D-013 (Vercel Pro vs. VPS). La usuaria decide más adelante |
+| PH-041 | Cuentas: email transaccional (Resend), analytics, Search Console, Turnstile | Formularios, medición (Paso 4.7) | PH | P1 | Usuaria | — | Se crean con el dominio definido. Analytics: elegir GA4 o una alternativa sin cookies (docs/08 §7) |
+
+---
+
+## No aplica (v1)
+
+| ID | Dato | Motivo |
+|---|---|---|
+| PH-022 | Servicio de amoblamiento para alquiler temporario | N/A: TRES D no lo ofrece por ahora (usuaria, 2026-09-24). Se reabre si cambia |
+| PH-035 | Precios, stock y datos de productos estándar | N/A en la v1: sin tienda (D-008). Vuelve en la Fase 5 |
