@@ -44,7 +44,7 @@ Cada ruta tiene **una** intención. La columna "Búsqueda objetivo" es la famili
 
 | Ruta | Página | Tipo de intención | Búsqueda objetivo / trabajo de la página | CTA primario | Indexa | Migas | Schema | Prio |
 |---|---|---|---|---|---|---|---|---|
-| `/` | Inicio | Marca + local + conversión | "TRES D amoblamientos", "muebles a medida en Neuquén / Plottier" | Pedí tu presupuesto | Sí | — | Organization, HomeAndConstructionBusiness, WebSite | ★★★ |
+| `/` | Inicio | Marca + local + conversión | "TRES D amoblamientos", "muebles a medida en Neuquén" | Pedí tu presupuesto | Sí | — | Organization, HomeAndConstructionBusiness, WebSite | ★★★ |
 | `/muebles-a-medida` | Muebles a medida (hub) | Búsqueda + navegación | "amoblamientos a medida", "tipos de muebles a medida" | Pedí tu presupuesto | Sí | Sí | BreadcrumbList, ItemList | ★★★ |
 | `/muebles-a-medida/cocinas` | Cocinas | Búsqueda transaccional | "muebles de cocina a medida", "amoblamientos de cocina", "bajo mesadas y alacenas" | Cotizá tu cocina | Sí | Sí | Service, BreadcrumbList, FAQPage* | ★★★ |
 | `/muebles-a-medida/placares` | Placares | Búsqueda transaccional | "placares a medida", "vestidores a medida"** | Cotizá tu placard | Sí | Sí | Service, BreadcrumbList, FAQPage* | ★★★ |
