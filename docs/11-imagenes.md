@@ -48,7 +48,7 @@ Toda imagen importante se sube con **focal point** para que los recortes mobile/
 1. **Nunca atribuir una imagen generada a un proyecto real como si fuera documental.**
 2. Toda imagen en `media` declara `tipoOrigen`: `foto-real` | `generada` | `render` | `stock`.
 3. Un proyecto con `esConceptual: true` o con imágenes no `foto-real` muestra el aviso editable *"Imágenes ilustrativas. Fotos del proyecto próximamente."*
-4. El caso de los 20 departamentos funciona como **demostración conceptual de capacidad** hasta tener fotos reales; su texto no dice "así quedó" sobre una imagen generada.
+4. El caso de los 85 departamentos es real, pero sus imágenes son una **demostración conceptual** hasta tener fotos reales; su texto no dice "así quedó" sobre una imagen generada.
 5. Las imágenes del taller/maquinaria no muestran máquinas que TRES D no tenga (PH-015).
 6. Captions de imágenes generadas nunca mencionan ubicación, cliente ni fecha reales.
 
@@ -60,7 +60,7 @@ Toda imagen importante se sube con **focal point** para que los recortes mobile/
 - En el CMS: `esPlaceholder: true` en el documento; en globals, `confirmado: false` en el dato.
 - **Visibles durante el desarrollo:** `PlaceholderBadge` (mono, pequeño, esquina) sobre imágenes y datos placeholder cuando `ajustes.flags.mostrarAvisosPlaceholder` está activo (por defecto: activo en dev/preview, inactivo en producción).
 - **Excluidos de:** schema.org, sitemap (documentos placeholder completos), textos que afirmen hechos.
-- Textos placeholder: realistas en tono y largo (nada de *lorem ipsum*), pero sin datos inventados: "Edificio residencial · ~20 unidades" en lugar de "Torre Alvear, Neuquén, 2024".
+- Textos placeholder: realistas en tono y largo (nada de *lorem ipsum*), pero sin datos inventados: "Edificio residencial · 85 unidades" en lugar de "Torre Alvear, Neuquén, 2024".
 - Placas placeholder: nombres genéricos (`Madera clara 01`, `Liso gris 02`, `Texturado lino 01`), sin marca ni código comercial.
 - Imagen placeholder técnica (cuando no hay ni imagen generada): bloque de color `lino`/`nogal` con dibujo técnico en línea y el tipo de imagen esperada en mono ("AMBIENTE · COCINA · 16:9"). Útil para diseñar la composición sin distraer.
 

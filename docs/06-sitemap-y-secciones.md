@@ -118,10 +118,10 @@ Reglas: nunca dos secciones seguidas con el mismo patrón o el mismo fondo; cada
 - **Composición:** números grandes en mono, línea que se dibuja con el scroll uniendo los pasos, cada paso revela su frase e imagen al entrar. Desktop: sección fija (sticky) mientras avanza el progreso. Mobile: lista vertical, la línea se dibuja a la izquierda.
 - **Reduced motion:** todos los pasos visibles, línea completa, sin sticky.
 
-### 4.9 Proyecto destacado (20 departamentos)
+### 4.9 Proyecto destacado (85 departamentos)
 - **Para qué:** prueba de capacidad para B2B.
-- **Frase:** "Un proyecto. {N} departamentos. Un mismo estándar." ({N} = PH-013; no se publica hasta tener la cifra exacta.)
-- **Contenido:** imagen de apertura a pantalla completa, luego mosaico: cocina, dormitorio, placard, detalles, terminaciones, instalación, resultado (alcance confirmado: cocinas y dormitorios; living solo si PH-013 lo confirma). Datos del proyecto en ficha mono (unidades, alcance, año, ubicación — PH-013). CTA "Mirá el caso completo" + "Cotizá una obra similar" (→ `/constructoras#cotizar`).
+- **Frase:** "Un proyecto. 85 departamentos. Un mismo estándar."
+- **Contenido:** imagen de apertura a pantalla completa, luego mosaico: cocina, vanitory, placard, equipamiento de oficinas, detalles, terminaciones, instalación, resultado (alcance confirmado 2026-09-24: cocinas, vanitorys, placares y parte del equipamiento de oficinas; no incluye living ni dormitorios). Datos del proyecto en ficha mono (unidades, alcance, año, ubicación — PH-013). CTA "Mirá el caso completo" + "Cotizá una obra similar" (→ `/constructoras#cotizar`).
 - **Honestidad:** mientras las imágenes sean `generada`/`render`/placeholder, mostrar la leyenda *"Imágenes ilustrativas. Fotos del proyecto próximamente."* (texto editable). Nunca caption de "foto de obra" sobre una imagen generada.
 
 ### 4.10 CTA presupuesto

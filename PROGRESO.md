@@ -104,7 +104,7 @@ Si un paso se divide, se agregan sub-pasos `X.Ya`, `X.Yb` debajo, con el mismo f
 - [ ] 2.6  Materiales (adelanto del catálogo)
 - [ ] 2.7  Fabricación propia
 - [ ] 2.8  Proceso de trabajo (animación de scroll) · Skills: animate, review-animations
-- [ ] 2.9  Proyecto destacado (20 departamentos)
+- [ ] 2.9  Proyecto destacado (85 departamentos)
 - [ ] 2.10 CTA de presupuesto + contacto · Skills: cro
 - [ ] 2.11 Revisión de ritmo del home completo · Skills: review-animations, cro
   Acepta si: no hay dos secciones consecutivas con el mismo layout ni el mismo fondo; la secuencia de fondos coincide con `docs/06` §2; el home completo pasa el checklist de `docs/12` §5 (bloque "Diseño").
@@ -124,7 +124,7 @@ Criterios comunes a 2.2–2.10: cumple la ficha de la sección en `docs/06`; tod
   - [ ] 3.2b `/arquitectos` (opcional; puede pasar a Fase 5 si no hay contenido específico)
 - [ ] 3.3  Proyectos: listado, detalle y caso de estudio
   Docs: 06 §7, 11 §4
-  Acepta si: filtro por tipo de proyecto; el caso de 20 departamentos se muestra como demostración conceptual (aviso visible mientras `esPlaceholder`).
+  Acepta si: filtro por tipo de proyecto; el caso de 85 departamentos se muestra con imágenes ilustrativas (aviso visible mientras `esPlaceholder`).
 - [ ] 3.4  Catálogo de materiales
   Docs: 06 §8, 05, 07, 10
   Acepta si: búsqueda + filtros combinables, estado en la URL, vista ampliada accesible, carga fluida con 200+ placas, agregar una placa desde `/admin` no requiere tocar código.
@@ -170,3 +170,4 @@ Criterios comunes a 2.2–2.10: cumple la ficha de la sección en `docs/06`; tod
 |---|---|---|---|---|
 | 2026-09-23 | 0.1 | Análisis de Latini (home, catálogo de placas, panel ranurado) y Muar (home, categoría, producto, Casa Muar B2B, contacto, FAQ). 19 principios R-01…R-19 con sección de destino + tablas de descartes + síntesis por sección. Revisión de decisiones: pasan a Vigente todas salvo D-012 (se valida en 0.2) y D-013 (Vercel Hobby no admite uso comercial). Corregido `/servicios/[tipología]` → `/muebles-a-medida/[tipología]` en docs/01 §2. | `docs/01` §4, `docs/DECISIONES.md` | D-013 queda abierta: la usuaria decide el hosting más adelante. Inputs para 0.2 al final de docs/01 §4.4 (Casa Muar como competidor B2B directo; segmento renta temporaria a consultar). Datos a sumar en 0.3: m² de taller, equipo de instalación, optimizador de corte, cómputo por tipología. |
 | 2026-09-23 | 0.2 | Hechos de la empresa completados desde el contexto de marketing de TRES D. Audiencias con miedos y criterios B2B. Posicionamiento, titular del hero (D-016, reemplaza D-012), mensaje clave por audiencia, argumentos de valor y matriz "qué se puede afirmar hoy". Lista completa de CTAs con destino en docs/09 §2 (D-017 acceso B2B en hero, D-018 CTAs en voseo). Consistencia en docs/06 (hero, header, caso, footer, CNC). Corregida la §4.3 duplicada en docs/01. | `docs/01` §1–3, `docs/09` §2, `docs/06` §3–4 y §12, `docs/DECISIONES.md` | **Para 0.3:** PH nuevos: plazo de respuesta, instalación con equipo propio, renders, muestras a estudios, m² de taller, optimizador de corte, cómputo por tipología. PH-013 tiene que pedir el número exacto de departamentos y el alcance (cocinas y dormitorios; ¿living?). **A validar con TRES D:** los apoyos marcados en docs/01 §3.3 y si atienden renta temporaria. **Para 0.4/1.3:** docs/05 (`fabricacion.capacidades`) y docs/11 (tomas) todavía mencionan CNC como si estuviera operativa. |
+| 2026-09-24 | 0.2 (ajuste) | La usuaria confirmó el caso: **85 departamentos** (no ~20) con cocinas, vanitorys, placares y parte del equipamiento de oficinas, y que la renta temporaria no se ofrece por ahora. Actualizados docs/01, 05, 06, 11, PLACEHOLDERS (PH-013 parcial), CLAUDE.md y PROGRESO. | idem | **Para 0.4:** los vanitorys/baños son parte del caso insignia pero no tienen tipología propia; evaluar si suman una. El contexto de marketing de la skill `tres-d-marketing` todavía dice "~20 departamentos, cocinas y dormitorios": conviene actualizarlo en su origen. |
