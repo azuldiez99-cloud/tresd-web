@@ -1,0 +1,165 @@
+# 05 — Backend y CMS (Payload)
+
+> Leer para: modelo de contenido, colecciones, globals, bloques, permisos, formularios, emails y media.
+> Objetivo: **que TRES D pueda cambiar cualquier contenido sin programador** y sin romper el diseño.
+
+---
+
+## 1. Principios de modelado
+
+1. **Contenido ≠ diseño.** El CMS guarda *qué* se dice y *qué* se muestra; el código decide *cómo* se ve. El editor elige entre opciones cerradas (tema de fondo, variante de layout), nunca escribe CSS ni elige colores libres.
+2. **El editor no puede romper el diseño:** límites de caracteres en titulares, cantidad mín./máx. de imágenes por galería, relaciones de aspecto recomendadas en la ayuda del campo, campos obligatorios donde el diseño lo necesita.
+3. **Todo campo tiene `label` y `admin.description` en español claro**, pensado para alguien no técnico ("Frase corta, máx. 8 palabras. Aparece sobre la foto principal.").
+4. **Placeholders explícitos:** los documentos con datos no confirmados tienen `esPlaceholder: true` (ver `docs/11` §5).
+5. **Orden editable:** listas que se muestran en el sitio tienen campo `orden` o se ordenan arrastrando (`orderable`).
+6. **Visibilidad editable:** cada sección/bloque puede ocultarse sin borrarse (`oculto: boolean`).
+
+---
+
+## 2. Usuarios y roles
+
+Colección `usuarios` (auth).
+
+| Rol | Puede |
+|---|---|
+| `admin` | todo: usuarios, ajustes, redirecciones, esquema |
+| `editor` | crear/editar/publicar contenido, catálogo, media; leer y gestionar consultas. **No** gestiona usuarios ni `Ajustes > técnico` |
+
+Acceso público: solo lectura de documentos **publicados**. Borradores solo con sesión. Funciones de acceso en `src/access/` (`isAdmin`, `isEditorOrAdmin`, `publishedOrLoggedIn`).
+
+---
+
+## 3. Colecciones
+
+> Todas con `timestamps`, `versions: { drafts: true }` donde se indica, labels en español, `admin.group` y `useAsTitle`.
+
+### `media` · grupo *Biblioteca*
+Upload. Campos: `alt` (**obligatorio**, texto descriptivo real), `caption`, `credito`, `tipoOrigen` (`foto-real` | `generada` | `render` | `stock`) **obligatorio**, `esPlaceholder`, `focalPoint`. Tamaños generados (`imageSizes`): 480, 768, 1080, 1440, 1920, 2560 px de ancho + `blurDataURL`. Formatos de salida WebP/AVIF vía `next/image`. Límite de subida 15 MB; aviso si el ancho < 1920 para imágenes que van a pantalla completa.
+
+### `paginas` · *Contenido* · drafts
+Páginas institucionales armadas con bloques: Nosotros, Fabricación, legales, y cualquier página futura. Campos: `titulo`, `slug`, `layout` (blocks, ver §5), `seo` (plugin), `esPlaceholder`.
+
+### `tipologias` · *Contenido* · drafts · orderable
+"Qué fabricamos": Cocinas, Placares, Dormitorios, Living, Oficinas, Mobiliario para obras, Proyectos personalizados. Campos: `nombre`, `slug`, `resumen` (máx. 160), `imagenPortada` (media, obligatoria), `galeria` (media[], 3–12), `contenido` (blocks), `materialesSugeridos` (rel `materiales`), `proyectosRelacionados` (rel `proyectos`), `preguntasFrecuentes` (array pregunta/respuesta), `cta` (campo `cta`), `mensajeWhatsApp`, `seo`, `esPlaceholder`.
+
+### `proyectos` · *Contenido* · drafts · orderable
+Campos: `titulo`, `slug`, `tipo` (`vivienda` | `multi-unidad` | `oficina` | `comercial`), `esConceptual` (**demostración conceptual**, muestra aviso), `ubicacion`, `anio`, `unidades` (número), `alcance` (texto corto: "Cocinas, placares y vanitorys"), `cliente` (opcional; solo con autorización → `clienteAutorizado: boolean`), `tipologias` (rel), `materiales` (rel), `resumen`, `portada`, `galeria` (array: `imagen`, `ambiente` = `cocina|living|dormitorio|placard|bano|detalle|terminacion|instalacion|resultado`, `caption`), `video` (URL del proveedor + poster), `contenido` (blocks), `destacado` (boolean), `seo`, `esPlaceholder`.
+
+### `materiales` · *Catálogo* · orderable
+Campos:
+- `nombre` (obligatorio), `slug`
+- `codigo` (opcional), `marca` (opcional — **solo si TRES D lo confirmó**)
+- `familia` (rel `categoriasMaterial`, obligatorio): Maderas · Lisos · Texturados · Especiales (editable)
+- `tono` (select fijo): `claro` | `medio` | `oscuro`
+- `acabado` (select editable vía `ajustes.acabadosMaterial`): p. ej. mate, poro, sincronizado, brillo, soft-touch
+- `imagenTextura` (media cuadrada, obligatoria, ≥ 1200×1200)
+- `imagenAmbiente` (media, opcional)
+- `colorReferencia` (HEX aproximado: para ordenar y como fondo mientras carga)
+- `espesores` (array de números en mm), `formato` (texto, p. ej. "1830 × 2600 mm")
+- `disponible` (boolean), `destacado` (boolean), `notas`
+- `esPlaceholder`
+
+> **D-014:** "Oscuros" y "Claros" del brief son **tonos**, no familias; se modelan como una segunda faceta de filtro combinable con la familia (p. ej. *Maderas + Oscuro*).
+
+### `categoriasMaterial` · *Catálogo* · orderable
+`nombre`, `slug`, `descripcion` corta, `imagen` opcional.
+
+### `testimonios` · *Contenido*
+`texto`, `autor`, `rol/empresa`, `proyecto` (rel), `autorizado` (**obligatorio `true` para mostrarse**). Si no hay testimonios autorizados, la sección no existe en el sitio. **Nunca** se crean testimonios de ejemplo en el seed.
+
+### `consultas` · *Consultas* (formularios)
+Campos: `tipo` (`particular` | `profesional` | `obra`), `nombre`, `email`, `telefono`, `localidad`, `tipologias` (rel, múltiple), `mensaje`, `unidades` (obra), `etapaObra` (obra), `plazoEstimado`, `adjuntos` (upload a colección privada `adjuntosConsultas`, PDF/JPG/PNG/DWG, máx. 10 MB c/u), `origen` (ruta de la página), `utm` (grupo), `estado` (`nueva` | `en-curso` | `presupuestada` | `cerrada`), `notasInternas`, `consentimiento` (boolean + fecha).
+Acceso: **create solo desde el server action** (no por REST público); read/update `editor+`. Retención: documentar en política de privacidad.
+
+### `productos` · *Tienda* (Fase 5, oculta)
+Modelada pero sin rutas públicas mientras `ajustes.flags.mostrarProductos = false` (D-008).
+
+### Plugins
+- `@payloadcms/plugin-seo` en `paginas`, `tipologias`, `proyectos` (title, description, image, con generadores por defecto).
+- `@payloadcms/plugin-redirects` para 301 editables.
+
+---
+
+## 4. Globals
+
+| Global | Contenido |
+|---|---|
+| `home` (drafts) | `layout`: lista ordenada de bloques de sección (§5). Permite reordenar, ocultar y editar cada sección del home. `seo`. |
+| `contacto` | Cada dato como grupo `{ valor, confirmado }`: `telefono`, `whatsapp`, `email`, `direccion`, `localidad`, `provincia`, `codigoPostal`, `coordenadas`, `horarios`, `googleBusinessUrl`, `mapsUrl`. Además `zonaTrabajo` (array de localidades/regiones), `redes` (array `{ red, url }`), `mensajesWhatsApp` (por contexto: general, obra, tipología). |
+| `navegacion` | `items` (label + link + hijos opcionales), `ctaHeader` (campo `cta`). |
+| `footer` | `columnas` (título + links), `textoMarca`, `cta`, `linksLegales`, `mostrarDatosContacto`. |
+| `ajustes` | `nombreSitio`, `seoPorDefecto` (plantilla de title, description, OG image), `acabadosMaterial` (lista), `flags` (`mostrarProductos`, `mostrarTestimonios`, `mostrarAvisosPlaceholder`), `textosFormulario` (mensajes de éxito/error), `analytics` (solo admin). |
+
+**Regla de datos de contacto:** la UI muestra el `valor` (con badge si no está confirmado, en entornos no productivos); el **schema.org solo publica datos con `confirmado: true`**.
+
+---
+
+## 5. Bloques (secciones)
+
+Un bloque de Payload por sección del home + bloques genéricos para páginas. Config en `src/blocks/<Nombre>/config.ts`, componente en `components/sections/<Nombre>/`. Registro único en `src/blocks/index.ts` que mapea `blockType → componente`.
+
+Campos comunes a todos los bloques: `idAncla`, `tema` (`crema` | `lino` | `carbon` | `nogal` | `cobre`), `oculto`.
+
+| Bloque | Campos específicos principales |
+|---|---|
+| `hero` | `titular` (máx. 60 car.), `bajada` (máx. 160), `media` (imagen o video + poster), `ctaPrimario`, `ctaSecundario`, `datoApoyo` opcional (p. ej. zona) |
+| `quienesSomos` | `eyebrow`, `titular`, `texto` (máx. 400), `imagenes` (2–3), `puntos` (array 3–4: título corto + frase) |
+| `servicios` | `titular`, `items` (por tipo de cliente: título, frase, imagen, link) |
+| `experiencia` | `titular`, `texto`, `proyectos` (rel, 3–6), `cifras` (array opcional **solo con dato confirmado**), `cta` |
+| `queFabricamos` | `titular`, `tipologias` (rel, ordenadas), `variante` (`mosaico` | `tira`) |
+| `materialesAdelanto` | `titular`, `texto`, `materiales` (rel 6–12) o "destacados automáticamente", `cta` |
+| `fabricacion` | `titular`, `texto`, `media` (galería/video), `capacidades` (array: nombre + imagen + frase; p. ej. corte, canteado, CNC, armado, instalación) |
+| `proceso` | `titular`, `pasos` (array 3–7: número automático, título, frase, imagen) |
+| `proyectoDestacado` | `proyecto` (rel), `titular`, `bajada`, `imagenesSeleccionadas`, `cta` |
+| `ctaPresupuesto` | `titular`, `texto`, `ctaPrimario`, `mostrarWhatsApp` |
+| `contacto` | `titular`, `mostrarFormulario`, `mostrarMapa`, `mostrarDatos` |
+| Genéricos | `textoRico`, `galeria`, `cita`, `imagenCompleta`, `split`, `preguntasFrecuentes` |
+
+### Campos reutilizables (`src/fields/`)
+- `link`: tipo `interno` (relación a paginas/tipologias/proyectos) | `externo` (URL) | `ancla`; `nuevaPestana`.
+- `cta`: `label` (máx. 28), `link`, `variante` (`primario` | `secundario`), `accion` (`link` | `whatsapp` | `presupuesto`), `idTracking`.
+- `slug`: generado desde el título, editable, único, validado kebab-case.
+- `esPlaceholder`: checkbox en el sidebar, con descripción "Marcar si este contenido es de ejemplo y todavía no es real".
+- `tema`: select cerrado de fondos.
+
+---
+
+## 6. Formularios y notificaciones
+
+Flujo de `/presupuesto` y `/contacto`:
+
+1. Server Action valida con `zod` (esquema compartido en `src/lib/forms/schemas.ts`).
+2. Verifica Turnstile + honeypot + rate limit (por IP, p. ej. 5/10 min).
+3. `payload.create({ collection: 'consultas', overrideAccess: true, data })`.
+4. Hook `afterChange` (operación `create`) envía:
+   - **Notificación interna** a `CONTACT_NOTIFY_EMAIL` con todos los datos y link al documento en `/admin`.
+   - **Acuse al cliente** (opcional, activable en `ajustes`) con texto editable y link de WhatsApp.
+5. Respuesta al usuario con estado de éxito (ver `docs/09` §4).
+
+Emails: adaptador `@payloadcms/email-resend` con dominio verificado; plantillas simples en HTML accesible (texto plano alternativo).
+
+---
+
+## 7. Revalidación
+
+- Hooks `afterChange`/`afterDelete` en `src/hooks/revalidate.ts`: mapean colección/global → rutas afectadas (p. ej. cambiar un material revalida `/materiales`, `/` y las tipologías que lo referencian; cambiar `contacto` revalida todo el layout).
+- Usar `revalidateTag` con tags por colección (`'materiales'`, `'proyectos'`) y por documento (`'proyecto:<slug>'`) cuando convenga.
+
+---
+
+## 8. Seed y migraciones
+
+- `pnpm seed` (`src/seed/index.ts`): idempotente, borra y recrea solo documentos con `esPlaceholder: true`. Carga: globals completos, 7 tipologías, 4 proyectos (uno `multi-unidad` conceptual de ~20 unidades), 4 categorías de material, ~24 materiales genéricos ("Madera clara 01", "Liso gris 02"…), media placeholder.
+- Esquema: en desarrollo `push`; en producción **migraciones** (`payload migrate:create` al cambiar colecciones, commitear la migración).
+- Después de cambiar colecciones: `pnpm payload generate:types` y `pnpm payload generate:importmap` si se agregan componentes de admin.
+
+---
+
+## 9. Panel de administración (experiencia del editor)
+
+- Idioma del admin: español.
+- Grupos del menú: **Contenido** (Home, Páginas, Tipologías, Proyectos, Testimonios) · **Catálogo** (Materiales, Categorías) · **Consultas** · **Biblioteca** (Media) · **Configuración** (Contacto, Navegación, Footer, Ajustes, Redirecciones, Usuarios).
+- **Live Preview** en Home, Páginas, Tipologías y Proyectos (breakpoints mobile/tablet/desktop).
+- Columnas por defecto útiles en listas (p. ej. Materiales: miniatura, nombre, familia, tono, disponible, placeholder).
+- Vista de Consultas con filtro por estado y tipo.
+- Al terminar el Paso 4.8, `docs/GUIA-EDICION.md` explica todo esto en lenguaje no técnico.
