@@ -24,19 +24,50 @@ Cada página interna repite el ciclo en miniatura: qué es → ejemplos → prue
 
 | Nivel | Texto | Destino | Estilo |
 |---|---|---|---|
-| **Primario** | "Solicitar presupuesto" | `/presupuesto` (con `?origen=` y tipología precargada si aplica) | Botón primario (cobre) |
+| **Primario** | "Pedí tu presupuesto" (header mobile: "Presupuesto") | `/presupuesto` (con `?origen=` y tipología precargada si aplica) | Botón primario (cobre) |
+| **Primario contextual** | "Cotizá tu {tipología}" (cocina, placard, dormitorio, living, oficina, proyecto) | `/presupuesto?tipologia=<slug>&origen=<ruta>` | Botón primario en páginas de tipología |
 | **Alternativo directo** | "Escribinos por WhatsApp" / ícono WhatsApp + "WhatsApp" | `wa.me` con mensaje precargado | Botón secundario o link con ícono |
-| **Exploración** | "Ver proyectos" · "Conocer nuestros servicios" · "Conocé TRES D" · "Ver catálogo de materiales" | páginas internas | Link/botón secundario |
-| **B2B** | "Cotizar un proyecto de obra" / "Hablar con nosotros" | `/constructoras#cotizar` | Primario en páginas B2B |
+| **Exploración** | "Mirá los proyectos" · "Mirá qué fabricamos" · "Conocé TRES D" · "Conocé el taller" · "Explorá los materiales" | páginas internas | Link/botón secundario |
+| **B2B** | "Cotizá tu obra" | `/constructoras` desde fuera de la landing · `#cotizar` dentro de ella | Primario en páginas B2B |
 
 Reglas:
 - **Un solo CTA primario visible por pantalla.** Máximo 2 CTAs por sección (primario + secundario).
-- El CTA del header es siempre "Solicitar presupuesto".
-- Textos de CTA: verbo + objeto, ≤ 4 palabras. Sin "Enviar", "Click acá", "Más info".
-- CTAs contextuales en páginas de tipología: "Pedí presupuesto para tu cocina".
+- El CTA del header es siempre "Pedí tu presupuesto" (en `/constructoras` apunta a `#cotizar`).
+- Textos de CTA: **imperativo con voseo** + objeto, ≤ 4 palabras (D-018). Sin "Enviar", "Click acá", "Más info", "Ver más".
+- Todos los textos de CTA salen del CMS; esta tabla define los valores del seed.
 
-### Mapa de CTAs en el home
-Header (primario) · Hero (primario + "Conocé TRES D") · Servicios (links por cliente) · Experiencia ("Ver proyectos") · Qué fabricamos (links a tipologías) · Materiales ("Ver catálogo") · Proceso (sin CTA o link suave "Solicitar presupuesto") · Proyecto destacado ("Ver el caso completo" + "Cotizar un proyecto similar") · CTA presupuesto (primario + WhatsApp) · Contacto (formulario/WhatsApp) · Footer (primario).
+### Lista de CTAs con destino (valores iniciales del seed)
+
+| Ubicación | Texto | Nivel | Destino |
+|---|---|---|---|
+| Header | Pedí tu presupuesto | Primario | `/presupuesto?origen=<ruta actual>` |
+| Menú mobile (pie del menú) | Escribinos por WhatsApp | Directo | `wa.me` · mensaje General |
+| Home · Hero | Pedí tu presupuesto | Primario | `/presupuesto?origen=/` |
+| Home · Hero | "¿Sos constructora o desarrolladora?" + **Cotizá tu obra** | Secundario (link) | `/constructoras` |
+| Home · Quiénes somos | Conocé TRES D | Exploración | `/nosotros` |
+| Home · Servicios · Particulares | Mirá qué fabricamos | Exploración | `/muebles-a-medida` |
+| Home · Servicios · Arquitectos | Consultá tu proyecto | Exploración | `/presupuesto?origen=estudios` (`/arquitectos` cuando exista) |
+| Home · Servicios · Constructoras | Cotizá tu obra | Exploración | `/constructoras` |
+| Home · Servicios · Empresas | Equipá tu oficina | Exploración | `/muebles-a-medida/oficinas` |
+| Home · Experiencia | Mirá los proyectos | Exploración | `/proyectos` |
+| Home · Qué fabricamos | Nombre de cada tipología (la tarjeta entera es link) · Mirá qué fabricamos | Exploración | `/muebles-a-medida/<slug>` · `/muebles-a-medida` |
+| Home · Materiales | Explorá los materiales | Exploración | `/materiales` |
+| Home · Fabricación | Conocé el taller | Exploración | `/fabricacion` |
+| Home · Proceso | — (sin CTA; la sección siguiente cierra) | — | — |
+| Home · Proyecto destacado | Mirá el caso completo · Cotizá una obra similar | Exploración + B2B | `/proyectos/<slug>` · `/constructoras#cotizar` |
+| Home · CTA final | Pedí tu presupuesto · Escribinos por WhatsApp | Primario + directo | `/presupuesto?origen=/` · `wa.me` General |
+| Home · Contacto | Formulario corto / WhatsApp / teléfono / email | Directo | `/presupuesto` · `wa.me` · `tel:` · `mailto:` |
+| Tipología | Cotizá tu {tipología} · WhatsApp | Primario contextual + directo | `/presupuesto?tipologia=<slug>&origen=<ruta>` · `wa.me` mensaje Tipología |
+| Tipología "Mobiliario para obras" | Cotizá tu obra (excepción: es B2B) | Primario B2B | `/constructoras#cotizar` |
+| Tipología (materiales sugeridos) | Explorá los materiales | Exploración | `/materiales` |
+| `/constructoras` | Cotizá tu obra | Primario B2B | `#cotizar` |
+| `/proyectos/<slug>` | Cotizá una obra similar (multi-unidad) · Pedí tu presupuesto (resto) | Primario | `/constructoras#cotizar` · `/presupuesto?origen=<ruta>` |
+| `/materiales` vista ampliada | Consultá por este material | Directo | `wa.me` mensaje Material |
+| `/fabricacion`, `/nosotros` | Pedí tu presupuesto | Primario | `/presupuesto?origen=<ruta>` |
+| Formularios (botón de envío) | Enviar consulta | — | server action |
+| Footer | Pedí tu presupuesto · WhatsApp | Primario + directo | `/presupuesto?origen=<ruta>` · `wa.me` General |
+| WhatsApp flotante (mobile/tablet) | ícono, `aria-label="Escribir por WhatsApp"` | Directo | `wa.me` con el mensaje del contexto de la página |
+| 404 | Volvé al inicio · Pedí tu presupuesto | Exploración + primario | `/` · `/presupuesto?origen=404` |
 
 ---
 

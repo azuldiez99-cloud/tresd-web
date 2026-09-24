@@ -5,7 +5,7 @@
 
 **Leyenda:** `[ ]` pendiente · `[~]` en curso (ver nota) · `[x]` terminado · `[!]` bloqueado (motivo) · `[-]` descartado (motivo)
 
-**Paso actual:** `0.2`
+**Paso actual:** `0.3`
 **Última actualización:** 2026-09-23
 
 ---
@@ -30,7 +30,7 @@ Si un paso se divide, se agregan sub-pasos `X.Ya`, `X.Yb` debajo, con el mismo f
   Entrega: `docs/01` §4 completo con lo que funciona / no funciona de maderaslatini.com.ar y muar.com.ar, y los principios que TRES D adopta (y los que descarta).
   Acepta si: cada principio adoptado dice *en qué sección del sitio se aplica*; no hay recomendaciones de copiar layouts.
 
-- [ ] 0.2  Posicionamiento, mensajes y copy base
+- [x] 0.2  Posicionamiento, mensajes y copy base
   Docs: 01, 09 · Skills: product-marketing, copywriting, tres-d-marketing · Depende de: 0.1
   Entrega: `docs/01` §2–3 validado; titular del hero elegido con justificación (D-nuevo); mensaje clave por audiencia; lista de CTAs con destino.
   Acepta si: el titular del hero se entiende en 5 s sin contexto; ningún mensaje usa datos no confirmados.
@@ -169,3 +169,4 @@ Criterios comunes a 2.2–2.10: cumple la ficha de la sección en `docs/06`; tod
 | Fecha | Paso | Resumen | Archivos clave | Pendientes / notas |
 |---|---|---|---|---|
 | 2026-09-23 | 0.1 | Análisis de Latini (home, catálogo de placas, panel ranurado) y Muar (home, categoría, producto, Casa Muar B2B, contacto, FAQ). 19 principios R-01…R-19 con sección de destino + tablas de descartes + síntesis por sección. Revisión de decisiones: pasan a Vigente todas salvo D-012 (se valida en 0.2) y D-013 (Vercel Hobby no admite uso comercial). Corregido `/servicios/[tipología]` → `/muebles-a-medida/[tipología]` en docs/01 §2. | `docs/01` §4, `docs/DECISIONES.md` | D-013 queda abierta: la usuaria decide el hosting más adelante. Inputs para 0.2 al final de docs/01 §4.4 (Casa Muar como competidor B2B directo; segmento renta temporaria a consultar). Datos a sumar en 0.3: m² de taller, equipo de instalación, optimizador de corte, cómputo por tipología. |
+| 2026-09-23 | 0.2 | Hechos de la empresa completados desde el contexto de marketing de TRES D. Audiencias con miedos y criterios B2B. Posicionamiento, titular del hero (D-016, reemplaza D-012), mensaje clave por audiencia, argumentos de valor y matriz "qué se puede afirmar hoy". Lista completa de CTAs con destino en docs/09 §2 (D-017 acceso B2B en hero, D-018 CTAs en voseo). Consistencia en docs/06 (hero, header, caso, footer, CNC). Corregida la §4.3 duplicada en docs/01. | `docs/01` §1–3, `docs/09` §2, `docs/06` §3–4 y §12, `docs/DECISIONES.md` | **Para 0.3:** PH nuevos: plazo de respuesta, instalación con equipo propio, renders, muestras a estudios, m² de taller, optimizador de corte, cómputo por tipología. PH-013 tiene que pedir el número exacto de departamentos y el alcance (cocinas y dormitorios; ¿living?). **A validar con TRES D:** los apoyos marcados en docs/01 §3.3 y si atienden renta temporaria. **Para 0.4/1.3:** docs/05 (`fabricacion.capacidades`) y docs/11 (tomas) todavía mencionan CNC como si estuviera operativa. |

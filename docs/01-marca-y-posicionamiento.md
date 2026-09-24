@@ -9,19 +9,25 @@
 
 - **TRES D AMOBLAMIENTOS**, Neuquén, Argentina.
 - Diseña, **fabrica en taller propio** e instala mobiliario a medida y modular, principalmente en **melamina/placas**.
-- Experiencia en **proyectos de múltiples unidades** (caso principal: mobiliario de un edificio de ~20 departamentos).
+- Experiencia en **proyectos de múltiples unidades** (caso principal: fabricación e instalación de cocinas y dormitorios para un edificio de ~20 departamentos de una constructora; número exacto y alcance en PH-013).
+- **Coordina trabajos complementarios** (colocación de mesadas, pintura, paredes, conexiones de agua) para que el cliente no tenga que gestionar varios proveedores.
+- **Adapta la solución** cuando la obra no coincide con los planos o renders.
+- Precio medio a medio-alto. **No se posiciona como la opción barata.**
 - Prioridad comercial: **1) B2B** — constructoras, desarrolladoras, estudios de arquitectura, empresas. **2) B2C** — particulares.
+
+Fuente de los hechos de esta sección: contexto de marketing de TRES D (skill `tres-d-marketing`, `references/product-marketing.md`), revisado en el Paso 0.2.
 
 ### Lo que el sitio tiene que dejar claro (pilares)
 
 | Pilar | Prueba que lo sostiene en el sitio |
 |---|---|
 | Diseño | Proceso paso 02, proyectos, detalle de terminaciones |
-| Fabricación propia | Sección Fabricación: taller, corte, canteado, CNC, armado |
+| Fabricación propia | Sección Fabricación: taller, corte, canteado, armado. **Maquinaria nueva (seccionadora, CNC) solo cuando esté operativa** (PH-015) |
 | Calidad | Primeros planos de uniones, cantos, herrajes, terminaciones |
 | Experiencia | Proyectos y caso de estudio |
-| Capacidad productiva | Caso 20 departamentos, landing constructoras |
+| Capacidad productiva | Caso multi-unidad (número exacto PH-013), landing constructoras. Sin cifras de producción (ver §3.6) |
 | Instalación | Proceso paso 04, fotos de instalación |
+| Un solo responsable | Coordinación de trabajos complementarios, adaptación en obra, contacto directo |
 | Cumplimiento | Proceso con etapas claras, plazos (cuando estén confirmados) |
 | Atención personalizada | Tono cercano, WhatsApp directo, "nos contás qué necesitás" |
 | Confianza | Todo lo anterior + datos de contacto reales + sin exageraciones |
@@ -36,12 +42,14 @@ Una mueblería genérica · una tienda barata de muebles · una constructora · 
 
 ## 2. Audiencias
 
-| Audiencia | Qué necesita saber | Qué la hace confiar | Acción principal |
-|---|---|---|---|
-| **Constructoras y desarrolladoras** | ¿Pueden con N unidades, en plazo y con el mismo estándar? | Caso de estudio, proceso, fabricación propia, interlocutor único | Pedir cotización de obra (formulario B2B) |
-| **Arquitectos y estudios** | ¿Respetan el diseño? ¿Qué materiales manejan? ¿Resuelven detalles? | Catálogo de materiales, terminaciones, planos/medidas | Consultar un proyecto / pedir muestras |
-| **Empresas** | Oficinas y locales funcionales, en plazo | Proyectos de oficinas, proceso | Hablar con nosotros |
-| **Particulares** | ¿Me hacen la cocina/placard que quiero, a medida, bien instalado? | Fotos de ambientes, proceso claro, trato cercano | WhatsApp / presupuesto |
+| Audiencia | Qué necesita saber | Qué teme | Qué la hace confiar | Acción principal |
+|---|---|---|---|---|
+| **Constructoras y desarrolladoras** | ¿Pueden con N unidades, en plazo y con el mismo estándar? | Atrasos, unidades desparejas, perseguir a varios proveedores, sorpresas en el costo final | Caso multi-unidad, proceso de obra, fabricación propia, un solo responsable | "Cotizá tu obra" → formulario B2B |
+| **Arquitectos y estudios** | ¿Respetan el diseño? ¿Qué materiales manejan? ¿Resuelven detalles? | Que el resultado no se parezca a lo diseñado | Catálogo de materiales, terminaciones en primer plano, fichas técnicas | "Consultá tu proyecto" → `/presupuesto` |
+| **Empresas** | Oficinas y locales funcionales, en plazo | Frenar la operación, plazos que se estiran | Proyectos de oficinas (cuando existan), proceso | "Equipá tu oficina" → tipología Oficinas |
+| **Particulares** | ¿Me hacen la cocina/placard que quiero, a medida, bien instalado? | Medidas mal tomadas, mala terminación, que nadie responda después | Fotos de ambientes, proceso claro, trato directo por WhatsApp | "Pedí tu presupuesto" / WhatsApp |
+
+Los criterios de decisión B2B, en orden: plazos → calidad → instalación → diseño → capacidad para grandes cantidades → precio. El sitio responde en ese orden en `/constructoras`.
 
 El home habla a todos; las páginas internas se especializan (`/constructoras` para B2B, `/muebles-a-medida/[tipología]` para búsquedas concretas; ver D-015).
 
@@ -49,25 +57,66 @@ El home habla a todos; las páginas internas se especializan (`/constructoras` p
 
 ## 3. Mensajes
 
-### Titular del hero
-Ver **D-012**. Preliminar: **"Fabricamos el mobiliario de tu proyecto."**
-Bajada: qué + para quién + dónde, en una línea. CTAs: **"Solicitar presupuesto"** (primario) · **"Conocé TRES D"** (secundario).
+### 3.1 Posicionamiento (uso interno, no es copy)
 
-### Frases conductoras por sección (usar tal cual o como punto de partida)
+> Para constructoras, estudios, empresas y particulares de {PH-005 zona} que necesitan mobiliario a medida sin coordinar varios proveedores, **TRES D es el taller que lo diseña, lo fabrica y lo instala, y se hace cargo si en obra algo no coincide con el plano.** A diferencia de una mueblería o de un mueble en caja, cada pieza sale de nuestro taller y la colocamos nosotros.
+
+Idea central que todo el sitio tiene que dejar: **"Se hacen cargo."** (B2B: *"Puedo confiarles esta parte de mi obra"*. B2C: *"Son serios, lo van a resolver bien"*.)
+
+### 3.2 Hero (ver D-016)
+
+- **Titular (H1):** **"Diseñamos, fabricamos e instalamos muebles a medida."**
+- **Bajada:** "Cocinas, placares y dormitorios para casas, departamentos y edificios en {PH-005 zona}. Taller propio y un solo responsable de principio a fin."
+- **CTA primario:** "Pedí tu presupuesto" → `/presupuesto?origen=/`
+- **Acceso B2B (secundario, texto + link, no botón):** "¿Sos constructora o desarrolladora? **Cotizá tu obra**" → `/constructoras` (ver D-017)
+
+### 3.3 Mensaje clave por audiencia
+
+| Audiencia | Mensaje clave | Apoyo (usar 1–2 por pieza) | Prueba que lo sostiene | CTA |
+|---|---|---|---|---|
+| **Constructoras y desarrolladoras** | **"Nos hacemos cargo del mobiliario de tu obra."** | "Cada unidad sale del taller con el mismo estándar." · "Instalamos y coordinamos lo que rodea al mueble: mesadas, pintura, conexiones." · "Si la obra no coincide con el plano, adaptamos la solución." | Caso multi-unidad (PH-013), proceso de obra, fabricación propia | "Cotizá tu obra" |
+| **Arquitectos y estudios** | **"Tu diseño, fabricado con el detalle que especificaste."** | "Resolvemos los encuentros, cantos y herrajes en taller, no en obra." · "Conocé las placas con las que trabajamos." | Catálogo de materiales, primeros planos de terminaciones | "Consultá tu proyecto" |
+| **Empresas** | **"Oficinas y locales a medida, con un solo interlocutor."** | "Diseñamos según cómo trabaja tu equipo." · "Fabricamos e instalamos sin sumar proveedores." | Proyectos de oficinas (cuando haya) | "Equipá tu oficina" |
+| **Particulares** | **"Tu cocina o tu placard, a la medida de tu casa y colocados por nosotros."** | "Nos contás qué necesitás y te acompañamos hasta la instalación." · "Lo fabricamos en nuestro taller y lo instalamos nosotros." | Ambientes terminados, proceso en 5 pasos, WhatsApp directo | "Pedí tu presupuesto" / WhatsApp |
+
+Nota: "Resolvemos los encuentros… en taller" y "Diseñamos según cómo trabaja tu equipo" describen el oficio de un fabricante a medida y no afirman ningún número, pero **no están en la fuente**: TRES D tiene que validarlas antes del Paso 2.3. Hasta entonces se usan solo los mensajes clave y los apoyos confirmados.
+
+### 3.4 Frases conductoras por sección
 
 - Proceso: **"Del diseño al espacio terminado."**
 - Fabricación: **"Lo que ves instalado, primero se fabrica en nuestro taller."**
-- Caso de estudio: **"Un proyecto. 20 departamentos. Un mismo estándar."**
-- Apoyo general: **"Diseñamos, fabricamos e instalamos."**
+- Caso de estudio: **"Un proyecto. {N} departamentos. Un mismo estándar."** El número sale de PH-013 y **no se publica hasta tener la cifra exacta** (hoy es "aproximadamente 20").
+- B2B (landing): **"Nos hacemos cargo del mobiliario de tu obra."**
+- Cierre (CTA final): **"¿Tenés un proyecto? Contanos qué necesitás."**
 
-### Tono de voz
+### 3.5 Argumentos de valor (para FAQ, B2B y respuestas a "es caro")
+
+El precio no se discute en el sitio; se explica **qué incluye** frente a un mueble estándar o en caja:
+1. Diseño pensado para tu espacio, no una medida de catálogo.
+2. Fabricación en taller propio: controlamos el material, el corte y la terminación.
+3. Instalación hecha por nosotros: el cliente no arma nada.
+4. Coordinación de los trabajos que rodean al mueble (mesadas, pintura, conexiones).
+5. Un responsable que resuelve si la obra no coincide con el plano.
+
+Nunca: "precios bajos", "el mejor precio", "mejoramos cualquier presupuesto" (ver §4.2). Financiación: solo si se detalla con claridad (intereses o recargos) y nunca como gancho.
+
+### 3.6 Qué se puede afirmar hoy
+
+| Estado | Afirmaciones |
+|---|---|
+| **Afirmable** | Diseñamos, fabricamos en taller propio en Neuquén e instalamos · muebles en melamina y placas · cocinas, bajo mesadas, alacenas, placares, dormitorios, living, escritorios, oficinas · experiencia con constructoras · un edificio de departamentos con cocinas y dormitorios (sin número exacto, sin nombre, sin fotos) · coordinamos trabajos complementarios · adaptamos la solución si la obra difiere del plano · trato directo · distintos medios de pago |
+| **Solo con dato confirmado** (placeholder hasta entonces) | Zona exacta (PH-005) · años de experiencia (PH-011) · cantidad de obras (PH-012) · número de departamentos, constructora, año (PH-013) · maquinaria operativa (PH-015) · garantía (PH-018) · plazos (PH-019) · plazo de respuesta a consultas · si la instalación la hace equipo propio · si se entregan renders · si se entregan muestras de material a estudios |
+| **Futuro: no afirmar** | CNC y seccionadora nuevas hasta que estén operativas · capacidad de ~1.200 m lineales/año · ampliación del taller · venta a todo el país · tienda online |
+| **Cierto pero no se publica** | Capacidad actual en metros lineales/año: es una métrica interna que no le dice nada a un cliente y, sin contexto, puede achicar la percepción de capacidad. La prueba de capacidad es el caso multi-unidad. Posicionamiento de precio "medio-alto": criterio interno, no copy. |
+
+### 3.7 Tono de voz
 
 - **Español rioplatense, voseo.** "Contanos qué necesitás", "Solicitá tu presupuesto", "Conocé el taller".
 - **Concreto y seguro**, sin grandilocuencia. Frases cortas. Verbos de hacer: diseñamos, fabricamos, instalamos, resolvemos, entregamos.
 - **Profesional pero cercano**: habla alguien que sabe de oficio, no un departamento de marketing.
 - B2B: más datos de proceso, capacidad y plazos. B2C: más ambientes, resultado y facilidad.
 
-### Palabras y recursos a evitar
+### 3.8 Palabras y recursos a evitar
 
 - Superlativos vacíos: "los mejores", "calidad premium", "excelencia", "soluciones integrales", "llevamos tus sueños a la realidad".
 - Títulos poéticos o abstractos ("Donde nace el hogar").
@@ -75,7 +124,7 @@ Bajada: qué + para quién + dónde, en una línea. CTAs: **"Solicitar presupues
 - Emojis en la interfaz. Signos de exclamación en titulares.
 - Números no confirmados (años, obras, clientes) → placeholder o no se muestran.
 
-### Extensión
+### 3.9 Extensión
 
 - Titulares: ≤ 8 palabras. Bajadas: ≤ 25 palabras. Párrafos: ≤ 3 líneas en desktop.
 - Si una sección necesita más de ~60 palabras para explicarse, le falta una imagen, no texto.
@@ -169,6 +218,4 @@ Estudios de arquitectura contemporánea · marcas premium de mobiliario · revis
 - Casa Muar ocupa el mismo espacio B2B ("amoblamientos para edificios", arquitectos y constructoras). El diferencial de TRES D tiene que ser demostrable: obra terminada + taller propio + instalación, no una lista de afirmaciones.
 - Casa Muar también ofrece amoblar departamentos para renta temporaria (Airbnb). Vale preguntarle a TRES D si es un segmento que atiende o quiere atender antes de mencionarlo.
 - Datos nuevos a pedir en 0.3: superficie del taller y equipo de instalación propio (R-14), si usan optimizador de corte, si entregan cómputo por tipología en B2B.
-
-### 4.3 Inspiración conceptual (no hay que analizar sitios concretos)
-Estudios de arquitectura contemporánea · marcas premium de mobiliario · revistas de arquitectura e interiorismo · fotografía editorial de interiores · diseño gráfico contemporáneo (grillas, tipografía grande con propósito, numeración, fichas técnicas).
+→ Resueltos en 0.2: el diferencial demostrable quedó como mensaje B2B (§3.3) y la renta temporaria queda como pregunta abierta para TRES D (no se menciona en el sitio hasta que respondan).

@@ -59,7 +59,7 @@ Reglas: nunca dos secciones seguidas con el mismo patrón o el mismo fondo; cada
 ## 3. Header
 
 - **Objetivo:** orientar y dar acceso inmediato a consultar.
-- Contenido: logo (wordmark, SVG) · Muebles a medida · Proyectos · Materiales · Fabricación · Nosotros · CTA **"Solicitar presupuesto"**.
+- Contenido: logo (wordmark, SVG) · Muebles a medida · Proyectos · Materiales · Fabricación · Nosotros · CTA **"Pedí tu presupuesto"** (mobile: "Presupuesto"; textos en docs/09 §2).
 - Sobre el hero: transparente con texto `on-dark`; al scrollear > 80 px: fondo `crema`, alto reducido (de 88 a 64 px desktop), transición de 200 ms. Se oculta al bajar y reaparece al subir (solo desktop y tablet; en mobile queda fijo y compacto).
 - Mobile: logo + botón "Menú" (texto, no solo ícono hamburguesa) → panel a pantalla completa con links grandes en Fraunces, datos de contacto y CTA + WhatsApp al pie.
 - Submenú de "Muebles a medida": panel con las tipologías en texto + una imagen que cambia al pasar (desktop); lista simple en mobile.
@@ -70,7 +70,7 @@ Reglas: nunca dos secciones seguidas con el mismo patrón o el mismo fondo; cada
 
 ### 4.1 Hero
 - **Para qué:** en 5 s: qué hacen (mobiliario a medida), cómo (fabricación propia + instalación), para quién, y cómo consultar.
-- **Contenido:** titular (D-012), bajada de una línea, CTA primario "Solicitar presupuesto", CTA secundario "Conocé TRES D" (→ `#quienes-somos` o `/nosotros`), imagen de ambiente terminado con el mueble como protagonista.
+- **Contenido:** titular y bajada (D-016, texto en docs/01 §3.2), CTA primario "Pedí tu presupuesto", acceso B2B como línea de texto con link "¿Sos constructora o desarrolladora? Cotizá tu obra" (→ `/constructoras`, D-017), imagen de ambiente terminado con el mueble como protagonista.
 - **Composición:** mobile: imagen 4:5 arriba ~65 vh, texto abajo sobre crema (no texto sobre foto en pantallas chicas si la foto no lo permite). Tablet/desktop: imagen a pantalla completa, texto abajo a la izquierda en 5–6 columnas, scrim solo si hace falta.
 - **Movimiento:** zoom-out lento de la imagen (escala 1.06 → 1 en ~1,6 s al cargar); titular aparece por líneas con máscara. Nada más.
 - **No:** carrusel de slides, video pesado como LCP, frase poética, tres CTAs.
@@ -107,7 +107,7 @@ Reglas: nunca dos secciones seguidas con el mismo patrón o el mismo fondo; cada
 ### 4.7 Fabricación propia
 - **Para qué:** que sea evidente que hay un taller detrás. Diferenciarse del revendedor.
 - **Frase:** "Lo que ves instalado, primero se fabrica en nuestro taller."
-- **Contenido:** placas, corte, CNC, canteado, armado, herramientas, trabajadores, preparación, instalación (5–6 capacidades con imagen cada una). Video corto del taller si existe.
+- **Contenido:** placas, corte, canteado, armado (CNC y maquinaria nueva solo cuando estén operativas, PH-015), herramientas, trabajadores, preparación, instalación (5–6 capacidades con imagen cada una). Video corto del taller si existe.
 - **Composición:** `P-STICKY`: titular y frase fijos a la izquierda; a la derecha las capacidades se suceden con imagen grande y línea de cota con el nombre en mono. Mobile: frase arriba, capacidades como `P-STRIP`.
 - **No:** íconos de engranajes; fotos de stock de fábricas genéricas.
 
@@ -120,8 +120,8 @@ Reglas: nunca dos secciones seguidas con el mismo patrón o el mismo fondo; cada
 
 ### 4.9 Proyecto destacado (20 departamentos)
 - **Para qué:** prueba de capacidad para B2B.
-- **Frase:** "Un proyecto. 20 departamentos. Un mismo estándar."
-- **Contenido:** imagen de apertura a pantalla completa, luego mosaico: cocina, living, dormitorio, placard, detalles, terminaciones, instalación, resultado. Datos del proyecto en ficha mono (unidades, alcance, año, ubicación — PH-013). CTA "Ver el caso completo" + "Cotizar un proyecto similar" (→ `/constructoras#cotizar`).
+- **Frase:** "Un proyecto. {N} departamentos. Un mismo estándar." ({N} = PH-013; no se publica hasta tener la cifra exacta.)
+- **Contenido:** imagen de apertura a pantalla completa, luego mosaico: cocina, dormitorio, placard, detalles, terminaciones, instalación, resultado (alcance confirmado: cocinas y dormitorios; living solo si PH-013 lo confirma). Datos del proyecto en ficha mono (unidades, alcance, año, ubicación — PH-013). CTA "Mirá el caso completo" + "Cotizá una obra similar" (→ `/constructoras#cotizar`).
 - **Honestidad:** mientras las imágenes sean `generada`/`render`/placeholder, mostrar la leyenda *"Imágenes ilustrativas. Fotos del proyecto próximamente."* (texto editable). Nunca caption de "foto de obra" sobre una imagen generada.
 
 ### 4.10 CTA presupuesto
@@ -167,7 +167,7 @@ Ver `docs/09` §4.
 
 ## 12. Footer
 
-- **Bloque superior:** frase + CTA "Solicitar presupuesto" + WhatsApp.
+- **Bloque superior:** frase + CTA "Pedí tu presupuesto" + WhatsApp.
 - **Columnas:** TRES D AMOBLAMIENTOS (wordmark + frase corta) · Navegación (Nosotros, Muebles a medida, Proyectos, Productos — solo si está activo —, Materiales, Contacto) · Muebles a medida (tipologías) · Contacto (WhatsApp, teléfono, email, ubicación, Instagram, horarios).
 - **Base:** © año TRES D AMOBLAMIENTOS · Política de privacidad · Términos (si corresponden) · razón social/CUIT (PH-020).
 - Todo desde los globals `footer`, `navegacion` y `contacto`.
