@@ -1,0 +1,171 @@
+# PROGRESO — Sitio TRES D
+
+> Fuente de verdad del avance. Claude lo lee al comenzar y lo actualiza al terminar cada paso.
+> Protocolo completo en `CLAUDE.md` §4.
+
+**Leyenda:** `[ ]` pendiente · `[~]` en curso (ver nota) · `[x]` terminado · `[!]` bloqueado (motivo) · `[-]` descartado (motivo)
+
+**Paso actual:** `0.2`
+**Última actualización:** 2026-09-23
+
+---
+
+## Cómo leer cada paso
+
+```
+- [ ] X.Y  Nombre
+  Docs: archivos a leer · Skills: sugeridas · Depende de: pasos
+  Entrega: qué tiene que existir al terminar
+  Acepta si: criterios verificables
+```
+
+Si un paso se divide, se agregan sub-pasos `X.Ya`, `X.Yb` debajo, con el mismo formato.
+
+---
+
+## FASE 0 — Estrategia (sin código de producción)
+
+- [x] 0.1  Análisis de referencias
+  Docs: 01 · Skills: competitors, competitor-profiling · Depende de: —
+  Entrega: `docs/01` §4 completo con lo que funciona / no funciona de maderaslatini.com.ar y muar.com.ar, y los principios que TRES D adopta (y los que descarta).
+  Acepta si: cada principio adoptado dice *en qué sección del sitio se aplica*; no hay recomendaciones de copiar layouts.
+
+- [ ] 0.2  Posicionamiento, mensajes y copy base
+  Docs: 01, 09 · Skills: product-marketing, copywriting, tres-d-marketing · Depende de: 0.1
+  Entrega: `docs/01` §2–3 validado; titular del hero elegido con justificación (D-nuevo); mensaje clave por audiencia; lista de CTAs con destino.
+  Acepta si: el titular del hero se entiende en 5 s sin contexto; ningún mensaje usa datos no confirmados.
+
+- [ ] 0.3  Inventario de datos reales vs. placeholders
+  Docs: 11 · Depende de: 0.2
+  Entrega: `docs/PLACEHOLDERS.md` actualizado con todo dato que el sitio necesita, estado (confirmado / placeholder) y responsable.
+  Acepta si: cada placeholder tiene ID (`PH-XXX`) y la usuaria puede ver de un vistazo qué falta pedirle a TRES D.
+
+- [ ] 0.4  Sitemap y arquitectura de información final
+  Docs: 06, 08 · Skills: site-architecture · Depende de: 0.2
+  Entrega: `docs/06` §1 confirmado (rutas, jerarquía, navegación, breadcrumbs); decisiones en `DECISIONES.md`.
+  Acepta si: cada ruta tiene intención de búsqueda o de conversión asignada; no hay páginas duplicadas en intención.
+
+---
+
+## FASE 1 — Fundaciones
+
+- [ ] 1.1  Scaffold del proyecto
+  Docs: 03, 12 · Depende de: 0.4
+  Entrega: Next.js + Payload 3 + TypeScript strict + Tailwind v4 + ESLint/Prettier + Vitest + Playwright; scripts de `CLAUDE.md` §8 funcionando; `.env.example`; README técnico breve.
+  Acepta si: `pnpm dev` levanta sitio y `/admin`; `pnpm lint && pnpm typecheck && pnpm build` pasan en limpio.
+
+- [ ] 1.2  Design tokens, tipografías y guía de estilos interna
+  Docs: 02, 04 · Skills: emil-design-eng · Depende de: 1.1
+  Entrega: tokens de `docs/02` en CSS (`@theme`), fuentes con `next/font`, estilos base, página `/dev/estilos` (noindex, solo en dev) con color, tipografía, espaciado, botones, links, estados de foco.
+  Acepta si: cero HEX sueltos fuera de `tokens.css`; contraste de cada par texto/fondo usado ≥ AA (documentado).
+
+- [ ] 1.3  Modelo de contenido (CMS)
+  Docs: 05 · Depende de: 1.1
+  Entrega: colecciones y globals de `docs/05` §3–4, access control, hooks de revalidación, tipos generados.
+  Acepta si: se puede crear/editar cada tipo de contenido desde `/admin`; campo `esPlaceholder` presente donde corresponde; `pnpm payload generate:types` sin errores.
+
+- [ ] 1.4  Seed de contenido placeholder
+  Docs: 05, 11 · Depende de: 1.3
+  Entrega: `pnpm seed` carga contenido de ejemplo coherente (servicios, 3–4 proyectos, ~24 placas de ejemplo, globals) + imágenes placeholder.
+  Acepta si: todo registro de ejemplo tiene `esPlaceholder: true`; ningún nombre comercial de placa real inventado.
+
+- [ ] 1.5  Primitivos de UI
+  Docs: 02, 04, 10 · Depende de: 1.2
+  Entrega: `Container`, `Section`, `Heading`, `Text`, `Eyebrow`/`Index` (mono), `Button`, `TextLink`, `Media` (imagen/video responsive), `RichText`, `Dialog`, `Sheet`, `VisuallyHidden`, `PlaceholderBadge`.
+  Acepta si: cada primitivo documentado en `/dev/estilos`; foco visible; tests unitarios mínimos de `Button` y `Media`.
+
+- [ ] 1.6  Layout global: header, navegación, footer
+  Docs: 04, 06 §3 y §12, 09, 10 · Depende de: 1.3, 1.5
+  Entrega: header (sticky, se compacta al scrollear), menú mobile a pantalla completa, footer completo, skip link, acceso a WhatsApp; todo alimentado por globals `Navegacion`, `Contacto`, `Footer`.
+  Acepta si: navegable 100 % con teclado; menú mobile atrapa foco y cierra con Esc; cambiar un link en `/admin` se refleja sin redeploy.
+
+- [ ] 1.7  Infraestructura SEO
+  Docs: 08 · Skills: schema · Depende de: 1.3
+  Entrega: helper `buildMetadata()`, `sitemap.ts`, `robots.ts`, canonical, OG por defecto, componente `JsonLd`, schemas `Organization` + `LocalBusiness` (datos desde global `Contacto`).
+  Acepta si: sitemap lista solo rutas publicadas; JSON-LD valida sin errores (Rich Results / validator.schema.org); placeholders excluidos del schema.
+
+- [ ] 1.8  Infraestructura de animación
+  Docs: 07 · Skills: animate, emil-design-eng · Depende de: 1.5
+  Entrega: tokens de motion, `Reveal`, `ParallaxMedia`, `useReducedMotion` centralizado, utilidades de scroll.
+  Acepta si: con `prefers-reduced-motion: reduce` no hay movimiento de desplazamiento ni parallax; nada anima propiedades que no sean `transform`/`opacity`/`clip-path`.
+
+---
+
+## FASE 2 — Home (una sección por paso)
+
+> Cada sección: bloque de CMS propio + componente + versión mobile/tablet/desktop pensada por separado. Docs comunes a todos: 02, 04, 06, 07, 10, 11.
+
+- [ ] 2.1  Hero · Skills: copywriting, cro · Depende de: 1.6, 1.8
+  Acepta si: se entiende qué hace TRES D en 5 s; LCP < 2,5 s en 4G simulado; CTA primario visible sin scroll en mobile 360×640.
+- [ ] 2.2  Quiénes somos · Skills: copywriting
+- [ ] 2.3  Servicios por tipo de cliente · Skills: copywriting, cro
+- [ ] 2.4  Experiencia / proyectos · Skills: copywriting
+- [ ] 2.5  Qué fabricamos (tipologías)
+- [ ] 2.6  Materiales (adelanto del catálogo)
+- [ ] 2.7  Fabricación propia
+- [ ] 2.8  Proceso de trabajo (animación de scroll) · Skills: animate, review-animations
+- [ ] 2.9  Proyecto destacado (20 departamentos)
+- [ ] 2.10 CTA de presupuesto + contacto · Skills: cro
+- [ ] 2.11 Revisión de ritmo del home completo · Skills: review-animations, cro
+  Acepta si: no hay dos secciones consecutivas con el mismo layout ni el mismo fondo; la secuencia de fondos coincide con `docs/06` §2; el home completo pasa el checklist de `docs/12` §5 (bloque "Diseño").
+
+Criterios comunes a 2.2–2.10: cumple la ficha de la sección en `docs/06`; todo el contenido sale del CMS; funciona en 360, 768, 1024 y 1440 px; sin errores de axe.
+
+---
+
+## FASE 3 — Páginas internas
+
+- [ ] 3.1  Hub `/muebles-a-medida` + template de tipología + 7 páginas
+  Docs: 06 §1 y §5, 08, 09 · Skills: copywriting, seo-audit
+  Acepta si: cada página tiene intención de búsqueda propia, H1 único, breadcrumbs, CTA contextual y schema `Service`.
+- [ ] 3.2  Landing para constructoras y desarrolladoras
+  Docs: 01, 06 §6, 09 · Skills: cro, copywriting, tres-d-marketing
+  Acepta si: responde capacidad, plazos, proceso para obras y cómo pedir cotización de un proyecto de múltiples unidades; formulario B2B con campos propios.
+  - [ ] 3.2b `/arquitectos` (opcional; puede pasar a Fase 5 si no hay contenido específico)
+- [ ] 3.3  Proyectos: listado, detalle y caso de estudio
+  Docs: 06 §7, 11 §4
+  Acepta si: filtro por tipo de proyecto; el caso de 20 departamentos se muestra como demostración conceptual (aviso visible mientras `esPlaceholder`).
+- [ ] 3.4  Catálogo de materiales
+  Docs: 06 §8, 05, 07, 10
+  Acepta si: búsqueda + filtros combinables, estado en la URL, vista ampliada accesible, carga fluida con 200+ placas, agregar una placa desde `/admin` no requiere tocar código.
+- [ ] 3.5  Nosotros y Fabricación propia
+  Docs: 06 §9–10 · Skills: copywriting
+- [ ] 3.6  Presupuesto y contacto (formularios + envío)
+  Docs: 05 §6, 09 · Skills: cro, signup
+  Acepta si: envío guarda en CMS, notifica por email, protege contra spam, muestra confirmación clara y ofrece WhatsApp como alternativa; funciona sin JS (server action progresiva).
+- [ ] 3.7  Legales, 404 y estados vacíos
+  Docs: 06 §12, 08
+
+---
+
+## FASE 4 — Calidad y lanzamiento
+
+- [ ] 4.1  SEO on-page completo · Docs: 08 · Skills: seo-audit, schema, ai-seo
+- [ ] 4.2  Auditoría de accesibilidad · Docs: 10 · (axe en todas las rutas + teclado + lector de pantalla)
+- [ ] 4.3  Auditoría de performance · Docs: 10 · (Lighthouse mobile ≥ 90 en Performance, ≥ 95 en A11y/SEO/Best Practices)
+- [ ] 4.4  QA mobile y tablet en dispositivos reales o emulados · Docs: 10
+- [ ] 4.5  Revisión de animaciones · Docs: 07 · Skills: review-animations
+- [ ] 4.6  Validación final + autocrítica · Docs: 12 §5
+  Acepta si: todas las preguntas del checklist final responden SÍ o tienen un paso de corrección creado.
+- [ ] 4.7  Deploy de producción · Docs: 03 §7, 08 §7
+  Entrega: dominio, HTTPS, variables de entorno, analytics con consentimiento, Search Console, sitemap enviado.
+- [ ] 4.8  Guía de edición para TRES D · Docs: 05
+  Entrega: `docs/GUIA-EDICION.md` en lenguaje no técnico (cómo cambiar textos, fotos, proyectos, placas, contacto, SEO).
+
+---
+
+## FASE 5 — Backlog post-lanzamiento
+
+- [ ] 5.1  Reemplazar placeholders por datos y fotos reales (seguir `docs/PLACEHOLDERS.md`)
+- [ ] 5.2  Cargar catálogo real de placas
+- [ ] 5.3  Productos / tienda B2C (evaluar; ver D-008)
+- [ ] 5.4  Contenido SEO de largo plazo (guías: "cómo elegir melamina", "placares a medida: medidas estándar", etc.)
+- [ ] 5.5  Video del caso de estudio cuando haya material real
+
+---
+
+## Registro
+
+| Fecha | Paso | Resumen | Archivos clave | Pendientes / notas |
+|---|---|---|---|---|
+| 2026-09-23 | 0.1 | Análisis de Latini (home, catálogo de placas, panel ranurado) y Muar (home, categoría, producto, Casa Muar B2B, contacto, FAQ). 19 principios R-01…R-19 con sección de destino + tablas de descartes + síntesis por sección. Revisión de decisiones: pasan a Vigente todas salvo D-012 (se valida en 0.2) y D-013 (Vercel Hobby no admite uso comercial). Corregido `/servicios/[tipología]` → `/muebles-a-medida/[tipología]` en docs/01 §2. | `docs/01` §4, `docs/DECISIONES.md` | D-013 queda abierta: la usuaria decide el hosting más adelante. Inputs para 0.2 al final de docs/01 §4.4 (Casa Muar como competidor B2B directo; segmento renta temporaria a consultar). Datos a sumar en 0.3: m² de taller, equipo de instalación, optimizador de corte, cómputo por tipología. |
