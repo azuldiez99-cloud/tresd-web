@@ -152,6 +152,19 @@ Decisión: **dos formularios en todo el sitio**: el general en `/presupuesto` (c
 Alternativas descartadas: formulario corto en `/contacto` (compite con `/presupuesto` y parte las métricas de conversión).
 Consecuencias: `/contacto` se optimiza para SEO local y NAP (docs/08 §5). En los formularios, `consultas.tipo` suma el valor `otra`.
 
+### D-023 — Entorno de desarrollo y dependencias del scaffold
+Estado: Vigente · Fecha: 2026-09-24 · Paso: 1.1
+Contexto: la PC de desarrollo no tenía Node ni pnpm, sí un PostgreSQL 16.2 instalado en 2024 (servicio en el puerto 5432, clave de `postgres` desconocida). Tiene 3,8 GB de RAM y un i3 de 2 núcleos.
+Decisión:
+- **Node 24 LTS** (elegido por la usuaria: soporte hasta 2028; Node 22 termina en abril de 2027) y **pnpm 11** (el rango que declara Payload 3.90; la 12 queda fuera).
+- **Base local:** se usa el PostgreSQL 16 existente con **usuario y base propios `tresd`**, creados con un acceso temporal que después se revirtió (`pg_hba.conf` restaurado y verificado por hash). La clave de `postgres` no se tocó. La clave de `tresd` está solo en `.env`.
+- **Scaffold:** template `blank` de `create-payload-app` 3.90.2, sin la ruta de ejemplo, Docker ni `.yarnrc`. Variable de base `DATABASE_URL` (la del template).
+- **Dependencias sumadas** (todas previstas en docs/03 §3): `tailwindcss` + `@tailwindcss/postcss` + `postcss` (estilos, D-001) · `zod` (validación de env; después formularios) · `clsx` + `tailwind-merge` (helper `cn()`, ~10 KB) · dev: `prettier-plugin-tailwindcss`, `@axe-core/playwright` (accesibilidad en e2e), `@types/node@24`.
+- **`agentRules: false`** en `next.config.ts`: `next dev` agregaba un bloque de reglas propio a CLAUDE.md en cada arranque. CLAUDE.md lo mantiene el proyecto. Práctica que sí se adopta: ante dudas de API de Next 16, consultar `node_modules/next/dist/docs/`.
+- Build con `--max-old-space-size=3072` (el template traía 8000, más que la RAM total).
+Alternativas descartadas: instalar PostgreSQL 17 (falló por el puerto 5432 ocupado y sumaba un servicio en una PC con poca RAM); resetear la clave de `postgres` (podía romper otra cosa que la use).
+Consecuencias: en esta PC `next dev` compila `/admin` la primera vez en ~3 min y `pnpm build` tarda ~5 min; los timeouts de Playwright son holgados en local y normales en CI. Si el desarrollo se vuelve inviable, la alternativa es base en Neon y builds en la nube.
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.

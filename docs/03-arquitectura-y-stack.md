@@ -30,13 +30,15 @@ Antes de instalar o actualizar, **verificá la matriz de compatibilidad vigente*
 
 | Paquete | Versión | Nota |
 |---|---|---|
-| Node.js | 22 LTS (mínimo 20.9) | |
-| pnpm | 9+ | gestor preferido por Payload |
-| Next.js | **16.2.6+** dentro del rango que soporte Payload | Payload no soporta cualquier minor de Next: revisar antes de subir |
-| React | 19.2+ | |
-| Payload | **3.x** última estable | No usar Payload 4 (pre-release) |
-| TypeScript | la última que soporten Next y Payload | `strict: true` |
-| Tailwind CSS | 4.x | configuración CSS-first (`@theme`) |
+| Node.js | **24 LTS** (instalado 24.19.0; Payload pide ≥ 20.9) | D-023 |
+| pnpm | **11** (fijado en `packageManager`) | Payload 3.90 declara soporte hasta pnpm 11. Scripts de instalación permitidos en `pnpm-workspace.yaml` (`allowBuilds`) |
+| Next.js | **16.3.3** (rango de Payload: 16.2.6+) | Payload no soporta cualquier minor de Next: revisar antes de subir |
+| React | 19.2.6 | |
+| Payload | **3.90.2** | No usar Payload 4 (pre-release) |
+| TypeScript | 5.7.3 (la del template de Payload) | `strict: true` |
+| Tailwind CSS | 4.3 | configuración CSS-first (`@theme`) |
+
+Versiones instaladas en el Paso 1.1 (2026-09-24).
 
 Fijar versiones exactas en `package.json` (sin `^` para `next`, `payload` y `@payloadcms/*`, que deben ir todos en la misma versión).
 
@@ -141,7 +143,7 @@ Reglas: un componente por archivo; carpetas de sección con `index.tsx` (Server)
 `.env.example` (nunca commitear `.env`):
 
 ```
-DATABASE_URI=postgres://...
+DATABASE_URL=postgres://...      # nombre que usa el template de Payload 3.90
 PAYLOAD_SECRET=                   # string largo aleatorio
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 BLOB_READ_WRITE_TOKEN=            # o S3_BUCKET / S3_REGION / S3_ACCESS_KEY_ID / S3_SECRET_ACCESS_KEY / S3_ENDPOINT
