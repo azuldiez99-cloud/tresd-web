@@ -2,7 +2,7 @@
 export default function HomePage() {
   return (
     <main id="contenido" className="grid min-h-dvh place-items-center p-6">
-      <h1 className="text-2xl">TRES D Amoblamientos</h1>
+      <h1 className="text-h2">TRES D Amoblamientos</h1>
     </main>
   )
 }

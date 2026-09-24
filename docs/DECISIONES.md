@@ -165,6 +165,19 @@ Decisión:
 Alternativas descartadas: instalar PostgreSQL 17 (falló por el puerto 5432 ocupado y sumaba un servicio en una PC con poca RAM); resetear la clave de `postgres` (podía romper otra cosa que la use).
 Consecuencias: en esta PC `next dev` compila `/admin` la primera vez en ~3 min y `pnpm build` tarda ~5 min; los timeouts de Playwright son holgados en local y normales en CI. Si el desarrollo se vuelve inviable, la alternativa es base en Neon y builds en la nube.
 
+### D-024 — Implementación de tokens y temas por sección
+Estado: Propuesta · Fecha: 2026-09-25 · Paso: 1.2
+Contexto: docs/02 define la paleta y los contrastes sobre crema, pero no cómo se comportan botones, links y bordes en los fondos lino, carbón, nogal y cobre. Al calcularlos aparecieron pares que no llegan a AA.
+Decisión:
+- **Temas por `data-theme`** con los mismos valores que el campo `tema` del CMS (`crema`, `lino`, `carbon`, `nogal`, `cobre`). Reasignaciones: en lino, texto secundario → `texto`, links → `tinta` y bordes de controles → `texto-suave`; en carbón y nogal, botón primario `cobre-claro` con texto `carbon` y hover `sobre-oscuro`; en nogal, links en `sobre-oscuro` subrayado; en el bloque cobre, botón crema con texto cobre-oscuro. Tabla en docs/02 §2.5. No se agregó ningún color a la paleta.
+- **Contraste verificado por test** (`tests/unit/contrast.test.ts`) leyendo `tokens.css`: la documentación no puede quedar desactualizada respecto del código.
+- **Escalas por defecto de Tailwind desactivadas** (colores, fuentes, tamaños de texto, radios, sombras, contenedores): solo existen las utilidades de marca (`bg-bg`, `text-fg-muted`, `text-h1`, `rounded-control`, `shadow-float`, `py-section`, `px-margin`, `gap-gutter`…). Sin `#000` ni `#fff` disponibles.
+- **Itálica de Fraunces en una carga aparte, sin precarga**: se usa para una palabra por titular y no debe pesar en el LCP.
+- **Tokens de movimiento de docs/07** (`--ease-*`, `--dur-*`) creados ahora porque los usan los botones; el Paso 1.8 suma el resto.
+- Clases de control (`.btn`, `.btn-primary`, `.btn-secondary`, `.link`, `.input`) en `globals.css`; los primitivos del Paso 1.5 las usan. `:active` con `scale(0.97)`, hover solo con puntero fino, sin movimiento con `prefers-reduced-motion`.
+Alternativas descartadas: un color nuevo para CTA sobre oscuros (sumaba un acento sin decisión); dejar el botón cobre sobre carbón (el fondo del botón casi no se distingue del fondo: 2,7).
+Consecuencias: los formularios no se ubican directamente sobre lino sin `bg-surface`; los eyebrows usan `text-fg-muted`, no el acento (el acento es para índices grandes y líneas de cota).
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.

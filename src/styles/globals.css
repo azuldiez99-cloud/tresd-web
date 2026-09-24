@@ -1,3 +1,268 @@
 @import 'tailwindcss';
+@import './tokens.css';
 
-/* Los design tokens (color, tipografía, espaciado) llegan en el Paso 1.2 desde src/styles/tokens.css (docs/02). */
+/* ── Base ── */
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 64rem) {
+    body {
+      font-size: 1.0625rem;
+    }
+  }
+
+  /* Cada sección con tema pinta su fondo y reasigna los tokens (tokens.css). */
+  [data-theme] {
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--fg-heading);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+
+  /* Foco visible en todo elemento interactivo (docs/02 §6). */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+/* ── Estilos tipográficos (docs/02 §3.1). El nivel (h1…h6) es semántica; el tamaño, una de estas clases. ── */
+@utility text-h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 1.6rem + 4.5vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+
+  & em {
+    font-family: var(--font-display-italic);
+    font-style: italic;
+  }
+}
+
+@utility text-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 1.4rem + 2.8vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
+
+  & em {
+    font-family: var(--font-display-italic);
+    font-style: italic;
+  }
+}
+
+@utility text-h3 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+@utility text-h4 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+@utility text-lead {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  line-height: 1.55;
+}
+
+@utility text-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.6;
+
+  @media (min-width: 64rem) {
+    font-size: 1.0625rem;
+  }
+}
+
+@utility text-small {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+}
+
+@utility text-nav {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+@utility text-eyebrow {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  @media (min-width: 64rem) {
+    font-size: 0.8125rem;
+  }
+}
+
+@utility text-caption {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+@utility text-medida {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Controles (docs/02 §6). Los primitivos Button y TextLink del Paso 1.5 usan estas clases. ── */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 3rem;
+    padding-inline: var(--space-5);
+    border-radius: var(--radius-control);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) ease,
+      color var(--dur-fast) ease,
+      text-decoration-thickness var(--dur-fast) ease,
+      transform 160ms var(--ease-out);
+
+    @media (min-width: 48rem) {
+      font-size: 0.9375rem;
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+  }
+
+  .btn-primary {
+    background-color: var(--cta);
+    color: var(--on-cta);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background-color: var(--cta-hover);
+        color: var(--on-cta-hover);
+      }
+    }
+  }
+
+  .btn-secondary {
+    padding-inline: 0;
+    color: var(--fg-heading);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        text-decoration-thickness: 2px;
+      }
+    }
+  }
+
+  /* Flecha opcional dentro del botón: se desplaza 4 px en hover. */
+  .btn-arrow {
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover .btn-arrow {
+      transform: translateX(4px);
+    }
+  }
+
+  .link {
+    color: var(--link);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition:
+      color var(--dur-fast) ease,
+      text-decoration-thickness var(--dur-fast) ease;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--link-hover);
+        text-decoration-thickness: 2px;
+      }
+    }
+  }
+
+  .input {
+    width: 100%;
+    min-height: 3rem;
+    padding-inline: var(--space-4);
+    background-color: var(--bg-surface);
+    color: var(--fg);
+    border: 1px solid var(--border-ui);
+    border-radius: var(--radius-control);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn:active,
+    .btn:hover .btn-arrow {
+      transform: none;
+    }
+  }
+}
