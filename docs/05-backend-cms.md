@@ -40,7 +40,7 @@ Upload. Campos: `alt` (**obligatorio**, texto descriptivo real), `caption`, `cre
 Páginas institucionales armadas con bloques: Nosotros, Fabricación, legales, y cualquier página futura. Campos: `titulo`, `slug`, `layout` (blocks, ver §5), `seo` (plugin), `esPlaceholder`.
 
 ### `tipologias` · *Contenido* · drafts · orderable
-"Qué fabricamos": Cocinas, Placares, Dormitorios, Living, Oficinas, Mobiliario para obras, Proyectos personalizados. Campos: `nombre`, `slug`, `resumen` (máx. 160), `imagenPortada` (media, obligatoria), `galeria` (media[], 3–12), `contenido` (blocks), `materialesSugeridos` (rel `materiales`), `proyectosRelacionados` (rel `proyectos`), `preguntasFrecuentes` (array pregunta/respuesta), `cta` (campo `cta`), `mensajeWhatsApp`, `seo`, `esPlaceholder`.
+"Qué fabricamos": Cocinas, Placares, Baños y vanitorys (slug `banos`), Dormitorios, Living, Oficinas y locales, Proyectos personalizados (D-020; obras va a `/constructoras`, no es tipología). Campos: `nombre`, `slug`, `resumen` (máx. 160), `imagenPortada` (media, obligatoria), `galeria` (media[], 3–12), `contenido` (blocks), `materialesSugeridos` (rel `materiales`), `proyectosRelacionados` (rel `proyectos`), `preguntasFrecuentes` (array pregunta/respuesta), `cta` (campo `cta`), `mensajeWhatsApp`, `seo`, `esPlaceholder`.
 
 ### `proyectos` · *Contenido* · drafts · orderable
 Campos: `titulo`, `slug`, `tipo` (`vivienda` | `multi-unidad` | `oficina` | `comercial`), `esConceptual` (**demostración conceptual**, muestra aviso), `ubicacion`, `anio`, `unidades` (número), `alcance` (texto corto: "Cocinas, placares y vanitorys"), `cliente` (opcional; solo con autorización → `clienteAutorizado: boolean`), `tipologias` (rel), `materiales` (rel), `resumen`, `portada`, `galeria` (array: `imagen`, `ambiente` = `cocina|living|dormitorio|placard|bano|detalle|terminacion|instalacion|resultado`, `caption`), `video` (URL del proveedor + poster), `contenido` (blocks), `destacado` (boolean), `seo`, `esPlaceholder`.
@@ -68,7 +68,7 @@ Campos:
 `texto`, `autor`, `rol/empresa`, `proyecto` (rel), `autorizado` (**obligatorio `true` para mostrarse**). Si no hay testimonios autorizados, la sección no existe en el sitio. **Nunca** se crean testimonios de ejemplo en el seed.
 
 ### `consultas` · *Consultas* (formularios)
-Campos: `tipo` (`particular` | `profesional` | `obra`), `nombre`, `email`, `telefono`, `localidad`, `tipologias` (rel, múltiple), `mensaje`, `unidades` (obra), `etapaObra` (obra), `plazoEstimado`, `adjuntos` (upload a colección privada `adjuntosConsultas`, PDF/JPG/PNG/DWG, máx. 10 MB c/u), `origen` (ruta de la página), `utm` (grupo), `estado` (`nueva` | `en-curso` | `presupuestada` | `cerrada`), `notasInternas`, `consentimiento` (boolean + fecha).
+Campos: `tipo` (`particular` | `profesional` | `obra` | `otra`), `nombre`, `email`, `telefono`, `localidad`, `tipologias` (rel, múltiple), `mensaje`, `unidades` (obra), `etapaObra` (obra), `plazoEstimado`, `adjuntos` (upload a colección privada `adjuntosConsultas`, PDF/JPG/PNG/DWG, máx. 10 MB c/u), `origen` (ruta de la página), `utm` (grupo), `estado` (`nueva` | `en-curso` | `presupuestada` | `cerrada`), `notasInternas`, `consentimiento` (boolean + fecha).
 Acceso: **create solo desde el server action** (no por REST público); read/update `editor+`. Retención: documentar en política de privacidad.
 
 ### `productos` · *Tienda* (Fase 5, oculta)
@@ -106,7 +106,7 @@ Campos comunes a todos los bloques: `idAncla`, `tema` (`crema` | `lino` | `carbo
 | `quienesSomos` | `eyebrow`, `titular`, `texto` (máx. 400), `imagenes` (2–3), `puntos` (array 3–4: título corto + frase) |
 | `servicios` | `titular`, `items` (por tipo de cliente: título, frase, imagen, link) |
 | `experiencia` | `titular`, `texto`, `proyectos` (rel, 3–6), `cifras` (array opcional **solo con dato confirmado**), `cta` |
-| `queFabricamos` | `titular`, `tipologias` (rel, ordenadas), `variante` (`mosaico` | `tira`) |
+| `queFabricamos` | `titular`, `tipologias` (rel, ordenadas), `tarjetaObras` (grupo opcional: título, imagen, link → `/constructoras`; D-020), `variante` (`mosaico` | `tira`) |
 | `materialesAdelanto` | `titular`, `texto`, `materiales` (rel 6–12) o "destacados automáticamente", `cta` |
 | `fabricacion` | `titular`, `texto`, `media` (galería/video), `capacidades` (array: nombre + imagen + frase; p. ej. corte, canteado, CNC, armado, instalación) |
 | `proceso` | `titular`, `pasos` (array 3–7: número automático, título, frase, imagen) |
@@ -126,7 +126,7 @@ Campos comunes a todos los bloques: `idAncla`, `tema` (`crema` | `lino` | `carbo
 
 ## 6. Formularios y notificaciones
 
-Flujo de `/presupuesto` y `/contacto`:
+Flujo de `/presupuesto` y del formulario B2B de `/constructoras#cotizar` (los dos únicos formularios; `/contacto` no tiene formulario, D-022):
 
 1. Server Action valida con `zod` (esquema compartido en `src/lib/forms/schemas.ts`).
 2. Verifica Turnstile + honeypot + rate limit (por IP, p. ej. 5/10 min).
