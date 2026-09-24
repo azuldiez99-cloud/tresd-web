@@ -107,7 +107,7 @@ Reglas: nunca dos secciones seguidas con el mismo patrón o el mismo fondo; cada
 ### 4.7 Fabricación propia
 - **Para qué:** que sea evidente que hay un taller detrás. Diferenciarse del revendedor.
 - **Frase:** "Lo que ves instalado, primero se fabrica en nuestro taller."
-- **Contenido:** placas, corte, canteado, armado (CNC y maquinaria nueva solo cuando estén operativas, PH-015), herramientas, trabajadores, preparación, instalación (5–6 capacidades con imagen cada una). Video corto del taller si existe.
+- **Contenido:** placas, corte en seccionadora, CNC, canteado, perforado, armado (maquinaria confirmada; fotos reales en PH-015), herramientas, trabajadores, preparación, instalación (5–6 capacidades con imagen cada una). Video corto del taller si existe.
 - **Composición:** `P-STICKY`: titular y frase fijos a la izquierda; a la derecha las capacidades se suceden con imagen grande y línea de cota con el nombre en mono. Mobile: frase arriba, capacidades como `P-STRIP`.
 - **No:** íconos de engranajes; fotos de stock de fábricas genéricas.
 
