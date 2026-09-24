@@ -108,7 +108,8 @@ export default function EstilosPage() {
         </h2>
         <p className="mt-2 text-small text-fg-muted">
           Cada bloque es una sección con <code className="text-medida">data-theme</code>: los
-          componentes no cambian, cambian los tokens.
+          componentes no cambian, cambian los tokens. Los campos de formulario se muestran cuando se
+          construyan (Paso 3.6).
         </p>
         <div className="mt-8 grid gap-gutter lg:grid-cols-2">
           {TEMAS.map((tema) => (
@@ -134,10 +135,6 @@ export default function EstilosPage() {
                   Mirá los proyectos
                 </a>
               </div>
-              <label className="mt-6 block">
-                <span className="text-small text-fg-heading">Localidad</span>
-                <input className="input mt-2" type="text" name={`localidad-${tema}`} />
-              </label>
             </div>
           ))}
         </div>
