@@ -5,7 +5,7 @@
 
 **Leyenda:** `[ ]` pendiente · `[~]` en curso (ver nota) · `[x]` terminado · `[!]` bloqueado (motivo) · `[-]` descartado (motivo)
 
-**Paso actual:** `1.1`
+**Paso actual:** `1.2`
 **Última actualización:** 2026-09-24
 
 ---
@@ -49,7 +49,7 @@ Si un paso se divide, se agregan sub-pasos `X.Ya`, `X.Yb` debajo, con el mismo f
 
 ## FASE 1 — Fundaciones
 
-- [ ] 1.1  Scaffold del proyecto
+- [x] 1.1  Scaffold del proyecto
   Docs: 03, 12 · Depende de: 0.4
   Entrega: Next.js + Payload 3 + TypeScript strict + Tailwind v4 + ESLint/Prettier + Vitest + Playwright; scripts de `CLAUDE.md` §8 funcionando; `.env.example`; README técnico breve.
   Acepta si: `pnpm dev` levanta sitio y `/admin`; `pnpm lint && pnpm typecheck && pnpm build` pasan en limpio.
@@ -175,3 +175,4 @@ Criterios comunes a 2.2–2.10: cumple la ficha de la sección en `docs/06`; tod
 | 2026-09-24 | 0.3 | Inventario completo en `docs/PLACEHOLDERS.md`: 44 IDs (21 existentes + 23 nuevos), con estado, prioridad P1/P2/P3 y quién lo aporta. Resumen de 20 preguntas para TRES D ordenadas por prioridad, tabla de datos confirmados con fuente y sección N/A. D-019: criterio de lanzamiento con placeholders. IDs nuevos enlazados en docs/01 §3.6 y docs/09 §4.1. | `docs/PLACEHOLDERS.md`, `docs/DECISIONES.md` | 7 P1 dependen de TRES D y 3 de la usuaria (dominio, hosting, cuentas). La política de privacidad (PH-042) conviene que la revise un profesional. |
 | 2026-09-24 | 0.3 (respuestas) | Incorporada la primera ronda de respuestas de TRES D: teléfono, dirección (Plottier), zona, titular/CUIT, logos, Faplac, maquinaria **operativa** (seccionadora, CNC…), instalación con equipo propio, medición sin costo, render, pagos, garantía, muestras, herrajes, cómputo por tipología, Instagram. docs/01 actualizado (afirmaciones, apoyos, argumentos de valor) y docs/06 §4.7. Logos SVG commiteados; PDFs de Faplac ignorados en git. | `docs/PLACEHOLDERS.md`, `docs/01`, `.gitignore`, `images/` | Logos: son PNG dentro de SVG, pedir vector (PH-021). La skill `tres-d-marketing` quedó desactualizada en maquinaria, caso y zona. |
 | 2026-09-24 | 0.4 | Sitemap final en docs/06 §1: árbol, mapa de URLs con intención/CTA/indexación/migas/schema, chequeo de duplicados, diagrama Mermaid, navegación, enlazado interno, redirecciones. Baños y vanitorys como tipología (`/muebles-a-medida/banos`); obras unificado en `/constructoras` (D-020); header con Constructoras y Contacto (D-021); un solo formulario general (D-022). Sin `/terminos` en la v1. Consistencia en docs/03, 05, 08, 09 y PLACEHOLDERS. | `docs/06` §1, §3, §4.5, §5, §6, §11, §12 · `docs/DECISIONES.md` · `docs/08` §2–3 | Sin datos de volumen de búsqueda: las familias de búsqueda son criterio, conviene validarlas con Search Console después del lanzamiento. Subtemas marcados ** en docs/06 §1.2 (vestidores, respaldos) a confirmar con TRES D antes del Paso 3.1. Confirmar con el contador si el CUIT debe figurar en el sitio. |
+| 2026-09-24 | 1.1 | Entorno: Node 24.19, pnpm 11.27, base `tresd` con usuario propio en el PostgreSQL 16 existente. Scaffold Payload 3.90.2 + Next 16.3.3 + TS strict + Tailwind 4.3 + ESLint (flat nativo de Next) + Prettier + Vitest + Playwright/axe. Scripts de CLAUDE.md §8, `.env.example`, validación de env con zod, README técnico. `agentRules: false` (Next escribía en CLAUDE.md). Verificado: lint 0 problemas, typecheck OK, 6 tests unitarios, build OK (5,1 min), `/` y `/admin` 200, 5 e2e OK (admin + home con axe AA), seed y generate:types OK. | `package.json`, `src/payload.config.ts`, `src/lib/env.ts`, `src/app/(frontend)/`, `tests/`, `README.md`, `docs/03` §2 y §6, D-023 | **Temporales registrados:** `src/app/(frontend)/page.tsx` y la metadata del layout tienen texto fijo ("TRES D Amoblamientos", `noindex`) hasta los Pasos 1.7 y 2.1. El admin está en inglés hasta el Paso 1.3. **Rendimiento:** PC con 3,8 GB de RAM; primera compilación de `/admin` ~3 min. |
