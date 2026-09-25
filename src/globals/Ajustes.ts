@@ -24,6 +24,34 @@ export const Ajustes: GlobalConfig = {
               defaultValue: 'TRES D Amoblamientos',
             },
             {
+              name: 'marca',
+              type: 'group',
+              label: 'Logo',
+              admin: {
+                description:
+                  'Wordmark horizontal, idealmente SVG, con fondo transparente. Sin logo, se muestra el nombre del sitio en texto.',
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'logo',
+                      type: 'upload',
+                      relationTo: 'media',
+                      label: 'Sobre fondos claros',
+                    },
+                    {
+                      name: 'logoSobreOscuro',
+                      type: 'upload',
+                      relationTo: 'media',
+                      label: 'Sobre fondos oscuros y fotos',
+                    },
+                  ],
+                },
+              ],
+            },
+            {
               name: 'seoPorDefecto',
               type: 'group',
               label: 'SEO por defecto',

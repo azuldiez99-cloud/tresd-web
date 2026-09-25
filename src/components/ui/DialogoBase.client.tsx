@@ -7,6 +7,8 @@ import type { Tema } from '@/lib/design/contrast'
 import { UI } from '@/lib/ui-strings'
 
 export type DialogoBaseProps = {
+  /** Para ria-controls del botón que lo abre. */
+  id?: string
   abierto: boolean
   /** Se llama con Esc, con el botón Cerrar o con un clic fuera del panel. */
   onCerrar: () => void
@@ -26,6 +28,7 @@ type Props = DialogoBaseProps & { variante: 'modal' | 'derecha' | 'abajo' | 'com
  * elemento que lo abrió.
  */
 export function DialogoBase({
+  id,
   abierto,
   onCerrar,
   titulo,
@@ -61,6 +64,7 @@ export function DialogoBase({
   return (
     <dialog
       ref={ref}
+      id={id}
       aria-labelledby={tituloId}
       data-variante={variante}
       data-theme={tema}
