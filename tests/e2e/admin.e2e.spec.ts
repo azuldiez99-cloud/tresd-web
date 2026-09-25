@@ -1,16 +1,32 @@
-import { test, expect, Page } from '@playwright/test'
-import { login } from '../helpers/login'
-import { seedTestUser, cleanupTestUser, testUser } from '../helpers/seedUser'
+import { expect, test, type Page } from '@playwright/test'
 
-test.describe('Admin Panel', () => {
+import { login } from '../helpers/login'
+import { cleanupTestUser, seedTestUser, testUser } from '../helpers/seedUser'
+
+// Paso 1.3: cada tipo de contenido se puede crear o editar desde /admin (en español).
+const COLECCIONES = [
+  'paginas',
+  'tipologias',
+  'proyectos',
+  'testimonios',
+  'materiales',
+  'categoriasMaterial',
+  'acabadosMaterial',
+  'consultas',
+  'media',
+  'users',
+  'redirects',
+]
+
+const GLOBALS = ['home', 'contacto', 'navegacion', 'footer', 'ajustes']
+
+test.describe('Panel de administración', () => {
   let page: Page
 
   test.beforeAll(async ({ browser }) => {
     await seedTestUser()
-
     const context = await browser.newContext()
     page = await context.newPage()
-
     await login({ page, user: testUser })
   })
 
@@ -18,24 +34,24 @@ test.describe('Admin Panel', () => {
     await cleanupTestUser()
   })
 
-  test('can navigate to dashboard', async () => {
-    await page.goto('http://localhost:3000/admin')
-    await expect(page).toHaveURL('http://localhost:3000/admin')
-    const dashboardArtifact = page.locator('span[title="Dashboard"]').first()
-    await expect(dashboardArtifact).toBeVisible()
+  test('muestra el panel en español', async () => {
+    await page.goto('/admin')
+    await expect(page.locator('span[title="Panel de Control"]').first()).toBeVisible()
   })
 
-  test('can navigate to list view', async () => {
-    await page.goto('http://localhost:3000/admin/collections/users')
-    await expect(page).toHaveURL('http://localhost:3000/admin/collections/users')
-    const listViewArtifact = page.locator('h1', { hasText: 'Users' }).first()
-    await expect(listViewArtifact).toBeVisible()
-  })
+  for (const coleccion of COLECCIONES) {
+    test(`abre el formulario de alta de ${coleccion}`, async () => {
+      await page.goto(`/admin/collections/${coleccion}/create`)
+      await expect(page).toHaveURL(new RegExp(`/admin/collections/${coleccion}/`))
+      await expect(page.locator('form').first()).toBeVisible()
+      await expect(page.getByText(/error|no encontrado|not found/i)).toHaveCount(0)
+    })
+  }
 
-  test('can navigate to edit view', async () => {
-    await page.goto('http://localhost:3000/admin/collections/users/create')
-    await expect(page).toHaveURL(/\/admin\/collections\/users\/[a-zA-Z0-9-_]+/)
-    const editViewArtifact = page.locator('input[name="email"]')
-    await expect(editViewArtifact).toBeVisible()
-  })
+  for (const global of GLOBALS) {
+    test(`abre el global ${global}`, async () => {
+      await page.goto(`/admin/globals/${global}`)
+      await expect(page.locator('form').first()).toBeVisible()
+    })
+  }
 })

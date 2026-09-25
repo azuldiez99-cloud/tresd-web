@@ -12,8 +12,9 @@ next-env.d.ts
 .env
 .env*.local
 
-# Media subida localmente por Payload
+# Media y adjuntos subidos localmente por Payload (los adjuntos de consultas tienen datos personales)
 /media
+/adjuntos-consultas
 
 # Tests
 /coverage
