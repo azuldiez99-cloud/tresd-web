@@ -27,20 +27,12 @@ import { Footer } from './globals/Footer'
 import { Home } from './globals/Home'
 import { Navegacion } from './globals/Navegacion'
 import { getEnv } from './lib/env'
+import { rutaPublica } from './lib/rutas'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 const env = getEnv()
-
-/** Ruta pública de cada documento, para la vista previa en vivo y el SEO. */
-function rutaPublica(coleccion: string | undefined, slug: unknown): string {
-  const s = typeof slug === 'string' ? slug : ''
-  if (coleccion === 'tipologias') return `/muebles-a-medida/${s}`
-  if (coleccion === 'proyectos') return `/proyectos/${s}`
-  if (coleccion === 'paginas') return `/${s}`
-  return '/'
-}
 
 type DocSeo = { titulo?: string; nombre?: string; resumen?: string; slug?: string }
 

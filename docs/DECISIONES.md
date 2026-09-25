@@ -197,6 +197,17 @@ Decisión: el seed busca cada documento por slug o nombre de archivo; crea lo qu
 Alternativas descartadas: borrar y recrear (rompe referencias); sembrar los globals siempre (pisaría lo que TRES D edite).
 Consecuencias: si se cambia un texto del seed y se quiere ver aplicado en un global, hay que correr `pnpm seed globales`.
 
+### D-027 — Primitivos de UI: diálogos nativos, adaptador de media y acento en texto chico
+Estado: Propuesta · Fecha: 2026-09-25 · Paso: 1.5
+Contexto: al construir `src/components/ui` aparecieron tres problemas que el plan no cubría.
+Decisión:
+- **Dialog y Sheet sobre `<dialog>` nativo con `showModal()`**, sin librería: el navegador atrapa el foco, deja inerte la página, cierra con Esc y pone el panel por encima de todo. Entrada con `@starting-style`; salida animada donde hay `allow-discrete` (en el resto, cierra sin animación). Al final del recorrido con Tab el foco puede pasar a la interfaz del navegador, nunca a la página de atrás (comportamiento nativo, correcto según el patrón de diálogo de WAI-ARIA).
+- **Adaptador `mediaDesdeCMS()`** (`src/lib/media.ts`): los componentes reciben `MediaData`, no el documento de Payload. Convierte el alt "decorativa" en `alt=""` y pide los archivos propios por **ruta relativa**: Payload devuelve URLs absolutas con el `serverURL` y next/image las rechazaba (rompía la página).
+- **Token `--accent-text`**: el acento para texto chico (eyebrows e índices en mono), con AA en cada tema (cobre en crema, cobre-oscuro en lino, cobre-claro en carbón, sobre-oscuro en nogal, crema en cobre). Modifica la consecuencia de D-024: los eyebrows siguen en `fg-muted` por defecto, pero pueden usar el acento con `tono="acento"`.
+- **`cn()` con tailwind-merge extendido**: sin eso, `cn('text-h1', 'text-fg-heading')` descartaba `text-h1` (los estilos tipográficos propios parecían colores).
+Alternativas descartadas: Radix / Headless UI para los diálogos (dependencia y JS extra para lo que el navegador ya resuelve); `remotePatterns` con el dominio del sitio (ata la configuración al dominio y hace que el optimizador pida la imagen por HTTP a sí mismo).
+Consecuencias: Safari < 17.4 y Firefox sin `allow-discrete` cierran los paneles sin animación. Si más adelante los archivos se guardan en un almacenamiento externo, hay que sumar su dominio a `images.remotePatterns`.
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.

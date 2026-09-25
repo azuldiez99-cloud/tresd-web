@@ -45,6 +45,12 @@ export const REGLAS: Regla[] = [
   },
   { fg: 'focus', bg: 'bg', uso: 'ui', descripcion: 'Anillo de foco' },
   {
+    fg: 'accent-text',
+    bg: 'bg',
+    uso: 'texto',
+    descripcion: 'Acento en texto chico: eyebrows e índices en mono',
+  },
+  {
     fg: 'accent',
     bg: 'bg',
     uso: 'ui',
