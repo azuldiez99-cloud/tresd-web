@@ -1,12 +1,729 @@
 import config from '@payload-config'
-import { getPayload } from 'payload'
+import { getPayload, type CollectionSlug, type Payload } from 'payload'
+
+import type { Home } from '@/payload-types'
+
+import { slugify } from '@/fields'
+import {
+  ACABADOS,
+  CATEGORIAS,
+  FAQ_COMUNES,
+  IMAGENES,
+  PLACAS,
+  PROYECTOS,
+  TIPOLOGIAS,
+  ZONA,
+  type ClaveImagen,
+} from './datos'
+import { cta, interno, richText, ruta } from './helpers'
+import { placeholderTecnico, texturaPlaca } from './imagenes'
 
 /**
- * Seed de contenido placeholder (`pnpm seed`).
- * Paso 1.1: solo verifica la conexión. El contenido de ejemplo se carga en el Paso 1.4 (docs/05 §8).
+ * Seed de contenido de ejemplo (`pnpm seed`) — docs/05 §8, D-026.
+ *
+ * - Idempotente por clave estable (slug o nombre de archivo): crea lo que falta y actualiza solo
+ *   lo marcado con esPlaceholder. Nunca toca contenido real ni cambia IDs.
+ * - Globals: solo si están vacíos. `pnpm seed globales` los sobrescribe.
+ * - `pnpm seed limpiar` borra todo el contenido de ejemplo (antes de lanzar, D-019).
+ *
+ * `payload run` solo reenvía argumentos posicionales (descarta los que empiezan con --).
  */
-const payload = await getPayload({ config })
-payload.logger.info(
-  'Seed: conexión con la base OK. Todavía no hay contenido de ejemplo (Paso 1.4).',
-)
+
+const args = process.argv.slice(2).map((a) => a.replace(/^--/, ''))
+const LIMPIAR = args.includes('limpiar')
+const FORZAR_GLOBALES = args.includes('globales')
+
+const payload: Payload = await getPayload({ config })
+const context = { disableRevalidate: true }
+const log = (msg: string) => payload.logger.info(`seed · ${msg}`)
+
+type DocBase = { id: number; esPlaceholder?: boolean | null }
+
+async function buscar(
+  collection: CollectionSlug,
+  campo: string,
+  valor: string,
+): Promise<DocBase | undefined> {
+  const { docs } = await payload.find({
+    collection,
+    where: { [campo]: { equals: valor } },
+    limit: 1,
+    depth: 0,
+    draft: true,
+    overrideAccess: true,
+  })
+  return docs[0] as DocBase | undefined
+}
+
+/** Devuelve el id a usar, o null si existe contenido real con esa clave (no se toca). */
+function decidir(existente: DocBase | undefined, clave: string): 'crear' | 'actualizar' | number {
+  if (!existente) return 'crear'
+  if (existente.esPlaceholder === false) {
+    log(`"${clave}" es contenido real: no se modifica`)
+    return existente.id
+  }
+  return 'actualizar'
+}
+
+// ── Limpieza ──
+
+if (LIMPIAR) {
+  const colecciones: CollectionSlug[] = [
+    'proyectos',
+    'tipologias',
+    'paginas',
+    'materiales',
+    'media',
+  ]
+  for (const collection of colecciones) {
+    const { docs } = await payload.delete({
+      collection,
+      where: { esPlaceholder: { equals: true } },
+      context,
+      overrideAccess: true,
+    })
+    log(`${collection}: ${docs.length} documentos de ejemplo borrados`)
+  }
+  log(
+    'Limpieza terminada. Revisá los globals (Home, Navegación, Footer): pueden apuntar a contenido borrado.',
+  )
+  process.exit(0)
+}
+
+// ── Media ──
+
+const media: Partial<Record<ClaveImagen, number>> = {}
+
+async function subirImagen(clave: ClaveImagen): Promise<number> {
+  const p = IMAGENES[clave]
+  const existente = await buscar('media', 'filename', p.archivo)
+  if (existente) return existente.id
+  const data = await placeholderTecnico(p)
+  const doc = await payload.create({
+    collection: 'media',
+    data: { alt: p.alt, tipoOrigen: 'generada', esPlaceholder: true },
+    file: { data, mimetype: 'image/png', name: p.archivo, size: data.length },
+    context,
+  })
+  return doc.id
+}
+
+for (const clave of Object.keys(IMAGENES) as ClaveImagen[]) media[clave] = await subirImagen(clave)
+const m = (clave: ClaveImagen): number => {
+  const id = media[clave]
+  if (!id) throw new Error(`Falta la imagen ${clave}`)
+  return id
+}
+log(`imágenes placeholder: ${Object.keys(media).length}`)
+
+// ── Catálogo ──
+
+const categorias: Record<string, number> = {}
+for (const c of CATEGORIAS) {
+  const existente = await buscar('categoriasMaterial', 'slug', c.slug)
+  categorias[c.slug] = existente
+    ? existente.id
+    : (await payload.create({ collection: 'categoriasMaterial', data: c, context })).id
+}
+
+const acabados: Record<string, number> = {}
+for (const nombre of ACABADOS) {
+  const slug = slugify(nombre)
+  const existente = await buscar('acabadosMaterial', 'slug', slug)
+  acabados[nombre] = existente
+    ? existente.id
+    : (await payload.create({ collection: 'acabadosMaterial', data: { nombre, slug }, context })).id
+}
+
+const placas: Record<string, number> = {}
+for (const p of PLACAS) {
+  const slug = slugify(p.nombre)
+  const archivo = `seed-placa-${slug}.jpg`
+  const imagen =
+    (await buscar('media', 'filename', archivo))?.id ??
+    (
+      await payload.create({
+        collection: 'media',
+        data: {
+          alt: `Textura de ejemplo: ${p.nombre.toLowerCase()}`,
+          tipoOrigen: 'generada',
+          esPlaceholder: true,
+        },
+        file: await texturaPlaca(p.color, p.veta).then((data) => ({
+          data,
+          mimetype: 'image/jpeg',
+          name: archivo,
+          size: data.length,
+        })),
+        context,
+      })
+    ).id
+  const categoria = categorias[p.familia]
+  if (!categoria) throw new Error(`Familia inexistente: ${p.familia}`)
+  const data = {
+    nombre: p.nombre,
+    slug,
+    familia: categoria,
+    tono: p.tono,
+    acabado: acabados[p.acabado],
+    imagenTextura: imagen,
+    colorReferencia: p.color,
+    disponible: true,
+    destacado: Boolean(p.destacado),
+    esPlaceholder: true,
+  }
+  const accion = decidir(await buscar('materiales', 'slug', slug), p.nombre)
+  if (typeof accion === 'number') placas[slug] = accion
+  else if (accion === 'crear')
+    placas[slug] = (await payload.create({ collection: 'materiales', data, context })).id
+  else {
+    const id = (await buscar('materiales', 'slug', slug))!.id
+    placas[slug] = (await payload.update({ collection: 'materiales', id, data, context })).id
+  }
+}
+log(`catálogo: ${CATEGORIAS.length} familias, ${ACABADOS.length} acabados, ${PLACAS.length} placas`)
+
+const placasPor = (nombres: string[]): number[] =>
+  nombres.map((nombre) => placas[slugify(nombre)]).filter((id): id is number => Boolean(id))
+
+// ── Tipologías ──
+
+const tipologias: Record<string, number> = {}
+for (const t of TIPOLOGIAS) {
+  const data = {
+    nombre: t.nombre,
+    slug: t.slug,
+    titular: t.titular,
+    resumen: t.resumen,
+    imagenPortada: m(t.portada),
+    galeria: t.galeria.map(m),
+    materialesSugeridos: placasPor([
+      'Madera clara 01',
+      'Liso blanco 01',
+      'Texturado lino 01',
+      'Liso grafito 01',
+    ]),
+    preguntasFrecuentes: FAQ_COMUNES,
+    cta: cta(t.cta, { accion: 'presupuesto', idTracking: `tipologia-${t.slug}` }),
+    esPlaceholder: true,
+    _status: 'published' as const,
+  }
+  const existente = await buscar('tipologias', 'slug', t.slug)
+  const accion = decidir(existente, t.nombre)
+  if (typeof accion === 'number') tipologias[t.slug] = accion
+  else if (accion === 'crear')
+    tipologias[t.slug] = (await payload.create({ collection: 'tipologias', data, context })).id
+  else
+    tipologias[t.slug] = (
+      await payload.update({ collection: 'tipologias', id: existente!.id, data, context })
+    ).id
+}
+const tip = (slug: string): number => {
+  const id = tipologias[slug]
+  if (!id) throw new Error(`Tipología inexistente: ${slug}`)
+  return id
+}
+
+// ── Proyectos ──
+
+const proyectos: Record<string, number> = {}
+for (const p of PROYECTOS) {
+  const data = {
+    titulo: p.titulo,
+    slug: p.slug,
+    tipo: p.tipo,
+    unidades: p.unidades,
+    alcance: p.alcance,
+    resumen: p.resumen,
+    esConceptual: true,
+    portada: m(p.portada),
+    galeria: p.galeria.map((g) => ({ imagen: m(g.imagen), ambiente: g.ambiente })),
+    tipologias: p.tipologias.map(tip),
+    destacado: Boolean(p.destacado),
+    esPlaceholder: true,
+    _status: 'published' as const,
+  }
+  const existente = await buscar('proyectos', 'slug', p.slug)
+  const accion = decidir(existente, p.titulo)
+  if (typeof accion === 'number') proyectos[p.slug] = accion
+  else if (accion === 'crear')
+    proyectos[p.slug] = (await payload.create({ collection: 'proyectos', data, context })).id
+  else
+    proyectos[p.slug] = (
+      await payload.update({ collection: 'proyectos', id: existente!.id, data, context })
+    ).id
+}
+log(`${TIPOLOGIAS.length} tipologías y ${PROYECTOS.length} proyectos`)
+
+// Relaciones que necesitan que ya existan los dos lados.
+for (const t of TIPOLOGIAS) {
+  const id = tipologias[t.slug]!
+  const actual = await buscar('tipologias', 'slug', t.slug)
+  if (actual?.esPlaceholder === false) continue
+  await payload.update({
+    collection: 'tipologias',
+    id,
+    data: {
+      tipologiasAfines: t.afines.map(tip),
+      proyectosRelacionados: PROYECTOS.filter((p) => p.tipologias.includes(t.slug)).map(
+        (p) => proyectos[p.slug]!,
+      ),
+      _status: 'published',
+    },
+    context,
+  })
+}
+
+// ── Páginas ──
+
+const PAGINAS = [
+  {
+    titulo: 'Nosotros',
+    slug: 'nosotros',
+    layout: [
+      {
+        blockType: 'textoRico' as const,
+        tema: 'crema' as const,
+        contenido: richText([
+          '## Un taller que se hace cargo',
+          'TRES D es un taller de Plottier, Neuquén, que diseña, fabrica e instala muebles a medida en melamina para casas, departamentos, oficinas y edificios.',
+          'Medimos sin costo, te mostramos el render antes de fabricar y cada mueble sale de nuestro taller. Lo instala nuestro propio equipo.',
+          'Coordinamos los trabajos que rodean al mueble —mesadas, pintura, conexiones— para que tengas un solo responsable de principio a fin.',
+        ]),
+      },
+      {
+        blockType: 'galeria' as const,
+        tema: 'lino' as const,
+        titular: 'El taller',
+        imagenes: [m('tallerCorte'), m('tallerCnc'), m('tallerArmado')],
+      },
+    ],
+  },
+  {
+    titulo: 'Fabricación',
+    slug: 'fabricacion',
+    layout: [
+      {
+        blockType: 'textoRico' as const,
+        tema: 'crema' as const,
+        contenido: richText([
+          '## Lo que ves instalado, primero se fabrica en nuestro taller',
+          'Cortamos las placas en seccionadora, mecanizamos en CNC, pegamos los cantos, perforamos y armamos cada módulo antes de llevarlo a la obra.',
+          'Trabajamos con placas Faplac y herrajes Häfele y Grupo Euro.',
+        ]),
+      },
+      {
+        blockType: 'galeria' as const,
+        tema: 'nogal' as const,
+        titular: 'Etapas',
+        imagenes: [
+          m('tallerCorte'),
+          m('tallerCnc'),
+          m('tallerCantos'),
+          m('tallerPerforado'),
+          m('tallerArmado'),
+        ],
+      },
+    ],
+  },
+  {
+    titulo: 'Política de privacidad',
+    slug: 'politica-de-privacidad',
+    layout: [
+      {
+        blockType: 'textoRico' as const,
+        tema: 'crema' as const,
+        contenido: richText([
+          '## Política de privacidad',
+          'Borrador pendiente (PH-042). Este texto se reemplaza por la política de privacidad revisada antes de publicar el sitio.',
+        ]),
+      },
+    ],
+  },
+]
+
+const paginas: Record<string, number> = {}
+for (const p of PAGINAS) {
+  const data = { ...p, esPlaceholder: true, _status: 'published' as const }
+  const existente = await buscar('paginas', 'slug', p.slug)
+  const accion = decidir(existente, p.titulo)
+  if (typeof accion === 'number') paginas[p.slug] = accion
+  else if (accion === 'crear')
+    paginas[p.slug] = (await payload.create({ collection: 'paginas', data, context })).id
+  else
+    paginas[p.slug] = (
+      await payload.update({ collection: 'paginas', id: existente!.id, data, context })
+    ).id
+}
+const pag = (slug: string): number => {
+  const id = paginas[slug]
+  if (!id) throw new Error(`Página inexistente: ${slug}`)
+  return id
+}
+log(`${PAGINAS.length} páginas`)
+
+// ── Globals (solo si están vacíos, salvo --globales) ──
+
+const caso85 = proyectos['edificio-85-departamentos']!
+const presupuesto = (label = 'Pedí tu presupuesto', idTracking?: string) =>
+  cta(label, { accion: 'presupuesto', idTracking })
+
+const home = await payload.findGlobal({ slug: 'home', draft: true, depth: 0 })
+if (FORZAR_GLOBALES || !home.layout?.length) {
+  const layout: NonNullable<Home['layout']> = [
+    {
+      blockType: 'hero',
+      tema: 'crema',
+      titular: 'Diseñamos, fabricamos e instalamos muebles a medida.',
+      bajada:
+        'Cocinas, placares y dormitorios para casas, departamentos y edificios en Neuquén y Río Negro. Taller propio y un solo responsable de principio a fin.',
+      media: m('hero'),
+      ctaPrimario: presupuesto('Pedí tu presupuesto', 'hero-presupuesto'),
+      accesoB2B: {
+        texto: '¿Sos constructora o desarrolladora?',
+        cta: cta('Cotizá tu obra', {
+          link: ruta('/constructoras'),
+          variante: 'secundario',
+          idTracking: 'hero-b2b',
+        }),
+      },
+    },
+    {
+      blockType: 'quienesSomos',
+      tema: 'crema',
+      idAncla: 'quienes-somos',
+      eyebrow: 'Quiénes somos',
+      titular: 'Un taller que se hace cargo de tu proyecto.',
+      texto:
+        'Somos un taller de Plottier que diseña, fabrica e instala muebles a medida en melamina. Medimos sin costo, te mostramos el render antes de fabricar y colocamos cada mueble con nuestro propio equipo.',
+      imagenes: [m('tallerArmado'), m('detalleCantos')],
+      puntos: [
+        { titulo: 'Taller propio', frase: 'Seccionadora, CNC y pegadora de cantos en Plottier.' },
+        { titulo: 'Medición sin costo', frase: 'Vamos a tu casa u obra a tomar las medidas.' },
+        {
+          titulo: 'Render antes de fabricar',
+          frase: 'Ves el diseño antes de que cortemos la primera placa.',
+        },
+        { titulo: 'Instalación propia', frase: 'Cada mueble lo coloca nuestro equipo.' },
+      ],
+      cta: cta('Conocé TRES D', {
+        link: interno('paginas', pag('nosotros')),
+        variante: 'secundario',
+      }),
+    },
+    {
+      blockType: 'servicios',
+      tema: 'lino',
+      titular: 'Trabajamos para cada tipo de proyecto.',
+      items: [
+        {
+          titulo: 'Particulares',
+          frase: 'Tu cocina o tu placard, a la medida de tu casa y colocados por nosotros.',
+          imagen: m('cocina'),
+          cta: cta('Mirá qué fabricamos', {
+            link: ruta('/muebles-a-medida'),
+            variante: 'secundario',
+          }),
+        },
+        {
+          titulo: 'Arquitectos y estudios',
+          frase: 'Tu diseño, fabricado con el detalle que especificaste.',
+          imagen: m('detalleCantos'),
+          cta: cta('Consultá tu proyecto', {
+            link: ruta('/presupuesto?origen=estudios'),
+            variante: 'secundario',
+          }),
+        },
+        {
+          titulo: 'Constructoras y desarrolladoras',
+          frase: 'Nos hacemos cargo del mobiliario de tu obra.',
+          imagen: m('edificio'),
+          cta: cta('Cotizá tu obra', { link: ruta('/constructoras'), variante: 'secundario' }),
+        },
+        {
+          titulo: 'Empresas',
+          frase: 'Oficinas y locales a medida, con un solo interlocutor.',
+          imagen: m('oficina'),
+          cta: cta('Equipá tu oficina', {
+            link: interno('tipologias', tip('oficinas')),
+            variante: 'secundario',
+          }),
+        },
+      ],
+    },
+    {
+      blockType: 'experiencia',
+      tema: 'carbon',
+      titular: 'Proyectos entregados.',
+      texto: 'Viviendas, oficinas y edificios completos: cada mueble sale de nuestro taller.',
+      proyectos: PROYECTOS.map((p) => proyectos[p.slug]!),
+      cifras: [{ valor: '85', descripcion: 'departamentos equipados en un solo edificio' }],
+      cta: cta('Mirá los proyectos', { link: ruta('/proyectos'), variante: 'secundario' }),
+    },
+    {
+      blockType: 'queFabricamos',
+      tema: 'crema',
+      titular: 'Qué fabricamos',
+      tipologias: TIPOLOGIAS.map((t) => tip(t.slug)),
+      tarjetaObras: {
+        titulo: 'Obras de múltiples unidades',
+        imagen: m('edificio'),
+        cta: cta('Cotizá tu obra', { link: ruta('/constructoras'), variante: 'secundario' }),
+      },
+      variante: 'mosaico',
+      cta: cta('Mirá qué fabricamos', { link: ruta('/muebles-a-medida'), variante: 'secundario' }),
+    },
+    {
+      blockType: 'materialesAdelanto',
+      tema: 'lino',
+      titular: 'Placas para elegir con nosotros.',
+      texto:
+        'Trabajamos con placas Faplac en maderas, lisos y texturas. Tenemos muestras para que las veas en persona.',
+      seleccion: 'destacados',
+      cta: cta('Explorá los materiales', { link: ruta('/materiales'), variante: 'secundario' }),
+    },
+    {
+      blockType: 'fabricacion',
+      tema: 'nogal',
+      titular: 'Lo que ves instalado, primero se fabrica en nuestro taller.',
+      texto: 'Cortamos, mecanizamos, canteamos y armamos cada módulo antes de llevarlo a la obra.',
+      capacidades: [
+        {
+          nombre: 'Corte',
+          frase: 'Placas cortadas a medida en seccionadora.',
+          imagen: m('tallerCorte'),
+        },
+        {
+          nombre: 'CNC',
+          frase: 'Mecanizado y perforado con precisión repetible.',
+          imagen: m('tallerCnc'),
+        },
+        {
+          nombre: 'Cantos',
+          frase: 'Pegado de cantos en cada pieza a la vista.',
+          imagen: m('tallerCantos'),
+        },
+        {
+          nombre: 'Perforado',
+          frase: 'Perforaciones para herrajes Häfele y Grupo Euro.',
+          imagen: m('tallerPerforado'),
+        },
+        {
+          nombre: 'Armado',
+          frase: 'Módulos armados y revisados en el taller.',
+          imagen: m('tallerArmado'),
+        },
+        {
+          nombre: 'Instalación',
+          frase: 'Colocación en obra con nuestro propio equipo.',
+          imagen: m('instalacion'),
+        },
+      ],
+      cta: cta('Conocé el taller', {
+        link: interno('paginas', pag('fabricacion')),
+        variante: 'secundario',
+      }),
+    },
+    {
+      blockType: 'proceso',
+      tema: 'crema',
+      idAncla: 'proceso',
+      titular: 'Del diseño al espacio terminado.',
+      pasos: [
+        {
+          titulo: 'Nos contás qué necesitás',
+          frase: 'Por WhatsApp o con el formulario. Medimos sin costo.',
+          imagen: m('instalacion'),
+        },
+        {
+          titulo: 'Diseñamos la solución',
+          frase: 'Te mostramos el render antes de fabricar.',
+          imagen: m('cocina'),
+        },
+        {
+          titulo: 'Fabricamos',
+          frase: 'Cada pieza sale de nuestro taller.',
+          imagen: m('tallerCorte'),
+        },
+        {
+          titulo: 'Instalamos',
+          frase: 'Lo coloca nuestro propio equipo.',
+          imagen: m('instalacion'),
+        },
+        {
+          titulo: 'Entregamos el espacio terminado',
+          frase: 'Con los trabajos que lo rodean coordinados.',
+          imagen: m('hero'),
+        },
+      ],
+    },
+    {
+      blockType: 'proyectoDestacado',
+      tema: 'carbon',
+      proyecto: caso85,
+      titular: 'Un proyecto. 85 departamentos. Un mismo estándar.',
+      bajada:
+        'Cocinas, vanitorys, placares y parte del equipamiento de oficinas, fabricados en serie e instalados por nuestro equipo para una constructora.',
+      imagenesSeleccionadas: [
+        m('edificio'),
+        m('cocina'),
+        m('bano'),
+        m('placard'),
+        m('detalleCantos'),
+        m('instalacion'),
+      ],
+      ctaPrimario: cta('Mirá el caso completo', {
+        link: interno('proyectos', caso85),
+        variante: 'secundario',
+      }),
+      ctaSecundario: cta('Cotizá una obra similar', { link: ruta('/constructoras#cotizar') }),
+    },
+    {
+      blockType: 'ctaPresupuesto',
+      tema: 'cobre',
+      titular: '¿Tenés un proyecto? Contanos qué necesitás.',
+      ctaPrimario: presupuesto('Pedí tu presupuesto', 'cta-final-presupuesto'),
+      mostrarWhatsApp: true,
+    },
+    {
+      blockType: 'contacto',
+      tema: 'crema',
+      idAncla: 'contacto',
+      titular: 'Hablemos de tu proyecto.',
+      cta: presupuesto('Pedí tu presupuesto', 'contacto-presupuesto'),
+      mostrarDatos: true,
+      mostrarMapa: true,
+    },
+  ]
+  await payload.updateGlobal({ slug: 'home', data: { layout, _status: 'published' }, context })
+  log('global Home cargado')
+} else log('global Home con contenido: no se modifica (usá `pnpm seed globales` para forzar)')
+
+// Contacto: confirmado = true solo para lo confirmado en docs/PLACEHOLDERS.md (2026-09-24).
+const contacto = await payload.findGlobal({ slug: 'contacto', depth: 0 })
+if (FORZAR_GLOBALES || !contacto.telefono?.valor) {
+  const dato = (valor: string, confirmado: boolean) => ({ valor, confirmado })
+  await payload.updateGlobal({
+    slug: 'contacto',
+    data: {
+      telefono: dato('299 595-8060', true), // PH-001 OK
+      whatsapp: dato('5492995958060', false), // PH-002: se asume el mismo número
+      email: dato('contacto@ejemplo.com', false), // PH-003
+      direccion: dato('Pellegrini y Maitén 1367', false), // PH-004 parcial: falta confirmar la forma exacta
+      localidad: dato('Plottier', true),
+      provincia: dato('Neuquén', true),
+      codigoPostal: dato('', false),
+      horarios: dato('', false), // PH-006
+      mapsUrl: dato('', false),
+      googleBusinessUrl: dato('', false), // PH-009
+      zonaResumen: 'Neuquén y Río Negro', // PH-005: frase corta a validar
+      zonaTrabajo: ZONA,
+      redes: [{ red: 'instagram', url: 'https://www.instagram.com/tresdamoblamientos/' }], // PH-007 OK
+    },
+    context,
+  })
+  log('global Contacto cargado')
+} else log('global Contacto con datos: no se modifica')
+
+const navegacion = await payload.findGlobal({ slug: 'navegacion', depth: 0 })
+if (FORZAR_GLOBALES || !navegacion.items?.length) {
+  await payload.updateGlobal({
+    slug: 'navegacion',
+    data: {
+      items: [
+        {
+          label: 'Muebles a medida',
+          link: ruta('/muebles-a-medida'),
+          hijos: [
+            ...TIPOLOGIAS.map((t) => ({
+              label: t.nombre,
+              link: interno('tipologias', tip(t.slug)),
+            })),
+            { label: 'Ver todo', link: ruta('/muebles-a-medida') },
+            { label: '¿Es para una obra? Constructoras', link: ruta('/constructoras') },
+          ],
+        },
+        { label: 'Constructoras', link: ruta('/constructoras') },
+        { label: 'Proyectos', link: ruta('/proyectos') },
+        { label: 'Materiales', link: ruta('/materiales') },
+        { label: 'Fabricación', link: interno('paginas', pag('fabricacion')) },
+        { label: 'Contacto', link: ruta('/contacto') },
+        { label: 'Nosotros', link: interno('paginas', pag('nosotros')), soloMobile: true },
+      ],
+      ctaHeader: presupuesto('Pedí tu presupuesto', 'header-presupuesto'),
+      ctaHeaderMobile: 'Presupuesto',
+    },
+    context,
+  })
+  log('global Navegación cargado')
+} else log('global Navegación con ítems: no se modifica')
+
+const footer = await payload.findGlobal({ slug: 'footer', depth: 0 })
+if (FORZAR_GLOBALES || !footer.columnas?.length) {
+  await payload.updateGlobal({
+    slug: 'footer',
+    data: {
+      frase: '¿Tenés un proyecto? Contanos qué necesitás.',
+      cta: presupuesto('Pedí tu presupuesto', 'footer-presupuesto'),
+      textoMarca:
+        'Diseñamos, fabricamos e instalamos muebles a medida. Taller propio en Plottier, Neuquén.',
+      columnas: [
+        {
+          titulo: 'Muebles a medida',
+          links: TIPOLOGIAS.map((t) => ({
+            label: t.nombre,
+            link: interno('tipologias', tip(t.slug)),
+          })),
+        },
+        {
+          titulo: 'Empresa',
+          links: [
+            { label: 'Constructoras', link: ruta('/constructoras') },
+            { label: 'Proyectos', link: ruta('/proyectos') },
+            { label: 'Materiales', link: ruta('/materiales') },
+            { label: 'Fabricación', link: interno('paginas', pag('fabricacion')) },
+            { label: 'Nosotros', link: interno('paginas', pag('nosotros')) },
+          ],
+        },
+      ],
+      linksLegales: [
+        {
+          label: 'Política de privacidad',
+          link: interno('paginas', pag('politica-de-privacidad')),
+        },
+      ],
+      mostrarDatosContacto: true,
+    },
+    context,
+  })
+  log('global Footer cargado')
+} else log('global Footer con columnas: no se modifica')
+
+const ajustes = await payload.findGlobal({ slug: 'ajustes', depth: 0 })
+if (FORZAR_GLOBALES || !ajustes.seoPorDefecto?.descripcion) {
+  await payload.updateGlobal({
+    slug: 'ajustes',
+    data: {
+      nombreSitio: 'TRES D Amoblamientos',
+      seoPorDefecto: {
+        plantillaTitulo: '%s · TRES D Amoblamientos',
+        descripcion:
+          'Diseñamos, fabricamos e instalamos muebles a medida en Neuquén y Río Negro. Medición sin costo, render antes de fabricar y taller propio.',
+        imagenOG: m('hero'),
+      },
+      flags: { mostrarProductos: false, mostrarTestimonios: false, mostrarAvisosPlaceholder: true },
+      textosFormulario: {
+        exito: 'Recibimos tu consulta, {nombre}.',
+        queSigue: 'Te contactamos para coordinar la medición sin costo.',
+        error:
+          'No pudimos enviar tu consulta. Probá de nuevo o escribinos por WhatsApp: no perdiste lo que escribiste.',
+        enviarAcuse: false,
+      },
+    },
+    context,
+  })
+  log('global Ajustes cargado')
+} else log('global Ajustes con datos: no se modifica')
+
+log('listo')
 process.exit(0)

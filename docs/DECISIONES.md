@@ -190,6 +190,13 @@ Decisión:
 Alternativas descartadas: validar el acabado contra una lista de Ajustes (en el admin sería texto libre); dejar el `slugField` y parchearlo (sigue siendo experimental y su comportamiento en updates no es el que queremos).
 Consecuencias: cuando un cambio de colección obliga a renombrar tablas con datos, la sincronización en desarrollo pregunta en la terminal (y se cuelga en entornos no interactivos): conviene migrar a propósito en esos casos.
 
+### D-026 — Seed idempotente por clave estable
+Estado: Propuesta · Fecha: 2026-09-25 · Paso: 1.4
+Contexto: docs/05 §8 planteaba un seed que "borra y recrea" los documentos de ejemplo. Eso cambia los IDs en cada corrida y rompe las referencias desde los globals (Home, Navegación, Footer) y desde el contenido real que TRES D vaya cargando.
+Decisión: el seed busca cada documento por slug o nombre de archivo; crea lo que falta, actualiza solo lo que tiene `esPlaceholder: true` y nunca toca contenido real. Los globals se cargan solo si están vacíos (`pnpm seed globales` fuerza). `pnpm seed limpiar` borra todo lo de ejemplo antes de lanzar. Las imágenes son placeholders técnicos generados con sharp a partir de la paleta de tokens.css: nadie las puede confundir con fotos de obra.
+Alternativas descartadas: borrar y recrear (rompe referencias); sembrar los globals siempre (pisaría lo que TRES D edite).
+Consecuencias: si se cambia un texto del seed y se quiere ver aplicado en un global, hay que correr `pnpm seed globales`.
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.
