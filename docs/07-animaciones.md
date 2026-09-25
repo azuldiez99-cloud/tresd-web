@@ -40,7 +40,7 @@ Distancias de desplazamiento chicas: **8–24 px**. Escalas: **1 → 1.03** en h
 
 | Interacción | Dónde | Implementación | Detalle |
 |---|---|---|---|
-| **Reveal** (fade + 16 px arriba) | titulares y bloques al entrar | `Reveal` (Motion `whileInView`, `once: true`, `amount: 0.3`) | escalonado máx. 3 elementos, 80 ms entre sí |
+| **Reveal** (fade + 16 px arriba) | titulares y bloques al entrar | `Reveal` (CSS + IntersectionObserver compartido, una vez, `umbral: 0.3`; D-030) | escalonado máx. 3 elementos, 80 ms entre sí |
 | **Máscara de línea** en titulares | hero, titulares de sección clave | `clip-path: inset()` por línea | solo H1/H2 importantes, no en todos |
 | **Imagen que se asienta** | hero, aperturas de proyecto | escala 1.06 → 1 + opacidad | una vez, al cargar/entrar |
 | **Reveal con clipping** de imagen | galerías, fabricación | `clip-path: inset(0 0 100% 0)` → `inset(0)` | dirección coherente en toda la página |
@@ -92,7 +92,22 @@ Distancias de desplazamiento chicas: **8–24 px**. Escalas: **1 → 1.03** en h
 
 ---
 
-## 7. Revisión (Pasos 2.8, 2.11, 4.5)
+## 7. Implementación (Paso 1.8, D-030)
+
+| Pieza | Dónde | Uso |
+|---|---|---|
+| Tokens | `src/styles/tokens.css` (+ espejo `src/lib/motion/tokens.ts`) | `--dur-*`, `--ease-*`, `--motion-desplazamiento`, `--motion-escalonado`, `--motion-escala-entrada`, `--motion-escala-hover`, `--parallax-recorrido` |
+| `Reveal` | `src/components/motion` | `<Reveal>` (subir), `tipo="fundido" \| "recorte" \| "asentar"`, `escalonado` (hijos directos), `orden` (0–2), `umbral`, `as` |
+| `ParallaxMedia` | `src/components/motion` | mismas props que `Media` + `ratio` obligatorio + `intensidad` (0–1). Sin ancestros con `overflow: hidden` (usar `clip`) |
+| Hover de imagen | clase `.media-hover` | en la caja de `Media`; responde al hover y al foco del link que la contiene |
+| Preferencias | `src/lib/motion/preferencias.ts`, `useReducedMotion.ts` | `CONSULTA`, `prefiereMovimientoReducido()`, `useReducedMotion()`, `useMediaQuery()` |
+| Scroll | `src/lib/motion/scroll.ts`, `observador.ts` | `alScrollear()` (un listener para todo el sitio), `observarEntrada()`, `progresoDeCruce()`, `desplazarCarril()`, `comportamientoScroll()` |
+
+Lo que está a la vista al cargar la página no hace reveal (queda quieto): la apertura del hero se diseña aparte. Ejemplos vivos en `/dev/estilos#movimiento`.
+
+---
+
+## 8. Revisión (Pasos 2.8, 2.11, 4.5)
 
 Usar la skill `review-animations`. Para cada animación preguntarse:
 1. ¿Qué entiende el usuario gracias a esto? Si la respuesta es "nada", se elimina.

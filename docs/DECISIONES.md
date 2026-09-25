@@ -81,6 +81,7 @@ Decisión: **dos caminos equivalentes**: WhatsApp (mensaje precargado según la 
 ### D-011 — Librerías de animación
 Estado: Vigente · Fecha: 2026-09-23 · Paso: 1.8
 Decisión: **CSS primero** (transiciones, `@starting-style`, scroll-driven animations donde haya soporte con fallback) + **Motion** (`motion/react`) para reveals, secuencias y gestos. **GSAP + ScrollTrigger solo** si una sección concreta (p. ej. el Proceso) no se resuelve bien con lo anterior, justificándolo acá. Sin librerías de smooth-scroll que secuestran el scroll nativo.
+Nota 2026-09-25 (Paso 1.8): la infraestructura base se resolvió sin Motion; se instala cuando una sección lo necesite. Ver D-030.
 
 ### D-012 — Titular del hero (preliminar)
 Estado: Reemplazada por D-016 · Paso: 0.2
@@ -232,6 +233,18 @@ Decisión:
 - **Schemas**: `Organization` en todas las páginas; `WebSite` y `HomeAndConstructionBusiness` (con `parentOrganization` a la organización) en el home. Solo datos confirmados.
 Alternativas descartadas: detectar producción por `NODE_ENV` o `VERCEL_ENV` (un preview también es un build de producción y depende del hosting, todavía abierto en D-013); sitemap con todas las rutas de docs/06 desde ya (listaría páginas 404); `opengraph-image.tsx` como archivo de convención (pisaría siempre la imagen propia de cada documento: en Next, la metadata por archivo tiene prioridad sobre la de `generateMetadata`).
 Consecuencias: el Paso 4.7 tiene que setear `INDEXAR_SITIO=true` y el dominio real. Los pasos de la Fase 3 suman su ruta al registro del sitemap. Favicon y `apple-touch-icon` quedan pendientes de un isotipo (PH-021): el wordmark no se lee a 32 px y no corresponde inventar una marca.
+
+### D-030 — Infraestructura de movimiento: CSS + un observer compartido, Motion recién cuando haga falta
+Estado: Propuesta · Fecha: 2026-09-25 · Paso: 1.8 · Ajusta: D-011
+Contexto: D-011 prevé Motion (`motion/react`) para los reveals. En el Paso 1.8 los patrones de base (reveal, parallax, hover de imagen, scroll suave) resultaron chicos y resolubles con CSS y ~150 líneas propias, y Motion sumaría JS a cada página para eso (unos 5 kB con `LazyMotion`, más de 30 kB con el componente completo), además de una dependencia.
+Decisión:
+- **`Reveal` sin librería**: un `IntersectionObserver` compartido por combinación de opciones y transiciones CSS (opacity, transform, clip-path). El HTML del servidor es siempre visible; al hidratar se ocultan solo los bloques que están *debajo* de la pantalla. Lo que ya se ve no se anima: no parpadea, no demora el LCP y sin JS todo se lee. Variantes `subir`, `fundido`, `recorte` (de arriba hacia abajo en todo el sitio) y `asentar` (1.06 → 1); `escalonado` para hijos directos (máx. 3 pasos de 80 ms).
+- **`ParallaxMedia`**: `animation-timeline: view()` en CSS (corre fuera del hilo principal) y, donde no hay soporte, un respaldo en JS que escribe el transform por frame solo mientras la imagen está a la vista. La capa es 8 % más alta que el marco; recorrido máximo ±4 %. Solo desde 1024 px y sin movimiento reducido; solo imágenes (un video se muestra quieto).
+- **Preferencias centralizadas**: consultas en `lib/motion/preferencias.ts`, `useReducedMotion()`/`useMediaQuery()` con `useSyncExternalStore`, un único listener de scroll/resize (`alScrollear`, también lo usa el header). En CSS, cada patrón trae su bloque `prefers-reduced-motion`: reveals como fundido de 150 ms, sin parallax, sin zoom de hover, anclas sin scroll suave.
+- **Tokens**: duraciones, curvas, desplazamiento, escalonado, escalas y recorrido del parallax en `tokens.css`, con espejo en `lib/motion/tokens.ts` verificado por test. Otro test audita `globals.css` y los componentes: ninguna transición ni keyframe toca propiedades de layout.
+- Motion se instala (con su justificación acá) cuando una sección necesite secuencias o gestos que el CSS no resuelve bien: candidatos, el Proceso (2.8) y los carriles con arrastre.
+Alternativas descartadas: Motion `whileInView` (JS extra por un fade; y su estado inicial `initial` esconde el contenido del HTML hasta hidratar, o obliga a un script previo); ocultar todos los reveals con una clase en `<html>` antes de pintar (lo que está a la vista queda invisible hasta que hidrata, que en un celular de gama media son segundos); `scroll-timeline` puro para los reveals (el efecto queda atado a la posición del scroll y se deshace al subir, no es una entrada "una vez").
+Consecuencias: en Firefox sin scroll-driven animations el parallax lo mueve el respaldo en JS (hilo principal). Un ancestro con `overflow: hidden` rompe el parallax en CSS: las secciones usan `overflow: clip`. Lo que está a la vista al cargar no hace reveal: el movimiento de apertura del hero (Paso 2.1) se diseña aparte, partiendo de un estado visible.
 
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7

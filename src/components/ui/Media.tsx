@@ -43,7 +43,7 @@ const RATIOS: Record<'base' | 'md' | 'lg', Record<Ratio, string>> = {
 /** Una proporción fija, o una por breakpoint (p. ej. 4:5 en mobile y 16:9 desde tablet). */
 export type RatioMedia = Ratio | { base: Ratio; md?: Ratio; lg?: Ratio }
 
-function clasesRatio(ratio: RatioMedia): string {
+export function clasesRatio(ratio: RatioMedia): string {
   const r = typeof ratio === 'string' ? { base: ratio } : ratio
   return cn(RATIOS.base[r.base], r.md && RATIOS.md[r.md], r.lg && RATIOS.lg[r.lg])
 }
@@ -54,6 +54,8 @@ export type MediaProps = {
   sizes: string
   /** Caja con proporción fija (evita CLS) y recorte según el punto focal. Sin ratio: proporción natural. */
   ratio?: RatioMedia
+  /** Ocupa toda la caja del contenedor, que define el tamaño (p. ej. la capa de ParallaxMedia). */
+  llenar?: boolean
   /** Solo la imagen LCP de la página (el hero). */
   priority?: boolean
   /** Video ambiental: sin sonido, en loop, con botón de pausa. Si no, video con controles. */
@@ -73,6 +75,7 @@ export function Media({
   media,
   sizes,
   ratio,
+  llenar = false,
   priority = false,
   ambiental = false,
   poster,
@@ -85,9 +88,12 @@ export function Media({
       ? { objectPosition: `${media.focalX}% ${media.focalY}%` }
       : undefined
 
+  const caja = (r: RatioMedia | undefined) =>
+    cn('relative overflow-hidden', llenar ? 'h-full w-full' : r && clasesRatio(r), className)
+
   if (esVideo(media)) {
     return (
-      <div className={cn('relative overflow-hidden', ratio && clasesRatio(ratio), className)}>
+      <div className={caja(ratio)}>
         <MediaVideo
           src={media.url}
           tipo={media.mimeType}
@@ -96,7 +102,7 @@ export function Media({
           ambiental={ambiental}
           ancho={media.width}
           alto={media.height}
-          llenar={ratio !== undefined}
+          llenar={llenar || ratio !== undefined}
           estilo={posicion}
         />
         {aviso}
@@ -117,9 +123,9 @@ export function Media({
   // Sin dimensiones conocidas (algunos SVG) no hay proporción natural: se usa una caja 3:2.
   const ratioFinal = ratio ?? (media.width && media.height ? undefined : '3/2')
 
-  if (ratioFinal || !media.width || !media.height) {
+  if (llenar || ratioFinal || !media.width || !media.height) {
     return (
-      <div className={cn('relative overflow-hidden', clasesRatio(ratioFinal ?? '3/2'), className)}>
+      <div className={caja(ratioFinal ?? '3/2')}>
         <Image {...comunes} alt={media.alt} fill className="object-cover" style={posicion} />
         {aviso}
       </div>

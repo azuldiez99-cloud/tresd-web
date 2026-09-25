@@ -219,10 +219,13 @@
   --radius-chip: 4px;
   --shadow-float: 0 1px 2px rgb(30 28 26 / 0.06);
 
-  /* Movimiento (docs/07). Se completa en el Paso 1.8. */
+  /* Movimiento (docs/07 §2). Espejo en src/lib/motion/tokens.ts (un test verifica que coincidan). */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  /* Utilidades transition-* de Tailwind sin duración propia: rápidas y con la curva de entrada. */
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Colores y familias apuntan a variables que cambian por tema → `inline` para que la utilidad lea la variable. */
@@ -252,8 +255,18 @@
 }
 
 :root {
+  /* Duraciones: hover y foco · menús y dialogs · reveals · zoom del hero y líneas que se dibujan */
   --dur-fast: 150ms;
   --dur-base: 240ms;
   --dur-slow: 600ms;
   --dur-slower: 1200ms;
+
+  /* Desplazamientos chicos (8–24 px) y escalas sutiles, sin rebotes (docs/07 §2). */
+  --motion-desplazamiento: 1rem;
+  --motion-escalonado: 80ms;
+  --motion-escala-entrada: 1.06;
+  --motion-escala-hover: 1.03;
+  /* Recorrido total del parallax como fracción de la altura del marco (máximo 0.08, docs/07 §3).
+   * Sin unidad: se usa para dividir dentro de calc(). */
+  --parallax-recorrido: 0.08;
 }

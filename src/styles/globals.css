@@ -53,6 +53,14 @@
     outline: 2px solid var(--focus);
     outline-offset: 3px;
   }
+
+  /* Anclas de la misma página (#cotizar, saltar al contenido) con scroll suave, salvo movimiento
+   * reducido. Al cambiar de página, Next lo desactiva por el atributo data-scroll-behavior del <html>. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
 }
 
 /* ── Estilos tipográficos (docs/02 §3.1). El nivel (h1…h6) es semántica; el tamaño, una de estas clases. ── */
@@ -534,6 +542,137 @@
     }
   }
 
+  /* ── Reveal (docs/07 §3). El estado oculto lo pone <Reveal> solo en lo que está debajo de la
+   * pantalla al hidratar: sin JS todo se ve. Anima solo opacity, transform y clip-path. ── */
+  .reveal {
+    --reveal-opacidad: 0;
+    --reveal-transform: translateY(var(--motion-desplazamiento));
+    --reveal-recorte: inset(0);
+    --reveal-duracion: var(--dur-slow);
+
+    &[data-reveal-tipo='fundido'] {
+      --reveal-transform: none;
+    }
+
+    /* La imagen se descubre de arriba hacia abajo: misma dirección en todo el sitio. */
+    &[data-reveal-tipo='recorte'] {
+      --reveal-opacidad: 1;
+      --reveal-transform: none;
+      --reveal-recorte: inset(0 0 100% 0);
+      --reveal-duracion: var(--dur-slower);
+    }
+
+    /* La imagen "se asienta": el marco no se mueve, la imagen adentro pasa de 1.06 a 1. */
+    &[data-reveal-tipo='asentar'] {
+      --reveal-transform: none;
+      --reveal-duracion: var(--dur-slower);
+      overflow: hidden;
+
+      & > * {
+        transition: transform var(--dur-slower) var(--ease-out);
+      }
+    }
+  }
+
+  /* Lo que se anima: el bloque entero o, si es escalonado, cada hijo directo (máximo 3 pasos). */
+  .reveal:not([data-reveal-escalonado]),
+  .reveal[data-reveal-escalonado] > * {
+    transition-property: opacity, transform, clip-path;
+    transition-duration: var(--reveal-duracion);
+    transition-timing-function: var(--ease-out);
+    transition-delay: calc(var(--motion-escalonado) * var(--reveal-orden, 0));
+  }
+
+  .reveal[data-reveal-escalonado] > :nth-child(2) {
+    --reveal-orden: 1;
+  }
+
+  .reveal[data-reveal-escalonado] > :nth-child(n + 3) {
+    --reveal-orden: 2;
+  }
+
+  /* Ocultarse es instantáneo (pasa fuera de la pantalla); la transición es solo la de entrada. */
+  .reveal[data-reveal='oculto']:not([data-reveal-escalonado]),
+  .reveal[data-reveal='oculto'][data-reveal-escalonado] > * {
+    opacity: var(--reveal-opacidad);
+    transform: var(--reveal-transform);
+    clip-path: var(--reveal-recorte);
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
+
+  .reveal[data-reveal='oculto'][data-reveal-tipo='asentar'] > * {
+    transform: scale(var(--motion-escala-entrada));
+    transition-duration: 0s;
+  }
+
+  /* Movimiento reducido: un fundido corto, sin desplazamiento, sin recorte y sin escalonar. */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal[data-reveal-tipo] {
+      --reveal-opacidad: 0;
+      --reveal-transform: none;
+      --reveal-recorte: inset(0);
+      --reveal-duracion: var(--dur-fast);
+      --motion-escalonado: 0ms;
+    }
+
+    .reveal[data-reveal='oculto'][data-reveal-tipo='asentar'] > * {
+      transform: none;
+    }
+  }
+
+  /* ── Parallax (docs/07 §3): la capa es un poco más alta que el marco y se desplaza como mucho
+   * 8 % de su altura. Solo desde desktop y sin movimiento reducido; si no, imagen quieta.
+   * Ojo: entre el marco y la página no puede haber un ancestro con overflow: hidden (usar clip). ── */
+  .parallax {
+    position: relative;
+    overflow: hidden;
+    view-timeline: --parallax block;
+  }
+
+  .parallax-capa {
+    position: absolute;
+    inset: 0;
+  }
+
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    .parallax-capa {
+      --recorrido: calc(var(--parallax-recorrido) * var(--parallax-intensidad, 1));
+      inset: calc(var(--recorrido) * -50%) 0;
+    }
+
+    /* Atado al scroll en CSS, fuera del hilo principal. Sin soporte, MarcoParallax lo hace en JS. */
+    @supports (animation-timeline: view()) {
+      .parallax-capa {
+        animation: parallax linear both;
+        animation-timeline: --parallax;
+      }
+    }
+  }
+
+  /* ── Imagen que se acerca con hover o con foco de teclado (mosaicos, muestras; docs/07 §3). ── */
+  .media-hover {
+    overflow: hidden;
+
+    & :is(img, video) {
+      transition: transform 400ms var(--ease-out);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .media-hover:has(:focus-visible) :is(img, video),
+    :focus-visible .media-hover :is(img, video) {
+      transform: scale(var(--motion-escala-hover));
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .media-hover:hover :is(img, video),
+      a:hover .media-hover :is(img, video) {
+        transform: scale(var(--motion-escala-hover));
+      }
+    }
+  }
+
   /* ── Texto enriquecido del CMS: ritmo vertical entre bloques y largo de línea (docs/02 §3.2). ── */
   .rich-text {
     max-width: var(--container-measure);
@@ -553,5 +692,18 @@
     & > :first-child {
       margin-top: 0;
     }
+  }
+}
+
+/* ── Keyframes (docs/07): solo transform, opacity y clip-path. ── */
+
+/* De arriba hacia abajo mientras el marco cruza la pantalla: la imagen va más lenta que la página.
+ * El recorrido en % de la capa equivale a ±(recorrido / 2) de la altura del marco. */
+@keyframes parallax {
+  from {
+    transform: translateY(calc(var(--recorrido) / (2 + 2 * var(--recorrido)) * -100%));
+  }
+  to {
+    transform: translateY(calc(var(--recorrido) / (2 + 2 * var(--recorrido)) * 100%));
   }
 }

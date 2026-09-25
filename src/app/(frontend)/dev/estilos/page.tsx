@@ -7,6 +7,7 @@ import { notFound } from 'next/navigation'
 import { Button, TextLink } from '@/components/ui'
 import { leerPaleta, TEMAS, verificarContrastes } from '@/lib/design/contrast'
 
+import { Movimiento } from './Movimiento'
 import { Primitivos } from './Primitivos'
 
 // Guía de estilos interna (Pasos 1.2 y 1.5). Solo en desarrollo; en producción responde 404.
@@ -51,6 +52,7 @@ const SECCIONES = [
   ['forma', 'Forma'],
   ['contraste', 'Contraste'],
   ['primitivos', 'Primitivos'],
+  ['movimiento', 'Movimiento'],
 ] as const
 
 export default function EstilosPage() {
@@ -258,6 +260,7 @@ export default function EstilosPage() {
       </section>
 
       <Primitivos />
+      <Movimiento />
     </div>
   )
 }

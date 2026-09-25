@@ -2,6 +2,9 @@
 
 import { type RefObject, useEffect, useRef, useState } from 'react'
 
+import { CONSULTA } from '@/lib/motion/preferencias'
+import { alScrollear } from '@/lib/motion/scroll'
+
 /** Pasados 80 px el header se compacta (docs/06 §3). */
 const UMBRAL_COMPACTO = 80
 /** No se oculta hasta haber dejado atrás el primer pantallazo del header. */
@@ -25,12 +28,10 @@ export function useHeaderScroll(header: RefObject<HTMLElement | null>, bloquear:
 
   useEffect(() => {
     const desdeTablet = window.matchMedia('(min-width: 48rem)')
-    const reducido = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const reducido = window.matchMedia(CONSULTA.movimientoReducido)
     let ultimoY = window.scrollY
-    let pendiente = false
 
     const actualizar = () => {
-      pendiente = false
       const y = window.scrollY
       setCompacto(y > UMBRAL_COMPACTO)
       const delta = y - ultimoY
@@ -41,20 +42,15 @@ export function useHeaderScroll(header: RefObject<HTMLElement | null>, bloquear:
         desdeTablet.matches && !reducido.matches && !bloqueado.current && !focoAdentro
       setOculto(puedeOcultar && delta > 0 && y > UMBRAL_OCULTAR)
     }
-    const alScrollear = () => {
-      if (pendiente) return
-      pendiente = true
-      requestAnimationFrame(actualizar)
-    }
     // Navegar con Tab hasta el header lo vuelve a mostrar.
     const alEnfocar = () => setOculto(false)
 
     actualizar()
-    window.addEventListener('scroll', alScrollear, { passive: true })
+    const dejar = alScrollear(actualizar)
     const nodo = header.current
     nodo?.addEventListener('focusin', alEnfocar)
     return () => {
-      window.removeEventListener('scroll', alScrollear)
+      dejar()
       nodo?.removeEventListener('focusin', alEnfocar)
     }
   }, [header])
