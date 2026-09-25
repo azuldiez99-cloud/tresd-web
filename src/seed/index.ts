@@ -764,5 +764,37 @@ if (!footerActual.tituloContacto) {
   log('Footer: título de contacto completado')
 }
 
+// SEO (Paso 1.7): título del home y privacidad fuera de los buscadores, si no se cargaron.
+const homeSeo = await payload.findGlobal({ slug: 'home', depth: 0 })
+if (!homeSeo.meta?.title) {
+  await payload.updateGlobal({
+    slug: 'home',
+    // Patrón de docs/08 §2 con la localidad confirmada (la frase de zona sigue en PH-005).
+    data: {
+      meta: { ...homeSeo.meta, title: 'TRES D Amoblamientos · Muebles a medida en Neuquén' },
+    },
+    context,
+  })
+  log('Home: título SEO completado')
+}
+const privacidad = await payload.find({
+  collection: 'paginas',
+  where: { slug: { equals: 'politica-de-privacidad' } },
+  limit: 1,
+  depth: 0,
+  draft: true,
+})
+const docPrivacidad = privacidad.docs[0]
+if (docPrivacidad && docPrivacidad.meta?.noIndexar !== true) {
+  await payload.update({
+    collection: 'paginas',
+    id: docPrivacidad.id,
+    data: { meta: { ...docPrivacidad.meta, noIndexar: true } },
+    draft: docPrivacidad._status !== 'published',
+    context,
+  })
+  log('Política de privacidad: fuera de los buscadores (docs/06 §1.2)')
+}
+
 log('listo')
 process.exit(0)

@@ -1,0 +1,57 @@
+import type { MetadataRoute } from 'next'
+
+import { rutaPublica } from '@/lib/rutas'
+
+/**
+ * Qué entra al sitemap (docs/08 §1): solo rutas que existen. Cada paso que construye una página
+ * la suma acá; hasta entonces, un documento publicado de esa colección no tiene URL y no se lista.
+ */
+export const RUTAS_ESTATICAS: { ruta: string; prioridad: number }[] = [
+  { ruta: '/', prioridad: 1 },
+  // Fase 3: '/muebles-a-medida', '/constructoras', '/proyectos', '/materiales', '/presupuesto', '/contacto'
+]
+
+export type ColeccionConRuta = 'paginas' | 'tipologias' | 'proyectos'
+
+/** Colecciones con plantilla de página construida (Paso 3.1: tipologías; 3.3: proyectos; 3.5/3.7: páginas). */
+export const COLECCIONES_EN_SITEMAP: ColeccionConRuta[] = []
+
+export type DocSitemap = {
+  slug?: string | null
+  updatedAt: string
+  _status?: 'draft' | 'published' | null
+  esPlaceholder?: boolean | null
+  meta?: { noIndexar?: boolean | null } | null
+}
+
+/** Un documento va al sitemap si está publicado, es real y no pidió quedar fuera de los buscadores. */
+export function entraAlSitemap(doc: DocSitemap): boolean {
+  return (
+    Boolean(doc.slug) &&
+    doc._status !== 'draft' &&
+    doc.esPlaceholder !== true &&
+    doc.meta?.noIndexar !== true
+  )
+}
+
+export function armarSitemap(
+  base: string,
+  estaticas: { ruta: string; prioridad: number; modificada?: string | null }[],
+  docs: Partial<Record<ColeccionConRuta, DocSitemap[]>>,
+): MetadataRoute.Sitemap {
+  const url = (ruta: string) => new URL(ruta, `${base}/`).href
+  return [
+    ...estaticas.map((e) => ({
+      url: url(e.ruta),
+      priority: e.prioridad,
+      ...(e.modificada ? { lastModified: new Date(e.modificada) } : {}),
+    })),
+    ...(Object.entries(docs) as [ColeccionConRuta, DocSitemap[]][]).flatMap(([coleccion, lista]) =>
+      lista.filter(entraAlSitemap).map((doc) => ({
+        url: url(rutaPublica(coleccion, doc.slug)),
+        lastModified: new Date(doc.updatedAt),
+        priority: coleccion === 'paginas' ? 0.6 : 0.8,
+      })),
+    ),
+  ]
+}

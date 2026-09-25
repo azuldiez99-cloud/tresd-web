@@ -4,17 +4,34 @@ import type { ReactNode } from 'react'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import { WhatsApp } from '@/components/layout/WhatsApp'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { getAjustes } from '@/lib/queries/globales'
+import { datosDelSitio } from '@/lib/seo/datos'
+import { schemaOrganizacion } from '@/lib/seo/schemas'
+import { sitioIndexable, urlDelSitio } from '@/lib/seo/sitio'
 import { UI } from '@/lib/ui-strings'
 import { fontVariables } from '@/styles/fonts'
 import '@/styles/globals.css'
 
-// Temporal (Paso 1.1): la metadata sale del CMS con buildMetadata() en el Paso 1.7.
-export const metadata: Metadata = {
-  title: 'TRES D Amoblamientos',
-  robots: { index: false, follow: false },
+/**
+ * Base común. Cada página completa lo suyo con buildMetadata() (título, descripción, canonical,
+ * imagen); esto cubre lo que no tiene página propia, como el 404.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const ajustes = await getAjustes()
+  const nombre = ajustes.nombreSitio ?? undefined
+  return {
+    metadataBase: new URL(urlDelSitio()),
+    applicationName: nombre,
+    title: nombre,
+    description: ajustes.seoPorDefecto?.descripcion ?? undefined,
+    robots: sitioIndexable() ? undefined : { index: false, follow: false },
+    openGraph: { locale: 'es_AR', siteName: nombre },
+  }
 }
 
-export default function FrontendLayout({ children }: { children: ReactNode }) {
+export default async function FrontendLayout({ children }: { children: ReactNode }) {
+  const sitio = await datosDelSitio()
   return (
     <html lang="es-AR" className={fontVariables}>
       <body>
@@ -29,6 +46,7 @@ export default function FrontendLayout({ children }: { children: ReactNode }) {
         </main>
         <Footer />
         <WhatsApp />
+        <JsonLd data={schemaOrganizacion(sitio)} />
       </body>
     </html>
   )

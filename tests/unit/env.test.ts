@@ -19,6 +19,12 @@ describe('parseEnv', () => {
     expect(env.NEXT_PUBLIC_SITE_URL).toBe('http://localhost:3000')
   })
 
+  it('no indexa salvo que INDEXAR_SITIO sea "true"', () => {
+    expect(parseEnv(valido).INDEXAR_SITIO).toBe(false)
+    expect(parseEnv({ ...valido, INDEXAR_SITIO: 'true' }).INDEXAR_SITIO).toBe(true)
+    expect(() => parseEnv({ ...valido, INDEXAR_SITIO: 'si' })).toThrow(/INDEXAR_SITIO/)
+  })
+
   it('falla con un mensaje claro si falta PAYLOAD_SECRET', () => {
     expect(() => parseEnv({ DATABASE_URL: valido.DATABASE_URL })).toThrow(/PAYLOAD_SECRET/)
   })
