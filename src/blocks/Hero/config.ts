@@ -37,6 +37,21 @@ export const Hero: Block = {
       },
     },
     {
+      name: 'tonoHeader',
+      type: 'radio',
+      label: 'Menú sobre la imagen (tablet y desktop)',
+      defaultValue: 'claro',
+      options: [
+        { label: 'Texto claro (foto oscura arriba)', value: 'claro' },
+        { label: 'Texto oscuro (foto clara arriba)', value: 'oscuro' },
+      ],
+      admin: {
+        layout: 'horizontal',
+        description:
+          'Arriba de todo el menú es transparente. Elegí el tono que se lea mejor sobre la parte de arriba de la foto; con texto claro se suma una sombra suave.',
+      },
+    },
+    {
       name: 'poster',
       type: 'upload',
       relationTo: 'media',

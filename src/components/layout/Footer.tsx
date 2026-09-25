@@ -85,6 +85,7 @@ export async function Footer() {
                 nombre={nombre}
                 className="h-8"
                 anchoMaximo={240}
+                diferido
               />
             </Link>
             {footer.textoMarca && (

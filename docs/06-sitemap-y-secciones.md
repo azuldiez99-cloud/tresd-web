@@ -161,7 +161,7 @@ Reglas: nunca dos secciones seguidas con el mismo patrón o el mismo fondo; cada
 
 - **Objetivo:** orientar y dar acceso inmediato a consultar.
 - Contenido: logo (wordmark, SVG) · Muebles a medida · Constructoras · Proyectos · Materiales · Fabricación · Contacto · CTA **"Pedí tu presupuesto"** (mobile: "Presupuesto"; textos en docs/09 §2). Orden y submenú en §1.4 (D-021).
-- Sobre el hero: transparente con texto `on-dark`; al scrollear > 80 px: fondo `crema`, alto reducido (de 88 a 64 px desktop), transición de 200 ms. Se oculta al bajar y reaparece al subir (solo desktop y tablet; en mobile queda fijo y compacto).
+- Sobre el hero (desde tablet): transparente, con texto claro u oscuro según la foto (campo `tonoHeader`, D-031); en mobile la foto va debajo del header, que conserva el fondo. Al scrollear > 80 px: fondo `crema`, alto reducido (de 88 a 64 px desktop), transición de 200 ms. Se oculta al bajar y reaparece al subir (solo desktop y tablet; en mobile queda fijo y compacto).
 - Mobile: logo + botón "Menú" (texto, no solo ícono hamburguesa) → panel a pantalla completa con links grandes en Fraunces, datos de contacto y CTA + WhatsApp al pie.
 - Submenú de "Muebles a medida": panel con las tipologías en texto + una imagen que cambia al pasar (desktop); lista simple en mobile.
 
@@ -172,7 +172,7 @@ Reglas: nunca dos secciones seguidas con el mismo patrón o el mismo fondo; cada
 ### 4.1 Hero
 - **Para qué:** en 5 s: qué hacen (mobiliario a medida), cómo (fabricación propia + instalación), para quién, y cómo consultar.
 - **Contenido:** titular y bajada (D-016, texto en docs/01 §3.2), CTA primario "Pedí tu presupuesto", acceso B2B como línea de texto con link "¿Sos constructora o desarrolladora? Cotizá tu obra" (→ `/constructoras`, D-017), imagen de ambiente terminado con el mueble como protagonista.
-- **Composición:** mobile: imagen 4:5 arriba ~65 vh, texto abajo sobre crema (no texto sobre foto en pantallas chicas si la foto no lo permite). Tablet/desktop: imagen a pantalla completa, texto abajo a la izquierda en 5–6 columnas, scrim solo si hace falta.
+- **Composición:** mobile: imagen arriba, texto abajo sobre crema; la imagen ocupa el alto que deja el texto (≈ 360 px en 390×844, mínimo 160 px en 360×640) para que el CTA entre sin scroll. Tablet/desktop: imagen a pantalla completa, texto abajo a la izquierda en una **placa crema** (10 columnas en tablet, 7 desde 1024 px) que llega al borde de la pantalla; sin scrim (D-031). Titular en la escala H2.
 - **Movimiento:** zoom-out lento de la imagen (escala 1.06 → 1 en ~1,6 s al cargar); titular aparece por líneas con máscara. Nada más.
 - **No:** carrusel de slides, video pesado como LCP, frase poética, tres CTAs.
 

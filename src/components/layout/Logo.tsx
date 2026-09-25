@@ -11,10 +11,12 @@ type LogoProps = {
   className?: string
   /** Ancho máximo en px con el que se muestra, para elegir el tamaño del archivo. */
   anchoMaximo?: number
+  /** Diferida: el del pie y el de fondo oscuro del header, que no compiten con la foto del hero. */
+  diferido?: boolean
 }
 
 /** Wordmark de TRES D desde Ajustes → Logo. Sin archivo, el nombre en texto (nunca un hueco). */
-export function Logo({ logo, nombre, className, anchoMaximo = 200 }: LogoProps) {
+export function Logo({ logo, nombre, className, anchoMaximo = 200, diferido = false }: LogoProps) {
   if (!logo?.width || !logo.height) {
     return (
       <span
@@ -35,7 +37,7 @@ export function Logo({ logo, nombre, className, anchoMaximo = 200 }: LogoProps) 
       width={logo.width}
       height={logo.height}
       sizes={`${anchoMaximo}px`}
-      loading="eager"
+      loading={diferido ? 'lazy' : 'eager'}
       unoptimized={logo.mimeType === 'image/svg+xml'}
       className={cn('h-7 w-auto max-w-none', className)}
     />

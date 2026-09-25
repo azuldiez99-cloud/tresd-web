@@ -2,11 +2,10 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useCallback, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useRef, useState } from 'react'
 
 import { Container } from '@/components/ui'
 import { IconoWhatsApp } from '@/components/ui/iconos'
-import { cn } from '@/lib/cn'
 import type { CtaResuelto } from '@/lib/links'
 import type { MediaData } from '@/lib/media'
 import type { ItemNav } from '@/lib/navegacion'
@@ -17,15 +16,6 @@ import { Logo } from './Logo'
 import { MenuMobile } from './MenuMobile.client'
 import { SubmenuEscritorio } from './SubmenuEscritorio.client'
 import { useHeaderScroll } from './useHeaderScroll'
-
-/**
- * Una página cuya primera sección es una foto a pantalla completa (el hero) marca un elemento con
- * este atributo: arriba de todo, el header queda transparente con texto claro (docs/06 §3).
- */
-export const ATRIBUTO_SOBRE_IMAGEN = 'data-header-sobre-imagen'
-
-const sinSuscripcion = () => () => {}
-const haySobreImagen = () => document.querySelector(`[${ATRIBUTO_SOBRE_IMAGEN}]`) !== null
 
 export type HeaderShellProps = {
   nombre: string
@@ -53,34 +43,30 @@ export function HeaderShell({
   const [menu, setMenu] = useState(false)
   const { compacto, oculto } = useHeaderScroll(header, submenu)
   const ruta = usePathname()
-  // React vuelve a leerlo después de cada navegación (la nueva página ya está en el DOM).
-  const sobreImagen = useSyncExternalStore(sinSuscripcion, haySobreImagen, () => false)
-  const transparente = sobreImagen && !compacto && !submenu
   const onCambioSubmenu = useCallback((abierto: boolean) => setSubmenu(abierto), [])
 
+  // Sobre la foto del hero el header se vuelve transparente por CSS (sobreImagen.ts); compacto o
+  // con el submenú abierto recupera el fondo.
   return (
     <>
       <header
         ref={header}
         className="header"
-        data-theme={transparente ? 'carbon' : 'crema'}
-        data-transparente={transparente}
+        data-theme="crema"
         data-compacto={compacto}
         data-oculto={oculto}
+        data-submenu={submenu}
       >
         <div className="header-fondo" aria-hidden="true" />
         <Container className="header-contenido flex h-header items-center justify-between gap-4">
-          <Link href="/" className="flex min-h-11 min-w-0 items-center">
-            <Logo
-              logo={logo}
-              nombre={nombre}
-              className={cn('h-6 xl:h-7', transparente && logoSobreOscuro && 'hidden')}
-            />
+          <Link href="/" className="header-logo flex min-h-11 min-w-0 items-center">
+            <Logo logo={logo} nombre={nombre} className="logo-normal h-6 xl:h-7" />
             {logoSobreOscuro && (
               <Logo
                 logo={logoSobreOscuro}
                 nombre={nombre}
-                className={cn('h-6 xl:h-7', !transparente && 'hidden')}
+                className="logo-sobre-imagen h-6 xl:h-7"
+                diferido
               />
             )}
           </Link>

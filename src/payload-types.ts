@@ -2156,6 +2156,10 @@ export interface Home {
              */
             media: number | Media;
             /**
+             * Arriba de todo el menú es transparente. Elegí el tono que se lea mejor sobre la parte de arriba de la foto; con texto claro se suma una sombra suave.
+             */
+            tonoHeader?: ('claro' | 'oscuro') | null;
+            /**
              * Solo si subiste un video: se muestra mientras carga o si se reduce el movimiento.
              */
             poster?: (number | null) | Media;
@@ -3502,6 +3506,7 @@ export interface HomeSelect<T extends boolean = true> {
               titular?: T;
               bajada?: T;
               media?: T;
+              tonoHeader?: T;
               poster?: T;
               ctaPrimario?:
                 | T

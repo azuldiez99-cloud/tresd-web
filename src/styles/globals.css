@@ -436,10 +436,6 @@
     border-bottom: 1px solid var(--border);
     transition: opacity var(--dur-base) ease;
 
-    .header[data-transparente='true'] & {
-      opacity: 0;
-    }
-
     .header[data-compacto='true'] & {
       box-shadow: var(--shadow-float);
     }
@@ -451,6 +447,32 @@
 
     .header[data-compacto='true'] & {
       transform: translateY(calc(var(--sobrante) / 2));
+    }
+  }
+
+  /* Logo para fondos oscuros: solo sobre la foto del hero con texto claro. */
+  .logo-sobre-imagen {
+    display: none;
+  }
+
+  /* Header transparente sobre la foto del hero (sobreImagen.ts): desde tablet, arriba de todo y sin
+   * el submenú abierto. En mobile la foto va debajo del header, que queda con fondo. */
+  @media (min-width: 48rem) {
+    body:has([data-header-sobre-imagen])
+      .header:not([data-compacto='true'], [data-submenu='true'])
+      .header-fondo {
+      opacity: 0;
+    }
+
+    body:has([data-header-sobre-imagen='claro'])
+      .header:not([data-compacto='true'], [data-submenu='true']) {
+      & .header-logo:has(.logo-sobre-imagen) .logo-normal {
+        display: none;
+      }
+
+      & .logo-sobre-imagen {
+        display: block;
+      }
     }
   }
 
@@ -539,6 +561,124 @@
     .submenu,
     .whatsapp-flotante[data-visible] {
       transform: none;
+    }
+  }
+
+  /* ── Hero del home (docs/06 §4.1, D-031). ── */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    /* Mobile: llena la primera pantalla debajo del header; la foto ocupa el alto que deja el texto,
+     * así el CTA siempre queda a la vista sin scrollear. */
+    min-height: calc(100svh - var(--header-h));
+    overflow-x: clip;
+  }
+
+  .hero-media {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 10rem;
+    overflow: hidden;
+  }
+
+  .hero-imagen {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Sombra suave arriba para que el menú claro se lea sobre la foto (única excepción de gradiente,
+   * docs/02 §2.4). Solo desde tablet, que es donde el header queda encima. */
+  .hero-sombra {
+    display: none;
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: calc(var(--header-h) * 2.5);
+    background-image: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--p-carbon) 55%, transparent),
+      transparent
+    );
+  }
+
+  .hero-cuerpo {
+    position: relative;
+  }
+
+  .hero-placa {
+    padding-block: var(--space-5) var(--space-7);
+  }
+
+  @media (min-width: 48rem) {
+    /* Foto a pantalla completa bajo el header transparente; el texto en una placa abajo a la
+     * izquierda, del color de la sección: se lee con cualquier foto, sin scrim. */
+    .hero {
+      justify-content: flex-end;
+      min-height: 100svh;
+      margin-top: calc(-1 * var(--header-h));
+      padding-top: calc(var(--header-h) + var(--space-9));
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      min-height: 0;
+    }
+
+    .hero-sombra {
+      display: block;
+    }
+
+    .hero-placa {
+      --columnas: 10;
+      position: relative;
+      width: calc(
+        (100% - 11 * var(--gutter)) / 12 * var(--columnas) + (var(--columnas) - 1) * var(--gutter)
+      );
+      padding: var(--space-7) var(--space-7) var(--space-8) 0;
+      background-color: var(--bg);
+
+      /* La placa sigue hasta el borde izquierdo de la pantalla. */
+      &::before {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        right: 100%;
+        width: 100vw;
+        background-color: inherit;
+      }
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hero-placa {
+      --columnas: 7;
+      padding-right: var(--space-8);
+    }
+  }
+
+  /* Máscara por palabra: todas suben juntas, así cada línea aparece desde su propio borde. */
+  .hero-mascara {
+    display: inline-block;
+    overflow: clip;
+    vertical-align: top;
+    /* Aire para acentos y descendentes, que la máscara no los corte. */
+    padding-block: 0.08em 0.12em;
+    margin-block: -0.08em -0.12em;
+
+    & > span {
+      display: inline-block;
+    }
+  }
+
+  /* La foto parte visible (escala 1.06, opacidad 1): el LCP no espera a la animación. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-imagen {
+      animation: asentar var(--dur-slower) var(--ease-out) both;
+    }
+
+    .hero-mascara > span {
+      animation: subir-linea var(--dur-slow) var(--ease-out) 120ms both;
     }
   }
 
@@ -705,5 +845,32 @@
   }
   to {
     transform: translateY(calc(var(--recorrido) / (2 + 2 * var(--recorrido)) * 100%));
+  }
+}
+
+/* La imagen se asienta: parte visible y un poco más grande (hero, aperturas de proyecto). */
+@keyframes asentar {
+  from {
+    transform: scale(var(--motion-escala-entrada));
+  }
+}
+
+/* Una línea del titular sube desde el borde de su máscara. */
+@keyframes subir-linea {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+/* ── Fuera de capas: pisa los temas de tokens.css, que tampoco están en una capa. ── */
+
+/* Header transparente con texto claro sobre la foto del hero (sobreImagen.ts, globals @layer
+ * components). Las variables del tema se reasignan acá porque una regla dentro de @layer no puede
+ * ganarle a [data-theme='crema'], que no tiene capa. */
+@media (min-width: 48rem) {
+  body:has([data-header-sobre-imagen='claro'])
+    .header:not([data-compacto='true'], [data-submenu='true']) {
+    --fg-heading: var(--p-sobre-oscuro);
+    --focus: var(--p-cobre-claro);
   }
 }

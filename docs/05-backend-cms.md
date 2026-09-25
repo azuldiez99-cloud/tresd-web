@@ -111,7 +111,7 @@ Campos comunes a todos los bloques: `idAncla`, `tema` (`crema` | `lino` | `carbo
 
 | Bloque | Campos específicos principales |
 |---|---|
-| `hero` | `titular` (máx. 60 car.), `bajada` (máx. 160), `media` (imagen o video + poster), `ctaPrimario`, `ctaSecundario`, `datoApoyo` opcional (p. ej. zona) |
+| `hero` | `titular` (máx. 60 car.), `bajada` (máx. 160), `media` (imagen o video + poster), `tonoHeader` (claro/oscuro: texto del menú sobre la foto, D-031), `ctaPrimario`, `accesoB2B` (texto + link, D-017) |
 | `quienesSomos` | `eyebrow`, `titular`, `texto` (máx. 400), `imagenes` (2–3), `puntos` (array 3–4: título corto + frase) |
 | `servicios` | `titular`, `items` (por tipo de cliente: título, frase, imagen, link) |
 | `experiencia` | `titular`, `texto`, `proyectos` (rel, 3–6), `cifras` (array opcional **solo con dato confirmado**), `cta` |
