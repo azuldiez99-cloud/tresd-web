@@ -1,0 +1,156 @@
+import { datosDeContacto, datoVisible } from '@/lib/contacto'
+import type { MediaData } from '@/lib/media'
+import type { Contacto } from '@/payload-types'
+
+/**
+ * Datos estructurados schema.org en JSON-LD (docs/08 §4). Funciones puras: reciben los datos ya
+ * leídos del CMS. Regla: solo datos confirmados. Los contactos pasan por `datosDeContacto(…, false)`,
+ * que descarta todo lo que tenga `confirmado: false` (D-028); los documentos de ejemplo no llaman
+ * a estas funciones.
+ */
+
+export type Schema = Record<string, unknown>
+
+export type DatosSitio = {
+  /** Origen del sitio sin barra final. */
+  base: string
+  nombre: string
+  descripcion?: string | null
+  logo: MediaData | null
+  contacto: Contacto
+}
+
+const CONTEXTO = 'https://schema.org'
+const PROVINCIAS: Record<string, string> = { neuquen: 'Neuquén', 'rio-negro': 'Río Negro' }
+
+export const idOrganizacion = (base: string) => `${base}/#organizacion`
+export const idNegocio = (base: string) => `${base}/#negocio`
+export const idSitioWeb = (base: string) => `${base}/#sitio`
+
+const absoluta = (base: string, url: string) => new URL(url, `${base}/`).href
+
+/** Teléfono en formato internacional legible: +54 299 595-8060. */
+export function telefonoInternacional(texto: string): string {
+  const limpio = texto.trim()
+  return limpio.startsWith('+') ? limpio : `+54 ${limpio.replace(/^0/, '')}`
+}
+
+function imagenLogo(d: DatosSitio): Schema | undefined {
+  if (!d.logo) return undefined
+  return {
+    '@type': 'ImageObject',
+    url: absoluta(d.base, d.logo.url),
+    ...(d.logo.width ? { width: d.logo.width } : {}),
+    ...(d.logo.height ? { height: d.logo.height } : {}),
+  }
+}
+
+/** `Organization`: va en todas las páginas (layout). */
+export function schemaOrganizacion(d: DatosSitio): Schema {
+  const c = datosDeContacto(d.contacto, false)
+  const sameAs = c.redes.map((r) => r.url)
+  const puntoDeContacto =
+    c.telefono || c.email
+      ? {
+          '@type': 'ContactPoint',
+          contactType: 'customer service',
+          areaServed: 'AR',
+          availableLanguage: 'es',
+          ...(c.telefono ? { telephone: telefonoInternacional(c.telefono.texto) } : {}),
+          ...(c.email ? { email: c.email.texto } : {}),
+        }
+      : undefined
+
+  return {
+    '@context': CONTEXTO,
+    '@type': 'Organization',
+    '@id': idOrganizacion(d.base),
+    name: d.nombre,
+    url: `${d.base}/`,
+    ...(d.descripcion ? { description: d.descripcion } : {}),
+    ...(d.logo ? { logo: imagenLogo(d) } : {}),
+    ...(sameAs.length ? { sameAs } : {}),
+    ...(puntoDeContacto ? { contactPoint: puntoDeContacto } : {}),
+  }
+}
+
+/**
+ * `HomeAndConstructionBusiness` (subtipo de LocalBusiness): home y /contacto. La dirección solo
+ * lleva calle si está confirmada; si no, localidad y provincia (docs/06 §11).
+ */
+export function schemaNegocioLocal(d: DatosSitio): Schema {
+  const contacto = d.contacto
+  const c = datosDeContacto(contacto, false)
+  const calle = datoVisible(contacto.direccion, false)
+  const localidad = datoVisible(contacto.localidad, false)
+  const provincia = datoVisible(contacto.provincia, false)
+  const codigoPostal = datoVisible(contacto.codigoPostal, false)
+  const mapa = datoVisible(contacto.mapsUrl, false)
+  const coordenadas = contacto.coordenadas
+
+  const direccion = {
+    '@type': 'PostalAddress',
+    ...(calle ? { streetAddress: calle.texto } : {}),
+    ...(localidad ? { addressLocality: localidad.texto } : {}),
+    ...(provincia ? { addressRegion: provincia.texto } : {}),
+    ...(codigoPostal ? { postalCode: codigoPostal.texto } : {}),
+    addressCountry: 'AR',
+  }
+
+  const zona = (contacto.zonaTrabajo ?? []).map((z) => ({
+    '@type': 'City',
+    name: z.localidad,
+    containedInPlace: { '@type': 'State', name: PROVINCIAS[z.provincia] ?? z.provincia },
+  }))
+
+  return {
+    '@context': CONTEXTO,
+    '@type': 'HomeAndConstructionBusiness',
+    '@id': idNegocio(d.base),
+    name: d.nombre,
+    url: `${d.base}/`,
+    parentOrganization: { '@id': idOrganizacion(d.base) },
+    ...(d.descripcion ? { description: d.descripcion } : {}),
+    ...(d.logo ? { image: absoluta(d.base, d.logo.url), logo: imagenLogo(d) } : {}),
+    ...(c.telefono ? { telephone: telefonoInternacional(c.telefono.texto) } : {}),
+    ...(c.email ? { email: c.email.texto } : {}),
+    address: direccion,
+    ...(coordenadas?.confirmado && coordenadas.lat != null && coordenadas.lng != null
+      ? {
+          geo: { '@type': 'GeoCoordinates', latitude: coordenadas.lat, longitude: coordenadas.lng },
+        }
+      : {}),
+    ...(zona.length ? { areaServed: zona } : {}),
+    ...(mapa ? { hasMap: mapa.texto } : {}),
+    ...(c.redes.length ? { sameAs: c.redes.map((r) => r.url) } : {}),
+  }
+}
+
+/** `WebSite`: home. */
+export function schemaSitioWeb(d: Pick<DatosSitio, 'base' | 'nombre'>): Schema {
+  return {
+    '@context': CONTEXTO,
+    '@type': 'WebSite',
+    '@id': idSitioWeb(d.base),
+    name: d.nombre,
+    url: `${d.base}/`,
+    inLanguage: 'es-AR',
+    publisher: { '@id': idOrganizacion(d.base) },
+  }
+}
+
+export type Miga = { nombre: string; ruta: string }
+
+/** `BreadcrumbList`: páginas de 2.º nivel (docs/06 §1.4). El último tramo es la página actual. */
+export function schemaMigas(base: string, migas: Miga[]): Schema {
+  return {
+    '@context': CONTEXTO,
+    '@type': 'BreadcrumbList',
+    itemListElement: migas.map((m, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: m.nombre,
+      item: absoluta(base, m.ruta),
+    })),
+  }
+}

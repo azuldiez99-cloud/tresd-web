@@ -221,6 +221,18 @@ Decisión:
 Alternativas descartadas: header sticky con cambio de altura (mueve el contenido 24 px al scrollear); navegación completa desde 1024 con textos más chicos (queda apretada y rompe con cualquier ítem más largo); mostrar los datos sin confirmar siempre, con marca (en producción seguiría siendo un dato de ejemplo publicado); logo en /public (quedaría fuera del CMS, contra la regla de contenido separado).
 Consecuencias: antes de lanzar hay que apagar "Mostrar avisos de contenido de ejemplo" en Ajustes (Paso 4.6) y confirmar WhatsApp y email (PH-002, PH-003), o el sitio sale sin esos canales. El link `tel:` asume Argentina (+54) y el número tal como está cargado: si es un celular, hay que confirmar que funcione (ver PH-001).
 
+### D-029 — Infraestructura SEO: indexación explícita, sitemap por registro y metadata en el head
+Estado: Propuesta · Fecha: 2026-09-25 · Paso: 1.7
+Contexto: docs/08 pide `noindex` fuera de producción, un sitemap con lo publicado, OG por defecto y schemas sin placeholders. Faltaba definir cómo se sabe que un entorno es producción, cómo evitar que el sitemap liste URLs de páginas todavía no construidas y qué pasa con la metadata "en streaming" de Next 16.
+Decisión:
+- **`INDEXAR_SITIO`** (variable de entorno, por defecto `false`): sin ella, `robots.txt` bloquea todo y cada página va `noindex, nofollow`. Solo el deploy de producción con el dominio final la pone en `true`. Olvidarse de activarla deja el sitio fuera de Google (visible y reversible); lo contrario —indexar un preview— no se puede deshacer rápido.
+- **Sitemap por registro**: entran las rutas de `RUTAS_ESTATICAS` y las colecciones de `COLECCIONES_EN_SITEMAP`, que cada paso completa al construir su página; así un documento publicado antes de que exista su plantilla no genera una URL 404. Campo nuevo `meta.noIndexar` ("Ocultar de los buscadores") en el plugin SEO.
+- **Metadata en el `<head>` para todos** (`htmlLimitedBots: /.*/`): Next 16 manda la metadata al final del `<body>` a cualquier agente que no esté en su lista de bots limitados (incluido Googlebot, que ejecuta JS). Buscadores de IA y previsualizadores que no ejecutan JS la perderían. Sale de consultas cacheadas: no demora la respuesta.
+- **Imagen para compartir generada** (`/og?titulo=`) con `ImageResponse` de Next (sin dependencias nuevas): crema, logo del CMS, título en Fraunces, línea de cota con el dominio. Se genera al pedirla porque el logo vive en la biblioteca (en el build no hay servidor para leerlo) y se cachea un día en el CDN. Las fuentes se bajan de Google Fonts; sin red, cae a la fuente por defecto.
+- **Schemas**: `Organization` en todas las páginas; `WebSite` y `HomeAndConstructionBusiness` (con `parentOrganization` a la organización) en el home. Solo datos confirmados.
+Alternativas descartadas: detectar producción por `NODE_ENV` o `VERCEL_ENV` (un preview también es un build de producción y depende del hosting, todavía abierto en D-013); sitemap con todas las rutas de docs/06 desde ya (listaría páginas 404); `opengraph-image.tsx` como archivo de convención (pisaría siempre la imagen propia de cada documento: en Next, la metadata por archivo tiene prioridad sobre la de `generateMetadata`).
+Consecuencias: el Paso 4.7 tiene que setear `INDEXAR_SITIO=true` y el dominio real. Los pasos de la Fase 3 suman su ruta al registro del sitemap. Favicon y `apple-touch-icon` quedan pendientes de un isotipo (PH-021): el wordmark no se lee a 32 px y no corresponde inventar una marca.
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.

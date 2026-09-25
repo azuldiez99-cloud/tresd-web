@@ -11,6 +11,12 @@ const serverSchema = z.object({
     .startsWith('postgres', 'DATABASE_URL tiene que ser una URL de PostgreSQL'),
   PAYLOAD_SECRET: z.string().min(32, 'PAYLOAD_SECRET tiene que tener al menos 32 caracteres'),
   NEXT_PUBLIC_SITE_URL: z.url().default('http://localhost:3000'),
+  // Solo el deploy de producción con el dominio final lo pone en true (docs/08 §1, Paso 4.7).
+  // Cualquier otro entorno (local, preview, staging) queda fuera de los buscadores.
+  INDEXAR_SITIO: z
+    .enum(['true', 'false'], 'INDEXAR_SITIO tiene que ser true o false')
+    .default('false')
+    .transform((v) => v === 'true'),
   BLOB_READ_WRITE_TOKEN: z.string().optional(),
   RESEND_API_KEY: z.string().optional(),
   CONTACT_NOTIFY_EMAIL: z.email().optional(),

@@ -48,6 +48,13 @@ export const getContacto = cacheado(
   ['contacto'],
 )
 
+/** Home con sus imágenes y documentos enlazados (bloques en la Fase 2; hoy, metadata y SEO). */
+export const getHome = cacheado(
+  async () => (await payload()).findGlobal({ slug: 'home', depth: 2 }),
+  'global-home',
+  ['home', 'tipologias', 'proyectos', 'materiales', 'media'],
+)
+
 export const getAjustes = cacheado(
   async () => (await payload()).findGlobal({ slug: 'ajustes', depth: 1 }),
   'global-ajustes',

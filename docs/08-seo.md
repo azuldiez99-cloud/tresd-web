@@ -13,7 +13,10 @@
 - URLs en español, cortas, kebab-case, sin tildes ni `ñ` (`/muebles-a-medida/placares`). Sin barra final. Cambios de slug → redirección 301 automática (plugin redirects + hook).
 - **Canonical** absoluto en todas las páginas (`NEXT_PUBLIC_SITE_URL`). Parámetros de filtros del catálogo (`?familia=`, `?placa=`) → canonical a `/materiales`.
 - `sitemap.ts`: rutas estáticas + documentos publicados de `paginas`, `tipologias`, `proyectos`; `lastModified` = `updatedAt`. Excluir borradores, `/dev`, `/admin`, legales opcionalmente.
+  - **Implementado (Paso 1.7):** solo entran rutas que existen. `src/lib/seo/sitemap.ts` tiene `RUTAS_ESTATICAS` y `COLECCIONES_EN_SITEMAP`: **cada paso que construye una página la suma ahí** (3.1 tipologías, 3.3 proyectos, 3.5/3.7 páginas, etc.). Quedan fuera los borradores, los documentos `esPlaceholder` y los que tienen "Ocultar de los buscadores" (`meta.noIndexar`, campo agregado al plugin SEO; la política de privacidad lo trae marcado).
 - `robots.ts`: permitir todo salvo `/admin`, `/api`, `/dev`; `noindex` total en entornos `preview`.
+  - **Implementado:** la variable `INDEXAR_SITIO` (por defecto `false`) decide. Sin ella, `robots.txt` bloquea todo y cada página sale con `noindex, nofollow`. Solo producción con el dominio final la pone en `true` (Paso 4.7). `/api/media/file/` queda permitido para que se vean las imágenes.
+- Metadata siempre en el `<head>` del HTML inicial (`htmlLimitedBots` en next.config, D-029).
 - Página 404 real (status 404). Sin soft-404.
 - Sin contenido importante renderizado solo en cliente.
 - Imágenes con `alt` descriptivo y nombres de archivo descriptivos al subir (`cocina-melamina-roble-isla.jpg`).
@@ -22,7 +25,7 @@
 
 ## 2. Metadata
 
-Helper único `buildMetadata({ title, description, path, image, noindex })` en `src/lib/seo/`. Prioridad de datos: campo `seo` del documento → generador por defecto → `ajustes.seoPorDefecto`.
+Helper único `buildMetadata({ ruta, meta, titulo, descripcion, imagen, noindex, tipo })` en `src/lib/seo/metadata.ts`. Prioridad de datos: campo `meta` del documento (plugin SEO) → datos del documento → `ajustes.seoPorDefecto`. Imagen para compartir: la del `meta` → la del documento → `ajustes.seoPorDefecto.imagenOG` → la generada en `/og?titulo=` (fondo crema, logo, título en Fraunces, línea de cota con el dominio). Una imagen `esPlaceholder` solo se usa con los avisos de ejemplo activos. Cada página exporta `generateMetadata` con este helper; el layout solo pone la base (`metadataBase`, nombre, `noindex` fuera de producción).
 
 | Elemento | Regla |
 |---|---|
@@ -85,6 +88,8 @@ Componente `JsonLd` + funciones en `src/lib/seo/schemas.ts`. **Nunca** incluir d
 | `Product` | solo cuando existan productos reales (Fase 5) | `name`, `image`, `offers` si hay precio |
 
 Validar con Rich Results Test y validator.schema.org en los Pasos 1.7 y 4.1.
+
+**Implementado (Paso 1.7):** `schemaOrganizacion` (layout), `schemaSitioWeb` + `schemaNegocioLocal` (home; `/contacto` en el Paso 3.6), `schemaMigas` (listo para 3.1/3.3), componente `JsonLd`. Solo datos confirmados: pasan por `datosDeContacto(…, false)`. La dirección lleva calle solo si está confirmada; `areaServed` sale de la lista de localidades de Contacto. Sin `openingHoursSpecification` mientras los horarios sean texto libre (PH-006). validator.schema.org: 0 errores, 0 advertencias (2026-09-25). El Rich Results Test necesita una URL pública: queda para el Paso 4.1.
 
 ---
 

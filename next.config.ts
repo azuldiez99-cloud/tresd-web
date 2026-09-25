@@ -9,6 +9,12 @@ const dirname = path.dirname(__filename)
 const nextConfig: NextConfig = {
   // CLAUDE.md lo mantiene el proyecto: que `next dev` no le agregue su bloque de reglas (D-023).
   agentRules: false,
+  // Metadata siempre en el <head> del HTML inicial, para cualquier agente (no solo los bots de la
+  // lista de Next): buscadores e IA que no ejecutan JS la leen igual. Sale de consultas cacheadas,
+  // así que no demora la respuesta (D-029).
+  htmlLimitedBots: /.*/,
+  // La imagen para compartir lee la paleta de tokens.css en el servidor (docs/08 §2).
+  outputFileTracingIncludes: { '/og': ['./src/styles/tokens.css'] },
   images: {
     localPatterns: [
       {

@@ -146,6 +146,7 @@ Reglas: un componente por archivo; carpetas de sección con `index.tsx` (Server)
 DATABASE_URL=postgres://...      # nombre que usa el template de Payload 3.90
 PAYLOAD_SECRET=                   # string largo aleatorio
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
+INDEXAR_SITIO=false            # true SOLO en producción con el dominio final (docs/08 §1, D-029)
 BLOB_READ_WRITE_TOKEN=            # o S3_BUCKET / S3_REGION / S3_ACCESS_KEY_ID / S3_SECRET_ACCESS_KEY / S3_ENDPOINT
 RESEND_API_KEY=
 CONTACT_NOTIFY_EMAIL=             # a quién llegan las consultas

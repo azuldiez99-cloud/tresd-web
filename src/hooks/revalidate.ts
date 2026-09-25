@@ -32,6 +32,12 @@ function afectaAlSitio(doc: Doc, previo: Doc): boolean {
   return publicado(doc) || publicado(previo)
 }
 
+/** El sitemap lista documentos: publicar, despublicar o renombrar uno lo cambia (docs/08 §1). */
+const conSitemap = (o: Objetivo): Objetivo => ({
+  ...o,
+  paths: [...(o.paths ?? []), '/sitemap.xml'],
+})
+
 export function revalidarColeccion(destino: (doc: Doc) => Objetivo): {
   afterChange: CollectionAfterChangeHook
   afterDelete: CollectionAfterDeleteHook
@@ -39,7 +45,7 @@ export function revalidarColeccion(destino: (doc: Doc) => Objetivo): {
   return {
     afterChange: ({ doc, previousDoc, req }) => {
       if (afectaAlSitio(doc as Doc, previousDoc as Doc)) {
-        revalidar(destino(doc as Doc), req)
+        revalidar(conSitemap(destino(doc as Doc)), req)
         const slugPrevio = (previousDoc as Doc)?.slug
         if (slugPrevio && slugPrevio !== (doc as Doc)?.slug)
           revalidar(destino(previousDoc as Doc), req)
@@ -47,7 +53,7 @@ export function revalidarColeccion(destino: (doc: Doc) => Objetivo): {
       return doc
     },
     afterDelete: ({ doc, req }) => {
-      revalidar(destino(doc as Doc), req)
+      revalidar(conSitemap(destino(doc as Doc)), req)
       return doc
     },
   }

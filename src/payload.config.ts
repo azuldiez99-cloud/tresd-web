@@ -90,6 +90,19 @@ export default buildConfig({
       globals: ['home'],
       uploadsCollection: 'media',
       tabbedUI: true,
+      fields: ({ defaultFields }) => [
+        ...defaultFields,
+        {
+          name: 'noIndexar',
+          type: 'checkbox',
+          label: 'Ocultar de los buscadores',
+          defaultValue: false,
+          admin: {
+            description:
+              'La página no aparece en Google ni en el sitemap (sus links se siguen). Ej.: política de privacidad.',
+          },
+        },
+      ],
       generateTitle: ({ doc }) => {
         const d = doc as DocSeo
         return d?.titulo ?? d?.nombre ?? 'TRES D Amoblamientos'

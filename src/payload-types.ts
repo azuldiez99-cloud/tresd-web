@@ -360,6 +360,10 @@ export interface Pagina {
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
     image?: (number | null) | Media;
+    /**
+     * La página no aparece en Google ni en el sitemap (sus links se siguen). Ej.: política de privacidad.
+     */
+    noIndexar?: boolean | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -732,6 +736,10 @@ export interface Tipologia {
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
     image?: (number | null) | Media;
+    /**
+     * La página no aparece en Google ni en el sitemap (sus links se siguen). Ej.: política de privacidad.
+     */
+    noIndexar?: boolean | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -1000,6 +1008,10 @@ export interface Proyecto {
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
     image?: (number | null) | Media;
+    /**
+     * La página no aparece en Google ni en el sitemap (sus links se siguen). Ej.: política de privacidad.
+     */
+    noIndexar?: boolean | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -1493,6 +1505,7 @@ export interface PaginasSelect<T extends boolean = true> {
         title?: T;
         description?: T;
         image?: T;
+        noIndexar?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1639,6 +1652,7 @@ export interface TipologiasSelect<T extends boolean = true> {
         title?: T;
         description?: T;
         image?: T;
+        noIndexar?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1780,6 +1794,7 @@ export interface ProyectosSelect<T extends boolean = true> {
         title?: T;
         description?: T;
         image?: T;
+        noIndexar?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -3053,6 +3068,10 @@ export interface Home {
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
     image?: (number | null) | Media;
+    /**
+     * La página no aparece en Google ni en el sitemap (sus links se siguen). Ej.: política de privacidad.
+     */
+    noIndexar?: boolean | null;
   };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
@@ -3973,6 +3992,7 @@ export interface HomeSelect<T extends boolean = true> {
         title?: T;
         description?: T;
         image?: T;
+        noIndexar?: T;
       };
   _status?: T;
   updatedAt?: T;
