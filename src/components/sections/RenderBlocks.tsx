@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from 'react'
 
 import { Hero } from './Hero'
+import { QuienesSomos } from './QuienesSomos'
 import type { Bloque, BloqueHome, ContextoSeccion } from './types'
 
 type Tipo = BloqueHome['blockType']
@@ -12,6 +13,7 @@ type Renderizadores = {
 /** blockType → sección. Cada paso de la Fase 2 suma la suya; un bloque sin sección no se muestra. */
 const SECCIONES: Renderizadores = {
   hero: (bloque, contexto) => <Hero bloque={bloque} contexto={contexto} />,
+  quienesSomos: (bloque, contexto) => <QuienesSomos bloque={bloque} contexto={contexto} />,
 }
 
 function renderizar<T extends Tipo>(bloque: Bloque<T>, contexto: ContextoSeccion): ReactNode {

@@ -682,6 +682,62 @@
     }
   }
 
+  /* ── Quiénes somos (docs/06 §4.2): fotos en dos planos. Mobile y tablet: principal y detalle
+   * en fila, alineadas abajo. Desde 1024 px: la principal a la derecha y el detalle encima,
+   * sobresaliendo abajo a la izquierda; la tercera (opcional) arriba a la izquierda. ── */
+  .qs-fotos {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: var(--gutter);
+  }
+
+  .qs-tercera {
+    display: none;
+  }
+
+  @media (min-width: 48rem) {
+    .qs-tercera {
+      display: block;
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .qs-fotos {
+      --columna: calc((100% - 6 * var(--gutter)) / 7);
+      display: block;
+      position: relative;
+      padding-bottom: var(--space-9);
+    }
+
+    .qs-principal {
+      width: calc(6 * var(--columna) + 5 * var(--gutter));
+      margin-left: auto;
+    }
+
+    /* Otro plano: un marco del color de la sección la separa de la principal (sin sombras). */
+    .qs-detalle,
+    .qs-tercera {
+      position: absolute;
+      z-index: 1;
+      left: 0;
+      padding: var(--space-2);
+      margin: calc(-1 * var(--space-2));
+      background-color: var(--bg);
+    }
+
+    .qs-detalle {
+      bottom: 0;
+      width: calc(3 * var(--columna) + 2 * var(--gutter));
+    }
+
+    .qs-tercera {
+      top: var(--space-9);
+      width: calc(2 * var(--columna) + var(--gutter));
+    }
+  }
+
   /* ── Reveal (docs/07 §3). El estado oculto lo pone <Reveal> solo en lo que está debajo de la
    * pantalla al hidratar: sin JS todo se ve. Anima solo opacity, transform y clip-path. ── */
   .reveal {
