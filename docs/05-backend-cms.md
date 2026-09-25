@@ -18,7 +18,7 @@
 
 ## 2. Usuarios y roles
 
-Colección `usuarios` (auth).
+Colección de usuarios (auth). El slug quedó como `users` (convención de Payload; ya existía un admin al llegar al Paso 1.3); en el panel se llama "Usuarios". El primer usuario que se crea es siempre `admin`.
 
 | Rol | Puede |
 |---|---|
@@ -51,7 +51,8 @@ Campos:
 - `codigo` (opcional), `marca` (opcional — **solo si TRES D lo confirmó**)
 - `familia` (rel `categoriasMaterial`, obligatorio): Maderas · Lisos · Texturados · Especiales (editable)
 - `tono` (select fijo): `claro` | `medio` | `oscuro`
-- `acabado` (select editable vía `ajustes.acabadosMaterial`): p. ej. mate, poro, sincronizado, brillo, soft-touch
+- `acabado` (relación a la colección `acabadosMaterial`, editable: mate, poro, sincronizado, brillo, soft-touch… — D-025)
+- `descripcion` (una línea de carácter y uso, R-02)
 - `imagenTextura` (media cuadrada, obligatoria, ≥ 1200×1200)
 - `imagenAmbiente` (media, opcional)
 - `colorReferencia` (HEX aproximado: para ordenar y como fondo mientras carga)
@@ -63,6 +64,12 @@ Campos:
 
 ### `categoriasMaterial` · *Catálogo* · orderable
 `nombre`, `slug`, `descripcion` corta, `imagen` opcional.
+
+### `acabadosMaterial` · *Catálogo* · orderable (D-025)
+`nombre`, `slug`. Reemplaza la lista `ajustes.acabadosMaterial` del plan original: como colección, el acabado es un selector real en la ficha de la placa y TRES D puede sumar acabados sin código.
+
+### `adjuntosConsultas` · *Consultas*
+Upload privado (solo editor/admin lo leen), carpeta `adjuntos-consultas/` fuera de git. PDF, JPG, PNG, DWG; máx. 10 MB por archivo (hook).
 
 ### `testimonios` · *Contenido*
 `texto`, `autor`, `rol/empresa`, `proyecto` (rel), `autorizado` (**obligatorio `true` para mostrarse**). Si no hay testimonios autorizados, la sección no existe en el sitio. **Nunca** se crean testimonios de ejemplo en el seed.
@@ -88,7 +95,9 @@ Modelada pero sin rutas públicas mientras `ajustes.flags.mostrarProductos = fal
 | `contacto` | Cada dato como grupo `{ valor, confirmado }`: `telefono`, `whatsapp`, `email`, `direccion`, `localidad`, `provincia`, `codigoPostal`, `coordenadas`, `horarios`, `googleBusinessUrl`, `mapsUrl`. Además `zonaTrabajo` (array de localidades/regiones), `redes` (array `{ red, url }`), `mensajesWhatsApp` (por contexto: general, obra, tipología). |
 | `navegacion` | `items` (label + link + hijos opcionales), `ctaHeader` (campo `cta`). |
 | `footer` | `columnas` (título + links), `textoMarca`, `cta`, `linksLegales`, `mostrarDatosContacto`. |
-| `ajustes` | `nombreSitio`, `seoPorDefecto` (plantilla de title, description, OG image), `acabadosMaterial` (lista), `flags` (`mostrarProductos`, `mostrarTestimonios`, `mostrarAvisosPlaceholder`), `textosFormulario` (mensajes de éxito/error), `analytics` (solo admin). |
+| `ajustes` | `nombreSitio`, `seoPorDefecto` (plantilla de title, description, OG image), `flags` (`mostrarProductos`, `mostrarTestimonios`, `mostrarAvisosPlaceholder`), `textosFormulario` (éxito, qué sigue, error, acuse opcional al cliente), `analytics` (solo admin). |
+
+Agregados en el Paso 1.3: `contacto.zonaResumen` (frase corta de zona, PH-005) y `contacto.mensajesWhatsApp.material`; `navegacion.items[].soloMobile` (Nosotros, D-021) y `navegacion.ctaHeaderMobile` ("Presupuesto").
 
 **Regla de datos de contacto:** la UI muestra el `valor` (con badge si no está confirmado, en entornos no productivos); el **schema.org solo publica datos con `confirmado: true`**.
 
@@ -112,13 +121,16 @@ Campos comunes a todos los bloques: `idAncla`, `tema` (`crema` | `lino` | `carbo
 | `proceso` | `titular`, `pasos` (array 3–7: número automático, título, frase, imagen) |
 | `proyectoDestacado` | `proyecto` (rel), `titular`, `bajada`, `imagenesSeleccionadas`, `cta` |
 | `ctaPresupuesto` | `titular`, `texto`, `ctaPrimario`, `mostrarWhatsApp` |
-| `contacto` | `titular`, `mostrarFormulario`, `mostrarMapa`, `mostrarDatos` |
+| `contacto` | `titular`, `cta` (a `/presupuesto`), `mostrarMapa`, `mostrarDatos` (sin formulario, D-022) |
 | Genéricos | `textoRico`, `galeria`, `cita`, `imagenCompleta`, `split`, `preguntasFrecuentes` |
 
 ### Campos reutilizables (`src/fields/`)
-- `link`: tipo `interno` (relación a paginas/tipologias/proyectos) | `externo` (URL) | `ancla`; `nuevaPestana`.
+- `link`: tipo `interno` (relación a paginas/tipologias/proyectos) | `ruta` (ruta fija del sitio: `/constructoras`, `/presupuesto`, `/#proceso` — cubre las anclas) | `externo` (URL); `nuevaPestana`.
 - `cta`: `label` (máx. 28), `link`, `variante` (`primario` | `secundario`), `accion` (`link` | `whatsapp` | `presupuesto`), `idTracking`.
-- `slug`: generado desde el título, editable, único, validado kebab-case.
+- `slug`: se genera **una sola vez** desde el título/nombre si está vacío (sin tildes, ñ → n); después solo cambia a mano. Único, validado kebab-case. Si cambia en un documento publicado, un hook crea la redirección 301 (D-025).
+- `datoContacto`: grupo `{ valor, confirmado }` del global Contacto.
+
+Campos sumados en el Paso 1.3 a colecciones: `tipologias.titular` (H1 con la búsqueda) y `tipologias.tipologiasAfines` (docs/06 §1.5); `proyectos.galeria[].ambiente` incluye `oficina` (alcance del caso de 85 departamentos); `consultas.empresa` y el grupo `consultas.obra` (unidades, etapa, plazo, tipologías por unidad).
 - `esPlaceholder`: checkbox en el sidebar, con descripción "Marcar si este contenido es de ejemplo y todavía no es real".
 - `tema`: select cerrado de fondos.
 

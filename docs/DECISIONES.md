@@ -178,6 +178,18 @@ Decisión:
 Alternativas descartadas: un color nuevo para CTA sobre oscuros (sumaba un acento sin decisión); dejar el botón cobre sobre carbón (el fondo del botón casi no se distingue del fondo: 2,7).
 Consecuencias: los formularios no se ubican directamente sobre lino sin `bg-surface`; los eyebrows usan `text-fg-muted`, no el acento (el acento es para índices grandes y líneas de cota).
 
+### D-025 — Ajustes al modelo de contenido al implementarlo
+Estado: Propuesta · Fecha: 2026-09-25 · Paso: 1.3
+Contexto: al construir el modelo de docs/05 aparecieron puntos que el plan no resolvía bien en Payload 3.90.
+Decisión:
+- **Slug propio** en lugar del `slugField` de Payload (experimental): este no generaba el slug al crear desde la API local y, además, lo regeneraba en cada guardado, con lo que renombrar una tipología publicada le cambiaba la URL. El propio se genera una sola vez desde el título (sin tildes, ñ → n) y después solo cambia a mano; si cambia en algo publicado, un hook crea la redirección 301.
+- **Acabados de placa como colección** (`acabadosMaterial`) y no como lista dentro de Ajustes: en el admin queda como un selector real y se amplía sin código.
+- **Colección de usuarios con slug `users`**: ya había un admin creado; renombrarla lo borraba. El campo `rol` nuevo dejó ese usuario como editor por defecto y se corrigió a `admin`.
+- **Bloque "Preguntas frecuentes" con `dbName: 'faq'`**: sus tablas de versiones superaban el límite de 63 caracteres de Postgres.
+- **Dependencias** (previstas en docs/03 y docs/05): `@payloadcms/plugin-seo`, `@payloadcms/plugin-redirects` y `@payloadcms/translations` (panel en español), en la misma versión exacta que Payload.
+Alternativas descartadas: validar el acabado contra una lista de Ajustes (en el admin sería texto libre); dejar el `slugField` y parchearlo (sigue siendo experimental y su comportamiento en updates no es el que queremos).
+Consecuencias: cuando un cambio de colección obliga a renombrar tablas con datos, la sincronización en desarrollo pregunta en la terminal (y se cuelga en entornos no interactivos): conviene migrar a propósito en esos casos.
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.

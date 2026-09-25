@@ -4,6 +4,7 @@ import config from '../../src/payload.config.js'
 export const testUser = {
   email: 'e2e@tresd.test',
   password: 'e2e-tresd-local',
+  rol: 'admin' as const,
 }
 
 /**
