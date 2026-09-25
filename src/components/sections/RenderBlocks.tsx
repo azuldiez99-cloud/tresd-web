@@ -1,0 +1,40 @@
+import { Fragment, type ReactNode } from 'react'
+
+import { Hero } from './Hero'
+import type { Bloque, BloqueHome, ContextoSeccion } from './types'
+
+type Tipo = BloqueHome['blockType']
+
+type Renderizadores = {
+  [T in Tipo]?: (bloque: Bloque<T>, contexto: ContextoSeccion) => ReactNode
+}
+
+/** blockType → sección. Cada paso de la Fase 2 suma la suya; un bloque sin sección no se muestra. */
+const SECCIONES: Renderizadores = {
+  hero: (bloque, contexto) => <Hero bloque={bloque} contexto={contexto} />,
+}
+
+function renderizar<T extends Tipo>(bloque: Bloque<T>, contexto: ContextoSeccion): ReactNode {
+  const seccion = SECCIONES[bloque.blockType] as
+    ((b: Bloque<T>, c: ContextoSeccion) => ReactNode) | undefined
+  return seccion ? seccion(bloque, contexto) : null
+}
+
+/** Secciones del CMS en el orden cargado, salvo las marcadas como ocultas (docs/05 §5). */
+export function RenderBlocks({
+  bloques,
+  contexto,
+}: {
+  bloques: BloqueHome[] | null | undefined
+  contexto: ContextoSeccion
+}) {
+  return (
+    <>
+      {(bloques ?? [])
+        .filter((bloque) => !bloque.oculto)
+        .map((bloque, i) => (
+          <Fragment key={bloque.id ?? i}>{renderizar(bloque, contexto)}</Fragment>
+        ))}
+    </>
+  )
+}

@@ -114,7 +114,9 @@ export function Media({
   const comunes = {
     src: media.url,
     sizes,
-    priority,
+    // Next 16: `priority` quedó obsoleto; la imagen LCP se precarga y se pide con prioridad alta.
+    preload: priority,
+    fetchPriority: priority ? ('high' as const) : undefined,
     unoptimized: media.mimeType === 'image/svg+xml',
     placeholder: media.blurDataURL ? ('blur' as const) : ('empty' as const),
     blurDataURL: media.blurDataURL,

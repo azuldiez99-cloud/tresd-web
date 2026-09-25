@@ -379,6 +379,8 @@ if (FORZAR_GLOBALES || !home.layout?.length) {
       bajada:
         'Cocinas, placares y dormitorios para casas, departamentos y edificios en Neuquén y Río Negro. Taller propio y un solo responsable de principio a fin.',
       media: m('hero'),
+      // La imagen de ejemplo es clara arriba: el menú va en tono oscuro.
+      tonoHeader: 'oscuro',
       ctaPrimario: presupuesto('Pedí tu presupuesto', 'hero-presupuesto'),
       accesoB2B: {
         texto: '¿Sos constructora o desarrolladora?',
@@ -777,6 +779,27 @@ if (!homeSeo.meta?.title) {
   })
   log('Home: título SEO completado')
 }
+
+// Hero (Paso 2.1): tono del menú sobre la foto. La imagen de ejemplo es clara arriba: mientras
+// siga siendo la del hero, el menú va oscuro (con texto claro no se leería).
+const homeHero = await payload.findGlobal({ slug: 'home', depth: 1 })
+const hero = homeHero.layout?.find((b) => b.blockType === 'hero')
+const heroConEjemplo =
+  hero?.blockType === 'hero' && typeof hero.media === 'object' && hero.media?.esPlaceholder
+if (hero?.blockType === 'hero' && hero.tonoHeader !== 'oscuro' && heroConEjemplo) {
+  const layoutPlano = (await payload.findGlobal({ slug: 'home', depth: 0 })).layout ?? []
+  await payload.updateGlobal({
+    slug: 'home',
+    data: {
+      layout: layoutPlano.map((b) =>
+        b.id === hero.id ? { ...b, tonoHeader: 'oscuro' as const } : b,
+      ),
+    },
+    context,
+  })
+  log('Home: tono del menú sobre el hero completado')
+}
+
 const privacidad = await payload.find({
   collection: 'paginas',
   where: { slug: { equals: 'politica-de-privacidad' } },
