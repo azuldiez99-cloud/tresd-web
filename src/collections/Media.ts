@@ -68,6 +68,7 @@ export const Media: CollectionConfig = {
         { label: 'Imagen generada', value: 'generada' },
         { label: 'Render', value: 'render' },
         { label: 'Stock', value: 'stock' },
+        { label: 'Gráfica o logo', value: 'grafica' },
       ],
       admin: {
         position: 'sidebar',

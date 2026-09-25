@@ -49,10 +49,23 @@ export const Footer: GlobalConfig = {
       ],
     },
     {
-      name: 'mostrarDatosContacto',
-      type: 'checkbox',
-      label: 'Mostrar datos de contacto',
-      defaultValue: true,
+      type: 'row',
+      fields: [
+        {
+          name: 'mostrarDatosContacto',
+          type: 'checkbox',
+          label: 'Mostrar datos de contacto',
+          defaultValue: true,
+          admin: { description: 'Salen del global Contacto.' },
+        },
+        {
+          name: 'tituloContacto',
+          type: 'text',
+          label: 'Título de la columna de contacto',
+          defaultValue: 'Contacto',
+          maxLength: 30,
+        },
+      ],
     },
   ],
 }

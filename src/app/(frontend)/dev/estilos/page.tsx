@@ -62,7 +62,7 @@ export default function EstilosPage() {
   const fallas = resultados.filter((r) => !r.cumple).length
 
   return (
-    <main id="contenido" className="mx-auto max-w-content px-margin py-section">
+    <div className="mx-auto max-w-content px-margin py-section">
       <header className="mb-16 max-w-measure">
         <p className="text-eyebrow text-fg-muted">Guía interna · no indexar</p>
         <h1 className="mt-4 text-h1">
@@ -258,6 +258,6 @@ export default function EstilosPage() {
       </section>
 
       <Primitivos />
-    </main>
+    </div>
   )
 }

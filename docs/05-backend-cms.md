@@ -34,7 +34,7 @@ Acceso público: solo lectura de documentos **publicados**. Borradores solo con 
 > Todas con `timestamps`, `versions: { drafts: true }` donde se indica, labels en español, `admin.group` y `useAsTitle`.
 
 ### `media` · grupo *Biblioteca*
-Upload. Campos: `alt` (**obligatorio**, texto descriptivo real), `caption`, `credito`, `tipoOrigen` (`foto-real` | `generada` | `render` | `stock`) **obligatorio**, `esPlaceholder`, `focalPoint`. Tamaños generados (`imageSizes`): 480, 768, 1080, 1440, 1920, 2560 px de ancho + `blurDataURL`. Formatos de salida WebP/AVIF vía `next/image`. Límite de subida 15 MB; aviso si el ancho < 1920 para imágenes que van a pantalla completa.
+Upload. Campos: `alt` (**obligatorio**, texto descriptivo real), `caption`, `credito`, `tipoOrigen` (`foto-real` | `generada` | `render` | `stock` | `grafica` para logos, Paso 1.6) **obligatorio**, `esPlaceholder`, `focalPoint`. Tamaños generados (`imageSizes`): 480, 768, 1080, 1440, 1920, 2560 px de ancho + `blurDataURL`. Formatos de salida WebP/AVIF vía `next/image`. Límite de subida 15 MB; aviso si el ancho < 1920 para imágenes que van a pantalla completa.
 
 ### `paginas` · *Contenido* · drafts
 Páginas institucionales armadas con bloques: Nosotros, Fabricación, legales, y cualquier página futura. Campos: `titulo`, `slug`, `layout` (blocks, ver §5), `seo` (plugin), `esPlaceholder`.
@@ -94,8 +94,8 @@ Modelada pero sin rutas públicas mientras `ajustes.flags.mostrarProductos = fal
 | `home` (drafts) | `layout`: lista ordenada de bloques de sección (§5). Permite reordenar, ocultar y editar cada sección del home. `seo`. |
 | `contacto` | Cada dato como grupo `{ valor, confirmado }`: `telefono`, `whatsapp`, `email`, `direccion`, `localidad`, `provincia`, `codigoPostal`, `coordenadas`, `horarios`, `googleBusinessUrl`, `mapsUrl`. Además `zonaTrabajo` (array de localidades/regiones), `redes` (array `{ red, url }`), `mensajesWhatsApp` (por contexto: general, obra, tipología). |
 | `navegacion` | `items` (label + link + hijos opcionales), `ctaHeader` (campo `cta`). |
-| `footer` | `columnas` (título + links), `textoMarca`, `cta`, `linksLegales`, `mostrarDatosContacto`. |
-| `ajustes` | `nombreSitio`, `seoPorDefecto` (plantilla de title, description, OG image), `flags` (`mostrarProductos`, `mostrarTestimonios`, `mostrarAvisosPlaceholder`), `textosFormulario` (éxito, qué sigue, error, acuse opcional al cliente), `analytics` (solo admin). |
+| `footer` | `frase`, `cta`, `textoMarca`, `columnas` (título + links), `linksLegales`, `mostrarDatosContacto`, `tituloContacto`. |
+| `ajustes` | `nombreSitio`, `marca` (`logo` sobre fondos claros y `logoSobreOscuro`, D-028), `seoPorDefecto` (plantilla de title, description, OG image), `flags` (`mostrarProductos`, `mostrarTestimonios`, `mostrarAvisosPlaceholder`), `textosFormulario` (éxito, qué sigue, error, acuse opcional al cliente), `analytics` (solo admin). |
 
 Agregados en el Paso 1.3: `contacto.zonaResumen` (frase corta de zona, PH-005) y `contacto.mensajesWhatsApp.material`; `navegacion.items[].soloMobile` (Nosotros, D-021) y `navegacion.ctaHeaderMobile` ("Presupuesto").
 

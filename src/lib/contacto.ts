@@ -1,0 +1,85 @@
+import type { Contacto } from '@/payload-types'
+
+import { buildWhatsAppUrl } from './whatsapp'
+
+type Dato = { valor?: string | null; confirmado?: boolean | null } | null | undefined
+
+/** Un dato de contacto que se puede mostrar. `confirmado: false` → lleva la marca de ejemplo. */
+export type DatoVisible = { texto: string; confirmado: boolean }
+
+/**
+ * Regla de publicación (docs/11 §5, D-019, D-028): un dato confirmado se muestra siempre; uno sin
+ * confirmar solo con los avisos de ejemplo activos (desarrollo y preview), y marcado. Así nunca
+ * llega a producción un dato de ejemplo presentado como real.
+ */
+export function datoVisible(dato: Dato, mostrarAvisos: boolean): DatoVisible | null {
+  const texto = dato?.valor?.trim()
+  if (!texto) return null
+  const confirmado = dato?.confirmado === true
+  return confirmado || mostrarAvisos ? { texto, confirmado } : null
+}
+
+/**
+ * `tel:` en formato internacional. Si el número ya viene con +, se respeta; si no, se asume
+ * Argentina (+54) con el código de área sin el 0.
+ */
+export function hrefTelefono(valor: string): string {
+  const digitos = valor.replace(/\D/g, '')
+  if (valor.trim().startsWith('+')) return `tel:+${digitos}`
+  return `tel:+54${digitos.replace(/^0/, '')}`
+}
+
+/**
+ * WhatsApp se guarda en dígitos (5492995958060). Si termina con el número del teléfono, se muestra
+ * igual que el teléfono; si no, en formato internacional.
+ */
+export function numeroLegible(whatsapp: string, telefono: DatoVisible | null): string {
+  const digitos = whatsapp.replace(/\D/g, '')
+  const tel = telefono?.texto.replace(/\D/g, '').replace(/^0/, '')
+  return telefono && tel && tel.length >= 8 && digitos.endsWith(tel)
+    ? telefono.texto
+    : `+${digitos}`
+}
+
+export type Red = { red: string; url: string }
+
+export type DatosContacto = {
+  telefono: (DatoVisible & { href: string }) | null
+  /** `visible`: el número como se lee (igual que el teléfono si es el mismo). */
+  whatsapp: (DatoVisible & { href: string; visible: string }) | null
+  email: (DatoVisible & { href: string }) | null
+  /** "Plottier, Neuquén": localidad del taller, sin la dirección exacta. */
+  taller: DatoVisible | null
+  horarios: DatoVisible | null
+  zona: string | null
+  redes: Red[]
+}
+
+export function datosDeContacto(contacto: Contacto, mostrarAvisos: boolean): DatosContacto {
+  const telefono = datoVisible(contacto.telefono, mostrarAvisos)
+  const whatsapp = datoVisible(contacto.whatsapp, mostrarAvisos)
+  const hrefWhatsApp = whatsapp
+    ? buildWhatsAppUrl(whatsapp.texto, contacto.mensajesWhatsApp?.general)
+    : null
+  const email = datoVisible(contacto.email, mostrarAvisos)
+  const localidad = datoVisible(contacto.localidad, mostrarAvisos)
+  const provincia = datoVisible(contacto.provincia, mostrarAvisos)
+
+  return {
+    telefono: telefono ? { ...telefono, href: hrefTelefono(telefono.texto) } : null,
+    whatsapp:
+      whatsapp && hrefWhatsApp
+        ? { ...whatsapp, href: hrefWhatsApp, visible: numeroLegible(whatsapp.texto, telefono) }
+        : null,
+    email: email ? { ...email, href: `mailto:${email.texto}` } : null,
+    taller: localidad
+      ? {
+          texto: provincia ? `${localidad.texto}, ${provincia.texto}` : localidad.texto,
+          confirmado: localidad.confirmado && (provincia?.confirmado ?? true),
+        }
+      : null,
+    horarios: datoVisible(contacto.horarios, mostrarAvisos),
+    zona: contacto.zonaResumen?.trim() || null,
+    redes: (contacto.redes ?? []).map(({ red, url }) => ({ red, url })),
+  }
+}

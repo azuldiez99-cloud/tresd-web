@@ -350,6 +350,190 @@
     overflow: hidden;
   }
 
+  /* ── Layout global (Paso 1.6) ── */
+
+  /* Saltar al contenido: invisible hasta que recibe foco con Tab (docs/10 §1.1). */
+  .skip-link {
+    position: fixed;
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: 60;
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--cta);
+    color: var(--on-cta);
+    font-weight: 500;
+    transform: translateY(calc(-100% - var(--space-4)));
+
+    &:focus-visible {
+      transform: none;
+    }
+  }
+
+  /* Links de navegación: sin subrayado; aparece al pasar y marca la página actual. */
+  .link-nav {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    color: var(--fg-heading);
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+    transition: text-decoration-color var(--dur-fast) ease;
+
+    &[aria-current='page'],
+    &[data-activo] {
+      text-decoration-color: currentColor;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        text-decoration-color: currentColor;
+      }
+    }
+  }
+
+  /*
+   * Header fijo (docs/06 §3). Compacto = 88 → 64 px en desktop, hecho solo con transform: el header
+   * sube lo que sobra y el contenido baja la mitad, así nada del layout se mueve. Oculto = sube entero.
+   */
+  .header {
+    --sobrante: calc(var(--header-h) - 4rem);
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 40;
+    height: var(--header-h);
+    color: var(--fg-heading);
+    background-color: transparent;
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      color var(--dur-base) ease;
+
+    &[data-compacto='true'] {
+      transform: translateY(calc(-1 * var(--sobrante)));
+    }
+
+    &[data-oculto='true'] {
+      transform: translateY(-100%);
+    }
+  }
+
+  .header-fondo {
+    position: absolute;
+    inset: 0;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+    transition: opacity var(--dur-base) ease;
+
+    .header[data-transparente='true'] & {
+      opacity: 0;
+    }
+
+    .header[data-compacto='true'] & {
+      box-shadow: var(--shadow-float);
+    }
+  }
+
+  .header-contenido {
+    position: relative;
+    transition: transform var(--dur-base) var(--ease-out);
+
+    .header[data-compacto='true'] & {
+      transform: translateY(calc(var(--sobrante) / 2));
+    }
+  }
+
+  /* Panel de "Muebles a medida" bajo el header. */
+  .submenu {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-float);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-2)));
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out),
+      visibility 0s linear var(--dur-base);
+
+    &[data-abierto='true'] {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity var(--dur-base) var(--ease-out),
+        transform var(--dur-base) var(--ease-out),
+        visibility 0s;
+    }
+  }
+
+  .submenu-link {
+    color: var(--fg-heading);
+    transition: color var(--dur-fast) ease;
+
+    &[aria-current='page'] {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--accent-text);
+      }
+    }
+  }
+
+  /* WhatsApp flotante (docs/09 §3): círculo de 52 px, solo mobile y tablet. */
+  .whatsapp-flotante {
+    position: fixed;
+    right: var(--space-4);
+    bottom: max(var(--space-4), env(safe-area-inset-bottom));
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background-color: var(--cta);
+    color: var(--on-cta);
+    box-shadow: var(--shadow-float);
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out),
+      visibility 0s linear var(--dur-base);
+
+    &[data-visible='false'] {
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(var(--space-3));
+    }
+
+    &[data-visible='true'] {
+      transition-delay: 0s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header,
+    .header-contenido,
+    .skip-link {
+      transition-property: color, opacity;
+    }
+
+    .submenu,
+    .whatsapp-flotante[data-visible] {
+      transform: none;
+    }
+  }
+
   /* ── Texto enriquecido del CMS: ritmo vertical entre bloques y largo de línea (docs/02 §3.2). ── */
   .rich-text {
     max-width: var(--container-measure);

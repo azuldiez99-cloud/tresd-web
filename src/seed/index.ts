@@ -17,6 +17,7 @@ import {
 } from './datos'
 import { cta, interno, richText, ruta } from './helpers'
 import { placeholderTecnico, texturaPlaca } from './imagenes'
+import { logosDeMarca } from './logos'
 
 /**
  * Seed de contenido de ejemplo (`pnpm seed`) — docs/05 §8, D-026.
@@ -724,6 +725,44 @@ if (FORZAR_GLOBALES || !ajustes.seoPorDefecto?.descripcion) {
   })
   log('global Ajustes cargado')
 } else log('global Ajustes con datos: no se modifica')
+
+// ── Logo (Paso 1.6) ──
+// Contenido real (de los archivos de TRES D), no de ejemplo: esPlaceholder false, `limpiar` no lo
+// borra. Se completa solo si falta, así no pisa un logo cargado desde /admin (el vector, PH-021).
+const ajustesMarca = await payload.findGlobal({ slug: 'ajustes', depth: 0 })
+if (!ajustesMarca.marca?.logo || !ajustesMarca.marca?.logoSobreOscuro) {
+  const { sobreClaro, sobreOscuro } = await logosDeMarca()
+  const subirLogo = async (archivo: string, data: Buffer) =>
+    (await buscar('media', 'filename', archivo))?.id ??
+    (
+      await payload.create({
+        collection: 'media',
+        data: { alt: 'TRES D Amoblamientos', tipoOrigen: 'grafica', esPlaceholder: false },
+        file: { data, mimetype: 'image/png', name: archivo, size: data.length },
+        context,
+      })
+    ).id
+  await payload.updateGlobal({
+    slug: 'ajustes',
+    data: {
+      marca: {
+        logo: ajustesMarca.marca?.logo ?? (await subirLogo('logo-tres-d.png', sobreClaro)),
+        logoSobreOscuro:
+          ajustesMarca.marca?.logoSobreOscuro ??
+          (await subirLogo('logo-tres-d-sobre-oscuro.png', sobreOscuro)),
+      },
+    },
+    context,
+  })
+  log('logo cargado en Ajustes')
+}
+
+// Campos nuevos de globals ya cargados: se completan solo si están vacíos.
+const footerActual = await payload.findGlobal({ slug: 'footer', depth: 0 })
+if (!footerActual.tituloContacto) {
+  await payload.updateGlobal({ slug: 'footer', data: { tituloContacto: 'Contacto' }, context })
+  log('Footer: título de contacto completado')
+}
 
 log('listo')
 process.exit(0)

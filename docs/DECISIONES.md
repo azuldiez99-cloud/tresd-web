@@ -208,6 +208,19 @@ Decisión:
 Alternativas descartadas: Radix / Headless UI para los diálogos (dependencia y JS extra para lo que el navegador ya resuelve); `remotePatterns` con el dominio del sitio (ata la configuración al dominio y hace que el optimizador pida la imagen por HTTP a sí mismo).
 Consecuencias: Safari < 17.4 y Firefox sin `allow-discrete` cierran los paneles sin animación. Si más adelante los archivos se guardan en un almacenamiento externo, hay que sumar su dominio a `images.remotePatterns`.
 
+### D-028 — Layout global: header, datos sin confirmar y logo
+Estado: Propuesta · Fecha: 2026-09-25 · Paso: 1.6
+Contexto: docs/06 §3 y §12 definen header, menú y footer, pero no resuelven cómo compactar sin mover el layout, en qué ancho entra la navegación completa, qué hacer con los datos de contacto sin confirmar ni de dónde sale el logo.
+Decisión:
+- **Header fijo, compactado solo con `transform`** (el header sube lo que sobra y su contenido baja la mitad): de 88 a 64 px sin animar alturas ni mover el contenido. Se oculta al bajar y vuelve al subir desde 768 px, salvo con movimiento reducido, con el submenú abierto o con el foco adentro.
+- **La navegación completa entra desde 1280 px (`xl`)**, no desde 1024: seis ítems + WhatsApp + CTA no entran en 1024 con los márgenes de la grilla. Por debajo, botón "Menú" con el panel a pantalla completa (tablets y laptops chicas incluidas). El WhatsApp flotante existe hasta ese mismo corte.
+- **Header transparente sobre foto**: una página lo pide marcando su hero con `data-header-sobre-imagen` (Paso 2.1); el header pasa al tema carbón sin fondo hasta compactarse.
+- **Datos de contacto sin confirmar**: se muestran solo con `mostrarAvisosPlaceholder` activo y con la marca "Ejemplo"; con el ajuste apagado no se publican (ni el WhatsApp ni el botón flotante). Aplica D-019: un P1 sin confirmar no llega a producción como dato real.
+- **Logo desde el CMS** (Ajustes → Logo, dos versiones). El seed lo arma a partir de los SVG del manual: toma la forma de la máscara incrustada y el color que usa cada versión del manual (#3D3D3D y #F1EADB, medidos del archivo, no elegidos), recorta y deja fondo transparente. Nuevo `tipoOrigen: grafica`. Cuando llegue el vector (PH-021), se reemplaza desde /admin sin código.
+- **Caché**: los globals del layout se cachean con `unstable_cache` y los tags que ya invalidan los hooks (también los de lo que enlazan: tipologías, páginas, media). En desarrollo se leen directo de la base, porque el seed escribe fuera de Next y no puede invalidar.
+Alternativas descartadas: header sticky con cambio de altura (mueve el contenido 24 px al scrollear); navegación completa desde 1024 con textos más chicos (queda apretada y rompe con cualquier ítem más largo); mostrar los datos sin confirmar siempre, con marca (en producción seguiría siendo un dato de ejemplo publicado); logo en /public (quedaría fuera del CMS, contra la regla de contenido separado).
+Consecuencias: antes de lanzar hay que apagar "Mostrar avisos de contenido de ejemplo" en Ajustes (Paso 4.6) y confirmar WhatsApp y email (PH-002, PH-003), o el sitio sale sin esos canales. El link `tel:` asume Argentina (+54) y el número tal como está cargado: si es un celular, hay que confirmar que funcione (ver PH-001).
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.

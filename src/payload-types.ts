@@ -380,7 +380,7 @@ export interface Media {
   /**
    * Obligatorio. Las imágenes que no son foto real nunca se presentan como foto de una obra (docs/11 §4).
    */
-  tipoOrigen: 'foto-real' | 'generada' | 'render' | 'stock';
+  tipoOrigen: 'foto-real' | 'generada' | 'render' | 'stock' | 'grafica';
   caption?: string | null;
   credito?: string | null;
   /**
@@ -3400,7 +3400,11 @@ export interface Footer {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Salen del global Contacto.
+   */
   mostrarDatosContacto?: boolean | null;
+  tituloContacto?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3411,6 +3415,13 @@ export interface Footer {
 export interface Ajuste {
   id: number;
   nombreSitio?: string | null;
+  /**
+   * Wordmark horizontal, idealmente SVG, con fondo transparente. Sin logo, se muestra el nombre del sitio en texto.
+   */
+  marca?: {
+    logo?: (number | null) | Media;
+    logoSobreOscuro?: (number | null) | Media;
+  };
   seoPorDefecto?: {
     /**
      * %s se reemplaza por el título de cada página (docs/08 §2).
@@ -4186,6 +4197,7 @@ export interface FooterSelect<T extends boolean = true> {
         id?: T;
       };
   mostrarDatosContacto?: T;
+  tituloContacto?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -4196,6 +4208,12 @@ export interface FooterSelect<T extends boolean = true> {
  */
 export interface AjustesSelect<T extends boolean = true> {
   nombreSitio?: T;
+  marca?:
+    | T
+    | {
+        logo?: T;
+        logoSobreOscuro?: T;
+      };
   seoPorDefecto?:
     | T
     | {
