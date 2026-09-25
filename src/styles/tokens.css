@@ -1,0 +1,248 @@
+/*
+ * Design tokens de TRES D — fuente única de color, tipografía, espaciado, forma y movimiento.
+ * Valores de docs/02 (visual) y docs/07 (movimiento). Este es el ÚNICO archivo con HEX del proyecto.
+ * Los contrastes se verifican con tests/unit/contrast.test.ts y se ven en /dev/estilos.
+ */
+
+/* ── Paleta (docs/02 §2.1, D-005). No usar directo en componentes: usar los semánticos. ── */
+:root {
+  --p-crema: #f1ece3;
+  --p-lino: #d4cdc3;
+  --p-superficie: #f8f5ef;
+  --p-carbon: #23211f;
+  --p-nogal: #4a3226;
+  --p-tinta: #1e1c1a;
+  --p-texto: #3f3a34;
+  --p-texto-suave: #6a6259;
+  --p-cobre: #9a4f2c;
+  --p-cobre-oscuro: #7e3e21;
+  --p-cobre-claro: #d08a5e;
+  --p-sobre-oscuro: #f1ece3;
+  --p-sobre-oscuro-suave: #b9b0a4;
+  --p-linea: #bfb6a9;
+  --p-linea-ui: #857c71;
+}
+
+/* ── Tokens semánticos por tema de sección (docs/02 §2.2, docs/04 §4, D-024) ──
+ * Una sección aplica data-theme="crema|lino|carbon|nogal|cobre" (mismos valores que el campo
+ * `tema` de los bloques del CMS) y los componentes usan siempre los mismos nombres.
+ */
+:root,
+[data-theme='crema'] {
+  --bg: var(--p-crema);
+  --bg-alt: var(--p-lino);
+  --bg-surface: var(--p-superficie);
+  --fg-heading: var(--p-tinta);
+  --fg: var(--p-texto);
+  --fg-muted: var(--p-texto-suave);
+  --accent: var(--p-cobre);
+  --cta: var(--p-cobre);
+  --on-cta: var(--p-crema);
+  --cta-hover: var(--p-cobre-oscuro);
+  --on-cta-hover: var(--p-crema);
+  --link: var(--p-cobre);
+  --link-hover: var(--p-cobre-oscuro);
+  --border: var(--p-linea);
+  --border-ui: var(--p-linea-ui);
+  --focus: var(--p-cobre);
+  --selection-bg: var(--p-cobre);
+  --selection-fg: var(--p-crema);
+}
+
+/* Lino: texto-suave (3,8) y cobre (3,8) no llegan a 4,5 sobre lino → se reasignan a pares AA.
+ * linea-ui da 2,6 sobre lino → los bordes de controles usan texto-suave (3,8). */
+[data-theme='lino'] {
+  --bg: var(--p-lino);
+  --bg-surface: var(--p-superficie);
+  --fg-heading: var(--p-tinta);
+  --fg: var(--p-texto);
+  --fg-muted: var(--p-texto);
+  --link: var(--p-tinta);
+  --link-hover: var(--p-cobre-oscuro);
+  --border-ui: var(--p-texto-suave);
+  --focus: var(--p-cobre);
+}
+
+[data-theme='carbon'] {
+  --bg: var(--p-carbon);
+  --bg-surface: var(--p-carbon);
+  --fg-heading: var(--p-sobre-oscuro);
+  --fg: var(--p-sobre-oscuro);
+  --fg-muted: var(--p-sobre-oscuro-suave);
+  --accent: var(--p-cobre-claro);
+  --cta: var(--p-cobre-claro);
+  --on-cta: var(--p-carbon);
+  --cta-hover: var(--p-sobre-oscuro);
+  --on-cta-hover: var(--p-carbon);
+  --link: var(--p-cobre-claro);
+  --link-hover: var(--p-sobre-oscuro);
+  --border: var(--p-texto);
+  --border-ui: var(--p-sobre-oscuro-suave);
+  --focus: var(--p-cobre-claro);
+  --selection-bg: var(--p-cobre-claro);
+  --selection-fg: var(--p-carbon);
+}
+
+/* Nogal: cobre-claro (4,2) solo sirve para texto grande y UI → los links van en sobre-oscuro subrayado. */
+[data-theme='nogal'] {
+  --bg: var(--p-nogal);
+  --bg-surface: var(--p-nogal);
+  --fg-heading: var(--p-sobre-oscuro);
+  --fg: var(--p-sobre-oscuro);
+  --fg-muted: var(--p-sobre-oscuro-suave);
+  --accent: var(--p-cobre-claro);
+  --cta: var(--p-cobre-claro);
+  --on-cta: var(--p-carbon);
+  --cta-hover: var(--p-sobre-oscuro);
+  --on-cta-hover: var(--p-carbon);
+  --link: var(--p-sobre-oscuro);
+  --link-hover: var(--p-sobre-oscuro);
+  --border: var(--p-texto-suave);
+  --border-ui: var(--p-sobre-oscuro-suave);
+  --focus: var(--p-cobre-claro);
+  --selection-bg: var(--p-cobre-claro);
+  --selection-fg: var(--p-carbon);
+}
+
+/* Cobre: solo el bloque CTA de presupuesto (docs/06 §4.10). Botón crema con texto cobre-oscuro. */
+[data-theme='cobre'] {
+  --bg: var(--p-cobre);
+  --bg-surface: var(--p-cobre);
+  --fg-heading: var(--p-crema);
+  --fg: var(--p-crema);
+  --fg-muted: var(--p-crema);
+  --accent: var(--p-crema);
+  --cta: var(--p-crema);
+  --on-cta: var(--p-cobre-oscuro);
+  --cta-hover: var(--p-cobre-oscuro);
+  --on-cta-hover: var(--p-crema);
+  --link: var(--p-crema);
+  --link-hover: var(--p-crema);
+  --border: var(--p-cobre-claro);
+  --border-ui: var(--p-crema);
+  --focus: var(--p-crema);
+  --selection-bg: var(--p-crema);
+  --selection-fg: var(--p-cobre-oscuro);
+}
+
+/* ── Espaciado y grilla (docs/02 §4) ── */
+:root {
+  /* Escala base 4 px: --space-0 … --space-11 */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --space-11: 12rem;
+
+  --gutter: 1rem;
+  --margin-x: 1.25rem;
+  --header-h: 4rem;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --gutter: 1.25rem;
+    --margin-x: 2rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 1.5rem;
+    --margin-x: 2.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --gutter: 1.5rem;
+    --margin-x: 3.5rem;
+    --header-h: 5.5rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --gutter: 2rem;
+    --margin-x: 4.5rem;
+  }
+}
+
+/* ── Tema de Tailwind: se vacían las escalas por defecto para que solo existan las de marca ── */
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --blur-*: initial;
+  --container-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+
+  /* Tailwind multiplica este valor: p-4 = 16 px, p-6 = 24 px… Usar solo los pasos de la escala. */
+  --spacing: 0.25rem;
+  --spacing-section: clamp(4rem, 2rem + 8vw, 10rem);
+  --spacing-gutter: var(--gutter);
+  --spacing-margin: var(--margin-x);
+
+  --container-measure: 68ch;
+  --container-content: 90rem;
+
+  /* Forma (docs/02 §5): 0 por defecto, 2 px en controles, 4 px máximo */
+  --radius-control: 2px;
+  --radius-chip: 4px;
+  --shadow-float: 0 1px 2px rgb(30 28 26 / 0.06);
+
+  /* Movimiento (docs/07). Se completa en el Paso 1.8. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+/* Colores y familias apuntan a variables que cambian por tema → `inline` para que la utilidad lea la variable. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-surface: var(--bg-surface);
+  --color-fg-heading: var(--fg-heading);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-cta: var(--cta);
+  --color-on-cta: var(--on-cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-on-cta-hover: var(--on-cta-hover);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-border: var(--border);
+  --color-border-ui: var(--border-ui);
+  --color-focus: var(--focus);
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-display-italic: var(--font-fraunces-italic), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+:root {
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --dur-slow: 600ms;
+  --dur-slower: 1200ms;
+}

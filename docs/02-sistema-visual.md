@@ -74,8 +74,31 @@ Base del manual de marca (carbón + crema + linos, logo sin recolorear) ampliada
 | cobre-claro / nogal | 4.2 | **solo** texto grande / UI |
 | linea-ui / crema | 3.5 | bordes de controles |
 | linea / crema | 1.7 | solo decorativo |
+| linea-ui / lino | 2.6 | **no usar**: en lino los bordes de controles van en `texto-suave` |
+| texto-suave / lino | 3.8 | bordes de controles sobre lino (UI) |
+| texto / superficie | 10.3 | todo |
+| texto-suave / superficie | 5.5 | texto normal |
+| cobre / superficie | 5.5 | links y texto normal |
+| linea-ui / superficie | 3.8 | bordes de controles |
+| carbon / cobre-claro | 5.7 | texto del botón primario en temas oscuros |
+| carbon / sobre-oscuro | 13.6 | botón primario en hover, temas oscuros |
+| cobre-oscuro / crema | 6.9 | botón del bloque CTA (tema cobre) |
 
-Todo par nuevo se calcula y se agrega acá antes de usarse.
+**Verificación automática (Paso 1.2):** `tests/unit/contrast.test.ts` lee `src/styles/tokens.css` y comprueba las 15 combinaciones de uso en cada tema (texto ≥ 4,5; UI y foco ≥ 3). Si alguien cambia un color o un tema y rompe AA, el test falla. La tabla completa y actualizada se ve en `/dev/estilos` (solo en desarrollo). Todo par nuevo se agrega a `REGLAS` en `src/lib/design/contrast.ts` antes de usarse.
+
+### 2.5 Temas por sección (D-024)
+
+Una sección aplica `data-theme` con el mismo valor que el campo `tema` del CMS; los componentes usan siempre los tokens semánticos y el tema los reasigna.
+
+| Tema | Fondo | Texto / títulos | Secundario | Link | Botón primario (fondo / texto → hover) | Foco |
+|---|---|---|---|---|---|---|
+| `crema` (base) | crema | texto / tinta | texto-suave | cobre | cobre / crema → cobre-oscuro | cobre |
+| `lino` | lino | texto / tinta | **texto** (texto-suave no llega a AA) | **tinta** subrayado | cobre / crema → cobre-oscuro | cobre |
+| `carbon` | carbón | sobre-oscuro | sobre-oscuro-suave | cobre-claro | **cobre-claro / carbón** → sobre-oscuro | cobre-claro |
+| `nogal` | nogal | sobre-oscuro | sobre-oscuro-suave | **sobre-oscuro** subrayado | cobre-claro / carbón → sobre-oscuro | cobre-claro |
+| `cobre` (solo CTA de presupuesto) | cobre | crema | crema | crema subrayado | **crema / cobre-oscuro** → cobre-oscuro / crema | crema |
+
+En los temas lino y nogal, el hover de los links se marca con el grosor del subrayado, no con otro color, porque los colores alternativos no llegan a 4,5 sobre esos fondos.
 
 ### 2.4 Reglas de uso
 
@@ -165,7 +188,7 @@ Usar para variar el ritmo (detalle de uso por sección en `docs/06`):
 
 ## 5. Forma
 
-- **Radios:** `0` por defecto. `2px` en inputs y botones. `4px` máximo (chips de filtro, miniaturas de placa). **Nada de pills** ni radios grandes.
+- **Radios:** `0` por defecto. `2px` en inputs y botones (`rounded-control`). `4px` máximo (chips de filtro, miniaturas de placa: `rounded-chip`). **Nada de pills** ni radios grandes.
 - **Bordes:** hairlines de 1 px (`--border`). Divisores de sección con línea fina, opcionalmente con "corte de sierra" (muesca) como firma de marca.
 - **Sombras:** ninguna por defecto. Única permitida: `0 1px 2px rgb(30 28 26 / 0.06)` para elementos flotantes (header compacto, menú, dialog) — y solo si el fondo no alcanza para separarlos.
 - **Íconos:** solo funcionales (flecha, cerrar, menú, buscar, WhatsApp, teléfono, email, ampliar, filtros). Trazo 1,5 px, tamaño 20–24 px. **Prohibido** usar íconos para representar conceptos ("calidad", "confianza", "diseño") — eso lo hace una foto o un dibujo técnico.
