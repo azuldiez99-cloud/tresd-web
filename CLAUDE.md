@@ -126,7 +126,9 @@ pnpm typecheck      # tsc --noEmit
 pnpm test           # Vitest (unit)
 pnpm test:e2e       # Playwright (e2e + axe)
 pnpm payload generate:types   # regenerar tipos del CMS tras cambiar colecciones
-pnpm seed           # cargar contenido placeholder
+pnpm seed           # cargar/actualizar contenido de ejemplo (sin tocar contenido real)
+pnpm seed globales  # ídem + sobrescribir los globals
+pnpm seed limpiar   # borrar todo el contenido de ejemplo (antes de lanzar)
 ```
 
 (Se crean en el Paso 1.1; si cambian, actualizá esta sección.)

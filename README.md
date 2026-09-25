@@ -28,7 +28,9 @@ La primera vez que abrís `/admin`, Payload pide crear el usuario administrador.
 | `pnpm test` | tests unitarios (Vitest, `tests/unit`) — no necesitan base de datos |
 | `pnpm test:e2e` | tests de punta a punta con axe (Playwright, `tests/e2e`) — levantan `pnpm dev` y usan la base |
 | `pnpm payload generate:types` | regenera `src/payload-types.ts` después de cambiar colecciones |
-| `pnpm seed` | carga contenido placeholder (Paso 1.4) |
+| `pnpm seed` | carga o actualiza el contenido de ejemplo sin tocar contenido real (Paso 1.4) |
+| `pnpm seed globales` | ídem, y además sobrescribe Home, Contacto, Navegación, Footer y Ajustes |
+| `pnpm seed limpiar` | borra todo el contenido de ejemplo (antes de lanzar) |
 
 Antes del primer `pnpm test:e2e`: `pnpm exec playwright install chromium`.
 

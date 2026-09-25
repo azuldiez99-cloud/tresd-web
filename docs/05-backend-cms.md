@@ -161,7 +161,12 @@ Emails: adaptador `@payloadcms/email-resend` con dominio verificado; plantillas 
 
 ## 8. Seed y migraciones
 
-- `pnpm seed` (`src/seed/index.ts`): idempotente, borra y recrea solo documentos con `esPlaceholder: true`. Carga: globals completos, 7 tipologías, 4 proyectos (uno `multi-unidad` de 85 unidades con imágenes ilustrativas; nombre, constructora, año y ubicación como placeholder), 4 categorías de material, ~24 materiales genéricos ("Madera clara 01", "Liso gris 02"…), media placeholder.
+- `pnpm seed` (`src/seed/index.ts`, D-026): **idempotente por clave estable** (slug o nombre de archivo): crea lo que falta y actualiza solo lo marcado con `esPlaceholder: true`; nunca toca contenido real ni cambia IDs. Los globals se cargan solo si están vacíos.
+  - `pnpm seed globales`: además sobrescribe los globals (Home, Contacto, Navegación, Footer, Ajustes).
+  - `pnpm seed limpiar`: borra todo el contenido de ejemplo (proyectos, tipologías, páginas, placas y media con `esPlaceholder`). Se usa antes de lanzar (D-019); después hay que revisar los globals.
+  - (`payload run` descarta los argumentos con `--`: por eso son palabras sueltas.)
+- Carga: 17 imágenes placeholder técnicas (docs/11 §5, generadas con sharp y la paleta de tokens.css) + 24 texturas; 4 familias y 5 acabados; 24 placas genéricas ("Madera clara 01"…) sin marca ni código; 7 tipologías con FAQ de respuestas confirmadas; 4 proyectos (el caso real de 85 departamentos con imágenes ilustrativas y 3 ejemplos marcados como tales); páginas Nosotros, Fabricación y un borrador de Política de privacidad (PH-042); globals con los datos confirmados marcados como `confirmado` y los pendientes, no.
+- Familias y acabados no llevan `esPlaceholder`: son estructura del catálogo (D-014), no datos de ejemplo.
 - Esquema: en desarrollo `push`; en producción **migraciones** (`payload migrate:create` al cambiar colecciones, commitear la migración).
 - Después de cambiar colecciones: `pnpm payload generate:types` y `pnpm payload generate:importmap` si se agregan componentes de admin.
 
