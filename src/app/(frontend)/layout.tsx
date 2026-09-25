@@ -33,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function FrontendLayout({ children }: { children: ReactNode }) {
   const sitio = await datosDelSitio()
   return (
-    <html lang="es-AR" className={fontVariables}>
+    <html lang="es-AR" className={fontVariables} data-scroll-behavior="smooth">
       <body>
         {/* Primer elemento enfocable de cada página (docs/10 §1.1). */}
         <a href="#contenido" className="skip-link">

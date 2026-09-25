@@ -25,7 +25,7 @@ import { DEMO_RICH_TEXT } from './demoRichText'
 // Sección "Primitivos" de la guía interna (Paso 1.5): cada componente de src/components/ui con
 // sus variantes. Las imágenes son las de ejemplo del seed (pnpm seed).
 
-async function imagenesDeEjemplo(): Promise<MediaData[]> {
+export async function imagenesDeEjemplo(): Promise<MediaData[]> {
   try {
     const payload = await getPayload({ config })
     const { docs } = await payload.find({
@@ -41,7 +41,15 @@ async function imagenesDeEjemplo(): Promise<MediaData[]> {
   }
 }
 
-function Muestra({ nombre, uso, children }: { nombre: string; uso: string; children: ReactNode }) {
+export function Muestra({
+  nombre,
+  uso,
+  children,
+}: {
+  nombre: string
+  uso: string
+  children: ReactNode
+}) {
   return (
     <div className="grid gap-6 border-t border-border py-10 lg:grid-cols-12">
       <div className="lg:col-span-4">

@@ -3,15 +3,15 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react'
 
 import { cn } from '@/lib/cn'
+import { prefiereMovimientoReducido } from '@/lib/motion/preferencias'
 import { UI } from '@/lib/ui-strings'
 
 type NavegadorConAhorro = Navigator & { connection?: { saveData?: boolean } }
 
 /** Sin autoplay con movimiento reducido ni con ahorro de datos (docs/04 §6, docs/11 §3). */
 function puedeReproducirSolo(): boolean {
-  const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const ahorro = (navigator as NavegadorConAhorro).connection?.saveData === true
-  return !reducido && !ahorro
+  return !prefiereMovimientoReducido() && !ahorro
 }
 
 type MediaVideoProps = {
