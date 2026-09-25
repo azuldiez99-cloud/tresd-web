@@ -36,6 +36,7 @@
   --fg: var(--p-texto);
   --fg-muted: var(--p-texto-suave);
   --accent: var(--p-cobre);
+  --accent-text: var(--p-cobre);
   --cta: var(--p-cobre);
   --on-cta: var(--p-crema);
   --cta-hover: var(--p-cobre-oscuro);
@@ -57,6 +58,7 @@
   --fg-heading: var(--p-tinta);
   --fg: var(--p-texto);
   --fg-muted: var(--p-texto);
+  --accent-text: var(--p-cobre-oscuro);
   --link: var(--p-tinta);
   --link-hover: var(--p-cobre-oscuro);
   --border-ui: var(--p-texto-suave);
@@ -70,6 +72,7 @@
   --fg: var(--p-sobre-oscuro);
   --fg-muted: var(--p-sobre-oscuro-suave);
   --accent: var(--p-cobre-claro);
+  --accent-text: var(--p-cobre-claro);
   --cta: var(--p-cobre-claro);
   --on-cta: var(--p-carbon);
   --cta-hover: var(--p-sobre-oscuro);
@@ -83,7 +86,8 @@
   --selection-fg: var(--p-carbon);
 }
 
-/* Nogal: cobre-claro (4,2) solo sirve para texto grande y UI → los links van en sobre-oscuro subrayado. */
+/* Nogal: cobre-claro (4,2) solo sirve para texto grande y UI → los links y el acento en texto chico
+ * van en sobre-oscuro. */
 [data-theme='nogal'] {
   --bg: var(--p-nogal);
   --bg-surface: var(--p-nogal);
@@ -91,6 +95,7 @@
   --fg: var(--p-sobre-oscuro);
   --fg-muted: var(--p-sobre-oscuro-suave);
   --accent: var(--p-cobre-claro);
+  --accent-text: var(--p-sobre-oscuro);
   --cta: var(--p-cobre-claro);
   --on-cta: var(--p-carbon);
   --cta-hover: var(--p-sobre-oscuro);
@@ -112,6 +117,7 @@
   --fg: var(--p-crema);
   --fg-muted: var(--p-crema);
   --accent: var(--p-crema);
+  --accent-text: var(--p-crema);
   --cta: var(--p-crema);
   --on-cta: var(--p-cobre-oscuro);
   --cta-hover: var(--p-cobre-oscuro);
@@ -198,8 +204,12 @@
   /* Tailwind multiplica este valor: p-4 = 16 px, p-6 = 24 px… Usar solo los pasos de la escala. */
   --spacing: 0.25rem;
   --spacing-section: clamp(4rem, 2rem + 8vw, 10rem);
+  /* Secciones "respiro" (más aire) y "galería" (la mitad), docs/02 §4.1 */
+  --spacing-section-respiro: clamp(6rem, 3rem + 12vw, 15rem);
+  --spacing-section-galeria: clamp(2rem, 1rem + 4vw, 5rem);
   --spacing-gutter: var(--gutter);
   --spacing-margin: var(--margin-x);
+  --spacing-header: var(--header-h);
 
   --container-measure: 68ch;
   --container-content: 90rem;
@@ -224,6 +234,7 @@
   --color-fg: var(--fg);
   --color-fg-muted: var(--fg-muted);
   --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
   --color-cta: var(--cta);
   --color-on-cta: var(--on-cta);
   --color-cta-hover: var(--cta-hover);

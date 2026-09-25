@@ -84,7 +84,7 @@ Base del manual de marca (carbón + crema + linos, logo sin recolorear) ampliada
 | carbon / sobre-oscuro | 13.6 | botón primario en hover, temas oscuros |
 | cobre-oscuro / crema | 6.9 | botón del bloque CTA (tema cobre) |
 
-**Verificación automática (Paso 1.2):** `tests/unit/contrast.test.ts` lee `src/styles/tokens.css` y comprueba las 15 combinaciones de uso en cada tema (texto ≥ 4,5; UI y foco ≥ 3). Si alguien cambia un color o un tema y rompe AA, el test falla. La tabla completa y actualizada se ve en `/dev/estilos` (solo en desarrollo). Todo par nuevo se agrega a `REGLAS` en `src/lib/design/contrast.ts` antes de usarse.
+**Verificación automática (Paso 1.2):** `tests/unit/contrast.test.ts` lee `src/styles/tokens.css` y comprueba las 16 combinaciones de uso en cada tema (incluido `--accent-text`, el acento para eyebrows e índices en mono, D-027) (texto ≥ 4,5; UI y foco ≥ 3). Si alguien cambia un color o un tema y rompe AA, el test falla. La tabla completa y actualizada se ve en `/dev/estilos` (solo en desarrollo). Todo par nuevo se agrega a `REGLAS` en `src/lib/design/contrast.ts` antes de usarse.
 
 ### 2.5 Temas por sección (D-024)
 

@@ -4,9 +4,12 @@ import path from 'node:path'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { Button, TextLink } from '@/components/ui'
 import { leerPaleta, TEMAS, verificarContrastes } from '@/lib/design/contrast'
 
-// Guía de estilos interna (Paso 1.2). Solo en desarrollo; en producción responde 404.
+import { Primitivos } from './Primitivos'
+
+// Guía de estilos interna (Pasos 1.2 y 1.5). Solo en desarrollo; en producción responde 404.
 // Los textos de muestra son de uso interno, no contenido del sitio.
 
 export const metadata: Metadata = {
@@ -47,6 +50,7 @@ const SECCIONES = [
   ['espaciado', 'Espaciado'],
   ['forma', 'Forma'],
   ['contraste', 'Contraste'],
+  ['primitivos', 'Primitivos'],
 ] as const
 
 export default function EstilosPage() {
@@ -118,22 +122,15 @@ export default function EstilosPage() {
               <h3 className="mt-3 text-h3">{MUESTRA_TITULAR}</h3>
               <p className="mt-4 text-body">{MUESTRA_TEXTO}</p>
               <p className="mt-2 text-small text-fg-muted">
-                Texto secundario con un{' '}
-                <a className="link" href="#temas">
-                  link de texto
-                </a>
-                .
+                Texto secundario con un <TextLink href="#temas">link de texto</TextLink>.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-6">
-                <a className="btn btn-primary" href="#temas">
+                <Button href="#temas" flecha>
                   Pedí tu presupuesto
-                  <span aria-hidden="true" className="btn-arrow">
-                    →
-                  </span>
-                </a>
-                <a className="btn btn-secondary" href="#temas">
+                </Button>
+                <Button href="#temas" variante="secundario">
                   Mirá los proyectos
-                </a>
+                </Button>
               </div>
             </div>
           ))}
@@ -259,6 +256,8 @@ export default function EstilosPage() {
           </table>
         </div>
       </section>
+
+      <Primitivos />
     </main>
   )
 }
