@@ -766,6 +766,17 @@ if (!footerActual.tituloContacto) {
   log('Footer: título de contacto completado')
 }
 
+// Paso 2.4: texto del aviso de imágenes ilustrativas (docs/11 §4), para que se vea y se edite.
+const ajustesActual = await payload.findGlobal({ slug: 'ajustes', depth: 0 })
+if (!ajustesActual.avisoImagenesIlustrativas) {
+  await payload.updateGlobal({
+    slug: 'ajustes',
+    data: { avisoImagenesIlustrativas: 'Imágenes ilustrativas. Fotos del proyecto próximamente.' },
+    context,
+  })
+  log('Ajustes: aviso de imágenes ilustrativas completado')
+}
+
 // SEO (Paso 1.7): título del home y privacidad fuera de los buscadores, si no se cargaron.
 const homeSeo = await payload.findGlobal({ slug: 'home', depth: 0 })
 if (!homeSeo.meta?.title) {

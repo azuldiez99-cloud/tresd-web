@@ -5,6 +5,7 @@ import { bloquesGenericos } from '@/blocks'
 import { esPlaceholder, slug } from '@/fields'
 import { redirigirSlugAnterior } from '@/hooks/redirigirSlug'
 import { revalidarColeccion } from '@/hooks/revalidate'
+import { TIPOS_PROYECTO } from '@/lib/proyectos'
 
 const revalidacion = revalidarColeccion((doc) => ({
   tags: ['proyectos'],
@@ -43,12 +44,7 @@ export const Proyectos: CollectionConfig = {
           type: 'select',
           label: 'Tipo de proyecto',
           required: true,
-          options: [
-            { label: 'Vivienda', value: 'vivienda' },
-            { label: 'Múltiples unidades', value: 'multi-unidad' },
-            { label: 'Oficina', value: 'oficina' },
-            { label: 'Comercial', value: 'comercial' },
-          ],
+          options: [...TIPOS_PROYECTO],
         },
         { name: 'unidades', type: 'number', label: 'Unidades', min: 1 },
         { name: 'anio', type: 'number', label: 'Año', min: 2000, max: 2100 },

@@ -14,6 +14,11 @@ export const UI = {
   navegacionPie: 'Pie de página',
   inicio: 'inicio',
   escribirWhatsApp: 'Escribir por WhatsApp',
+  // Carriles horizontales (P-STRIP).
+  anterior: 'Anterior',
+  siguiente: 'Siguiente',
+  // Respaldo si Ajustes → Aviso de imágenes ilustrativas está vacío (docs/11 §4).
+  avisoImagenesIlustrativas: 'Imágenes ilustrativas. Fotos del proyecto próximamente.',
   // Rótulos de los canales de contacto (nombres de canal, no copy).
   contacto: {
     whatsapp: 'WhatsApp',

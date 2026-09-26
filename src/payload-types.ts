@@ -3467,6 +3467,10 @@ export interface Ajuste {
      */
     mostrarAvisosPlaceholder?: boolean | null;
   };
+  /**
+   * Se muestra siempre en los proyectos marcados como "Imágenes ilustrativas" (docs/11 §4), también en producción.
+   */
+  avisoImagenesIlustrativas?: string | null;
   textosFormulario?: {
     /**
      * {nombre} se reemplaza por el nombre de la persona.
@@ -4253,6 +4257,7 @@ export interface AjustesSelect<T extends boolean = true> {
         mostrarTestimonios?: T;
         mostrarAvisosPlaceholder?: T;
       };
+  avisoImagenesIlustrativas?: T;
   textosFormulario?:
     | T
     | {
