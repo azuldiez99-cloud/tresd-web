@@ -282,6 +282,25 @@ for (const t of TIPOLOGIAS) {
 
 const PAGINAS = [
   {
+    // Catálogo de materiales (/materiales, Paso 3.4): título, bajada y cierre. Las placas salen de la colección.
+    titulo: 'Materiales',
+    slug: 'materiales',
+    bajada:
+      'Elegí la placa con tiempo: filtrá por familia y tono, mirá cada textura de cerca y consultanos por la que te guste.',
+    layout: [
+      {
+        blockType: 'ctaPresupuesto' as const,
+        tema: 'cobre' as const,
+        titular: '¿Ya elegiste la placa? Contanos qué querés hacer con ella.',
+        ctaPrimario: cta('Pedí tu presupuesto', {
+          accion: 'presupuesto',
+          idTracking: 'materiales-presupuesto',
+        }),
+        mostrarWhatsApp: true,
+      },
+    ],
+  },
+  {
     // Listado de proyectos (/proyectos, Paso 3.3): título, bajada y cierre. El listado sale de la colección.
     titulo: 'Proyectos',
     slug: 'proyectos',

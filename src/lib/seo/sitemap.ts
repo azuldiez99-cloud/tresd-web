@@ -11,7 +11,8 @@ export const RUTAS_ESTATICAS: { ruta: string; prioridad: number }[] = [
   { ruta: '/muebles-a-medida', prioridad: 0.9 },
   { ruta: '/constructoras', prioridad: 0.9 },
   { ruta: '/proyectos', prioridad: 0.8 },
-  // Fase 3: '/materiales', '/presupuesto', '/contacto'
+  { ruta: '/materiales', prioridad: 0.8 },
+  // Fase 3: '/presupuesto', '/contacto'
 ]
 
 export type ColeccionConRuta = 'paginas' | 'tipologias' | 'proyectos'

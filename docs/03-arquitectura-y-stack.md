@@ -61,7 +61,7 @@ Fijar versiones exactas en `package.json` (sin `^` para `next`, `payload` y `@pa
 | `tailwindcss`, `@tailwindcss/postcss` | estilos |
 | `motion` | animaciones (`motion/react`) |
 | `zod` | validación (formularios, env) |
-| `nuqs` | estado en URL (filtros del catálogo) |
+| ~~`nuqs`~~ | no se usa: el estado del catálogo va en la URL con la API de historial nativa (D-035) |
 | `@radix-ui/react-dialog` | dialog/sheet accesibles (sin tema: estilos propios) |
 | `clsx`, `tailwind-merge` | helper `cn()` |
 

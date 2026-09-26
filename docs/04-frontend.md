@@ -112,7 +112,7 @@ components/sections/Proceso/
 
 ## 9. Estado del cliente
 
-- Mínimo. Filtros y búsqueda del catálogo en la **URL** (`nuqs`), para que se puedan compartir y el botón atrás funcione.
+- Mínimo. Filtros y búsqueda del catálogo en la **URL** (API de historial nativa, que Next sincroniza con `useSearchParams`; D-035), para que se puedan compartir y el botón atrás funcione.
 - Nada de store global (Zustand/Redux) en la v1. Si aparece el carrito (Fase 5), se evalúa en DECISIONES.
 
 ---
