@@ -17,4 +17,6 @@ export type ContextoSeccion = {
   avisoIlustrativas: string
   /** Datos de contacto publicables del global Contacto (null si la página no los necesita). */
   contacto: DatosContacto | null
+  /** Datos que precargan el formulario de presupuesto desde esta página (`?tipologia=`). */
+  parametrosPresupuesto?: Record<string, string>
 }

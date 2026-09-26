@@ -279,6 +279,37 @@ for (const t of TIPOLOGIAS) {
 
 const PAGINAS = [
   {
+    // Hub de tipologías (/muebles-a-medida, Paso 3.1): el H1 no repite el del home (docs/06 §1.2).
+    titulo: 'Muebles a medida',
+    slug: 'muebles-a-medida',
+    bajada:
+      'Cocinas, placares, vanitorys, dormitorios, living y oficinas: los diseñamos para tu espacio, los fabricamos en nuestro taller de Plottier y los instala nuestro equipo.',
+    layout: [
+      {
+        blockType: 'queFabricamos' as const,
+        tema: 'crema' as const,
+        titular: 'Elegí qué necesitás',
+        tipologias: TIPOLOGIAS.map((t) => tip(t.slug)),
+        tarjetaObras: {
+          titulo: 'Obras de múltiples unidades',
+          imagen: m('edificio'),
+          cta: cta('Cotizá tu obra', { link: ruta('/constructoras'), variante: 'secundario' }),
+        },
+        variante: 'mosaico' as const,
+      },
+      {
+        blockType: 'ctaPresupuesto' as const,
+        tema: 'cobre' as const,
+        titular: '¿Ya sabés qué necesitás? Pedinos un presupuesto.',
+        ctaPrimario: cta('Pedí tu presupuesto', {
+          accion: 'presupuesto',
+          idTracking: 'hub-presupuesto',
+        }),
+        mostrarWhatsApp: true,
+      },
+    ],
+  },
+  {
     titulo: 'Nosotros',
     slug: 'nosotros',
     layout: [

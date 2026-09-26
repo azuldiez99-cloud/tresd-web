@@ -8,13 +8,14 @@ import { rutaPublica } from '@/lib/rutas'
  */
 export const RUTAS_ESTATICAS: { ruta: string; prioridad: number }[] = [
   { ruta: '/', prioridad: 1 },
-  // Fase 3: '/muebles-a-medida', '/constructoras', '/proyectos', '/materiales', '/presupuesto', '/contacto'
+  { ruta: '/muebles-a-medida', prioridad: 0.9 },
+  // Fase 3: '/constructoras', '/proyectos', '/materiales', '/presupuesto', '/contacto'
 ]
 
 export type ColeccionConRuta = 'paginas' | 'tipologias' | 'proyectos'
 
 /** Colecciones con plantilla de página construida (Paso 3.1: tipologías; 3.3: proyectos; 3.5/3.7: páginas). */
-export const COLECCIONES_EN_SITEMAP: ColeccionConRuta[] = []
+export const COLECCIONES_EN_SITEMAP: ColeccionConRuta[] = ['tipologias']
 
 export type DocSitemap = {
   slug?: string | null

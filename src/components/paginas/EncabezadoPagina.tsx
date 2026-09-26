@@ -1,0 +1,25 @@
+import { Container, Heading, Section, Text } from '@/components/ui'
+import type { Miga } from '@/lib/seo/schemas'
+
+import { Migas } from './Migas'
+
+type Props = { titulo: string; bajada?: string | null; migas?: Miga[] }
+
+/** Encabezado de una página del CMS: migas, H1 (el título de la página) y bajada. */
+export function EncabezadoPagina({ titulo, bajada, migas }: Props) {
+  return (
+    <Section tituloId="pagina-titulo" tema="crema" className="pb-0">
+      <Container>
+        {migas && <Migas migas={migas} />}
+        <Heading as="h1" id="pagina-titulo" tamano="h1" className="mt-6 max-w-[16ch]">
+          {titulo}
+        </Heading>
+        {bajada && (
+          <Text tamano="lead" className="mt-6 max-w-[52ch]">
+            {bajada}
+          </Text>
+        )}
+      </Container>
+    </Section>
+  )
+}

@@ -268,6 +268,19 @@ Decisión:
 Alternativas descartadas: solo un aviso (no bloquea) en /admin, porque Payload no tiene advertencias no bloqueantes por campo; sacar la banda del footer en todo el sitio (en las páginas internas es el único cierre).
 Consecuencias: un editor que quiera dos secciones seguidas del mismo color tiene que cambiar el fondo de una. En mobile el texto del hero (crema) empalma con Quiénes somos (crema): se acepta porque el hero es "imagen" en docs/06 §2 y la sección siguiente abre con su eyebrow.
 
+### D-033 — Páginas de tipología: una plantilla que reusa las secciones del home
+Estado: Propuesta · Fecha: 2026-09-26 · Paso: 3.1 · Ajusta: docs/05 (paginas, ajustes), docs/06 §5
+Contexto: las 7 páginas de tipología comparten estructura (docs/06 §5) y su contenido ya estaba modelado en la colección Tipologías. Faltaban tres cosas: de dónde salen los títulos de las secciones comunes (no pueden quedar en el código, regla 3), qué es el hub `/muebles-a-medida` en el CMS, y cómo evitar duplicar componentes que ya existían en el home.
+Decisión:
+- **Una plantilla, una página por documento**: `/muebles-a-medida/[slug]` se genera desde la colección (sin código nuevo por tipología) y reusa las secciones del home: mosaico de fotos (extraído de Proyecto destacado), muestrario de placas con ficha, tira de proyectos con el aviso de honestidad, llamado final en cobre. Proceso resumido: los pasos del bloque Proceso del home, con link a `/#proceso`.
+- **Títulos de sección en Ajustes → Páginas de tipología** (con valores por defecto): se editan una vez para las 7.
+- **El hub es una Página del CMS** con slug `muebles-a-medida` (título = H1, bajada, secciones, SEO). Las páginas suman los bloques Qué fabricamos y Llamado a presupuesto.
+- **Fondos repartidos por código** (`alternarFondos`): si a una tipología le falta una sección (sin proyectos, sin preguntas), las vecinas no quedan del mismo color.
+- **Schema honesto**: `Service` y `FAQPage` solo en tipologías que no son de ejemplo; las migas, siempre.
+- El presupuesto se precarga con `?tipologia=` (`resolverCta` con parámetros; `hrefPresupuesto` suma el origen sin pisarlos) y WhatsApp usa el mensaje de la tipología.
+Alternativas descartadas: un global propio para el hub (una página del CMS ya tiene título, SEO y bloques); títulos en `ui-strings` (son copy, no texto de sistema); un bloque por sección de la plantilla (7 páginas × 8 bloques para editar lo mismo).
+Consecuencias: los bloques de contenido adicional de cada tipología (`contenido`, bloques genéricos) todavía no tienen componentes: se construyen con las páginas institucionales (3.5/3.7). Dentro de páginas, Qué fabricamos usa `dbName: que_fab` por el límite de 63 caracteres de Postgres en los nombres de enum.
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.

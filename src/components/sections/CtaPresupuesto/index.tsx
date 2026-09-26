@@ -16,7 +16,7 @@ type Props = { bloque: Bloque<'ctaPresupuesto'>; contexto: ContextoSeccion }
  * botón y WhatsApp. Nada más.
  */
 export function CtaPresupuesto({ bloque, contexto }: Props) {
-  const cta = resolverCta(bloque.ctaPrimario, contexto.whatsapp)
+  const cta = resolverCta(bloque.ctaPrimario, contexto.whatsapp, contexto.parametrosPresupuesto)
   const whatsapp = bloque.mostrarWhatsApp !== false ? contexto.whatsapp : null
 
   return (

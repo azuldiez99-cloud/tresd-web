@@ -1,15 +1,12 @@
 import type { Metadata } from 'next'
 
 import { RenderBlocks } from '@/components/sections/RenderBlocks'
-import type { ContextoSeccion } from '@/components/sections/types'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { mostrarAvisos } from '@/lib/ajustes'
-import { datosDeContacto } from '@/lib/contacto'
+import { contextoDeSecciones } from '@/lib/contexto'
 import { getAjustes, getContacto, getHome } from '@/lib/queries/globales'
 import { datosDelSitio } from '@/lib/seo/datos'
 import { buildMetadata } from '@/lib/seo/metadata'
 import { schemaNegocioLocal, schemaSitioWeb } from '@/lib/seo/schemas'
-import { UI } from '@/lib/ui-strings'
 
 export async function generateMetadata(): Promise<Metadata> {
   const home = await getHome()
@@ -24,14 +21,7 @@ export default async function HomePage() {
     getContacto(),
     datosDelSitio(),
   ])
-  const avisos = mostrarAvisos(ajustes)
-  const datos = datosDeContacto(contacto, avisos)
-  const contexto: ContextoSeccion = {
-    mostrarAvisos: avisos,
-    whatsapp: datos.whatsapp?.href ?? null,
-    avisoIlustrativas: ajustes.avisoImagenesIlustrativas || UI.avisoImagenesIlustrativas,
-    contacto: datos,
-  }
+  const contexto = contextoDeSecciones(ajustes, contacto)
   // El H1 es el titular del hero; si el hero está oculto, la página conserva un H1 con el nombre.
   const conHero = home.layout?.some((b) => b.blockType === 'hero' && !b.oculto) ?? false
 
