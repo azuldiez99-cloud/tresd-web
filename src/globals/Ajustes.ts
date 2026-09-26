@@ -115,6 +115,17 @@ export const Ajustes: GlobalConfig = {
                 },
               ],
             },
+            {
+              name: 'avisoImagenesIlustrativas',
+              type: 'text',
+              label: 'Aviso de imágenes ilustrativas',
+              defaultValue: 'Imágenes ilustrativas. Fotos del proyecto próximamente.',
+              maxLength: 90,
+              admin: {
+                description:
+                  'Se muestra siempre en los proyectos marcados como "Imágenes ilustrativas" (docs/11 §4), también en producción.',
+              },
+            },
           ],
         },
         {

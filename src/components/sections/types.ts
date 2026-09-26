@@ -12,4 +12,6 @@ export type ContextoSeccion = {
   mostrarAvisos: boolean
   /** wa.me del WhatsApp general, para CTAs con acción WhatsApp (null si no está confirmado). */
   whatsapp: string | null
+  /** Aviso obligatorio en proyectos con imágenes ilustrativas (Ajustes, docs/11 §4). */
+  avisoIlustrativas: string
 }

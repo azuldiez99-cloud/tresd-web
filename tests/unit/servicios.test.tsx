@@ -52,7 +52,11 @@ const bloque: Bloque<'servicios'> = {
   ],
 }
 
-const contexto: ContextoSeccion = { mostrarAvisos: false, whatsapp: null }
+const contexto: ContextoSeccion = {
+  mostrarAvisos: false,
+  whatsapp: null,
+  avisoIlustrativas: 'Imágenes ilustrativas.',
+}
 const activos = (container: HTMLElement) =>
   [...container.querySelectorAll('.servicio-imagen')].map((el) => el.hasAttribute('data-activo'))
 

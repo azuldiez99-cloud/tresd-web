@@ -844,6 +844,118 @@
     }
   }
 
+  /* ── Carril horizontal (P-STRIP, docs/07 §3): scroll nativo con scroll-snap. El primer ítem se
+   * alinea con el contenido y la tira sangra hasta el borde derecho de la pantalla. ── */
+  .carril-pista {
+    --carril-margen: max(
+      var(--margin-x),
+      calc((100% - var(--container-content)) / 2 + var(--margin-x))
+    );
+    display: flex;
+    gap: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding-inline: var(--carril-margen);
+    scroll-padding-inline: var(--carril-margen);
+    padding-block: var(--space-1) var(--space-2);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  .carril-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--border-ui);
+    border-radius: var(--radius-control);
+    color: var(--fg-heading);
+    font-size: 1.125rem;
+    transition:
+      background-color var(--dur-fast) ease,
+      color var(--dur-fast) ease;
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:not(:disabled):hover {
+        background-color: var(--fg-heading);
+        color: var(--bg);
+      }
+    }
+  }
+
+  /* ── Proyectos en el carril de Experiencia (docs/06 §4.4). Mobile: 4:5 al 78 % del ancho, así
+   * asoma el siguiente. Desde 1024 px, todos del mismo alto; el de múltiples unidades, 3:2. ── */
+  .proyecto {
+    position: relative;
+    flex: none;
+    width: 78vw;
+    scroll-snap-align: start;
+  }
+
+  .proyecto-imagen {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+
+    & img {
+      transition: transform 400ms var(--ease-out);
+    }
+  }
+
+  /* Toda la tarjeta es el link del título. */
+  .proyecto-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .proyecto:has(.proyecto-link:focus-visible) .proyecto-imagen img {
+      transform: scale(var(--motion-escala-hover));
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .proyecto:has(.proyecto-link:hover) .proyecto-imagen img {
+        transform: scale(var(--motion-escala-hover));
+      }
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .proyecto {
+      width: 44vw;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .proyecto {
+      --alto: min(34rem, 62svh);
+      width: calc(var(--alto) * 4 / 5);
+
+      &[data-ancho] {
+        width: calc(var(--alto) * 3 / 2);
+
+        & .proyecto-imagen {
+          aspect-ratio: 3 / 2;
+        }
+      }
+    }
+  }
+
   /* ── Reveal (docs/07 §3). El estado oculto lo pone <Reveal> solo en lo que está debajo de la
    * pantalla al hidratar: sin JS todo se ve. Anima solo opacity, transform y clip-path. ── */
   .reveal {

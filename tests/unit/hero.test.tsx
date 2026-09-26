@@ -39,7 +39,11 @@ const bloque: Bloque<'hero'> = {
   },
 }
 
-const contexto: ContextoSeccion = { mostrarAvisos: false, whatsapp: null }
+const contexto: ContextoSeccion = {
+  mostrarAvisos: false,
+  whatsapp: null,
+  avisoIlustrativas: 'Imágenes ilustrativas.',
+}
 
 describe('Hero', () => {
   it('un solo H1 con el titular completo para lectores de pantalla (las máscaras son decorativas)', () => {

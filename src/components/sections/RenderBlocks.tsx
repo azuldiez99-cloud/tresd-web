@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from 'react'
 
+import { Experiencia } from './Experiencia'
 import { Hero } from './Hero'
 import { QuienesSomos } from './QuienesSomos'
 import { Servicios } from './Servicios'
@@ -16,6 +17,7 @@ const SECCIONES: Renderizadores = {
   hero: (bloque, contexto) => <Hero bloque={bloque} contexto={contexto} />,
   quienesSomos: (bloque, contexto) => <QuienesSomos bloque={bloque} contexto={contexto} />,
   servicios: (bloque, contexto) => <Servicios bloque={bloque} contexto={contexto} />,
+  experiencia: (bloque, contexto) => <Experiencia bloque={bloque} contexto={contexto} />,
 }
 
 function renderizar<T extends Tipo>(bloque: Bloque<T>, contexto: ContextoSeccion): ReactNode {
