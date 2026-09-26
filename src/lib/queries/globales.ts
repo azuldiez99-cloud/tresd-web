@@ -1,19 +1,7 @@
-import config from '@payload-config'
-import { unstable_cache } from 'next/cache'
-import { getPayload } from 'payload'
+import { cacheado, payload } from './cache'
 
-// Globals del layout (header, footer, WhatsApp). En producción se cachean con el mismo tag que
-// invalida cada global al guardarse en /admin (src/hooks/revalidate.ts): un cambio se ve sin
-// redeploy. También escuchan los tags de lo que enlazan (cambiar el slug de una tipología actualiza
-// el menú). En desarrollo se leen siempre de la base: el seed y los scripts escriben fuera de Next
-// y no pueden invalidar la caché.
-
-const payload = () => getPayload({ config })
-
-function cacheado<T>(fn: () => Promise<T>, clave: string, tags: string[]): () => Promise<T> {
-  if (process.env.NODE_ENV === 'development') return fn
-  return unstable_cache(fn, [clave], { tags })
-}
+// Globals del layout (header, footer, WhatsApp) y del home, cacheados por tag (ver cache.ts).
+// También escuchan los tags de lo que enlazan (cambiar el slug de una tipología actualiza el menú).
 
 export const getNavegacion = cacheado(
   async () =>

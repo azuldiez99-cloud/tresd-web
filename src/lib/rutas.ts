@@ -4,6 +4,8 @@ export function rutaPublica(coleccion: string | undefined, slug: unknown): strin
   if (coleccion === 'tipologias') return `/muebles-a-medida/${s}`
   if (coleccion === 'proyectos') return `/proyectos/${s}`
   if (coleccion === 'paginas') return `/${s}`
+  // Las placas no tienen página: se abren en la vista ampliada del catálogo (docs/06 §8).
+  if (coleccion === 'materiales') return `/materiales?placa=${encodeURIComponent(s)}`
   return '/'
 }
 

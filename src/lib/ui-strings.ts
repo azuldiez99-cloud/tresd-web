@@ -21,6 +21,16 @@ export const UI = {
   siguiente: 'Siguiente',
   // Respaldo si Ajustes → Aviso de imágenes ilustrativas está vacío (docs/11 §4).
   avisoImagenesIlustrativas: 'Imágenes ilustrativas. Fotos del proyecto próximamente.',
+  // Rótulos de la ficha de una placa (P-SHEET).
+  ficha: {
+    familia: 'Familia',
+    tono: 'Tono',
+    acabado: 'Acabado',
+    formato: 'Formato',
+    espesores: 'Espesores',
+    codigo: 'Código',
+    marca: 'Marca',
+  },
   // Rótulos de los canales de contacto (nombres de canal, no copy).
   contacto: {
     whatsapp: 'WhatsApp',
