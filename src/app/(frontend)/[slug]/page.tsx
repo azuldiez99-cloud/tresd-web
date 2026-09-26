@@ -20,6 +20,8 @@ const SLUGS_RESERVADOS = [
   'constructoras',
   'proyectos',
   'materiales',
+  'presupuesto',
+  'contacto',
   'politica-de-privacidad',
 ]
 

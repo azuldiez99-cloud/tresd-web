@@ -621,6 +621,43 @@ const PAGINAS = [
     ],
   },
   {
+    // Presupuesto (/presupuesto, Paso 3.6, docs/09 §4.1): título y bajada. El formulario y la
+    // columna lateral los arma la ruta; los textos de éxito, error y títulos, en Ajustes → Formularios.
+    titulo: 'Pedí tu presupuesto',
+    slug: 'presupuesto',
+    bajada:
+      'Contanos qué necesitás y te respondemos por WhatsApp o por email. La medición es sin costo.',
+    layout: [],
+  },
+  {
+    // Contacto (/contacto, Paso 3.6, docs/06 §11): sin formulario propio (D-022). Datos del global
+    // Contacto, mapa, zona de trabajo y el botón a /presupuesto.
+    titulo: 'Contacto',
+    slug: 'contacto',
+    bajada:
+      'Nuestro taller está en Plottier, Neuquén. Escribinos por WhatsApp, llamanos o pedí tu presupuesto.',
+    layout: [
+      {
+        blockType: 'contacto' as const,
+        tema: 'lino' as const,
+        titular: 'Hablemos de tu proyecto',
+        cta: cta('Pedí tu presupuesto', {
+          accion: 'presupuesto',
+          idTracking: 'contacto-presupuesto',
+        }),
+        mostrarDatos: true,
+        mostrarMapa: true,
+      },
+      {
+        blockType: 'zonaTrabajo' as const,
+        tema: 'crema' as const,
+        titular: 'Dónde trabajamos',
+        texto:
+          'Desde Plottier medimos, fabricamos e instalamos en estas localidades de Neuquén y Río Negro.',
+      },
+    ],
+  },
+  {
     titulo: 'Política de privacidad',
     slug: 'politica-de-privacidad',
     layout: [

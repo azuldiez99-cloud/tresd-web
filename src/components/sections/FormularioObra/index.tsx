@@ -17,6 +17,7 @@ type VistaProps = {
   textos: TextosFormulario
   origen: string
   accion: AccionFormulario
+  claveTurnstile?: string | null
 }
 
 /** Formulario de obra (docs/06 §6, docs/09 §4.2): titular y texto a la izquierda, campos a la derecha. */
@@ -27,6 +28,7 @@ export function VistaFormularioObra({
   textos,
   origen,
   accion,
+  claveTurnstile = null,
 }: VistaProps) {
   return (
     <Section
@@ -55,6 +57,7 @@ export function VistaFormularioObra({
             whatsapp={contexto.whatsapp}
             privacidad={RUTA_PRIVACIDAD}
             origen={origen}
+            claveTurnstile={claveTurnstile}
           />
         </div>
       </Container>
@@ -82,6 +85,7 @@ export async function FormularioObraSeccion({ bloque, contexto }: Props) {
       textos={{ exito: t?.exito ?? '', queSigue: t?.queSigue ?? null, error: t?.error ?? null }}
       origen={contexto.ruta ?? ''}
       accion={enviarConsultaObra}
+      claveTurnstile={process.env.TURNSTILE_SITE_KEY || null}
     />
   )
 }

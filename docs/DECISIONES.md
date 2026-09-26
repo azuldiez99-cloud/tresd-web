@@ -316,6 +316,18 @@ Decisión:
 Alternativas descartadas: rutas fijas `/nosotros` y `/fabricacion` en el código (cada página nueva pediría código); cargar las localidades en el bloque (duplica el global y se desincroniza del schema).
 Consecuencias: el sitemap lista `/nosotros` y `/fabricacion` como rutas fijas; una página nueva creada en /admin todavía no entra sola al sitemap (se resuelve con las legales en 3.7).
 
+### D-037 — Formularios: un recorrido común, Turnstile que no pierde pedidos y emails listos para el proveedor
+Estado: Propuesta · Fecha: 2026-09-26 · Paso: 3.6 · Ajusta: docs/05 §6, docs/09 §4
+Contexto: el Paso 3.6 pide guardar, notificar por email, proteger contra spam y funcionar sin JS. Las cuentas de email transaccional y de Turnstile se crean con el dominio definido (PH-041, Paso 4.7), así que hoy no hay claves.
+Decisión:
+- **Un solo recorrido** para `/presupuesto` y el formulario de obra: trampa → validación (el mismo esquema zod que en el navegador) → Turnstile → límite de envíos → guardado. Piezas de UI compartidas (campo, consentimiento, éxito, alerta con WhatsApp, campos ocultos con origen y UTM).
+- **Turnstile se activa solo con las claves** (`TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY`), sin dependencia: el widget oficial de Cloudflare ("interaction-only", casi siempre invisible) y la verificación por `fetch`. Un token **rechazado** no se guarda; **sin token** (envío sin JavaScript) o con Cloudflare caído, la consulta **se guarda con una nota interna** para revisarla: perder un pedido real es peor que revisar uno dudoso, y el sitio tiene que funcionar sin JS.
+- **Emails desde un hook de Consultas** (`afterChange` al crear), independientes del proveedor: notificación a `CONTACT_NOTIFY_EMAIL` con todos los datos, reply-to del cliente y link a /admin; acuse al cliente solo si se activa en Ajustes y tiene texto (asunto y cuerpo editables, WhatsApp confirmado). HTML simple y accesible + texto plano, todo lo escrito por la persona escapado. Un envío que falla no deshace la consulta. Hasta el 4.7 Payload los escribe en la consola; conectar Resend (docs/05) es instalar el adaptador y una línea de configuración.
+- **UTM** leídos en el navegador (`useSyncExternalStore`): funcionan también en páginas estáticas como /constructoras.
+- `/presupuesto`: "Otra consulta" guarda tipo `otra` y vuelve obligatorio el mensaje; "Otro mueble" queda como casilla en la consulta. `/contacto` es una página del CMS con las secciones Contacto y Zona de trabajo, y el negocio local en el schema.
+Alternativas descartadas: exigir Turnstile siempre (rompe el envío sin JS); instalar ya el adaptador de Resend sin cuenta ni dominio (no se puede probar y es una dependencia más sin uso); un plugin de formularios de Payload (el formulario es del sitio, no del editor, y ya tenía su esquema compartido).
+Consecuencias: hasta el Paso 4.7 no llega ningún email (las consultas se ven en /admin → Consultas). Con Turnstile activo, los envíos sin JS pasan como "sin verificar": si aparece spam por ahí, se puede endurecer.
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.

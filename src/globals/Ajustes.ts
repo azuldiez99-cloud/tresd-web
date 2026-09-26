@@ -318,6 +318,27 @@ export const Ajustes: GlobalConfig = {
                   admin: { description: 'Próximos pasos y plazo de respuesta (PH-023).' },
                 },
                 {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'tituloPasos',
+                      type: 'text',
+                      label: '/presupuesto: título de los pasos',
+                      defaultValue: 'Qué pasa después',
+                      admin: {
+                        description:
+                          'Columna al lado del formulario; los pasos salen del Proceso del home.',
+                      },
+                    },
+                    {
+                      name: 'tituloContacto',
+                      type: 'text',
+                      label: '/presupuesto: título de los datos de contacto',
+                      defaultValue: '¿Preferís hablar?',
+                    },
+                  ],
+                },
+                {
                   name: 'error',
                   type: 'textarea',
                   label: 'Mensaje de error del servidor',
@@ -331,10 +352,21 @@ export const Ajustes: GlobalConfig = {
                   defaultValue: false,
                 },
                 {
+                  name: 'asuntoAcuse',
+                  type: 'text',
+                  label: 'Asunto del acuse',
+                  defaultValue: 'Recibimos tu consulta',
+                  admin: { condition: (_, s) => Boolean(s?.enviarAcuse) },
+                },
+                {
                   name: 'textoAcuse',
                   type: 'textarea',
                   label: 'Texto del acuse',
-                  admin: { condition: (_, s) => Boolean(s?.enviarAcuse) },
+                  admin: {
+                    condition: (_, s) => Boolean(s?.enviarAcuse),
+                    description:
+                      'Va después del saludo con el nombre. Qué pasa ahora y en cuánto respondemos (PH-023). Sin este texto, el acuse no se envía.',
+                  },
                 },
               ],
             },
