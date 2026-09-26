@@ -1,3 +1,4 @@
+import type { DatosContacto } from '@/lib/contacto'
 import type { Home } from '@/payload-types'
 
 /** Un bloque del home tal como llega del CMS. */
@@ -14,4 +15,6 @@ export type ContextoSeccion = {
   whatsapp: string | null
   /** Aviso obligatorio en proyectos con imágenes ilustrativas (Ajustes, docs/11 §4). */
   avisoIlustrativas: string
+  /** Datos de contacto publicables del global Contacto (null si la página no los necesita). */
+  contacto: DatosContacto | null
 }

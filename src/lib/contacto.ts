@@ -1,5 +1,6 @@
 import type { Contacto } from '@/payload-types'
 
+import { mediaDesdeCMS, type MediaData } from './media'
 import { buildWhatsAppUrl } from './whatsapp'
 
 type Dato = { valor?: string | null; confirmado?: boolean | null } | null | undefined
@@ -53,6 +54,8 @@ export type DatosContacto = {
   horarios: DatoVisible | null
   zona: string | null
   redes: Red[]
+  /** Mapa estático que abre Google Maps: solo con imagen y link publicable. */
+  mapa: { imagen: MediaData; href: string; confirmado: boolean } | null
 }
 
 export function datosDeContacto(contacto: Contacto, mostrarAvisos: boolean): DatosContacto {
@@ -81,5 +84,12 @@ export function datosDeContacto(contacto: Contacto, mostrarAvisos: boolean): Dat
     horarios: datoVisible(contacto.horarios, mostrarAvisos),
     zona: contacto.zonaResumen?.trim() || null,
     redes: (contacto.redes ?? []).map(({ red, url }) => ({ red, url })),
+    mapa: mapaVisible(contacto, mostrarAvisos),
   }
+}
+
+function mapaVisible(contacto: Contacto, mostrarAvisos: boolean): DatosContacto['mapa'] {
+  const link = datoVisible(contacto.mapsUrl, mostrarAvisos)
+  const imagen = mediaDesdeCMS(contacto.mapaImagen)
+  return link && imagen ? { imagen, href: link.texto, confirmado: link.confirmado } : null
 }

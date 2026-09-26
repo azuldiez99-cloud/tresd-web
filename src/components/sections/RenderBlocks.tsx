@@ -1,5 +1,7 @@
 import { Fragment, type ReactNode } from 'react'
 
+import { Contacto } from './Contacto'
+import { CtaPresupuesto } from './CtaPresupuesto'
 import { Experiencia } from './Experiencia'
 import { Fabricacion } from './Fabricacion'
 import { Hero } from './Hero'
@@ -26,6 +28,8 @@ const SECCIONES: Renderizadores = {
   queFabricamos: (bloque, contexto) => <QueFabricamos bloque={bloque} contexto={contexto} />,
   fabricacion: (bloque, contexto) => <Fabricacion bloque={bloque} contexto={contexto} />,
   proceso: (bloque, contexto) => <Proceso bloque={bloque} contexto={contexto} />,
+  ctaPresupuesto: (bloque, contexto) => <CtaPresupuesto bloque={bloque} contexto={contexto} />,
+  contacto: (bloque, contexto) => <Contacto bloque={bloque} contexto={contexto} />,
   proyectoDestacado: (bloque, contexto) => (
     <ProyectoDestacado bloque={bloque} contexto={contexto} />
   ),
