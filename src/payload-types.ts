@@ -459,6 +459,269 @@ export interface Pagina {
              * La sección no se muestra, pero no se borra.
              */
             oculto?: boolean | null;
+            eyebrow?: string | null;
+            titular: string;
+            /**
+             * Quiénes son y cómo trabajan, en hechos. Sin historia cronológica.
+             */
+            texto?: string | null;
+            imagenes?: (number | Media)[] | null;
+            puntos?:
+              | {
+                  titulo: string;
+                  frase?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            cta?: {
+              /**
+               * Verbo + objeto, en voseo, máx. 4 palabras. Ej.: "Pedí tu presupuesto".
+               */
+              label?: string | null;
+              accion?: ('link' | 'presupuesto' | 'whatsapp') | null;
+              variante?: ('primario' | 'secundario') | null;
+              link?: {
+                tipo?: ('interno' | 'ruta' | 'externo') | null;
+                nuevaPestana?: boolean | null;
+                documento?:
+                  | ({
+                      relationTo: 'paginas';
+                      value: number | Pagina;
+                    } | null)
+                  | ({
+                      relationTo: 'tipologias';
+                      value: number | Tipologia;
+                    } | null)
+                  | ({
+                      relationTo: 'proyectos';
+                      value: number | Proyecto;
+                    } | null);
+                /**
+                 * Ruta del sitio, p. ej. /constructoras, /presupuesto o /#proceso.
+                 */
+                ruta?: string | null;
+                url?: string | null;
+              };
+              /**
+               * Nombre para identificar el clic en analytics, p. ej. hero-presupuesto.
+               */
+              idTracking?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'quienesSomos';
+          }
+        | {
+            /**
+             * No repitas el mismo fondo en dos secciones seguidas.
+             */
+            tema: 'crema' | 'lino' | 'carbon' | 'nogal' | 'cobre';
+            /**
+             * Para links del tipo /#proceso. Minúsculas y guiones.
+             */
+            idAncla?: string | null;
+            /**
+             * La sección no se muestra, pero no se borra.
+             */
+            oculto?: boolean | null;
+            proyecto: number | Proyecto;
+            titular: string;
+            bajada?: string | null;
+            /**
+             * Si no son fotos reales, el sitio muestra el aviso "Imágenes ilustrativas".
+             */
+            imagenesSeleccionadas?: (number | Media)[] | null;
+            ctaPrimario?: {
+              /**
+               * Verbo + objeto, en voseo, máx. 4 palabras. Ej.: "Pedí tu presupuesto".
+               */
+              label?: string | null;
+              accion?: ('link' | 'presupuesto' | 'whatsapp') | null;
+              variante?: ('primario' | 'secundario') | null;
+              link?: {
+                tipo?: ('interno' | 'ruta' | 'externo') | null;
+                nuevaPestana?: boolean | null;
+                documento?:
+                  | ({
+                      relationTo: 'paginas';
+                      value: number | Pagina;
+                    } | null)
+                  | ({
+                      relationTo: 'tipologias';
+                      value: number | Tipologia;
+                    } | null)
+                  | ({
+                      relationTo: 'proyectos';
+                      value: number | Proyecto;
+                    } | null);
+                /**
+                 * Ruta del sitio, p. ej. /constructoras, /presupuesto o /#proceso.
+                 */
+                ruta?: string | null;
+                url?: string | null;
+              };
+              /**
+               * Nombre para identificar el clic en analytics, p. ej. hero-presupuesto.
+               */
+              idTracking?: string | null;
+            };
+            ctaSecundario?: {
+              /**
+               * Verbo + objeto, en voseo, máx. 4 palabras. Ej.: "Pedí tu presupuesto".
+               */
+              label?: string | null;
+              accion?: ('link' | 'presupuesto' | 'whatsapp') | null;
+              variante?: ('primario' | 'secundario') | null;
+              link?: {
+                tipo?: ('interno' | 'ruta' | 'externo') | null;
+                nuevaPestana?: boolean | null;
+                documento?:
+                  | ({
+                      relationTo: 'paginas';
+                      value: number | Pagina;
+                    } | null)
+                  | ({
+                      relationTo: 'tipologias';
+                      value: number | Tipologia;
+                    } | null)
+                  | ({
+                      relationTo: 'proyectos';
+                      value: number | Proyecto;
+                    } | null);
+                /**
+                 * Ruta del sitio, p. ej. /constructoras, /presupuesto o /#proceso.
+                 */
+                ruta?: string | null;
+                url?: string | null;
+              };
+              /**
+               * Nombre para identificar el clic en analytics, p. ej. hero-presupuesto.
+               */
+              idTracking?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'proyectoDestacado';
+          }
+        | {
+            /**
+             * No repitas el mismo fondo en dos secciones seguidas.
+             */
+            tema: 'crema' | 'lino' | 'carbon' | 'nogal' | 'cobre';
+            /**
+             * Para links del tipo /#proceso. Minúsculas y guiones.
+             */
+            idAncla?: string | null;
+            /**
+             * La sección no se muestra, pero no se borra.
+             */
+            oculto?: boolean | null;
+            titular: string;
+            /**
+             * En orden. La numeración (01, 02…) la pone el sitio.
+             */
+            pasos?:
+              | {
+                  titulo: string;
+                  frase?: string | null;
+                  imagen?: (number | null) | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'proceso';
+          }
+        | {
+            /**
+             * No repitas el mismo fondo en dos secciones seguidas.
+             */
+            tema: 'crema' | 'lino' | 'carbon' | 'nogal' | 'cobre';
+            /**
+             * Para links del tipo /#proceso. Minúsculas y guiones.
+             */
+            idAncla?: string | null;
+            /**
+             * La sección no se muestra, pero no se borra.
+             */
+            oculto?: boolean | null;
+            titular: string;
+            texto?: string | null;
+            seleccion?: ('destacados' | 'manual') | null;
+            materiales?: (number | Materiale)[] | null;
+            cta?: {
+              /**
+               * Verbo + objeto, en voseo, máx. 4 palabras. Ej.: "Pedí tu presupuesto".
+               */
+              label?: string | null;
+              accion?: ('link' | 'presupuesto' | 'whatsapp') | null;
+              variante?: ('primario' | 'secundario') | null;
+              link?: {
+                tipo?: ('interno' | 'ruta' | 'externo') | null;
+                nuevaPestana?: boolean | null;
+                documento?:
+                  | ({
+                      relationTo: 'paginas';
+                      value: number | Pagina;
+                    } | null)
+                  | ({
+                      relationTo: 'tipologias';
+                      value: number | Tipologia;
+                    } | null)
+                  | ({
+                      relationTo: 'proyectos';
+                      value: number | Proyecto;
+                    } | null);
+                /**
+                 * Ruta del sitio, p. ej. /constructoras, /presupuesto o /#proceso.
+                 */
+                ruta?: string | null;
+                url?: string | null;
+              };
+              /**
+               * Nombre para identificar el clic en analytics, p. ej. hero-presupuesto.
+               */
+              idTracking?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'materialesAdelanto';
+          }
+        | {
+            /**
+             * No repitas el mismo fondo en dos secciones seguidas.
+             */
+            tema: 'crema' | 'lino' | 'carbon' | 'nogal' | 'cobre';
+            /**
+             * Para links del tipo /#proceso. Minúsculas y guiones.
+             */
+            idAncla?: string | null;
+            /**
+             * La sección no se muestra, pero no se borra.
+             */
+            oculto?: boolean | null;
+            titular: string;
+            /**
+             * Qué conviene contar y qué pasa después de enviar.
+             */
+            texto?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'formularioObra';
+          }
+        | {
+            /**
+             * No repitas el mismo fondo en dos secciones seguidas.
+             */
+            tema: 'crema' | 'lino' | 'carbon' | 'nogal' | 'cobre';
+            /**
+             * Para links del tipo /#proceso. Minúsculas y guiones.
+             */
+            idAncla?: string | null;
+            /**
+             * La sección no se muestra, pero no se borra.
+             */
+            oculto?: boolean | null;
             titular: string;
             texto?: string | null;
             ctaPrimario?: {
@@ -1700,6 +1963,149 @@ export interface PaginasSelect<T extends boolean = true> {
                         };
                     idTracking?: T;
                   };
+              id?: T;
+              blockName?: T;
+            };
+        quienesSomos?:
+          | T
+          | {
+              tema?: T;
+              idAncla?: T;
+              oculto?: T;
+              eyebrow?: T;
+              titular?: T;
+              texto?: T;
+              imagenes?: T;
+              puntos?:
+                | T
+                | {
+                    titulo?: T;
+                    frase?: T;
+                    id?: T;
+                  };
+              cta?:
+                | T
+                | {
+                    label?: T;
+                    accion?: T;
+                    variante?: T;
+                    link?:
+                      | T
+                      | {
+                          tipo?: T;
+                          nuevaPestana?: T;
+                          documento?: T;
+                          ruta?: T;
+                          url?: T;
+                        };
+                    idTracking?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        proyectoDestacado?:
+          | T
+          | {
+              tema?: T;
+              idAncla?: T;
+              oculto?: T;
+              proyecto?: T;
+              titular?: T;
+              bajada?: T;
+              imagenesSeleccionadas?: T;
+              ctaPrimario?:
+                | T
+                | {
+                    label?: T;
+                    accion?: T;
+                    variante?: T;
+                    link?:
+                      | T
+                      | {
+                          tipo?: T;
+                          nuevaPestana?: T;
+                          documento?: T;
+                          ruta?: T;
+                          url?: T;
+                        };
+                    idTracking?: T;
+                  };
+              ctaSecundario?:
+                | T
+                | {
+                    label?: T;
+                    accion?: T;
+                    variante?: T;
+                    link?:
+                      | T
+                      | {
+                          tipo?: T;
+                          nuevaPestana?: T;
+                          documento?: T;
+                          ruta?: T;
+                          url?: T;
+                        };
+                    idTracking?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        proceso?:
+          | T
+          | {
+              tema?: T;
+              idAncla?: T;
+              oculto?: T;
+              titular?: T;
+              pasos?:
+                | T
+                | {
+                    titulo?: T;
+                    frase?: T;
+                    imagen?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        materialesAdelanto?:
+          | T
+          | {
+              tema?: T;
+              idAncla?: T;
+              oculto?: T;
+              titular?: T;
+              texto?: T;
+              seleccion?: T;
+              materiales?: T;
+              cta?:
+                | T
+                | {
+                    label?: T;
+                    accion?: T;
+                    variante?: T;
+                    link?:
+                      | T
+                      | {
+                          tipo?: T;
+                          nuevaPestana?: T;
+                          documento?: T;
+                          ruta?: T;
+                          url?: T;
+                        };
+                    idTracking?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        formularioObra?:
+          | T
+          | {
+              tema?: T;
+              idAncla?: T;
+              oculto?: T;
+              titular?: T;
+              texto?: T;
               id?: T;
               blockName?: T;
             };

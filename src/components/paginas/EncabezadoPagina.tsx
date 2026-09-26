@@ -8,7 +8,7 @@ type Props = { titulo: string; bajada?: string | null; migas?: Miga[] }
 /** Encabezado de una página del CMS: migas, H1 (el título de la página) y bajada. */
 export function EncabezadoPagina({ titulo, bajada, migas }: Props) {
   return (
-    <Section tituloId="pagina-titulo" tema="crema" className="pb-0">
+    <Section tituloId="pagina-titulo" tema="crema" className="pb-12 lg:pb-16">
       <Container>
         {migas && <Migas migas={migas} />}
         <Heading as="h1" id="pagina-titulo" tamano="h1" className="mt-6 max-w-[16ch]">

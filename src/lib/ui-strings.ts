@@ -45,6 +45,44 @@ export const UI = {
     ubicacion: 'Ubicación',
     cliente: 'Cliente',
   },
+  // Formularios (docs/09 §4): rótulos, ayudas y errores. El éxito y el error general, en Ajustes.
+  formulario: {
+    empresa: 'Empresa',
+    nombreCargo: 'Nombre y cargo',
+    telefono: 'Teléfono o WhatsApp',
+    email: 'Email',
+    contactoAyuda: 'Dejanos al menos uno de los dos.',
+    localidadObra: 'Localidad de la obra',
+    unidades: 'Cantidad de unidades',
+    tipologias: 'Qué lleva cada unidad',
+    etapa: 'Etapa de la obra',
+    fecha: 'Fecha estimada de instalación',
+    fechaAyuda: 'Aproximada, por ejemplo: marzo de 2027.',
+    adjuntos: 'Planos o fotos',
+    adjuntosAyuda: 'PDF, JPG, PNG o DWG. Hasta 5 archivos de 10 MB.',
+    mensaje: 'Mensaje',
+    opcional: '(opcional)',
+    consentimiento: 'Acepto que TRES D use estos datos para responder mi consulta, según la',
+    privacidad: 'política de privacidad',
+    enviar: 'Enviar consulta',
+    enviando: 'Enviando…',
+    // Honeypot: lo completan los bots, no las personas (oculto y fuera del orden de tabulación).
+    trampa: 'No completar este campo',
+    errores: {
+      empresa: 'Contanos el nombre de la empresa.',
+      nombre: 'Contanos tu nombre.',
+      contacto: 'Dejanos un teléfono o un email para responderte.',
+      email: 'Revisá el email: parece incompleto.',
+      unidades: 'Indicá cuántas unidades tiene la obra (un número).',
+      consentimiento: 'Necesitamos tu conformidad para responderte.',
+      archivos: 'Revisá los adjuntos: hasta 5 archivos PDF, JPG, PNG o DWG de 10 MB cada uno.',
+      adjuntoIlegible:
+        'No pudimos abrir «{archivo}». Volvé a adjuntarlo o mandalo por WhatsApp; el resto de lo que escribiste quedó.',
+      limite:
+        'Recibimos varias consultas seguidas desde tu conexión. Probá de nuevo en unos minutos o escribinos por WhatsApp.',
+    },
+    resumenErrores: 'Revisá los campos marcados:',
+  },
   // Rótulos de los canales de contacto (nombres de canal, no copy).
   contacto: {
     whatsapp: 'WhatsApp',

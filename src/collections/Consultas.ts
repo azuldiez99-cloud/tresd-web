@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { isAdmin, isEditorOrAdmin } from '@/access'
+import { ETAPAS_OBRA } from '@/lib/forms/obra'
 
 // Consultas de los formularios (docs/05 §3 y §6). El sitio las crea desde un server action con
 // overrideAccess (Paso 3.6): la API pública no puede crear ni leer consultas.
@@ -91,11 +92,7 @@ export const Consultas: CollectionConfig = {
               name: 'etapa',
               type: 'select',
               label: 'Etapa de la obra',
-              options: [
-                { label: 'Proyecto', value: 'proyecto' },
-                { label: 'En construcción', value: 'construccion' },
-                { label: 'Terminación', value: 'terminacion' },
-              ],
+              options: [...ETAPAS_OBRA],
             },
             { name: 'plazoEstimado', type: 'text', label: 'Fecha estimada de instalación' },
           ],

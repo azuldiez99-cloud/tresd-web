@@ -150,6 +150,8 @@ Flujo de `/presupuesto` y del formulario B2B de `/constructoras#cotizar` (los do
 
 Emails: adaptador `@payloadcms/email-resend` con dominio verificado; plantillas simples en HTML accesible (texto plano alternativo).
 
+**Implementado (Paso 3.2, formulario de obra):** `src/lib/forms/`: esquema zod compartido (`obra.ts`, también valida en el navegador), server action `enviarConsultaObra` (`acciones.ts`, funciona sin JS), guardado con `overrideAccess` (`guardar.ts`: adjuntos primero en `adjuntosConsultas`; si uno no se puede leer, se borran los ya subidos y el error vuelve al campo del adjunto), honeypot (campo `sitio_web`) y límite de 5 envíos válidos cada 10 minutos por IP (`limite.ts`, en memoria del proceso; no se aplica en `next dev`). Pendiente del Paso 3.6: emails (notificación y acuse), Turnstile (PH-041) y el formulario general de `/presupuesto` sobre la misma base.
+
 ---
 
 ## 7. Revalidación

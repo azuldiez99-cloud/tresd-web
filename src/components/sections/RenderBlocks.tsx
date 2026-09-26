@@ -4,6 +4,7 @@ import { Contacto } from './Contacto'
 import { CtaPresupuesto } from './CtaPresupuesto'
 import { Experiencia } from './Experiencia'
 import { Fabricacion } from './Fabricacion'
+import { FormularioObraSeccion } from './FormularioObra'
 import { Hero } from './Hero'
 import { MaterialesAdelanto } from './MaterialesAdelanto'
 import { Proceso } from './Proceso'
@@ -27,6 +28,9 @@ const SECCIONES: Renderizadores = {
   experiencia: (bloque, contexto) => <Experiencia bloque={bloque} contexto={contexto} />,
   queFabricamos: (bloque, contexto) => <QueFabricamos bloque={bloque} contexto={contexto} />,
   fabricacion: (bloque, contexto) => <Fabricacion bloque={bloque} contexto={contexto} />,
+  formularioObra: (bloque, contexto) => (
+    <FormularioObraSeccion bloque={bloque} contexto={contexto} />
+  ),
   proceso: (bloque, contexto) => <Proceso bloque={bloque} contexto={contexto} />,
   ctaPresupuesto: (bloque, contexto) => <CtaPresupuesto bloque={bloque} contexto={contexto} />,
   contacto: (bloque, contexto) => <Contacto bloque={bloque} contexto={contexto} />,

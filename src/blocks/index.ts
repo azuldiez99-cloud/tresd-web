@@ -5,6 +5,7 @@ import { Contacto } from './Contacto/config'
 import { CtaPresupuesto } from './CtaPresupuesto/config'
 import { Experiencia } from './Experiencia/config'
 import { Fabricacion } from './Fabricacion/config'
+import { FormularioObra } from './FormularioObra/config'
 import { Galeria } from './Galeria/config'
 import { Hero } from './Hero/config'
 import { ImagenCompleta } from './ImagenCompleta/config'
@@ -30,12 +31,17 @@ export const bloquesGenericos: Block[] = [
   PreguntasFrecuentes,
 ]
 
-/** Páginas del CMS (hub de tipologías, nosotros, fabricación…): genéricos + mosaico y llamado final. */
+/** Páginas del CMS (hub de tipologías, constructoras, nosotros…): genéricos + secciones del home y el formulario de obra. */
 export const bloquesPaginas: Block[] = [
   ...bloquesGenericos,
   // Nombre corto en la base solo acá: dentro de las versiones de páginas los enums del bloque pasan
   // el límite de 63 caracteres de Postgres. En el home conserva sus tablas (y sus datos).
   { ...QueFabricamos, dbName: 'que_fab' },
+  QuienesSomos,
+  { ...ProyectoDestacado, dbName: 'destacado' },
+  Proceso,
+  MaterialesAdelanto,
+  FormularioObra,
   CtaPresupuesto,
 ]
 
