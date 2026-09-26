@@ -1,4 +1,4 @@
-import { act, cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { Fabricacion } from '@/components/sections/Fabricacion'
@@ -8,16 +8,10 @@ import type { Media } from '@/payload-types'
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/' }))
 
-type Aviso = (entradas: Partial<IntersectionObserverEntry>[]) => void
-let avisar: Aviso = () => undefined
-
 beforeEach(() => {
   vi.stubGlobal(
     'IntersectionObserver',
     class {
-      constructor(cb: Aviso) {
-        avisar = cb
-      }
       observe() {}
       unobserve() {}
       disconnect() {}
@@ -123,12 +117,14 @@ describe('Fabricacion', () => {
 })
 
 describe('IndiceCapacidades', () => {
-  it('marca la capacidad que cruza el centro de la pantalla; es una pista visual', () => {
+  it('marca la última capacidad que pasó la mitad de la pantalla; es una pista visual', () => {
     document.body.innerHTML = ''
-    for (const i of [0, 1, 2]) {
+    // innerHeight de jsdom: 768 → la línea está en 384. Cap 0 y 1 ya pasaron; cap 2 todavía no.
+    const tops = [-200, 300, 900]
+    for (const [i, top] of tops.entries()) {
       const li = document.createElement('li')
       li.id = `cap-${i}`
-      li.dataset.indice = String(i)
+      li.getBoundingClientRect = () => ({ top }) as DOMRect
       document.body.append(li)
     }
     const { container } = render(
@@ -136,9 +132,6 @@ describe('IndiceCapacidades', () => {
     )
     const lista = container.querySelector('ol')!
     expect(lista.getAttribute('aria-hidden')).toBe('true')
-    expect(lista.querySelector('[data-activo]')?.textContent).toContain('Corte')
-
-    act(() => avisar([{ isIntersecting: true, target: document.getElementById('cap-2')! }]))
-    expect(lista.querySelector('[data-activo]')?.textContent).toContain('Armado')
+    expect(lista.querySelector('[data-activo]')?.textContent).toContain('CNC')
   })
 })

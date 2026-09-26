@@ -258,6 +258,16 @@ Decisión:
 Alternativas descartadas: texto sobre la foto con scrim (no garantiza AA); calcular la luminancia de cada foto al subirla para decidir (más complejo que dejar elegir el tono a quien la ve); escala H1 con la foto más chica en mobile (la foto quedaba en una franja); máscara por línea medida con JS (la animación arrancaría recién al hidratar).
 Consecuencias: con la imagen de ejemplo (clara) el seed pone el menú en tono oscuro. Al cargar la foto real hay que revisar el tono del menú (Paso 4.6). En 360×640 la foto queda en 160 px: es el costo de tener el CTA a la vista en el viewport más chico; desde 390×844 ronda los 360 px.
 
+### D-032 — Ritmo del home: fondos validados en el CMS y un solo cierre
+Estado: Propuesta · Fecha: 2026-09-26 · Paso: 2.11 · Ajusta: docs/06 §2 y §12
+Contexto: docs/06 §2 pide no repetir fondo ni patrón en secciones seguidas, pero el orden y el fondo de cada sección son editables en /admin: la regla se podía romper sin darse cuenta. Además, el home terminaba con tres llamados seguidos: la sección CTA (cobre), Contacto y la banda del footer, que en el seed repite la misma frase y los mismos botones.
+Decisión:
+- **Validación en el global Home** (`lib/ritmo.ts`): no se puede publicar un orden con dos secciones visibles seguidas del mismo fondo; el mensaje dice qué posiciones chocan. El hero cuenta como "imagen" y las secciones ocultas no cuentan. El patrón no se valida: lo fija cada bloque en el código, no el CMS.
+- **Un solo cierre**: si la página tiene su sección de llamado a presupuesto, el footer omite su banda de frase + CTA + WhatsApp (CSS con `:has()`, como el header transparente de D-031). En las páginas sin llamado propio la banda sigue.
+- **Largo de secciones**: Fabricación pasa a dos columnas desfasadas en desktop (de 4,6 a 2,8 pantallas) y un e2e controla que ninguna sección pase de 3,6 pantallas en 1440 × 900, salvo la escena fija del Proceso.
+Alternativas descartadas: solo un aviso (no bloquea) en /admin, porque Payload no tiene advertencias no bloqueantes por campo; sacar la banda del footer en todo el sitio (en las páginas internas es el único cierre).
+Consecuencias: un editor que quiera dos secciones seguidas del mismo color tiene que cambiar el fondo de una. En mobile el texto del hero (crema) empalma con Quiénes somos (crema): se acepta porque el hero es "imagen" en docs/06 §2 y la sección siguiente abre con su eyebrow.
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.

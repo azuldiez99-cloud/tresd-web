@@ -18,12 +18,13 @@ test.describe('Fabricación · desktop 1440', () => {
     const irA = async (id: string) => {
       const y = await s
         .locator(`#${id}`)
-        .evaluate((e) => e.getBoundingClientRect().top + window.scrollY - window.innerHeight / 2)
+        .evaluate((e) => e.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.4)
       await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y)
     }
 
-    await irA('capacidad-1')
-    await expect(indice.locator('[data-activo]')).toContainText('CNC')
+    // El borde superior de cada capacidad queda al 40 % de la pantalla: ya pasó la mitad.
+    await irA('capacidad-2')
+    await expect(indice.locator('[data-activo]')).toContainText('Cantos')
     const antes = (await fija.boundingBox())!.y
 
     await irA('capacidad-3')

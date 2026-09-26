@@ -40,7 +40,7 @@ export async function Footer() {
     <footer data-theme="carbon" data-ocultar-whatsapp="" className="pt-section-galeria">
       <Container>
         {(footer.frase || cta || datos.whatsapp) && (
-          <div className="grid gap-8 border-b border-border pb-12 lg:grid-cols-12 lg:items-end lg:pb-16">
+          <div className="footer-llamado grid gap-8 border-b border-border pb-12 lg:grid-cols-12 lg:items-end lg:pb-16">
             {footer.frase && (
               <p className="text-h2 text-fg-heading lg:col-span-7">{footer.frase}</p>
             )}
