@@ -208,6 +208,65 @@ export const Ajustes: GlobalConfig = {
           ],
         },
         {
+          label: 'Páginas de proyecto',
+          fields: [
+            {
+              name: 'plantillaProyecto',
+              type: 'group',
+              label: 'Textos fijos de las páginas de proyecto',
+              admin: {
+                description:
+                  'Títulos y botones que comparten todas las páginas de /proyectos. El contenido de cada página sale del proyecto.',
+              },
+              fields: [
+                {
+                  name: 'tituloGaleria',
+                  type: 'text',
+                  label: 'Galería por ambiente',
+                  defaultValue: 'Ambiente por ambiente',
+                  required: true,
+                },
+                {
+                  name: 'rotuloSiguiente',
+                  type: 'text',
+                  label: 'Proyecto siguiente',
+                  defaultValue: 'Proyecto siguiente',
+                  required: true,
+                },
+                {
+                  name: 'tituloCierre',
+                  type: 'text',
+                  label: 'Llamado final',
+                  defaultValue: '¿Tenés un proyecto parecido? Contanos qué necesitás.',
+                  required: true,
+                },
+                {
+                  name: 'ctaCierre',
+                  type: 'text',
+                  label: 'Botón del llamado final',
+                  defaultValue: 'Pedí tu presupuesto',
+                  required: true,
+                },
+                {
+                  name: 'tituloCierreObra',
+                  type: 'text',
+                  label: 'Llamado final en obras de múltiples unidades',
+                  defaultValue: '¿Tenés una obra de varias unidades? Cotizala con nosotros.',
+                  required: true,
+                },
+                {
+                  name: 'ctaCierreObra',
+                  type: 'text',
+                  label: 'Botón en obras de múltiples unidades',
+                  defaultValue: 'Cotizá una obra similar',
+                  required: true,
+                  admin: { description: 'Lleva al formulario de /constructoras.' },
+                },
+              ],
+            },
+          ],
+        },
+        {
           label: 'Formularios',
           fields: [
             {

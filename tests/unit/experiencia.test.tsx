@@ -102,9 +102,9 @@ describe('Experiencia', () => {
     expect(anchos).toEqual([true, false, false])
   })
 
-  it('el aviso de imágenes ilustrativas sale siempre en los conceptuales, aun con avisos apagados', () => {
+  it('el aviso de imágenes ilustrativas sale siempre en los conceptuales y los de ejemplo, aun con avisos apagados', () => {
     render(<Experiencia bloque={bloque} contexto={contexto} />)
-    expect(screen.getAllByText(contexto.avisoIlustrativas)).toHaveLength(1)
+    expect(screen.getAllByText(contexto.avisoIlustrativas)).toHaveLength(2)
     expect(screen.queryByText('Ejemplo')).toBeNull()
   })
 

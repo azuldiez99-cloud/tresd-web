@@ -4130,6 +4130,20 @@ export interface Ajuste {
     tituloAfines: string;
     tituloCierre: string;
   };
+  /**
+   * Títulos y botones que comparten todas las páginas de /proyectos. El contenido de cada página sale del proyecto.
+   */
+  plantillaProyecto: {
+    tituloGaleria: string;
+    rotuloSiguiente: string;
+    tituloCierre: string;
+    ctaCierre: string;
+    tituloCierreObra: string;
+    /**
+     * Lleva al formulario de /constructoras.
+     */
+    ctaCierreObra: string;
+  };
   textosFormulario?: {
     /**
      * {nombre} se reemplaza por el nombre de la persona.
@@ -4930,6 +4944,16 @@ export interface AjustesSelect<T extends boolean = true> {
         tituloPreguntas?: T;
         tituloAfines?: T;
         tituloCierre?: T;
+      };
+  plantillaProyecto?:
+    | T
+    | {
+        tituloGaleria?: T;
+        rotuloSiguiente?: T;
+        tituloCierre?: T;
+        ctaCierre?: T;
+        tituloCierreObra?: T;
+        ctaCierreObra?: T;
       };
   textosFormulario?:
     | T

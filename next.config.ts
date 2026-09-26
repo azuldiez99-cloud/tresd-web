@@ -1,4 +1,6 @@
 import { withPayload } from '@payloadcms/next/withPayload'
+import { createHash } from 'crypto'
+import { readFileSync } from 'fs'
 import type { NextConfig } from 'next'
 import path from 'path'
 import { fileURLToPath } from 'url'
@@ -6,7 +8,18 @@ import { fileURLToPath } from 'url'
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
+/**
+ * Versión del modelo del CMS: cambia cuando cambian las colecciones o los globals (sus tipos
+ * generados). Entra en las claves de la caché de datos (src/lib/queries/cache.ts) para que un deploy
+ * con campos nuevos nunca lea un documento cacheado con la forma anterior (D-034).
+ */
+const versionEsquemaCMS = createHash('sha1')
+  .update(readFileSync(path.resolve(dirname, 'src/payload-types.ts')))
+  .digest('hex')
+  .slice(0, 12)
+
 const nextConfig: NextConfig = {
+  env: { VERSION_ESQUEMA_CMS: versionEsquemaCMS },
   // CLAUDE.md lo mantiene el proyecto: que `next dev` no le agregue su bloque de reglas (D-023).
   agentRules: false,
   // Metadata siempre en el <head> del HTML inicial, para cualquier agente (no solo los bots de la

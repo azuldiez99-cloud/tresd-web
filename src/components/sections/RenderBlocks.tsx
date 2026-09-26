@@ -5,6 +5,7 @@ import { CtaPresupuesto } from './CtaPresupuesto'
 import { Experiencia } from './Experiencia'
 import { Fabricacion } from './Fabricacion'
 import { FormularioObraSeccion } from './FormularioObra'
+import { Cita, Galeria, ImagenCompleta, PreguntasFrecuentes, Split, TextoRico } from './Genericos'
 import { Hero } from './Hero'
 import { MaterialesAdelanto } from './MaterialesAdelanto'
 import { Proceso } from './Proceso'
@@ -20,7 +21,7 @@ type Renderizadores = {
   [T in Tipo]?: (bloque: Bloque<T>, contexto: ContextoSeccion) => ReactNode
 }
 
-/** blockType → sección. Cada paso de la Fase 2 suma la suya; un bloque sin sección no se muestra. */
+/** blockType → sección. Un bloque sin sección no se muestra. */
 const SECCIONES: Renderizadores = {
   hero: (bloque, contexto) => <Hero bloque={bloque} contexto={contexto} />,
   quienesSomos: (bloque, contexto) => <QuienesSomos bloque={bloque} contexto={contexto} />,
@@ -39,6 +40,15 @@ const SECCIONES: Renderizadores = {
   ),
   materialesAdelanto: (bloque, contexto) => (
     <MaterialesAdelanto bloque={bloque} contexto={contexto} />
+  ),
+  // Genéricos (páginas, tipologías y relato de proyectos).
+  textoRico: (bloque, contexto) => <TextoRico bloque={bloque} contexto={contexto} />,
+  cita: (bloque, contexto) => <Cita bloque={bloque} contexto={contexto} />,
+  imagenCompleta: (bloque, contexto) => <ImagenCompleta bloque={bloque} contexto={contexto} />,
+  galeria: (bloque, contexto) => <Galeria bloque={bloque} contexto={contexto} />,
+  split: (bloque, contexto) => <Split bloque={bloque} contexto={contexto} />,
+  preguntasFrecuentes: (bloque, contexto) => (
+    <PreguntasFrecuentes bloque={bloque} contexto={contexto} />
   ),
 }
 

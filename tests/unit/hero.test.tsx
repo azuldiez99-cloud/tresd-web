@@ -107,8 +107,8 @@ describe('RenderBlocks', () => {
     const bloques = [
       { ...bloque, id: 'a', titular: 'Primero' },
       { ...bloque, id: 'b', titular: 'Oculto', oculto: true },
-      { blockType: 'cita', id: 'c', tema: 'crema', frase: 'Sin componente' },
-    ] as BloqueHome[]
+      { blockType: 'inexistente', id: 'c', tema: 'crema', frase: 'Sin componente' },
+    ] as unknown as BloqueHome[]
     render(<RenderBlocks bloques={bloques} contexto={contexto} />)
     expect(screen.getAllByRole('heading', { level: 1 }).map((h) => h.id)).toEqual(['hero-titulo'])
     expect(screen.queryByText('Oculto')).toBeNull()

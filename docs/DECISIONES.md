@@ -281,6 +281,18 @@ Decisión:
 Alternativas descartadas: un global propio para el hub (una página del CMS ya tiene título, SEO y bloques); títulos en `ui-strings` (son copy, no texto de sistema); un bloque por sección de la plantilla (7 páginas × 8 bloques para editar lo mismo).
 Consecuencias: los bloques de contenido adicional de cada tipología (`contenido`, bloques genéricos) todavía no tienen componentes: se construyen con las páginas institucionales (3.5/3.7). Dentro de páginas, Qué fabricamos usa `dbName: que_fab` por el límite de 63 caracteres de Postgres en los nombres de enum.
 
+### D-034 — Proyectos: filtro en el servidor, plantilla de caso y honestidad en el schema
+Estado: Propuesta · Fecha: 2026-09-26 · Paso: 3.3 · Ajusta: docs/05 (ajustes), docs/06 §7, docs/08 §4
+Contexto: `/proyectos` necesita un filtro por tipo con el estado en la URL (docs/06 §1.2) que funcione sin JS, y cada proyecto una página con ficha, relato, galería con visor y cierre. El relato vive en `contenido` (bloques genéricos), que todavía no tenían componentes.
+Decisión:
+- **Filtro con links `?tipo=` resuelto en el servidor**: `/proyectos` se renderiza por pedido (lee `searchParams`) sobre consultas cacheadas por tag. Funciona sin JS, se comparte, el canonical sigue en `/proyectos` y solo se ofrecen los tipos con proyectos (ningún filtro vacío). La navegación con JS no mueve el scroll y la cantidad se anuncia (`role="status"`).
+- **Plantilla de proyecto** (una página por documento, pre-renderizada): H1 + apertura a pantalla completa + ficha (con links a las tipologías y a las placas del catálogo) → relato con los bloques del CMS → galería por ambiente con visor (`<dialog>` nativo, flechas del teclado) → proyecto siguiente (orden de /admin) → cierre. Un proyecto de múltiples unidades cierra en `/constructoras#cotizar`; los demás, en presupuesto. Títulos y botones en Ajustes → Páginas de proyecto.
+- **Bloques genéricos con componente** (texto, frase, imagen completa, galería, texto + imagen, preguntas): se adelantan del 3.5 porque el relato los necesita; sirven también a páginas y tipologías. Los que no tienen titular son secciones sin nombre (`Section` acepta `tituloId` vacío de forma explícita).
+- **Honestidad**: el aviso "Imágenes ilustrativas" también va en proyectos de ejemplo (`esPlaceholder`), no solo en los conceptuales. `CreativeWork` solo en proyectos reales y, si sus imágenes son ilustrativas, sin imágenes en el schema.
+Alternativas descartadas: filtrar en el cliente sobre una página estática (sin JS los links no filtrarían); una página por tipo (`/proyectos/multi-unidad`: duplica contenido, docs/06 §1.2); un visor con librería (el `<dialog>` del sitio ya resuelve foco, Esc e inercia).
+- **Caché de datos versionada por el modelo del CMS**: las claves de `unstable_cache` incluyen un hash de `payload-types.ts` calculado en el build (`next.config.ts` → `VERSION_ESQUEMA_CMS`). La caché sobrevive a builds y deploys: sin esto, el build del 3.3 leyó un Ajustes cacheado antes de que existiera `plantillaProyecto` y pre-renderizó los proyectos como 404. Cambiar el modelo invalida la caché sola; sin cambios de modelo, se sigue aprovechando.
+Consecuencias: `/proyectos` no es estática (cada pedido arma el HTML con datos cacheados). El video del caso (docs/11 §3) todavía no se muestra: el campo existe y se conecta con el material real.
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.

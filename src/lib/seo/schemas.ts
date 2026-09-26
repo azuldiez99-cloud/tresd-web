@@ -209,3 +209,30 @@ export function schemaLista(base: string, items: { nombre: string; ruta: string 
     })),
   }
 }
+
+export type DatosProyecto = {
+  nombre: string
+  descripcion?: string | null
+  ruta: string
+  imagenes: MediaData[]
+  anio?: number | null
+  ubicacion?: string | null
+}
+
+/**
+ * `CreativeWork` de un proyecto (docs/08 §4), creado por la organización del layout. Solo con
+ * proyectos reales: nunca uno de ejemplo ni imágenes presentadas como la obra si no lo son.
+ */
+export function schemaProyecto(base: string, p: DatosProyecto): Schema {
+  return {
+    '@context': CONTEXTO,
+    '@type': 'CreativeWork',
+    name: p.nombre,
+    url: absoluta(base, p.ruta),
+    creator: { '@id': idOrganizacion(base) },
+    ...(p.descripcion ? { description: p.descripcion } : {}),
+    ...(p.imagenes.length ? { image: p.imagenes.map((i) => absoluta(base, i.url)) } : {}),
+    ...(p.anio ? { dateCreated: String(p.anio) } : {}),
+    ...(p.ubicacion ? { locationCreated: { '@type': 'Place', name: p.ubicacion } } : {}),
+  }
+}

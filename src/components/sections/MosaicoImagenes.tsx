@@ -33,18 +33,20 @@ const MOSAICO: Pieza[] = [
   },
 ]
 
-const pieza = (i: number) => MOSAICO[i % MOSAICO.length]!
+/** Pieza del mosaico para la imagen i (también la usa la galería con visor de los proyectos). */
+export const piezaMosaico = (i: number) => MOSAICO[i % MOSAICO.length]!
 
 type Props = { imagenes: MediaData[]; mostrarAvisos: boolean; className?: string }
+
+/** Clases de la grilla del mosaico. */
+export const GRILLA_MOSAICO = 'grid grid-cols-2 gap-x-gutter gap-y-6 lg:grid-cols-12 lg:gap-y-10'
 
 /** Galería P-MOSAIC: cada foto conserva su alt (no son links). */
 export function MosaicoImagenes({ imagenes, mostrarAvisos, className }: Props) {
   return (
-    <ul
-      className={cn('grid grid-cols-2 gap-x-gutter gap-y-6 lg:grid-cols-12 lg:gap-y-10', className)}
-    >
+    <ul className={cn(GRILLA_MOSAICO, className)}>
       {imagenes.map((imagen, i) => {
-        const { clases, ratio, sizes } = pieza(i)
+        const { clases, ratio, sizes } = piezaMosaico(i)
         return (
           <Reveal as="li" key={`${imagen.url}-${i}`} umbral={0.2} className={cn(clases)}>
             <Media media={imagen} ratio={ratio} sizes={sizes} mostrarAviso={mostrarAvisos} />

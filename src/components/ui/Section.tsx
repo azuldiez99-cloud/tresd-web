@@ -11,8 +11,11 @@ const ESPACIADOS = {
 } as const
 
 type SectionProps = {
-  /** Id del H2 de la sección (docs/10 §1.1: cada sección se nombra con su título). */
-  tituloId: string
+  /**
+   * Id del H2 de la sección (docs/10 §1.1: cada sección se nombra con su título). Solo los bloques
+   * sin titular propio (texto, frase, imagen) van sin nombre: no son una región con título.
+   */
+  tituloId: string | undefined
   /** Ancla para links del tipo /#proceso (campo `ancla` del CMS). */
   id?: string
   tema?: Tema
