@@ -1163,6 +1163,161 @@
     }
   }
 
+  /* ── Proceso (docs/06 §4.8, docs/07 §3): pasos unidos por una línea de cota que se dibuja con el
+   * scroll (--trazo, 0–1, lo escribe la isla en cada tramo; sin JS vale 1). Mobile y tablet: lista
+   * vertical con la línea a la izquierda. Desktop: pasos en columnas y, con alto suficiente y sin
+   * movimiento reducido, escenario fijo (data-fija). La consulta es CONSULTA.escenaFija. ── */
+  .proceso-pasos {
+    margin-top: var(--space-9);
+  }
+
+  .proceso-paso {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    column-gap: var(--space-4);
+    padding-bottom: var(--space-9);
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  .proceso-numero {
+    grid-row: 1 / span 2;
+    font-family: var(--font-mono);
+    font-size: 1.75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--accent-text);
+    transition: color var(--dur-base) var(--ease-out);
+  }
+
+  .proceso-texto,
+  .proceso-imagen {
+    grid-column: 2;
+  }
+
+  .proceso-imagen {
+    margin-top: var(--space-5);
+    clip-path: inset(0);
+    transition: clip-path var(--dur-slow) var(--ease-out);
+  }
+
+  .proceso-frase {
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+
+  /* Línea vertical: de abajo del número hasta el número siguiente. */
+  .proceso-linea {
+    position: absolute;
+    top: 2.5rem;
+    bottom: var(--space-2);
+    left: 1rem;
+    width: 1px;
+    background-color: var(--border);
+  }
+
+  .proceso-paso:last-child .proceso-linea {
+    display: none;
+  }
+
+  .proceso-trazo {
+    position: absolute;
+    inset: 0;
+    background-color: var(--fg-heading);
+    transform: scaleY(var(--trazo, 1));
+    transform-origin: top;
+  }
+
+  .proceso-paso[data-estado='pendiente'] {
+    & .proceso-numero {
+      color: var(--fg-muted);
+    }
+
+    & .proceso-frase {
+      opacity: 0;
+      transform: translateY(var(--motion-desplazamiento));
+    }
+
+    & .proceso-imagen {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .proceso-pasos {
+      display: grid;
+      grid-template-columns: repeat(var(--pasos), minmax(0, 1fr));
+      column-gap: var(--gutter);
+      margin-top: var(--space-8);
+    }
+
+    .proceso-paso {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 0;
+    }
+
+    .proceso-imagen {
+      order: -1;
+      margin: 0 0 var(--space-5);
+    }
+
+    .proceso-numero {
+      font-size: 2.5rem;
+    }
+
+    /* Línea horizontal: una cota de cada paso al siguiente, con el remate en cada paso. */
+    .proceso-linea,
+    .proceso-paso:last-child .proceso-linea {
+      position: relative;
+      inset: auto;
+      display: block;
+      width: calc(100% + var(--gutter));
+      height: 1px;
+      margin-block: var(--space-4) var(--space-5);
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: -0.375rem;
+        left: 0;
+        width: 1px;
+        height: 0.75rem;
+        background-color: var(--fg-heading);
+      }
+    }
+
+    .proceso-paso:last-child .proceso-linea {
+      width: 1px;
+    }
+
+    .proceso-trazo {
+      transform: scaleX(var(--trazo, 1));
+      transform-origin: left;
+    }
+  }
+
+  @media (min-width: 64rem) and (min-height: 47.5rem) and (prefers-reduced-motion: no-preference) {
+    /* El escenario queda fijo un tramo de 40svh por paso: la sección mide eso, no más. */
+    .proceso[data-fija] {
+      height: calc(100svh + (var(--pasos) - 1) * 40svh);
+    }
+
+    .proceso[data-fija] .proceso-escenario {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100svh;
+      padding-top: var(--header-h);
+    }
+  }
+
   /* ── Reveal (docs/07 §3). El estado oculto lo pone <Reveal> solo en lo que está debajo de la
    * pantalla al hidratar: sin JS todo se ve. Anima solo opacity, transform y clip-path. ── */
   .reveal {

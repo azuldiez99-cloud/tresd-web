@@ -4,7 +4,8 @@
  */
 import { prefiereMovimientoReducido } from './preferencias'
 
-const acotar = (valor: number, min: number, max: number) => Math.min(max, Math.max(min, valor))
+export const acotar = (valor: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, valor))
 
 /**
  * Cuánto cruzó un elemento el viewport, de 0 a 1: 0 cuando su borde superior asoma por abajo de la
@@ -15,6 +16,17 @@ export function progresoDeCruce(arriba: number, alto: number, altoViewport: numb
   const recorrido = altoViewport + alto
   if (recorrido <= 0) return 0
   return acotar((altoViewport - arriba) / recorrido, 0, 1)
+}
+
+/**
+ * Recorrido de un contenedor alto con un escenario fijo (sticky) adentro, de 0 a 1: 0 cuando su
+ * borde superior llega al borde superior de la pantalla, 1 cuando su borde inferior llega al
+ * inferior (el tramo en que el escenario queda fijo). Es `animation-range: contain` de `view()`.
+ */
+export function progresoFijado(arriba: number, alto: number, altoViewport: number): number {
+  const recorrido = alto - altoViewport
+  if (recorrido <= 0) return arriba <= 0 ? 1 : 0
+  return acotar(-arriba / recorrido, 0, 1)
 }
 
 /** true si alguna parte del elemento está dentro de la pantalla. */

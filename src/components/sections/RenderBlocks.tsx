@@ -4,6 +4,7 @@ import { Experiencia } from './Experiencia'
 import { Fabricacion } from './Fabricacion'
 import { Hero } from './Hero'
 import { MaterialesAdelanto } from './MaterialesAdelanto'
+import { Proceso } from './Proceso'
 import { QueFabricamos } from './QueFabricamos'
 import { QuienesSomos } from './QuienesSomos'
 import { Servicios } from './Servicios'
@@ -23,6 +24,7 @@ const SECCIONES: Renderizadores = {
   experiencia: (bloque, contexto) => <Experiencia bloque={bloque} contexto={contexto} />,
   queFabricamos: (bloque, contexto) => <QueFabricamos bloque={bloque} contexto={contexto} />,
   fabricacion: (bloque, contexto) => <Fabricacion bloque={bloque} contexto={contexto} />,
+  proceso: (bloque, contexto) => <Proceso bloque={bloque} contexto={contexto} />,
   materialesAdelanto: (bloque, contexto) => (
     <MaterialesAdelanto bloque={bloque} contexto={contexto} />
   ),
