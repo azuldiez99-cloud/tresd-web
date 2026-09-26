@@ -79,6 +79,15 @@ export const UI = {
     ampliar: 'Ampliar',
     posicion: (n: number, total: number) => `${n} de ${total}`,
   },
+  // Título de la pestaña en la 404 (el titular visible sale de Ajustes).
+  noEncontrada: 'Página no encontrada',
+  // Error inesperado (error.tsx, docs/04 §10): sin datos del CMS, que puede ser justo lo que falló.
+  error: {
+    titulo: 'Algo salió mal de nuestro lado.',
+    texto: 'Probá de nuevo en un momento. Si sigue pasando, escribinos: te respondemos igual.',
+    reintentar: 'Probar de nuevo',
+    contacto: 'Ir a contacto',
+  },
   // Titular de un bloque de preguntas frecuentes que no lo cargó.
   preguntasFrecuentes: 'Preguntas frecuentes',
   // Formularios (docs/09 §4): rótulos, ayudas y errores. El éxito y el error general, en Ajustes.
