@@ -200,6 +200,20 @@ describe('Reveal', () => {
     expect(bloque.dataset.reveal).toBe('visible')
   })
 
+  it('si el usuario pasa de largo sin que llegue a intersectar, al quedar arriba se muestra', async () => {
+    ubicarEn(2000)
+    render(<Reveal>Pasado</Reveal>)
+    const bloque = screen.getByText('Pasado')
+    expect(bloque.dataset.reveal).toBe('oculto')
+    // Scroll rápido: el bloque salta de abajo a arriba de la pantalla sin cruzarla.
+    ubicarEn(-900)
+    await act(async () => {
+      window.dispatchEvent(new Event('scroll'))
+      await new Promise((r) => requestAnimationFrame(() => r(null)))
+    })
+    expect(bloque.dataset.reveal).toBe('visible')
+  })
+
   it('escalonado y orden: los atributos y el retraso que usa el CSS', () => {
     ubicarEn(100)
     const { container } = render(

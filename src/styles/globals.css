@@ -956,6 +956,53 @@
     }
   }
 
+  /* ── Qué fabricamos (docs/06 §4.5): tarjeta de tipología = foto + nombre. Con puntero fino,
+   * "Ver →" aparece con el hover o el foco; en pantallas táctiles queda siempre a la vista. ── */
+  .tipologia {
+    display: block;
+
+    &:focus-visible {
+      outline-offset: 6px;
+    }
+  }
+
+  .tipologia-ver {
+    color: var(--fg-muted);
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tipologia-ver {
+      opacity: 0;
+      transform: translateX(calc(-1 * var(--space-2)));
+    }
+
+    .tipologia:is(:hover, :focus-visible) .tipologia-ver {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tipologia-ver {
+      transform: none;
+    }
+  }
+
+  .tipologia-tira {
+    flex: none;
+    width: 70vw;
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 64rem) {
+    .tipologia-tira {
+      width: 24vw;
+    }
+  }
+
   /* ── Reveal (docs/07 §3). El estado oculto lo pone <Reveal> solo en lo que está debajo de la
    * pantalla al hidratar: sin JS todo se ve. Anima solo opacity, transform y clip-path. ── */
   .reveal {
@@ -1028,6 +1075,19 @@
       --reveal-recorte: inset(0);
       --reveal-duracion: var(--dur-fast);
       --motion-escalonado: 0ms;
+    }
+
+    .reveal[data-reveal='oculto'][data-reveal-tipo='asentar'] > * {
+      transform: none;
+    }
+  }
+
+  /* Al imprimir no hay scroll que los revele: todo visible. */
+  @media print {
+    .reveal[data-reveal-tipo] {
+      --reveal-opacidad: 1;
+      --reveal-transform: none;
+      --reveal-recorte: inset(0);
     }
 
     .reveal[data-reveal='oculto'][data-reveal-tipo='asentar'] > * {
