@@ -460,51 +460,163 @@ const PAGINAS = [
     ],
   },
   {
-    titulo: 'Nosotros',
+    // Nosotros (/nosotros, Paso 3.5, docs/06 §9): manifiesto, hechos, taller y zona. Solo lo
+    // confirmado (docs/01 §3.3); año de inicio, equipo y sus fotos siguen en PH-011, PH-025 y PH-038.
+    titulo: 'Diseñamos, fabricamos e instalamos.',
     slug: 'nosotros',
+    bajada:
+      'Somos TRES D, un taller de Plottier, Neuquén, que hace muebles a medida en melamina para casas, departamentos, oficinas y edificios.',
     layout: [
+      {
+        blockType: 'imagenCompleta' as const,
+        tema: 'nogal' as const,
+        imagen: m('tallerArmado'),
+      },
       {
         blockType: 'textoRico' as const,
         tema: 'crema' as const,
         contenido: richText([
           '## Un taller que se hace cargo',
-          'TRES D es un taller de Plottier, Neuquén, que diseña, fabrica e instala muebles a medida en melamina para casas, departamentos, oficinas y edificios.',
-          'Medimos sin costo, te mostramos el render antes de fabricar y cada mueble sale de nuestro taller. Lo instala nuestro propio equipo.',
-          'Coordinamos los trabajos que rodean al mueble —mesadas, pintura, conexiones— para que tengas un solo responsable de principio a fin.',
+          'Empezamos por escucharte y medir tu espacio, sin costo. Antes de cortar una placa te mostramos un render para que veas cómo va a quedar.',
+          'Cada mueble se fabrica en nuestro taller, con placas Faplac y herrajes Häfele y Grupo Euro, y lo instala nuestro propio equipo. Si la obra no coincide con el plano, adaptamos la solución.',
+          'Coordinamos lo que rodea al mueble —mesadas, pintura, conexiones— para que tengas un solo responsable de principio a fin. Trabajamos igual en una cocina que en un [edificio de 85 departamentos](/proyectos/edificio-85-departamentos): mirá [nuestros proyectos](/proyectos).',
         ]),
       },
       {
-        blockType: 'galeria' as const,
+        blockType: 'quienesSomos' as const,
         tema: 'lino' as const,
-        titular: 'El taller',
-        imagenes: [m('tallerCorte'), m('tallerCnc'), m('tallerArmado')],
+        titular: 'Lo que hacemos, en hechos.',
+        imagenes: [m('tallerCorte'), m('tallerCantos'), m('detalleCantos')],
+        puntos: [
+          { titulo: 'Taller propio', frase: 'Seccionadora, CNC y pegadora de cantos en Plottier.' },
+          { titulo: 'Medición sin costo', frase: 'Vamos a tu casa u obra antes de presupuestar.' },
+          { titulo: 'Render antes de fabricar', frase: 'Ves cómo queda antes de que cortemos.' },
+          { titulo: 'Instalación propia', frase: 'Lo coloca nuestro equipo, no un tercero.' },
+        ],
+        cta: cta('Conocé el taller', { link: ruta('/fabricacion'), variante: 'secundario' }),
+      },
+      {
+        blockType: 'galeria' as const,
+        tema: 'carbon' as const,
+        titular: 'El taller y el equipo',
+        imagenes: [m('tallerCnc'), m('tallerPlacas'), m('tallerPerforado'), m('instalacion')],
+      },
+      {
+        blockType: 'zonaTrabajo' as const,
+        tema: 'crema' as const,
+        titular: 'Dónde trabajamos',
+        texto:
+          'Desde Plottier medimos, fabricamos e instalamos en estas localidades de Neuquén y Río Negro.',
+        cta: cta('Ver datos de contacto', { link: ruta('/contacto'), variante: 'secundario' }),
+      },
+      {
+        blockType: 'ctaPresupuesto' as const,
+        tema: 'cobre' as const,
+        titular: '¿Tenés un proyecto? Contanos qué necesitás.',
+        ctaPrimario: cta('Pedí tu presupuesto', {
+          accion: 'presupuesto',
+          idTracking: 'nosotros-presupuesto',
+        }),
+        mostrarWhatsApp: true,
       },
     ],
   },
   {
-    titulo: 'Fabricación',
+    // Fabricación (/fabricacion, Paso 3.5, docs/06 §10): el recorrido por el taller en etapas con la
+    // maquinaria confirmada (PH-015). Sin "embalaje": no está confirmado. Fotos reales: PH-015.
+    titulo: 'Fabricación propia en Plottier',
     slug: 'fabricacion',
+    bajada:
+      'Cortamos, canteamos, mecanizamos y armamos cada mueble antes de llevarlo a tu casa u obra. Así controlamos el material, el corte, los cantos y la terminación.',
     layout: [
+      {
+        blockType: 'fabricacion' as const,
+        tema: 'nogal' as const,
+        titular: 'De la placa a tu casa, en ocho etapas.',
+        texto: 'Cada etapa, en nuestro taller y con nuestro equipo.',
+        capacidades: [
+          {
+            nombre: 'Placas',
+            frase: 'Placas Faplac en maderas, lisos y texturas, elegidas con muestras.',
+            imagen: m('tallerPlacas'),
+          },
+          {
+            nombre: 'Corte',
+            frase: 'Cada pieza, cortada a medida en la seccionadora.',
+            imagen: m('tallerCorte'),
+          },
+          {
+            nombre: 'Canteado',
+            frase: 'La pegadora de cantos cierra cada borde a la vista.',
+            imagen: m('tallerCantos'),
+          },
+          {
+            nombre: 'Mecanizado',
+            frase: 'La CNC mecaniza con precisión repetible, pieza tras pieza.',
+            imagen: m('tallerCnc'),
+          },
+          {
+            nombre: 'Perforado',
+            frase: 'Perforaciones exactas para herrajes Häfele y Grupo Euro.',
+            imagen: m('tallerPerforado'),
+          },
+          {
+            nombre: 'Armado',
+            frase: 'Módulos armados y revisados en el taller.',
+            imagen: m('tallerArmado'),
+          },
+          {
+            nombre: 'Terminación',
+            frase: 'Revisamos cantos, medidas y terminación antes de que salga.',
+            imagen: m('tallerTerminacion'),
+          },
+          {
+            nombre: 'Instalación',
+            frase: 'Lo coloca nuestro propio equipo, en tu casa o en la obra.',
+            imagen: m('instalacion'),
+          },
+        ],
+        cta: cta('Mirá lo que fabricamos', { link: ruta('/proyectos'), variante: 'secundario' }),
+      },
       {
         blockType: 'textoRico' as const,
         tema: 'crema' as const,
         contenido: richText([
-          '## Lo que ves instalado, primero se fabrica en nuestro taller',
-          'Cortamos las placas en seccionadora, mecanizamos en CNC, pegamos los cantos, perforamos y armamos cada módulo antes de llevarlo a la obra.',
-          'Trabajamos con placas Faplac y herrajes Häfele y Grupo Euro.',
+          '## La maquinaria',
+          'Trabajamos con seccionadora, CNC, pegadora de cantos, perforadora, lijadoras y compresores. Es lo que nos deja repetir la misma calidad en una cocina y en un [edificio de 85 departamentos](/proyectos/edificio-85-departamentos).',
         ]),
       },
       {
-        blockType: 'galeria' as const,
-        tema: 'nogal' as const,
-        titular: 'Etapas',
-        imagenes: [
-          m('tallerCorte'),
-          m('tallerCnc'),
-          m('tallerCantos'),
-          m('tallerPerforado'),
-          m('tallerArmado'),
-        ],
+        blockType: 'split' as const,
+        tema: 'lino' as const,
+        titular: 'Materiales que conocemos',
+        texto: richText([
+          'Placas Faplac en maderas, lisos y texturas, y herrajes Häfele y Grupo Euro. Tenemos muestras para que elijas en persona.',
+        ]),
+        imagen: m('detalleInterior'),
+        imagenA: 'izquierda' as const,
+        cta: cta('Explorá los materiales', { link: ruta('/materiales'), variante: 'secundario' }),
+      },
+      {
+        blockType: 'split' as const,
+        tema: 'crema' as const,
+        titular: '¿Tenés una obra de varias unidades?',
+        texto: richText([
+          'Con fabricación propia repetimos el mismo estándar en cada unidad, y te entregamos el cómputo de mobiliario por tipología.',
+        ]),
+        imagen: m('edificio'),
+        imagenA: 'derecha' as const,
+        cta: cta('Cotizá tu obra', { link: ruta('/constructoras'), variante: 'secundario' }),
+      },
+      {
+        blockType: 'ctaPresupuesto' as const,
+        tema: 'cobre' as const,
+        titular: '¿Lo fabricamos para vos? Contanos qué necesitás.',
+        ctaPrimario: cta('Pedí tu presupuesto', {
+          accion: 'presupuesto',
+          idTracking: 'fabricacion-presupuesto',
+        }),
+        mostrarWhatsApp: true,
       },
     ],
   },

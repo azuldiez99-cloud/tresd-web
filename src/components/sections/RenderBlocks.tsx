@@ -13,6 +13,7 @@ import { ProyectoDestacado } from './ProyectoDestacado'
 import { QueFabricamos } from './QueFabricamos'
 import { QuienesSomos } from './QuienesSomos'
 import { Servicios } from './Servicios'
+import { ZonaTrabajo } from './ZonaTrabajo'
 import type { Bloque, BloqueHome, ContextoSeccion } from './types'
 
 type Tipo = BloqueHome['blockType']
@@ -41,6 +42,7 @@ const SECCIONES: Renderizadores = {
   materialesAdelanto: (bloque, contexto) => (
     <MaterialesAdelanto bloque={bloque} contexto={contexto} />
   ),
+  zonaTrabajo: (bloque, contexto) => <ZonaTrabajo bloque={bloque} contexto={contexto} />,
   // Genéricos (páginas, tipologías y relato de proyectos).
   textoRico: (bloque, contexto) => <TextoRico bloque={bloque} contexto={contexto} />,
   cita: (bloque, contexto) => <Cita bloque={bloque} contexto={contexto} />,

@@ -57,3 +57,22 @@ export const getTipologia = cacheado(
   'tipologia',
   ['tipologias', 'materiales', 'proyectos', 'media'],
 )
+
+/** Slugs de las páginas publicadas (para pre-renderizar la ruta genérica /[slug]). */
+export const getSlugsDePaginas = cacheado(
+  async () =>
+    (
+      await (
+        await payload()
+      ).find({
+        collection: 'paginas',
+        overrideAccess: false,
+        depth: 0,
+        limit: 200,
+        pagination: false,
+        select: { slug: true },
+      })
+    ).docs.flatMap((p) => (p.slug ? [p.slug] : [])),
+  'slugs-paginas',
+  ['paginas'],
+)

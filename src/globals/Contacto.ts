@@ -3,6 +3,7 @@ import type { GlobalConfig } from 'payload'
 import { anyone, isEditorOrAdmin } from '@/access'
 import { datoContacto } from '@/fields'
 import { revalidarGlobal } from '@/hooks/revalidate'
+import { PROVINCIAS } from '@/lib/contacto'
 
 // Datos de contacto: fuente única para header, footer, /contacto, WhatsApp y schema (docs/05 §4, docs/08 §5).
 export const Contacto: GlobalConfig = {
@@ -97,10 +98,7 @@ export const Contacto: GlobalConfig = {
                       type: 'select',
                       label: 'Provincia',
                       required: true,
-                      options: [
-                        { label: 'Neuquén', value: 'neuquen' },
-                        { label: 'Río Negro', value: 'rio-negro' },
-                      ],
+                      options: [...PROVINCIAS],
                     },
                   ],
                 },

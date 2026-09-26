@@ -18,6 +18,7 @@ import { QuienesSomos } from './QuienesSomos/config'
 import { Servicios } from './Servicios/config'
 import { Split } from './Split/config'
 import { TextoRico } from './TextoRico/config'
+import { ZonaTrabajo } from './ZonaTrabajo/config'
 
 // Registro de bloques (docs/05 §5). El mapeo blockType → componente se agrega en la Fase 2.
 
@@ -31,7 +32,7 @@ export const bloquesGenericos: Block[] = [
   PreguntasFrecuentes,
 ]
 
-/** Páginas del CMS (hub de tipologías, constructoras, nosotros…): genéricos + secciones del home y el formulario de obra. */
+/** Páginas del CMS (hub de tipologías, constructoras, nosotros, fabricación…): genéricos + secciones del home, el formulario de obra y la zona de trabajo. */
 export const bloquesPaginas: Block[] = [
   ...bloquesGenericos,
   // Nombre corto en la base solo acá: dentro de las versiones de páginas los enums del bloque pasan
@@ -42,6 +43,8 @@ export const bloquesPaginas: Block[] = [
   Proceso,
   MaterialesAdelanto,
   FormularioObra,
+  Fabricacion,
+  ZonaTrabajo,
   CtaPresupuesto,
 ]
 

@@ -28,7 +28,40 @@ export const cta = (
   ...(opciones.idTracking ? { idTracking: opciones.idTracking } : {}),
 })
 
-/** Texto enriquecido de Lexical a partir de párrafos (y títulos H2 con el prefijo "## "). */
+const nodoTexto = (text: string) => ({
+  type: 'text',
+  text,
+  format: 0,
+  style: '',
+  mode: 'normal',
+  detail: 0,
+  version: 1,
+})
+
+/** Texto con links internos "[proyectos](/proyectos)" → nodos de texto y de link de Lexical. */
+function enlinea(texto: string) {
+  return texto
+    .split(/(\[[^\]]+\]\([^)]+\))/)
+    .filter(Boolean)
+    .map((parte) => {
+      const link = parte.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+      if (!link) return nodoTexto(parte)
+      return {
+        type: 'link',
+        version: 3,
+        direction: 'ltr',
+        format: '',
+        indent: 0,
+        fields: { linkType: 'custom', url: link[2], newTab: false },
+        children: [nodoTexto(link[1]!)],
+      }
+    })
+}
+
+/**
+ * Texto enriquecido de Lexical a partir de párrafos (y títulos H2 con el prefijo "## "). Los
+ * párrafos admiten links internos con la forma "[texto](/ruta)".
+ */
 export function richText(bloques: string[]) {
   return {
     root: {
@@ -39,15 +72,6 @@ export function richText(bloques: string[]) {
       direction: 'ltr' as const,
       children: bloques.map((texto) => {
         const esTitulo = texto.startsWith('## ')
-        const nodoTexto = {
-          type: 'text',
-          text: esTitulo ? texto.slice(3) : texto,
-          format: 0,
-          style: '',
-          mode: 'normal',
-          detail: 0,
-          version: 1,
-        }
         return esTitulo
           ? {
               type: 'heading',
@@ -56,7 +80,7 @@ export function richText(bloques: string[]) {
               indent: 0,
               version: 1,
               direction: 'ltr',
-              children: [nodoTexto],
+              children: [nodoTexto(texto.slice(3))],
             }
           : {
               type: 'paragraph',
@@ -66,7 +90,7 @@ export function richText(bloques: string[]) {
               direction: 'ltr',
               textFormat: 0,
               textStyle: '',
-              children: [nodoTexto],
+              children: enlinea(texto),
             }
       }),
     },

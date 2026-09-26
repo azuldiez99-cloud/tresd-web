@@ -20,6 +20,8 @@ const datos: DatosContacto = {
   taller: { texto: 'Plottier, Neuquén', confirmado: true },
   horarios: null,
   zona: 'Neuquén y Río Negro',
+  localidades: [],
+  localidadTaller: 'Plottier',
   redes: [],
   mapa: null,
 }
