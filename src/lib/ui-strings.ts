@@ -31,6 +31,15 @@ export const UI = {
     codigo: 'Código',
     marca: 'Marca',
   },
+  // Rótulos de la ficha de un proyecto.
+  proyecto: {
+    tipo: 'Tipo',
+    unidades: 'Unidades',
+    alcance: 'Alcance',
+    anio: 'Año',
+    ubicacion: 'Ubicación',
+    cliente: 'Cliente',
+  },
   // Rótulos de los canales de contacto (nombres de canal, no copy).
   contacto: {
     whatsapp: 'WhatsApp',

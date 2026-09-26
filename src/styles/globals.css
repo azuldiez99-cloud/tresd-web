@@ -1069,7 +1069,8 @@
     }
   }
 
-  .muestra-datos {
+  /* Ficha técnica en mono (P-SHEET): rótulo y valor por fila, con hairlines. */
+  .ficha-datos {
     margin-top: var(--space-5);
     border-top: 1px solid var(--border);
 

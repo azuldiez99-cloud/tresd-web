@@ -5,6 +5,7 @@ import { Fabricacion } from './Fabricacion'
 import { Hero } from './Hero'
 import { MaterialesAdelanto } from './MaterialesAdelanto'
 import { Proceso } from './Proceso'
+import { ProyectoDestacado } from './ProyectoDestacado'
 import { QueFabricamos } from './QueFabricamos'
 import { QuienesSomos } from './QuienesSomos'
 import { Servicios } from './Servicios'
@@ -25,6 +26,9 @@ const SECCIONES: Renderizadores = {
   queFabricamos: (bloque, contexto) => <QueFabricamos bloque={bloque} contexto={contexto} />,
   fabricacion: (bloque, contexto) => <Fabricacion bloque={bloque} contexto={contexto} />,
   proceso: (bloque, contexto) => <Proceso bloque={bloque} contexto={contexto} />,
+  proyectoDestacado: (bloque, contexto) => (
+    <ProyectoDestacado bloque={bloque} contexto={contexto} />
+  ),
   materialesAdelanto: (bloque, contexto) => (
     <MaterialesAdelanto bloque={bloque} contexto={contexto} />
   ),
