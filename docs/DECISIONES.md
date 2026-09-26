@@ -293,6 +293,18 @@ Alternativas descartadas: filtrar en el cliente sobre una página estática (sin
 - **Caché de datos versionada por el modelo del CMS**: las claves de `unstable_cache` incluyen un hash de `payload-types.ts` calculado en el build (`next.config.ts` → `VERSION_ESQUEMA_CMS`). La caché sobrevive a builds y deploys: sin esto, el build del 3.3 leyó un Ajustes cacheado antes de que existiera `plantillaProyecto` y pre-renderizó los proyectos como 404. Cambiar el modelo invalida la caché sola; sin cambios de modelo, se sigue aprovechando.
 Consecuencias: `/proyectos` no es estática (cada pedido arma el HTML con datos cacheados). El video del caso (docs/11 §3) todavía no se muestra: el campo existe y se conecta con el material real.
 
+### D-035 — Catálogo de materiales: estado en la URL sin librería y grilla por tandas
+Estado: Propuesta · Fecha: 2026-09-26 · Paso: 3.4 · Ajusta: docs/03 §3.1 (`nuqs`), docs/04 §9, docs/05 (ajustes), docs/06 §8
+Contexto: el catálogo necesita búsqueda y filtros combinables con el estado en la URL (compartible, con el botón atrás funcionando), una vista ampliada por `?placa=` y seguir fluido con 200+ placas. docs/03 y docs/04 preveían `nuqs` para el estado en la URL; no estaba instalado.
+Decisión:
+- **Sin `nuqs`**: Next 16 sincroniza `history.pushState/replaceState` con `useSearchParams`, así que la URL es el estado sin dependencia nueva. Filtros, orden y ficha abierta suman una entrada al historial (atrás deshace); lo que se escribe en la búsqueda y el paso entre placas la reemplazan. Parseo y escritura de la URL son funciones puras (`src/lib/catalogo.ts`) que usan el servidor y el navegador.
+- **Filtrado en el cliente sobre la lista completa, primer HTML resuelto en el servidor**: la página se arma por pedido y el componente filtra con la URL real, así el HTML ya viene filtrado. Sin JS, la barra es un formulario GET (botón "Aplicar" visible solo con `@media (scripting: none)`).
+- **Grilla por tandas de 48** con "Mostrar más" (un link `?ver=96` que con JS no recarga). Medido con 244 placas en el build de producción, en la PC de desarrollo: 24 KB de HTML comprimido, 25 imágenes al cargar, 150–430 ms por cambio de filtro (sin tandas, el HTML sin comprimir pesaba 699 KB y cada cambio re-pintaba todo). Las tarjetas fuera de pantalla no se pintan (`content-visibility`) y el color de referencia de cada placa es el fondo mientras carga su textura (sin blur embebido).
+- **Vista ampliada** en el `<dialog>` del sitio (no Radix, como el resto de los diálogos): textura con lupa (clic o Enter acerca; el puntero o el arrastre eligen la zona), ficha solo con lo cargado, "Usala en" con las tipologías que la sugieren, WhatsApp con el nombre precargado (plantilla del global Contacto) y anterior/siguiente con flechas sobre lo filtrado.
+- Textos del botón de consulta y de "Usala en" en Ajustes → Catálogo de materiales.
+Alternativas descartadas: instalar `nuqs` (resuelve lo mismo con una dependencia); filtrar en el servidor en cada cambio como `/proyectos` (con búsqueda mientras se escribe, cada tecla sería un pedido); virtualizar la grilla (una librería más y peor para buscar con Ctrl+F; con tandas alcanza).
+Consecuencias: `/materiales` no es estática. Los datos de todas las placas viajan en la página (comprimidos, ~24 KB con 244): con miles habría que paginar en el servidor. En mobile el orden se elige desde "Filtros", para que la barra fija ocupe dos líneas.
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.

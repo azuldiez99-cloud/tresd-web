@@ -1787,6 +1787,247 @@
     gap: var(--space-5);
   }
 
+  /* ── Catálogo de materiales (docs/06 §8): barra fija bajo el header, grilla y ficha con lupa. ── */
+
+  /* La barra queda pegada bajo el header (y sube cuando el header se compacta o se esconde; esas
+   * reglas van fuera de capas, al final). El fondo se extiende a todo el ancho sin mover el layout. */
+  .catalogo-barra {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 30;
+    padding-block: var(--space-4);
+    background-color: var(--bg);
+    box-shadow: 0 0 0 100vmax var(--bg);
+    clip-path: inset(0 -100vmax);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .catalogo-fila {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .catalogo-busqueda {
+    flex: 1;
+    max-width: 26rem;
+  }
+
+  .catalogo-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-4) var(--space-6);
+    margin-top: var(--space-4);
+  }
+
+  .catalogo-faceta {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .catalogo-leyenda {
+    display: block;
+    margin-bottom: var(--space-2);
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--fg-muted);
+  }
+
+  .catalogo-orden {
+    margin-left: auto;
+
+    & .input {
+      width: auto;
+      min-width: 11rem;
+    }
+  }
+
+  .catalogo-estado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-5);
+    margin-top: var(--space-3);
+  }
+
+  /* Con JS los filtros se aplican al tocarlos; el botón es para el formulario sin JS. */
+  .solo-sin-js {
+    display: none;
+  }
+
+  @media (scripting: none) {
+    .solo-sin-js {
+      display: inline-flex;
+    }
+
+    .catalogo-abrir-filtros {
+      display: none;
+    }
+  }
+
+  /* Mobile y tablet: los filtros se despliegan con el botón (sin JS quedan siempre a la vista) y
+   * nunca pasan del alto de la pantalla. */
+  @media (max-width: 63.99rem) and (scripting: enabled) {
+    .catalogo-filtros:not([data-abierto]) {
+      display: none;
+    }
+
+    .catalogo-filtros[data-abierto] {
+      max-height: calc(100dvh - var(--header-h) - 10rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    /* El orden aparece con los filtros abiertos: cerrada, la barra fija ocupa dos líneas. */
+    .catalogo-barra:not(:has(.catalogo-filtros[data-abierto])) .catalogo-orden {
+      display: none;
+    }
+  }
+
+  /* Desktop: una sola fila (búsqueda, familias, tonos, orden), así la barra fija ocupa poco. Las
+   * leyendas quedan para lectores de pantalla: las opciones se explican solas. */
+  @media (min-width: 64rem) {
+    .catalogo-barra {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3) var(--space-6);
+      padding-block: var(--space-3);
+    }
+
+    .catalogo-fila {
+      flex: 0 1 17rem;
+    }
+
+    .catalogo-abrir-filtros {
+      display: none;
+    }
+
+    .catalogo-filtros {
+      flex: 1;
+      align-items: center;
+      gap: var(--space-3) var(--space-6);
+      margin-top: 0;
+    }
+
+    .catalogo-leyenda {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .catalogo-barra .opciones {
+      gap: var(--space-2);
+    }
+
+    .opcion-filtro {
+      padding-inline: var(--space-3);
+    }
+
+    .catalogo-estado {
+      flex-basis: 100%;
+      margin-top: 0;
+    }
+  }
+
+  /* Grilla: 2 / 3 / 4 / 5 columnas. Lo que está fuera de pantalla no se pinta hasta acercarse
+   * (content-visibility), así 200+ placas siguen fluidas. */
+  .catalogo-grilla {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--gutter);
+    margin-top: var(--space-7);
+  }
+
+  .catalogo-item {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 20rem;
+  }
+
+  @media (min-width: 48rem) {
+    .catalogo-grilla {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .catalogo-grilla {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-7) var(--gutter);
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .catalogo-grilla {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  .catalogo-vacio {
+    padding-block: var(--space-9);
+  }
+
+  /* Ficha de una placa: textura grande con lupa y los datos al lado desde 1024 px. */
+  .ficha-placa {
+    display: grid;
+    gap: var(--space-7);
+
+    @media (min-width: 64rem) {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: start;
+    }
+  }
+
+  .lupa {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--radius-chip);
+    background-color: var(--muestra-color, var(--bg-surface));
+    cursor: zoom-in;
+
+    & img {
+      transform-origin: var(--lupa-origen, 50% 50%);
+      transition: transform var(--dur-base) var(--ease-out);
+    }
+
+    &[data-cerca] {
+      cursor: zoom-out;
+      touch-action: none;
+    }
+
+    &[data-cerca] img {
+      transform: scale(2.5);
+    }
+
+    @media (min-width: 64rem) {
+      width: min(100%, calc(100dvh - 12rem));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      & img {
+        transition: none;
+      }
+    }
+  }
+
+  .ficha-placa-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
   /* ── Texto enriquecido del CMS: ritmo vertical entre bloques y largo de línea (docs/02 §3.2). ── */
   .rich-text {
     max-width: var(--container-measure);
@@ -1853,4 +2094,16 @@
  * Fuera de las capas: tiene que ganarle a la utilidad "grid" de la banda. */
 body:has([data-llamado-final]) .footer-llamado {
   display: none;
+}
+
+/* La barra del catálogo sigue al header: pegada bajo él, bajo su versión compacta o arriba de todo si
+ * se escondió (header.tsx). Fuera de capas por la misma razón que el header transparente. */
+@media (min-width: 64rem) {
+  body:has(.header[data-compacto='true']) .catalogo-barra {
+    top: 4rem;
+  }
+}
+
+body:has(.header[data-oculto='true']) .catalogo-barra {
+  top: 0;
 }

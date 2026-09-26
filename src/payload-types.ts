@@ -4144,6 +4144,13 @@ export interface Ajuste {
      */
     ctaCierreObra: string;
   };
+  /**
+   * El mensaje de WhatsApp se edita en Contacto → Mensajes de WhatsApp → Desde una placa.
+   */
+  plantillaCatalogo: {
+    ctaConsulta: string;
+    rotuloUsos: string;
+  };
   textosFormulario?: {
     /**
      * {nombre} se reemplaza por el nombre de la persona.
@@ -4954,6 +4961,12 @@ export interface AjustesSelect<T extends boolean = true> {
         ctaCierre?: T;
         tituloCierreObra?: T;
         ctaCierreObra?: T;
+      };
+  plantillaCatalogo?:
+    | T
+    | {
+        ctaConsulta?: T;
+        rotuloUsos?: T;
       };
   textosFormulario?:
     | T

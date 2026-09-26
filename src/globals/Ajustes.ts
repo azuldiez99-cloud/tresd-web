@@ -267,6 +267,36 @@ export const Ajustes: GlobalConfig = {
           ],
         },
         {
+          label: 'Catálogo de materiales',
+          fields: [
+            {
+              name: 'plantillaCatalogo',
+              type: 'group',
+              label: 'Textos fijos de la ficha de una placa',
+              admin: {
+                description:
+                  'El mensaje de WhatsApp se edita en Contacto → Mensajes de WhatsApp → Desde una placa.',
+              },
+              fields: [
+                {
+                  name: 'ctaConsulta',
+                  type: 'text',
+                  label: 'Botón de consulta por WhatsApp',
+                  defaultValue: 'Consultá por este material',
+                  required: true,
+                },
+                {
+                  name: 'rotuloUsos',
+                  type: 'text',
+                  label: 'Rótulo de las tipologías que la sugieren',
+                  defaultValue: 'Usala en',
+                  required: true,
+                },
+              ],
+            },
+          ],
+        },
+        {
           label: 'Formularios',
           fields: [
             {

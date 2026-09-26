@@ -56,6 +56,24 @@ export const UI = {
     // Tramo de las migas si la página /proyectos del CMS no existe.
     migas: 'Proyectos',
   },
+  // Catálogo de materiales (docs/06 §8): barra de filtros, estados y vista ampliada.
+  catalogo: {
+    buscar: 'Buscar por nombre o código',
+    buscarPista: 'Nombre o código',
+    filtros: 'Filtros',
+    familia: 'Familia',
+    tono: 'Tono',
+    orden: 'Ordenar por',
+    ordenes: { destacados: 'Destacadas primero', nombre: 'Por nombre', tono: 'Por tono' },
+    aplicar: 'Aplicar',
+    limpiar: 'Limpiar filtros',
+    cantidad: (n: number) => (n === 1 ? '1 placa' : `${n} placas`),
+    sinResultados: 'No encontramos placas con esos filtros.',
+    sinResultadosAyuda: 'Probá con menos filtros o con otra palabra.',
+    mostrarMas: (quedan: number) => `Mostrar más placas (quedan ${quedan})`,
+    acercar: 'Acercar la textura',
+    alejar: 'Alejar la textura',
+  },
   // Visor ampliado de la galería de un proyecto.
   visor: {
     ampliar: 'Ampliar',
