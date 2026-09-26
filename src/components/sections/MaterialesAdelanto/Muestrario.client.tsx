@@ -101,7 +101,7 @@ export function Muestrario({ muestras, mostrarAvisos, ejemplo }: Props) {
               </Text>
             )}
             {actual.datos.length > 0 && (
-              <dl className="muestra-datos text-medida">
+              <dl className="ficha-datos text-medida">
                 {actual.datos.map(([rotulo, valor]) => (
                   <div key={rotulo}>
                     <dt>{rotulo}</dt>

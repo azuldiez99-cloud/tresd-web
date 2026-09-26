@@ -4,7 +4,7 @@ import { Carril, Container, Heading, Media, PlaceholderBadge, Section, Text } fr
 import { LinkBase } from '@/components/ui/LinkBase'
 import { resolverCta } from '@/lib/links'
 import { mediaDesdeCMS } from '@/lib/media'
-import { datosProyecto } from '@/lib/proyectos'
+import { datosProyecto, llevaAvisoIlustrativas } from '@/lib/proyectos'
 import { rutaPublica } from '@/lib/rutas'
 import type { Proyecto } from '@/payload-types'
 
@@ -85,7 +85,7 @@ export function Experiencia({ bloque, contexto }: ExperienciaProps) {
                 </Text>
               )}
               {/* Honestidad visual (docs/11 §4): siempre, también con los avisos apagados. */}
-              {proyecto.esConceptual && (
+              {llevaAvisoIlustrativas(proyecto, [proyecto.portada]) && (
                 <p className="mt-3 text-caption text-fg-muted">{contexto.avisoIlustrativas}</p>
               )}
             </li>
