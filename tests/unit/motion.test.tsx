@@ -52,6 +52,7 @@ describe('propiedades animadas (docs/07 §4)', () => {
     'color',
     'background-color',
     'border-color',
+    'outline-color',
     'text-decoration-color',
     'text-decoration-thickness',
     'overlay',

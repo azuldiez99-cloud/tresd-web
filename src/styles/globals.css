@@ -1003,6 +1003,117 @@
     }
   }
 
+  /* ── Muestrario de placas (docs/06 §4.6): como un muestrario físico, bordes finos y nombre en
+   * mono. Desde 1024 px, la muestra ampliada con su ficha (P-SHEET) y una cota con el formato. ── */
+  .muestrario {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-3);
+  }
+
+  .muestra {
+    display: block;
+  }
+
+  .muestra-textura {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-chip);
+    background-color: var(--muestra-color, var(--bg-surface));
+    outline: 1px solid transparent;
+    outline-offset: 3px;
+    transition: outline-color var(--dur-fast) var(--ease-out);
+  }
+
+  .muestra-ficha {
+    display: none;
+  }
+
+  .muestra-ampliada {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background-color: var(--muestra-color, var(--bg-surface));
+  }
+
+  .muestra-capa {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease-out);
+
+    &[data-activo] {
+      opacity: 1;
+    }
+  }
+
+  /* Cota: línea con remates en los extremos y la medida al centro (firma de marca, docs/02 §1). */
+  .cota {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    height: 0.75rem;
+    margin-bottom: var(--space-3);
+    border-inline: 1px solid var(--fg-heading);
+    color: var(--fg-heading);
+
+    &::before,
+    &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background-color: currentColor;
+    }
+  }
+
+  .muestra-datos {
+    margin-top: var(--space-5);
+    border-top: 1px solid var(--border);
+
+    & > div {
+      display: grid;
+      grid-template-columns: 7rem 1fr;
+      gap: var(--gutter);
+      padding-block: var(--space-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    & dt {
+      color: var(--fg-muted);
+      text-transform: uppercase;
+    }
+
+    & dd {
+      color: var(--fg-heading);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .muestrario {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-6) var(--gutter);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .muestrario {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-7) var(--gutter);
+    }
+
+    .muestra-ficha {
+      display: block;
+      align-self: start;
+    }
+
+    .muestrario [data-activo] .muestra-textura {
+      outline-color: var(--fg-heading);
+    }
+  }
+
   /* ── Reveal (docs/07 §3). El estado oculto lo pone <Reveal> solo en lo que está debajo de la
    * pantalla al hidratar: sin JS todo se ve. Anima solo opacity, transform y clip-path. ── */
   .reveal {

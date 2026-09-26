@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { anyone, isEditorOrAdmin } from '@/access'
 import { esPlaceholder, slug } from '@/fields'
 import { revalidarColeccion } from '@/hooks/revalidate'
+import { TONOS } from '@/lib/materiales'
 
 const revalidacion = revalidarColeccion(() => ({
   tags: ['materiales'],
@@ -57,11 +58,7 @@ export const Materiales: CollectionConfig = {
           type: 'select',
           label: 'Tono',
           required: true,
-          options: [
-            { label: 'Claro', value: 'claro' },
-            { label: 'Medio', value: 'medio' },
-            { label: 'Oscuro', value: 'oscuro' },
-          ],
+          options: [...TONOS],
         },
         { name: 'acabado', type: 'relationship', relationTo: 'acabadosMaterial', label: 'Acabado' },
       ],
