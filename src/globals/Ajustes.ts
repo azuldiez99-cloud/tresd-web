@@ -129,6 +129,85 @@ export const Ajustes: GlobalConfig = {
           ],
         },
         {
+          label: 'Páginas de tipología',
+          fields: [
+            {
+              name: 'plantillaTipologia',
+              type: 'group',
+              label: 'Textos fijos de las páginas de tipología',
+              admin: {
+                description:
+                  'Títulos de las secciones que comparten las 7 páginas de /muebles-a-medida. El contenido de cada sección sale de la tipología.',
+              },
+              fields: [
+                {
+                  name: 'tituloGaleria',
+                  type: 'text',
+                  label: 'Galería',
+                  defaultValue: 'Qué resolvemos',
+                  required: true,
+                },
+                {
+                  name: 'tituloMateriales',
+                  type: 'text',
+                  label: 'Materiales sugeridos',
+                  defaultValue: 'Placas que funcionan acá',
+                  required: true,
+                },
+                {
+                  name: 'linkMateriales',
+                  type: 'text',
+                  label: 'Link al catálogo',
+                  defaultValue: 'Explorá los materiales',
+                  required: true,
+                },
+                {
+                  name: 'tituloProceso',
+                  type: 'text',
+                  label: 'Proceso',
+                  defaultValue: 'Cómo trabajamos',
+                  required: true,
+                },
+                {
+                  name: 'linkProceso',
+                  type: 'text',
+                  label: 'Link al proceso completo',
+                  defaultValue: 'Mirá el proceso completo',
+                  required: true,
+                },
+                {
+                  name: 'tituloProyectos',
+                  type: 'text',
+                  label: 'Proyectos relacionados',
+                  defaultValue: 'Proyectos',
+                  required: true,
+                },
+                {
+                  name: 'tituloPreguntas',
+                  type: 'text',
+                  label: 'Preguntas frecuentes',
+                  defaultValue: 'Preguntas frecuentes',
+                  required: true,
+                },
+                {
+                  name: 'tituloAfines',
+                  type: 'text',
+                  label: 'Tipologías afines',
+                  defaultValue: 'También fabricamos',
+                  required: true,
+                },
+                {
+                  name: 'tituloCierre',
+                  type: 'text',
+                  label: 'Llamado final',
+                  defaultValue: '¿Lo hacemos? Contanos qué necesitás.',
+                  required: true,
+                },
+              ],
+            },
+          ],
+        },
+        {
           label: 'Formularios',
           fields: [
             {

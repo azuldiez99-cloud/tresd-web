@@ -60,12 +60,17 @@ const MOSAICO: Pieza[] = [
 
 const pieza = (i: number): Pieza => MOSAICO[i < MOSAICO.length ? i : 2 + ((i - 2) % 5)]!
 
-type Tarjeta = { id: string | number; nombre: string; href: string; imagen: MediaData | null }
+export type Tarjeta = {
+  id: string | number
+  nombre: string
+  href: string
+  imagen: MediaData | null
+}
 
 /** La imagen dentro del link es decorativa: el nombre ya dice adónde lleva. */
 const decorativa = (m: MediaData): MediaData => ({ ...m, alt: '' })
 
-function Contenido({
+export function TarjetaTipologia({
   tarjeta,
   ratio,
   sizes,
@@ -131,7 +136,7 @@ export function QueFabricamos({ bloque, contexto }: QueFabricamosProps) {
         <Carril id="que-fabricamos-carril" etiqueta={bloque.titular} className="mt-10 lg:mt-14">
           {tarjetas.map((t) => (
             <li key={t.id} className="tipologia-tira">
-              <Contenido
+              <TarjetaTipologia
                 tarjeta={t}
                 ratio="4/5"
                 sizes="(min-width: 64rem) 24vw, 70vw"
@@ -147,7 +152,7 @@ export function QueFabricamos({ bloque, contexto }: QueFabricamosProps) {
               const { columnas, ratio, sizes } = pieza(i)
               return (
                 <Reveal as="li" key={t.id} className={cn(columnas)} umbral={0.2}>
-                  <Contenido tarjeta={t} ratio={ratio} sizes={sizes} aviso={aviso} />
+                  <TarjetaTipologia tarjeta={t} ratio={ratio} sizes={sizes} aviso={aviso} />
                 </Reveal>
               )
             })}

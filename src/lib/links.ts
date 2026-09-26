@@ -54,9 +54,14 @@ export type CtaResuelto = {
 
 export const RUTA_PRESUPUESTO = '/presupuesto'
 
+/**
+ * `parametrosPresupuesto`: datos que el formulario precarga (`?tipologia=cocinas`, docs/09 §2).
+ * El origen lo suma el botón en el cliente.
+ */
 export function resolverCta(
   cta: CtaCMS | null | undefined,
   whatsappGeneral: string | null,
+  parametrosPresupuesto?: Record<string, string>,
 ): CtaResuelto | null {
   if (!cta?.label) return null
   const accion = cta.accion ?? 'link'
@@ -66,7 +71,11 @@ export function resolverCta(
     variante: cta.variante ?? 'primario',
     ...(cta.idTracking ? { idTracking: cta.idTracking } : {}),
   }
-  if (accion === 'presupuesto') return { ...base, href: RUTA_PRESUPUESTO, nuevaPestana: false }
+  if (accion === 'presupuesto') {
+    const consulta = new URLSearchParams(parametrosPresupuesto).toString()
+    const href = consulta ? `${RUTA_PRESUPUESTO}?${consulta}` : RUTA_PRESUPUESTO
+    return { ...base, href, nuevaPestana: false }
+  }
   if (accion === 'whatsapp')
     return whatsappGeneral ? { ...base, href: whatsappGeneral, nuevaPestana: true } : null
   const destino = resolverLink(cta.link)

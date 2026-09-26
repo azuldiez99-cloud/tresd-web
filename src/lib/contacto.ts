@@ -93,3 +93,18 @@ function mapaVisible(contacto: Contacto, mostrarAvisos: boolean): DatosContacto[
   const imagen = mediaDesdeCMS(contacto.mapaImagen)
   return link && imagen ? { imagen, href: link.texto, confirmado: link.confirmado } : null
 }
+
+/**
+ * WhatsApp con el mensaje de una tipología (docs/09 §3): el propio de la tipología o la plantilla
+ * del global Contacto, con {tipologia} reemplazado por su nombre ("cocinas").
+ */
+export function whatsappDeTipologia(
+  contacto: Contacto,
+  mostrarAvisos: boolean,
+  tipologia: { nombre: string; mensajeWhatsApp?: string | null },
+): string | null {
+  const numero = datoVisible(contacto.whatsapp, mostrarAvisos)
+  if (!numero) return null
+  const plantilla = tipologia.mensajeWhatsApp?.trim() || contacto.mensajesWhatsApp?.tipologia
+  return buildWhatsAppUrl(numero.texto, plantilla, { tipologia: tipologia.nombre.toLowerCase() })
+}

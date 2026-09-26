@@ -12,7 +12,11 @@ const ANCLA_B2B = '#cotizar'
 
 /** `/presupuesto?origen=<ruta actual>`: el formulario sabe desde dónde se pidió (docs/09 §2). */
 export function hrefPresupuesto(base: string, ruta: string): string {
-  return `${base}?${new URLSearchParams({ origen: ruta })}`
+  // La base puede traer parámetros propios (?tipologia=cocinas): se suman, no se pisan.
+  const [camino, consulta = ''] = base.split('?')
+  const parametros = new URLSearchParams(consulta)
+  parametros.set('origen', ruta)
+  return `${camino}?${parametros}`
 }
 
 type BotonCtaProps = {

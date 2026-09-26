@@ -30,6 +30,15 @@ export const bloquesGenericos: Block[] = [
   PreguntasFrecuentes,
 ]
 
+/** Páginas del CMS (hub de tipologías, nosotros, fabricación…): genéricos + mosaico y llamado final. */
+export const bloquesPaginas: Block[] = [
+  ...bloquesGenericos,
+  // Nombre corto en la base solo acá: dentro de las versiones de páginas los enums del bloque pasan
+  // el límite de 63 caracteres de Postgres. En el home conserva sus tablas (y sus datos).
+  { ...QueFabricamos, dbName: 'que_fab' },
+  CtaPresupuesto,
+]
+
 /** Secciones del home, en el orden por defecto de docs/06 §2, más los genéricos. */
 export const bloquesHome: Block[] = [
   Hero,

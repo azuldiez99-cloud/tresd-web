@@ -13,6 +13,9 @@ export const UI = {
   navegacionPrincipal: 'Principal',
   navegacionPie: 'Pie de página',
   inicio: 'inicio',
+  // Migas de pan (docs/06 §1.4): nombre del primer tramo y de la navegación.
+  migaInicio: 'Inicio',
+  migas: 'Ubicación en el sitio',
   escribirWhatsApp: 'Escribir por WhatsApp',
   // Link del mapa estático de la sección Contacto.
   abrirMapa: 'Abrir en Google Maps',

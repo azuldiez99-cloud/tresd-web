@@ -162,6 +162,10 @@ export interface Pagina {
    * Se completa solo al guardar. Minúsculas, sin tildes y con guiones. Si lo cambiás en algo publicado, se crea una redirección 301.
    */
   slug: string;
+  /**
+   * Una o dos frases debajo del título (H1) de la página.
+   */
+  bajada?: string | null;
   layout?:
     | (
         | {
@@ -346,6 +350,155 @@ export interface Pagina {
             id?: string | null;
             blockName?: string | null;
             blockType: 'preguntasFrecuentes';
+          }
+        | {
+            /**
+             * No repitas el mismo fondo en dos secciones seguidas.
+             */
+            tema: 'crema' | 'lino' | 'carbon' | 'nogal' | 'cobre';
+            /**
+             * Para links del tipo /#proceso. Minúsculas y guiones.
+             */
+            idAncla?: string | null;
+            /**
+             * La sección no se muestra, pero no se borra.
+             */
+            oculto?: boolean | null;
+            titular: string;
+            tipologias?: (number | Tipologia)[] | null;
+            /**
+             * Lleva a /constructoras. Dejá el título vacío para no mostrarla.
+             */
+            tarjetaObras?: {
+              titulo?: string | null;
+              imagen?: (number | null) | Media;
+              cta?: {
+                /**
+                 * Verbo + objeto, en voseo, máx. 4 palabras. Ej.: "Pedí tu presupuesto".
+                 */
+                label?: string | null;
+                accion?: ('link' | 'presupuesto' | 'whatsapp') | null;
+                variante?: ('primario' | 'secundario') | null;
+                link?: {
+                  tipo?: ('interno' | 'ruta' | 'externo') | null;
+                  nuevaPestana?: boolean | null;
+                  documento?:
+                    | ({
+                        relationTo: 'paginas';
+                        value: number | Pagina;
+                      } | null)
+                    | ({
+                        relationTo: 'tipologias';
+                        value: number | Tipologia;
+                      } | null)
+                    | ({
+                        relationTo: 'proyectos';
+                        value: number | Proyecto;
+                      } | null);
+                  /**
+                   * Ruta del sitio, p. ej. /constructoras, /presupuesto o /#proceso.
+                   */
+                  ruta?: string | null;
+                  url?: string | null;
+                };
+                /**
+                 * Nombre para identificar el clic en analytics, p. ej. hero-presupuesto.
+                 */
+                idTracking?: string | null;
+              };
+            };
+            variante?: ('mosaico' | 'tira') | null;
+            cta?: {
+              /**
+               * Verbo + objeto, en voseo, máx. 4 palabras. Ej.: "Pedí tu presupuesto".
+               */
+              label?: string | null;
+              accion?: ('link' | 'presupuesto' | 'whatsapp') | null;
+              variante?: ('primario' | 'secundario') | null;
+              link?: {
+                tipo?: ('interno' | 'ruta' | 'externo') | null;
+                nuevaPestana?: boolean | null;
+                documento?:
+                  | ({
+                      relationTo: 'paginas';
+                      value: number | Pagina;
+                    } | null)
+                  | ({
+                      relationTo: 'tipologias';
+                      value: number | Tipologia;
+                    } | null)
+                  | ({
+                      relationTo: 'proyectos';
+                      value: number | Proyecto;
+                    } | null);
+                /**
+                 * Ruta del sitio, p. ej. /constructoras, /presupuesto o /#proceso.
+                 */
+                ruta?: string | null;
+                url?: string | null;
+              };
+              /**
+               * Nombre para identificar el clic en analytics, p. ej. hero-presupuesto.
+               */
+              idTracking?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'queFabricamos';
+          }
+        | {
+            /**
+             * No repitas el mismo fondo en dos secciones seguidas.
+             */
+            tema: 'crema' | 'lino' | 'carbon' | 'nogal' | 'cobre';
+            /**
+             * Para links del tipo /#proceso. Minúsculas y guiones.
+             */
+            idAncla?: string | null;
+            /**
+             * La sección no se muestra, pero no se borra.
+             */
+            oculto?: boolean | null;
+            titular: string;
+            texto?: string | null;
+            ctaPrimario?: {
+              /**
+               * Verbo + objeto, en voseo, máx. 4 palabras. Ej.: "Pedí tu presupuesto".
+               */
+              label?: string | null;
+              accion?: ('link' | 'presupuesto' | 'whatsapp') | null;
+              variante?: ('primario' | 'secundario') | null;
+              link?: {
+                tipo?: ('interno' | 'ruta' | 'externo') | null;
+                nuevaPestana?: boolean | null;
+                documento?:
+                  | ({
+                      relationTo: 'paginas';
+                      value: number | Pagina;
+                    } | null)
+                  | ({
+                      relationTo: 'tipologias';
+                      value: number | Tipologia;
+                    } | null)
+                  | ({
+                      relationTo: 'proyectos';
+                      value: number | Proyecto;
+                    } | null);
+                /**
+                 * Ruta del sitio, p. ej. /constructoras, /presupuesto o /#proceso.
+                 */
+                ruta?: string | null;
+                url?: string | null;
+              };
+              /**
+               * Nombre para identificar el clic en analytics, p. ej. hero-presupuesto.
+               */
+              idTracking?: string | null;
+            };
+            mostrarWhatsApp?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ctaPresupuesto';
           }
       )[]
     | null;
@@ -1404,6 +1557,7 @@ export interface PayloadMigration {
 export interface PaginasSelect<T extends boolean = true> {
   titulo?: T;
   slug?: T;
+  bajada?: T;
   layout?:
     | T
     | {
@@ -1494,6 +1648,87 @@ export interface PaginasSelect<T extends boolean = true> {
                     respuesta?: T;
                     id?: T;
                   };
+              id?: T;
+              blockName?: T;
+            };
+        queFabricamos?:
+          | T
+          | {
+              tema?: T;
+              idAncla?: T;
+              oculto?: T;
+              titular?: T;
+              tipologias?: T;
+              tarjetaObras?:
+                | T
+                | {
+                    titulo?: T;
+                    imagen?: T;
+                    cta?:
+                      | T
+                      | {
+                          label?: T;
+                          accion?: T;
+                          variante?: T;
+                          link?:
+                            | T
+                            | {
+                                tipo?: T;
+                                nuevaPestana?: T;
+                                documento?: T;
+                                ruta?: T;
+                                url?: T;
+                              };
+                          idTracking?: T;
+                        };
+                  };
+              variante?: T;
+              cta?:
+                | T
+                | {
+                    label?: T;
+                    accion?: T;
+                    variante?: T;
+                    link?:
+                      | T
+                      | {
+                          tipo?: T;
+                          nuevaPestana?: T;
+                          documento?: T;
+                          ruta?: T;
+                          url?: T;
+                        };
+                    idTracking?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ctaPresupuesto?:
+          | T
+          | {
+              tema?: T;
+              idAncla?: T;
+              oculto?: T;
+              titular?: T;
+              texto?: T;
+              ctaPrimario?:
+                | T
+                | {
+                    label?: T;
+                    accion?: T;
+                    variante?: T;
+                    link?:
+                      | T
+                      | {
+                          tipo?: T;
+                          nuevaPestana?: T;
+                          documento?: T;
+                          ruta?: T;
+                          url?: T;
+                        };
+                    idTracking?: T;
+                  };
+              mostrarWhatsApp?: T;
               id?: T;
               blockName?: T;
             };
@@ -3475,6 +3710,20 @@ export interface Ajuste {
    * Se muestra siempre en los proyectos marcados como "Imágenes ilustrativas" (docs/11 §4), también en producción.
    */
   avisoImagenesIlustrativas?: string | null;
+  /**
+   * Títulos de las secciones que comparten las 7 páginas de /muebles-a-medida. El contenido de cada sección sale de la tipología.
+   */
+  plantillaTipologia: {
+    tituloGaleria: string;
+    tituloMateriales: string;
+    linkMateriales: string;
+    tituloProceso: string;
+    linkProceso: string;
+    tituloProyectos: string;
+    tituloPreguntas: string;
+    tituloAfines: string;
+    tituloCierre: string;
+  };
   textosFormulario?: {
     /**
      * {nombre} se reemplaza por el nombre de la persona.
@@ -4263,6 +4512,19 @@ export interface AjustesSelect<T extends boolean = true> {
         mostrarAvisosPlaceholder?: T;
       };
   avisoImagenesIlustrativas?: T;
+  plantillaTipologia?:
+    | T
+    | {
+        tituloGaleria?: T;
+        tituloMateriales?: T;
+        linkMateriales?: T;
+        tituloProceso?: T;
+        linkProceso?: T;
+        tituloProyectos?: T;
+        tituloPreguntas?: T;
+        tituloAfines?: T;
+        tituloCierre?: T;
+      };
   textosFormulario?:
     | T
     | {

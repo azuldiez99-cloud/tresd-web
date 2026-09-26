@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { isEditorOrAdmin, publishedOrLoggedIn } from '@/access'
-import { bloquesGenericos } from '@/blocks'
+import { bloquesPaginas } from '@/blocks'
 import { esPlaceholder, slug } from '@/fields'
 import { redirigirSlugAnterior } from '@/hooks/redirigirSlug'
 import { revalidarColeccion } from '@/hooks/revalidate'
@@ -34,7 +34,14 @@ export const Paginas: CollectionConfig = {
   fields: [
     { name: 'titulo', type: 'text', label: 'Título', required: true },
     slug('titulo'),
-    { name: 'layout', type: 'blocks', label: 'Secciones', blocks: bloquesGenericos },
+    {
+      name: 'bajada',
+      type: 'textarea',
+      label: 'Bajada',
+      maxLength: 240,
+      admin: { description: 'Una o dos frases debajo del título (H1) de la página.' },
+    },
+    { name: 'layout', type: 'blocks', label: 'Secciones', blocks: bloquesPaginas },
     esPlaceholder,
   ],
 }

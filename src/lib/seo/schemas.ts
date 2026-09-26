@@ -29,6 +29,15 @@ export const idSitioWeb = (base: string) => `${base}/#sitio`
 
 const absoluta = (base: string, url: string) => new URL(url, `${base}/`).href
 
+/** Localidades de la zona de trabajo (global Contacto) como `areaServed`. */
+function areaServida(contacto: Contacto): Schema[] {
+  return (contacto.zonaTrabajo ?? []).map((z) => ({
+    '@type': 'City',
+    name: z.localidad,
+    containedInPlace: { '@type': 'State', name: PROVINCIAS[z.provincia] ?? z.provincia },
+  }))
+}
+
 /** Teléfono en formato internacional legible: +54 299 595-8060. */
 export function telefonoInternacional(texto: string): string {
   const limpio = texto.trim()
@@ -97,11 +106,7 @@ export function schemaNegocioLocal(d: DatosSitio): Schema {
     addressCountry: 'AR',
   }
 
-  const zona = (contacto.zonaTrabajo ?? []).map((z) => ({
-    '@type': 'City',
-    name: z.localidad,
-    containedInPlace: { '@type': 'State', name: PROVINCIAS[z.provincia] ?? z.provincia },
-  }))
+  const zona = areaServida(contacto)
 
   return {
     '@context': CONTEXTO,
@@ -151,6 +156,56 @@ export function schemaMigas(base: string, migas: Miga[]): Schema {
       position: i + 1,
       name: m.nombre,
       item: absoluta(base, m.ruta),
+    })),
+  }
+}
+
+export type DatosServicio = {
+  nombre: string
+  descripcion?: string | null
+  ruta: string
+  imagen?: MediaData | null
+}
+
+/** `Service`: cada tipología y /constructoras (docs/08 §4). El proveedor es la organización del layout. */
+export function schemaServicio(d: Pick<DatosSitio, 'base' | 'contacto'>, s: DatosServicio): Schema {
+  const zona = areaServida(d.contacto)
+  return {
+    '@context': CONTEXTO,
+    '@type': 'Service',
+    name: s.nombre,
+    serviceType: s.nombre,
+    url: absoluta(d.base, s.ruta),
+    provider: { '@id': idOrganizacion(d.base) },
+    ...(s.descripcion ? { description: s.descripcion } : {}),
+    ...(s.imagen ? { image: absoluta(d.base, s.imagen.url) } : {}),
+    ...(zona.length ? { areaServed: zona } : {}),
+  }
+}
+
+/** `FAQPage`: solo con preguntas y respuestas reales (docs/08 §4). */
+export function schemaPreguntas(preguntas: { pregunta: string; respuesta: string }[]): Schema {
+  return {
+    '@context': CONTEXTO,
+    '@type': 'FAQPage',
+    mainEntity: preguntas.map((p) => ({
+      '@type': 'Question',
+      name: p.pregunta,
+      acceptedAnswer: { '@type': 'Answer', text: p.respuesta },
+    })),
+  }
+}
+
+/** `ItemList`: páginas índice (hub de tipologías, proyectos). */
+export function schemaLista(base: string, items: { nombre: string; ruta: string }[]): Schema {
+  return {
+    '@context': CONTEXTO,
+    '@type': 'ItemList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.nombre,
+      url: absoluta(base, item.ruta),
     })),
   }
 }
