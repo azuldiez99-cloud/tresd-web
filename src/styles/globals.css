@@ -1149,6 +1149,17 @@
   }
 
   @media (min-width: 64rem) {
+    /* Dos columnas desfasadas: la mitad de alto que una sola columna de fotos grandes (Paso 2.11). */
+    .capacidades {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-9) var(--gutter);
+
+      & > li:nth-child(even) {
+        margin-top: var(--space-10);
+      }
+    }
+
     .fabricacion-fija {
       position: sticky;
       top: calc(var(--header-h) + var(--space-5));
@@ -1523,4 +1534,10 @@
     --fg-heading: var(--p-sobre-oscuro);
     --focus: var(--p-cobre-claro);
   }
+}
+
+/* Si la página ya cierra con su llamado a presupuesto, el footer no lo repite (llamadoFinal.ts).
+ * Fuera de las capas: tiene que ganarle a la utilidad "grid" de la banda. */
+body:has([data-llamado-final]) .footer-llamado {
+  display: none;
 }

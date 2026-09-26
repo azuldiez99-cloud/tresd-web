@@ -1,5 +1,6 @@
 import { BotonCta } from '@/components/layout/BotonCta.client'
 import { EnlaceWhatsApp } from '@/components/layout/EnlaceWhatsApp'
+import { ATRIBUTO_LLAMADO_FINAL } from '@/components/layout/llamadoFinal'
 import { Reveal } from '@/components/motion'
 import { Container, Heading, Section, Text } from '@/components/ui'
 import { resolverCta } from '@/lib/links'
@@ -26,7 +27,7 @@ export function CtaPresupuesto({ bloque, contexto }: Props) {
       espaciado="respiro"
     >
       <Container className="lg:grid lg:grid-cols-12 lg:gap-x-gutter">
-        <div className="lg:col-span-10 lg:col-start-2">
+        <div {...{ [ATRIBUTO_LLAMADO_FINAL]: '' }} className="lg:col-span-10 lg:col-start-2">
           <Reveal>
             <Heading as="h2" tamano="h1" id={ID_TITULO} className="max-w-[18ch]">
               {bloque.titular}

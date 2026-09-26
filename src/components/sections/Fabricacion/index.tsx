@@ -83,12 +83,12 @@ export function Fabricacion({ bloque, contexto }: FabricacionProps) {
               className="mb-24"
             />
           )}
-          <ol className="flex flex-col gap-24">
+          <ol className="capacidades">
             {capacidades.map((c, i) => (
               <li key={c.id} id={`${ID_CAPACIDAD}-${i}`} data-indice={i}>
                 <figure>
                   <Reveal tipo="recorte" umbral={0.2}>
-                    <Media media={c.imagen} ratio="3/2" sizes="55vw" mostrarAviso={aviso} />
+                    <Media media={c.imagen} ratio="4/5" sizes="27vw" mostrarAviso={aviso} />
                   </Reveal>
                   <Rotulo capacidad={c} numero={i + 1} />
                 </figure>
