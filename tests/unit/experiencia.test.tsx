@@ -71,6 +71,7 @@ const contexto: ContextoSeccion = {
   mostrarAvisos: false,
   whatsapp: null,
   avisoIlustrativas: 'Imágenes ilustrativas. Fotos del proyecto próximamente.',
+  contacto: null,
 }
 
 describe('datosProyecto', () => {

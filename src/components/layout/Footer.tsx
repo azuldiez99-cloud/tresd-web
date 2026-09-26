@@ -1,32 +1,17 @@
 import Link from 'next/link'
 
-import { Container, PlaceholderBadge, TextLink } from '@/components/ui'
-import { IconoWhatsApp } from '@/components/ui/iconos'
+import { Container } from '@/components/ui'
 import { mostrarAvisos } from '@/lib/ajustes'
-import { datosDeContacto, type DatoVisible } from '@/lib/contacto'
+import { datosDeContacto } from '@/lib/contacto'
 import { resolverCta, resolverLink } from '@/lib/links'
 import { mediaDesdeCMS } from '@/lib/media'
 import { getAjustes, getContacto, getFooter } from '@/lib/queries/globales'
 import { UI } from '@/lib/ui-strings'
 
 import { BotonCta } from './BotonCta.client'
+import { EnlaceWhatsApp } from './EnlaceWhatsApp'
+import { ListaContacto } from './ListaContacto'
 import { Logo } from './Logo'
-
-/** Página de contacto: la zona de trabajo del footer lleva ahí (docs/06 §12). */
-const RUTA_CONTACTO = '/contacto'
-
-function Marca({ dato, avisos }: { dato: DatoVisible; avisos: boolean }) {
-  return !dato.confirmado && avisos ? <PlaceholderBadge className="ml-2 align-middle" /> : null
-}
-
-function FilaContacto({ rotulo, children }: { rotulo: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <dt className="text-small text-fg-muted">{rotulo}</dt>
-      <dd>{children}</dd>
-    </div>
-  )
-}
 
 /** Footer global (docs/06 §12), tema carbón. Todo sale de los globals Footer, Contacto y Ajustes. */
 export async function Footer() {
@@ -61,18 +46,7 @@ export async function Footer() {
             )}
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center lg:col-span-5 lg:justify-end">
               {cta && <BotonCta cta={cta} anchoCompleto />}
-              {datos.whatsapp && (
-                <a
-                  href={datos.whatsapp.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-secondary"
-                >
-                  <IconoWhatsApp />
-                  {UI.contacto.whatsapp}
-                  <span className="sr-only"> {UI.nuevaPestana}</span>
-                </a>
-              )}
+              {datos.whatsapp && <EnlaceWhatsApp href={datos.whatsapp.href} />}
             </div>
           </div>
         )}
@@ -120,68 +94,9 @@ export async function Footer() {
               {footer.tituloContacto && (
                 <h2 className="text-eyebrow text-fg-muted">{footer.tituloContacto}</h2>
               )}
-              <address className="mt-4 not-italic">
-                <dl className="grid gap-4 sm:grid-cols-2">
-                  {datos.whatsapp && (
-                    <FilaContacto rotulo={UI.contacto.whatsapp}>
-                      <a
-                        href={datos.whatsapp.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="link"
-                      >
-                        {datos.whatsapp.visible}
-                        <span className="sr-only"> {UI.nuevaPestana}</span>
-                      </a>
-                      <Marca dato={datos.whatsapp} avisos={avisos} />
-                    </FilaContacto>
-                  )}
-                  {datos.telefono && (
-                    <FilaContacto rotulo={UI.contacto.telefono}>
-                      <a href={datos.telefono.href} className="link">
-                        {datos.telefono.texto}
-                      </a>
-                      <Marca dato={datos.telefono} avisos={avisos} />
-                    </FilaContacto>
-                  )}
-                  {datos.email && (
-                    <FilaContacto rotulo={UI.contacto.email}>
-                      <a href={datos.email.href} className="link break-all">
-                        {datos.email.texto}
-                      </a>
-                      <Marca dato={datos.email} avisos={avisos} />
-                    </FilaContacto>
-                  )}
-                  {datos.taller && (
-                    <FilaContacto rotulo={UI.contacto.taller}>
-                      {datos.taller.texto}
-                      <Marca dato={datos.taller} avisos={avisos} />
-                    </FilaContacto>
-                  )}
-                  {datos.zona && (
-                    <FilaContacto rotulo={UI.contacto.zona}>
-                      <TextLink href={RUTA_CONTACTO}>{datos.zona}</TextLink>
-                    </FilaContacto>
-                  )}
-                  {datos.horarios && (
-                    <FilaContacto rotulo={UI.contacto.horarios}>
-                      <span className="whitespace-pre-line">{datos.horarios.texto}</span>
-                      <Marca dato={datos.horarios} avisos={avisos} />
-                    </FilaContacto>
-                  )}
-                </dl>
-                {datos.redes.length > 0 && (
-                  <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-                    {datos.redes.map((r) => (
-                      <li key={r.url}>
-                        <TextLink href={r.url} nuevaPestana>
-                          {UI.redes[r.red] ?? r.red}
-                        </TextLink>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </address>
+              <div className="mt-4">
+                <ListaContacto datos={datos} avisos={avisos} />
+              </div>
             </div>
           )}
         </div>

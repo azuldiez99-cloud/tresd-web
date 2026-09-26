@@ -14,6 +14,8 @@ export const UI = {
   navegacionPie: 'Pie de página',
   inicio: 'inicio',
   escribirWhatsApp: 'Escribir por WhatsApp',
+  // Link del mapa estático de la sección Contacto.
+  abrirMapa: 'Abrir en Google Maps',
   // Carriles horizontales (P-STRIP).
   anterior: 'Anterior',
   // Pista visual en tarjetas que son links (aria-hidden: el nombre del link ya lo dice).

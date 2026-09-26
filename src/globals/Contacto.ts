@@ -58,6 +58,16 @@ export const Contacto: GlobalConfig = {
               ],
             },
             datoContacto('mapsUrl', 'Link de Google Maps'),
+            {
+              name: 'mapaImagen',
+              type: 'upload',
+              relationTo: 'media',
+              label: 'Mapa estático (opcional)',
+              admin: {
+                description:
+                  'Captura liviana de la ubicación (sin iframe, docs/06 §4.11). Se muestra en la sección Contacto solo si el link de Google Maps también se publica, y al tocarla abre Maps.',
+              },
+            },
             datoContacto('googleBusinessUrl', 'Perfil de Google Business'),
           ],
         },

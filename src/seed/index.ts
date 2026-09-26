@@ -593,7 +593,11 @@ if (FORZAR_GLOBALES || !home.layout?.length) {
       tema: 'crema',
       idAncla: 'contacto',
       titular: 'Hablemos de tu proyecto.',
-      cta: presupuesto('Pedí tu presupuesto', 'contacto-presupuesto'),
+      // Secundario: el llamado a presupuesto de arriba ya tiene el primario (docs/09 §2, uno por pantalla).
+      cta: {
+        ...presupuesto('Pedí tu presupuesto', 'contacto-presupuesto'),
+        variante: 'secundario',
+      },
       mostrarDatos: true,
       mostrarMapa: true,
     },

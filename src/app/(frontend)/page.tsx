@@ -25,10 +25,12 @@ export default async function HomePage() {
     datosDelSitio(),
   ])
   const avisos = mostrarAvisos(ajustes)
+  const datos = datosDeContacto(contacto, avisos)
   const contexto: ContextoSeccion = {
     mostrarAvisos: avisos,
-    whatsapp: datosDeContacto(contacto, avisos).whatsapp?.href ?? null,
+    whatsapp: datos.whatsapp?.href ?? null,
     avisoIlustrativas: ajustes.avisoImagenesIlustrativas || UI.avisoImagenesIlustrativas,
+    contacto: datos,
   }
   // El H1 es el titular del hero; si el hero está oculto, la página conserva un H1 con el nombre.
   const conHero = home.layout?.some((b) => b.blockType === 'hero' && !b.oculto) ?? false

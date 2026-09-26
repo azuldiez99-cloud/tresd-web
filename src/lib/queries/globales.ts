@@ -31,9 +31,9 @@ export const getFooter = cacheado(
 )
 
 export const getContacto = cacheado(
-  async () => (await payload()).findGlobal({ slug: 'contacto', depth: 0 }),
+  async () => (await payload()).findGlobal({ slug: 'contacto', depth: 1 }),
   'global-contacto',
-  ['contacto'],
+  ['contacto', 'media'],
 )
 
 /** Home con sus imágenes y documentos enlazados (bloques en la Fase 2; hoy, metadata y SEO). */

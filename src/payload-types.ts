@@ -3166,6 +3166,10 @@ export interface Contacto {
      */
     confirmado?: boolean | null;
   };
+  /**
+   * Captura liviana de la ubicación (sin iframe, docs/06 §4.11). Se muestra en la sección Contacto solo si el link de Google Maps también se publica, y al tocarla abre Maps.
+   */
+  mapaImagen?: (number | null) | Media;
   googleBusinessUrl?: {
     valor?: string | null;
     /**
@@ -4074,6 +4078,7 @@ export interface ContactoSelect<T extends boolean = true> {
         valor?: T;
         confirmado?: T;
       };
+  mapaImagen?: T;
   googleBusinessUrl?:
     | T
     | {
