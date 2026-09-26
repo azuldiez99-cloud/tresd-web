@@ -13,7 +13,7 @@
 - URLs en español, cortas, kebab-case, sin tildes ni `ñ` (`/muebles-a-medida/placares`). Sin barra final. Cambios de slug → redirección 301 automática (plugin redirects + hook).
 - **Canonical** absoluto en todas las páginas (`NEXT_PUBLIC_SITE_URL`). Parámetros de filtros del catálogo (`?familia=`, `?placa=`) → canonical a `/materiales`.
 - `sitemap.ts`: rutas estáticas + documentos publicados de `paginas`, `tipologias`, `proyectos`; `lastModified` = `updatedAt`. Excluir borradores, `/dev`, `/admin`, legales opcionalmente.
-  - **Implementado (Paso 1.7):** solo entran rutas que existen. `src/lib/seo/sitemap.ts` tiene `RUTAS_ESTATICAS` y `COLECCIONES_EN_SITEMAP`: **cada paso que construye una página la suma ahí** (3.1 tipologías, 3.3 proyectos; desde 3.7 la colección `paginas` entera, deduplicada contra las rutas fijas: una página nueva de /admin entra sola). Quedan fuera los borradores, los documentos `esPlaceholder` y los que tienen "Ocultar de los buscadores" (`meta.noIndexar`, campo agregado al plugin SEO; la política de privacidad lo trae marcado).
+  - **Implementado (Paso 1.7):** solo entran rutas que existen. `src/lib/seo/sitemap.ts` tiene `RUTAS_ESTATICAS` y `COLECCIONES_EN_SITEMAP`: **cada paso que construye una página la suma ahí** (3.1 tipologías, 3.3 proyectos; desde 3.7 la colección `paginas` entera, deduplicada contra las rutas fijas: una página nueva de /admin entra sola). Quedan fuera los borradores, los documentos `esPlaceholder` y los que tienen "Ocultar de los buscadores" (`meta.noIndexar`, campo agregado al plugin SEO; la política de privacidad lo trae marcado). Desde el 4.1, una ruta fija que muestra una página del CMS (`/constructoras`, `/nosotros`…) sigue las reglas de esa página y toma su fecha: una página de ejemplo no va al sitemap aunque su ruta sea fija.
 - `robots.ts`: permitir todo salvo `/admin`, `/api`, `/dev`; `noindex` total en entornos `preview`.
   - **Implementado:** la variable `INDEXAR_SITIO` (por defecto `false`) decide. Sin ella, `robots.txt` bloquea todo y cada página sale con `noindex, nofollow`. Solo producción con el dominio final la pone en `true` (Paso 4.7). `/api/media/file/` queda permitido para que se vean las imágenes.
 - Metadata siempre en el `<head>` del HTML inicial (`htmlLimitedBots` en next.config, D-029).
@@ -43,6 +43,8 @@ Helper único `buildMetadata({ ruta, meta, titulo, descripcion, imagen, noindex,
 - Proyecto: `<Nombre del proyecto> · Proyecto de <tipo>`
 - Materiales: `Catálogo de placas y melaminas`
 - Contacto: `Contacto · TRES D Amoblamientos, [PH-LOCALIDAD]`
+
+**Validado en el Paso 4.1 (D-039):** los títulos y descripciones se cargan en la pestaña SEO de cada documento (el seed completa los vacíos, `SEO` en `src/seed/datos.ts`, con un test que controla los largos). Tipologías con el modificador local donde entra (`Cocinas a medida en Neuquén`, `Placares a medida en Neuquén`), hub `Amoblamientos y muebles a medida`, `Mobiliario para obras y constructoras`, `Proyectos de muebles a medida`, `Catálogo de placas y melaminas`, `Quiénes somos: taller en Plottier`, `Presupuesto de muebles a medida`, `Contacto: taller en Plottier, Neuquén`. Con la plantilla, ninguno pasa de 60 caracteres.
 
 ---
 
@@ -118,3 +120,4 @@ Core Web Vitals son requisito (objetivos en `docs/10` §3): LCP < 2,5 s, INP < 2
 
 ## 8. Buscadores de IA
 Skill `ai-seo` en el Paso 4.1: respuestas claras y citables en páginas de tipología y FAQ, datos de la empresa consistentes, schema completo. Opcional: `/llms.txt` con resumen de la empresa y páginas clave.
+- **Implementado (Paso 4.1):** `/llms.txt` (`src/app/llms.txt/route.ts` + `src/lib/seo/llms.ts`) sale del CMS con las reglas del sitemap: descripción del home, taller, zona y contactos **confirmados**, y las páginas, tipologías y proyectos reales con su descripción. Se regenera con los mismos hooks que el sitemap. `robots.txt` no bloquea a ningún buscador de IA (regla única para `*`).

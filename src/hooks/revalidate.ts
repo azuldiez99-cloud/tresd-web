@@ -32,10 +32,10 @@ function afectaAlSitio(doc: Doc, previo: Doc): boolean {
   return publicado(doc) || publicado(previo)
 }
 
-/** El sitemap lista documentos: publicar, despublicar o renombrar uno lo cambia (docs/08 §1). */
+/** El sitemap y /llms.txt listan documentos: publicar, despublicar o renombrar uno los cambia (docs/08 §1 y §8). */
 const conSitemap = (o: Objetivo): Objetivo => ({
   ...o,
-  paths: [...(o.paths ?? []), '/sitemap.xml'],
+  paths: [...(o.paths ?? []), '/sitemap.xml', '/llms.txt'],
 })
 
 export function revalidarColeccion(destino: (doc: Doc) => Objetivo): {

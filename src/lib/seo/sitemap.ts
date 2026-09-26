@@ -47,15 +47,27 @@ export function armarSitemap(
   docs: Partial<Record<ColeccionConRuta, DocSitemap[]>>,
 ): MetadataRoute.Sitemap {
   const url = (ruta: string) => new URL(ruta, `${base}/`).href
-  // Una página del CMS con ruta fija (/constructoras) aparece una sola vez: gana la entrada fija.
+  // Una ruta fija que muestra una página del CMS (/constructoras) sigue sus reglas: si la página es
+  // de ejemplo o está fuera de los buscadores, la ruta tampoco va (sería un noindex en el sitemap).
+  const paginaDeRuta = new Map(
+    (docs.paginas ?? []).map((doc) => [rutaPublica('paginas', doc.slug), doc] as const),
+  )
+  // Una página del CMS con ruta fija aparece una sola vez: gana la entrada fija.
   const vistas = new Set<string>()
   const unaVez = (e: { url: string }) => !vistas.has(e.url) && Boolean(vistas.add(e.url))
   return [
-    ...estaticas.map((e) => ({
-      url: url(e.ruta),
-      priority: e.prioridad,
-      ...(e.modificada ? { lastModified: new Date(e.modificada) } : {}),
-    })),
+    ...estaticas.flatMap((e) => {
+      const pagina = paginaDeRuta.get(e.ruta)
+      if (pagina && !entraAlSitemap(pagina)) return []
+      const modificada = e.modificada ?? pagina?.updatedAt
+      return [
+        {
+          url: url(e.ruta),
+          priority: e.prioridad,
+          ...(modificada ? { lastModified: new Date(modificada) } : {}),
+        },
+      ]
+    }),
     ...(Object.entries(docs) as [ColeccionConRuta, DocSitemap[]][]).flatMap(([coleccion, lista]) =>
       lista.filter(entraAlSitemap).map((doc) => ({
         url: url(rutaPublica(coleccion, doc.slug)),

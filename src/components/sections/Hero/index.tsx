@@ -61,8 +61,9 @@ export function Hero({ bloque, contexto }: HeroProps) {
         <div className="hero-placa">
           {/* Siete palabras en la escala H1 (hasta 88 px) son 5 líneas y tapan la foto: el titular
               usa la escala H2 (32 → 60 px), que las deja en 3 (D-031). */}
-          <h1 id={ID_TITULO} className="text-h2">
-            <span className="sr-only">{bloque.titular}</span>
+          {/* El nombre accesible va en aria-label y no en una copia oculta: el texto del H1 queda una
+              sola vez para los buscadores, y el lector no lee palabra por palabra (D-039). */}
+          <h1 id={ID_TITULO} className="text-h2" aria-label={bloque.titular}>
             {/* Cada palabra en su máscara; como suben juntas, se lee como líneas que suben. */}
             <span aria-hidden="true" className="hero-titular">
               {bloque.titular.split(/\s+/).map((palabra, i) => (

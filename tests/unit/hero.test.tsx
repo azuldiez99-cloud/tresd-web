@@ -47,11 +47,12 @@ const contexto: ContextoSeccion = {
 }
 
 describe('Hero', () => {
-  it('un solo H1 con el titular completo para lectores de pantalla (las máscaras son decorativas)', () => {
+  it('un solo H1 con el titular completo para lectores de pantalla y el texto una sola vez (las máscaras son decorativas)', () => {
     render(<Hero bloque={bloque} contexto={contexto} />)
-    const h1 = screen.getByRole('heading', { level: 1 })
+    const h1 = screen.getByRole('heading', { level: 1, name: bloque.titular })
     expect(h1).toHaveProperty('id', 'hero-titulo')
-    expect(screen.getByText(bloque.titular).className).toBe('sr-only')
+    // Sin copia oculta: los buscadores leen el titular una vez, no dos.
+    expect(h1.textContent?.replace(/\s+/g, ' ').trim()).toBe(bloque.titular)
     expect(h1.querySelector('[aria-hidden="true"]')?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
       bloque.titular,
     )

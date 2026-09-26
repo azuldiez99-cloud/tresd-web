@@ -667,3 +667,130 @@ export const ZONA: { localidad: string; provincia: 'neuquen' | 'rio-negro' }[] =
     provincia: 'rio-negro' as const,
   })),
 ]
+
+// ── SEO on-page (Paso 4.1, docs/08 §2–3) ──
+// Título sin la plantilla: con " · TRES D Amoblamientos" no pasa de 60 caracteres. Descripción de
+// 140 a 160 caracteres, con la búsqueda de la página, un beneficio y una acción. Solo datos
+// confirmados (taller en Plottier, zona, medición sin costo, render, Faplac, el caso de 85).
+export type SeoSeed = {
+  coleccion: 'paginas' | 'tipologias' | 'proyectos'
+  slug: string
+  title?: string
+  description: string
+}
+
+export const SEO_HOME =
+  'Diseñamos, fabricamos e instalamos muebles a medida en Neuquén y Río Negro: medición sin costo, render antes de fabricar y taller propio en Plottier.'
+
+export const SEO: SeoSeed[] = [
+  {
+    coleccion: 'tipologias',
+    slug: 'cocinas',
+    title: 'Cocinas a medida en Neuquén',
+    description:
+      'Cocinas a medida en melamina: bajo mesadas, alacenas y columnas diseñadas para tu espacio y fabricadas en nuestro taller de Plottier. Pedí tu presupuesto.',
+  },
+  {
+    coleccion: 'tipologias',
+    slug: 'placares',
+    title: 'Placares a medida en Neuquén',
+    description:
+      'Placares a medida con el interior pensado para lo que guardás, fabricados en melamina en nuestro taller de Plottier. Medición sin costo: pedí tu presupuesto.',
+  },
+  {
+    coleccion: 'tipologias',
+    slug: 'banos',
+    title: 'Vanitorys y muebles de baño a medida',
+    description:
+      'Vanitorys y muebles de baño en melamina, a la medida exacta del espacio. Los fabricamos en Plottier y los instalamos en Neuquén y Río Negro. Pedí presupuesto.',
+  },
+  {
+    coleccion: 'tipologias',
+    slug: 'dormitorios',
+    title: 'Muebles de dormitorio a medida',
+    description:
+      'Muebles de dormitorio que aprovechan cada centímetro: los diseñamos con vos, te mostramos un render antes de fabricar y los instala nuestro equipo. Consultanos.',
+  },
+  {
+    coleccion: 'tipologias',
+    slug: 'living',
+    title: 'Muebles de living y racks a medida',
+    description:
+      'Racks de TV y muebles de living a medida, diseñados para tu espacio y para cómo lo usás, fabricados en nuestro taller de Plottier. Pedí tu presupuesto.',
+  },
+  {
+    coleccion: 'tipologias',
+    slug: 'oficinas',
+    title: 'Muebles de oficina y locales a medida',
+    description:
+      'Escritorios, guardado y mobiliario para oficinas y locales, a medida y con un solo interlocutor: diseño, fabricación en Plottier e instalación. Consultanos.',
+  },
+  {
+    coleccion: 'tipologias',
+    slug: 'proyectos-personalizados',
+    title: 'Proyectos especiales a medida',
+    description:
+      'Cuando lo que necesitás no entra en una categoría, lo diseñamos con vos, te mostramos un render y lo fabricamos en nuestro taller de Plottier. Contanos tu idea.',
+  },
+  {
+    coleccion: 'paginas',
+    slug: 'muebles-a-medida',
+    title: 'Amoblamientos y muebles a medida',
+    description:
+      'Cocinas, placares, vanitorys, dormitorios, living y oficinas a medida: los diseñamos con vos, los fabricamos en Plottier y los instala nuestro propio equipo.',
+  },
+  {
+    coleccion: 'paginas',
+    slug: 'constructoras',
+    title: 'Mobiliario para obras y constructoras',
+    description:
+      'Cocinas, vanitorys y placares para obras de múltiples unidades, fabricados en nuestro taller e instalados por nuestro equipo. Ya equipamos 85 departamentos.',
+  },
+  {
+    coleccion: 'paginas',
+    slug: 'proyectos',
+    title: 'Proyectos de muebles a medida',
+    description:
+      'Lo que diseñamos, fabricamos e instalamos, desde una cocina hasta el mobiliario de un edificio de 85 departamentos. Mirá los proyectos y pedí tu presupuesto.',
+  },
+  {
+    coleccion: 'paginas',
+    slug: 'materiales',
+    title: 'Catálogo de placas y melaminas',
+    description:
+      'Explorá las placas de melamina Faplac con las que trabajamos: filtrá por familia y tono, mirá cada textura de cerca y consultanos por la que te guste.',
+  },
+  {
+    coleccion: 'paginas',
+    slug: 'nosotros',
+    title: 'Quiénes somos: taller en Plottier',
+    description:
+      'Somos TRES D, un taller de Plottier, Neuquén, que diseña, fabrica e instala muebles a medida en melamina para casas, departamentos, oficinas y edificios.',
+  },
+  {
+    coleccion: 'paginas',
+    slug: 'presupuesto',
+    title: 'Presupuesto de muebles a medida',
+    description:
+      'Contanos qué mueble necesitás y te respondemos por WhatsApp o por email. La medición es sin costo y ves un render antes de fabricar. Pedí tu presupuesto.',
+  },
+  {
+    coleccion: 'paginas',
+    slug: 'contacto',
+    title: 'Contacto: taller en Plottier, Neuquén',
+    description:
+      'Nuestro taller está en Plottier, Neuquén, y trabajamos en Neuquén y Río Negro. Escribinos por WhatsApp, llamanos o pedí tu presupuesto desde el sitio.',
+  },
+  {
+    coleccion: 'paginas',
+    slug: 'politica-de-privacidad',
+    description:
+      'Qué datos nos das cuando nos escribís, para qué los usamos, cuánto tiempo los guardamos y cómo podés pedir que los corrijamos o que los borremos.',
+  },
+  {
+    coleccion: 'proyectos',
+    slug: 'edificio-85-departamentos',
+    description:
+      'El mobiliario de un edificio de 85 departamentos: cocinas, vanitorys, placares y parte de las oficinas, fabricado e instalado con un mismo estándar por unidad.',
+  },
+]

@@ -75,4 +75,51 @@ test.describe('SEO', () => {
     expect(png.readUInt32BE(16)).toBe(1200)
     expect(png.readUInt32BE(20)).toBe(630)
   })
+
+  test('SEO on-page (4.1): títulos de hasta 60 caracteres, descripción única de 140–160 y un H1 con su texto una vez', async ({
+    page,
+  }) => {
+    const rutas = [
+      '/',
+      '/muebles-a-medida',
+      '/muebles-a-medida/cocinas',
+      '/constructoras',
+      '/materiales',
+      '/contacto',
+    ]
+    const descripciones = new Set<string>()
+    for (const ruta of rutas) {
+      await page.goto(ruta)
+      expect((await page.title()).length, ruta).toBeLessThanOrEqual(60)
+      const descripcion =
+        (await page.locator('meta[name="description"]').getAttribute('content')) ?? ''
+      expect(descripcion.length, ruta).toBeGreaterThanOrEqual(140)
+      expect(descripcion.length, ruta).toBeLessThanOrEqual(160)
+      descripciones.add(descripcion)
+      await expect(page.locator('h1'), ruta).toHaveCount(1)
+    }
+    expect(descripciones.size).toBe(rutas.length)
+    await page.goto('/')
+    const h1 = page.locator('h1')
+    const nombre = await h1.getAttribute('aria-label')
+    expect((await h1.textContent())?.replace(/\s+/g, ' ').trim()).toBe(nombre)
+  })
+
+  test('un proyecto se comparte como artículo', async ({ page }) => {
+    await page.goto('/proyectos/edificio-85-departamentos')
+    await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article')
+  })
+
+  test('/llms.txt: la empresa en Markdown con datos confirmados y sin contenido de ejemplo', async ({
+    request,
+  }) => {
+    const r = await request.get('/llms.txt')
+    expect(r.status()).toBe(200)
+    expect(r.headers()['content-type']).toContain('text/markdown')
+    const texto = await r.text()
+    expect(texto).toMatch(/^# TRES D Amoblamientos\n\n> /)
+    expect(texto).toContain('Plottier')
+    expect(texto).not.toContain('ejemplo')
+    expect(texto).not.toContain('politica-de-privacidad')
+  })
 })

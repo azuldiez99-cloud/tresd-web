@@ -11,6 +11,8 @@ import {
   IMAGENES,
   PLACAS,
   PROYECTOS,
+  SEO,
+  SEO_HOME,
   TIPOLOGIAS,
   ZONA,
   type ClaveImagen,
@@ -1166,6 +1168,44 @@ if (hero?.blockType === 'hero' && hero.tonoHeader !== 'oscuro' && heroConEjemplo
   })
   log('Home: tono del menú sobre el hero completado')
 }
+
+// SEO on-page (Paso 4.1): título y descripción de cada página. Solo completa lo vacío: lo que se
+// cargó en /admin (pestaña SEO) no se pisa.
+if (!homeSeo.meta?.description) {
+  const home = await payload.findGlobal({ slug: 'home', depth: 0 })
+  await payload.updateGlobal({
+    slug: 'home',
+    data: { meta: { ...home.meta, description: SEO_HOME } },
+    context,
+  })
+  log('Home: descripción SEO completada')
+}
+let seoCompletados = 0
+for (const s of SEO) {
+  const { docs } = await payload.find({
+    collection: s.coleccion,
+    where: { slug: { equals: s.slug } },
+    limit: 1,
+    depth: 0,
+    draft: true,
+  })
+  const doc = docs[0]
+  if (!doc || (doc.meta?.description && (doc.meta.title || !s.title))) continue
+  const meta = {
+    ...doc.meta,
+    title: doc.meta?.title || s.title || null,
+    description: doc.meta?.description || s.description,
+  }
+  await payload.update({
+    collection: s.coleccion,
+    id: doc.id,
+    data: { meta },
+    draft: doc._status !== 'published',
+    context,
+  })
+  seoCompletados++
+}
+if (seoCompletados) log(`SEO: título y descripción de ${seoCompletados} páginas completados`)
 
 const privacidad = await payload.find({
   collection: 'paginas',
