@@ -1114,6 +1114,55 @@
     }
   }
 
+  /* ── Fabricación propia (P-STICKY, docs/06 §4.7): desde 1024 px la columna del texto queda fija
+   * mientras pasan las capacidades; en mobile y tablet, tira horizontal. ── */
+  .capacidad-tira {
+    flex: none;
+    width: 78vw;
+    scroll-snap-align: start;
+  }
+
+  .capacidades-indice {
+    margin-top: var(--space-8);
+    border-top: 1px solid var(--border);
+
+    & li {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-4);
+      padding-block: var(--space-2);
+      border-bottom: 1px solid var(--border);
+      color: var(--fg-muted);
+      transition: color var(--dur-base) var(--ease-out);
+    }
+
+    & li[data-activo] {
+      color: var(--fg-heading);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .capacidad-tira {
+      width: 44vw;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .fabricacion-fija {
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-5));
+      align-self: start;
+    }
+  }
+
+  /* En pantallas bajas (laptops de 768 px) el índice no entra entero en la columna fija: se omite.
+   * Es una pista visual; cada capacidad ya tiene su nombre junto a la foto. */
+  @media (min-width: 64rem) and (max-height: 50rem) {
+    .capacidades-indice {
+      display: none;
+    }
+  }
+
   /* ── Reveal (docs/07 §3). El estado oculto lo pone <Reveal> solo en lo que está debajo de la
    * pantalla al hidratar: sin JS todo se ve. Anima solo opacity, transform y clip-path. ── */
   .reveal {
