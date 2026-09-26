@@ -1674,6 +1674,119 @@
     }
   }
 
+  /* ── Proyectos (docs/06 §7): filtro por tipo, listado editorial, galería con visor. ── */
+
+  /* Filtro: palabras subrayadas, no botones pill (docs/02 §Anti-patrones). Caja de 44 px de alto. */
+  .filtro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-6);
+  }
+
+  .filtro-opcion {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--fg-muted);
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+    transition:
+      color var(--dur-fast) ease,
+      text-decoration-color var(--dur-fast) ease;
+
+    &[aria-current='true'] {
+      color: var(--fg-heading);
+      text-decoration-color: var(--accent);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--fg-heading);
+      }
+    }
+  }
+
+  /* Tarjeta del listado y del proyecto siguiente: todo el bloque es el link del título. */
+  :is(.proyecto-listado, .proyecto-siguiente) {
+    position: relative;
+  }
+
+  .proyecto-imagen-listado {
+    position: relative;
+    overflow: hidden;
+
+    & img {
+      transition: transform 400ms var(--ease-out);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.proyecto-listado, .proyecto-siguiente):has(.proyecto-link:focus-visible)
+      .proyecto-imagen-listado
+      img {
+      transform: scale(var(--motion-escala-hover));
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      :is(.proyecto-listado, .proyecto-siguiente):has(.proyecto-link:hover)
+        .proyecto-imagen-listado
+        img {
+        transform: scale(var(--motion-escala-hover));
+      }
+    }
+  }
+
+  /* Ficha de un proyecto: rótulos más anchos que en la de una placa ("Ubicación", "Muebles"). */
+  .ficha-proyecto > div {
+    grid-template-columns: 6.5rem 1fr;
+  }
+
+  /* Miniatura de la galería: la imagen es el botón que abre el visor. */
+  .galeria-ampliar {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    cursor: zoom-in;
+
+    & img {
+      transition: transform 400ms var(--ease-out);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .galeria-ampliar:focus-visible img {
+      transform: scale(var(--motion-escala-hover));
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .galeria-ampliar:hover img {
+        transform: scale(var(--motion-escala-hover));
+      }
+    }
+  }
+
+  /* Visor: la imagen entera (sin recorte) y abajo la posición, el ambiente y las flechas. */
+  .visor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  /* Alto fijo: lo que deja la pantalla después de Cerrar y del pie (el panel no tiene alto definido). */
+  .visor-imagen {
+    position: relative;
+    height: max(16rem, calc(100dvh - 12rem));
+  }
+
+  .visor-pie {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+  }
+
   /* ── Texto enriquecido del CMS: ritmo vertical entre bloques y largo de línea (docs/02 §3.2). ── */
   .rich-text {
     max-width: var(--container-measure);

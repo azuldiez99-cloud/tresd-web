@@ -5,7 +5,7 @@ import { bloquesGenericos } from '@/blocks'
 import { esPlaceholder, slug } from '@/fields'
 import { redirigirSlugAnterior } from '@/hooks/redirigirSlug'
 import { revalidarColeccion } from '@/hooks/revalidate'
-import { TIPOS_PROYECTO } from '@/lib/proyectos'
+import { AMBIENTES, TIPOS_PROYECTO } from '@/lib/proyectos'
 
 const revalidacion = revalidarColeccion((doc) => ({
   tags: ['proyectos'],
@@ -116,18 +116,7 @@ export const Proyectos: CollectionConfig = {
               name: 'ambiente',
               type: 'select',
               label: 'Ambiente',
-              options: [
-                { label: 'Cocina', value: 'cocina' },
-                { label: 'Living', value: 'living' },
-                { label: 'Dormitorio', value: 'dormitorio' },
-                { label: 'Placard', value: 'placard' },
-                { label: 'Baño', value: 'bano' },
-                { label: 'Oficina', value: 'oficina' },
-                { label: 'Detalle', value: 'detalle' },
-                { label: 'Terminación', value: 'terminacion' },
-                { label: 'Instalación', value: 'instalacion' },
-                { label: 'Resultado', value: 'resultado' },
-              ],
+              options: [...AMBIENTES],
             },
           ],
         },

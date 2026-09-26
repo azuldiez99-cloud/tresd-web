@@ -549,6 +549,8 @@ type ProyectoSeed = {
   galeria: { imagen: ClaveImagen; ambiente: Ambiente }[]
   tipologias: string[]
   destacado?: boolean
+  /** Relato (desafío, solución, resultado): párrafos y títulos con "## ". Solo hechos confirmados. */
+  relato?: string[]
 }
 
 export const PROYECTOS: ProyectoSeed[] = [
@@ -571,6 +573,16 @@ export const PROYECTOS: ProyectoSeed[] = [
     ],
     tipologias: ['cocinas', 'banos', 'placares', 'oficinas'],
     destacado: true,
+    // Solo lo confirmado (docs/01 §3.3): alcance, fabricación propia e instalación con equipo
+    // propio. Nombre, ubicación, año y constructora siguen en PH-013.
+    relato: [
+      '## El desafío',
+      'Un edificio entero, no un ambiente: 85 departamentos con cocina, vanitory y placares que tenían que quedar iguales, más parte del equipamiento de oficinas.',
+      '## Cómo lo resolvimos',
+      'Fabricamos todo el mobiliario en nuestro taller de Plottier y lo instaló nuestro propio equipo, unidad por unidad.',
+      '## El resultado',
+      '85 departamentos equipados, cada uno con el mismo estándar.',
+    ],
   },
   {
     titulo: 'Cocina en vivienda (ejemplo)',

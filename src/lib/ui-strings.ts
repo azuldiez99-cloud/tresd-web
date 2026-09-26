@@ -44,7 +44,25 @@ export const UI = {
     anio: 'Año',
     ubicacion: 'Ubicación',
     cliente: 'Cliente',
+    muebles: 'Muebles',
+    materiales: 'Placas',
   },
+  // Listado de /proyectos: filtro por tipo y cantidad (se anuncia al filtrar).
+  proyectos: {
+    filtro: 'Filtrar por tipo de proyecto',
+    todos: 'Todos',
+    cantidad: (n: number) => (n === 1 ? '1 proyecto' : `${n} proyectos`),
+    vacio: 'Todavía no hay proyectos publicados.',
+    // Tramo de las migas si la página /proyectos del CMS no existe.
+    migas: 'Proyectos',
+  },
+  // Visor ampliado de la galería de un proyecto.
+  visor: {
+    ampliar: 'Ampliar',
+    posicion: (n: number, total: number) => `${n} de ${total}`,
+  },
+  // Titular de un bloque de preguntas frecuentes que no lo cargó.
+  preguntasFrecuentes: 'Preguntas frecuentes',
   // Formularios (docs/09 §4): rótulos, ayudas y errores. El éxito y el error general, en Ajustes.
   formulario: {
     empresa: 'Empresa',

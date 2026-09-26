@@ -241,6 +241,9 @@ for (const p of PROYECTOS) {
     galeria: p.galeria.map((g) => ({ imagen: m(g.imagen), ambiente: g.ambiente })),
     tipologias: p.tipologias.map(tip),
     destacado: Boolean(p.destacado),
+    contenido: p.relato
+      ? [{ blockType: 'textoRico' as const, tema: 'lino' as const, contenido: richText(p.relato) }]
+      : [],
     esPlaceholder: true,
     _status: 'published' as const,
   }
@@ -278,6 +281,25 @@ for (const t of TIPOLOGIAS) {
 // ── Páginas ──
 
 const PAGINAS = [
+  {
+    // Listado de proyectos (/proyectos, Paso 3.3): título, bajada y cierre. El listado sale de la colección.
+    titulo: 'Proyectos',
+    slug: 'proyectos',
+    bajada:
+      'Lo que diseñamos, fabricamos e instalamos: desde una cocina hasta el mobiliario de un edificio de 85 departamentos.',
+    layout: [
+      {
+        blockType: 'ctaPresupuesto' as const,
+        tema: 'cobre' as const,
+        titular: '¿Tenés un proyecto? Contanos qué necesitás.',
+        ctaPrimario: cta('Pedí tu presupuesto', {
+          accion: 'presupuesto',
+          idTracking: 'proyectos-presupuesto',
+        }),
+        mostrarWhatsApp: true,
+      },
+    ],
+  },
   {
     // Hub de tipologías (/muebles-a-medida, Paso 3.1): el H1 no repite el del home (docs/06 §1.2).
     titulo: 'Muebles a medida',

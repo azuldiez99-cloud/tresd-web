@@ -22,7 +22,13 @@ test.describe('Experiencia · desktop 1440', () => {
     await expect.poll(() => scroll(page)).toBeGreaterThan(100)
     await expect(anterior).toBeEnabled()
 
-    for (let i = 0; i < 5; i++) if (await siguiente.isEnabled()) await siguiente.click()
+    // Cada click espera a que el scroll suave avance: si no, el botón puede deshabilitarse entre
+    // el chequeo y el click (llegó al final) y el click queda esperando.
+    for (let i = 0; i < 5 && (await siguiente.isEnabled()); i++) {
+      const antes = await scroll(page)
+      await siguiente.click({ timeout: 5000 }).catch(() => undefined)
+      await expect.poll(() => scroll(page)).toBeGreaterThan(antes)
+    }
     await expect(siguiente).toBeDisabled()
   })
 
