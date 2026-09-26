@@ -6,6 +6,9 @@ export const CONSULTA = {
   movimientoReducido: '(prefers-reduced-motion: reduce)',
   /** Parallax y efectos atados al scroll: solo desde desktop y sin movimiento reducido. */
   parallax: '(min-width: 64rem) and (prefers-reduced-motion: no-preference)',
+  /** Escenas fijas que avanzan con el scroll (Proceso): desktop con alto suficiente para el escenario. */
+  escenaFija:
+    '(min-width: 64rem) and (min-height: 47.5rem) and (prefers-reduced-motion: no-preference)',
 } as const
 
 /** Evalúa una media query en el navegador. En el servidor devuelve false. */
