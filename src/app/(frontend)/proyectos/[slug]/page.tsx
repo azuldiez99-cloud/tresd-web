@@ -35,6 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     imagen: mediaDesdeCMS(p.portada),
     // Un proyecto de ejemplo no se indexa (docs/06 §1.2).
     noindex: p.esPlaceholder ?? false,
+    // Un caso de obra es un artículo (docs/08 §2).
+    tipo: 'article',
   })
 }
 

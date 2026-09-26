@@ -88,6 +88,17 @@ export const UI = {
     reintentar: 'Probar de nuevo',
     contacto: 'Ir a contacto',
   },
+  // /llms.txt (docs/08 §8): rótulos de los datos y de las secciones de páginas.
+  llms: {
+    taller: 'Taller',
+    zona: 'Zona de trabajo',
+    telefono: 'Teléfono',
+    whatsapp: 'WhatsApp',
+    email: 'Email',
+    paginas: 'Páginas principales',
+    tipologias: 'Muebles a medida',
+    proyectos: 'Proyectos',
+  },
   // Titular de un bloque de preguntas frecuentes que no lo cargó.
   preguntasFrecuentes: 'Preguntas frecuentes',
   // Formularios (docs/09 §4): rótulos, ayudas y errores. El éxito y el error general, en Ajustes.

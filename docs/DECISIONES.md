@@ -339,6 +339,19 @@ Decisión:
 Alternativas descartadas: una ruta fija `/politica-de-privacidad` (la ruta genérica ya resuelve encabezado, SEO y aviso de ejemplo); un `[...resto]` catch-all para forzar la 404 (pisa las rutas de Payload y devuelve 200 si no se cuida).
 Consecuencias: `globalNotFound` es experimental en Next 16; si cambia su API, alcanza con volver al catch-all. **Sin JavaScript**, un `notFound()` desde una ruta dinámica devuelve 404 con el cuerpo vacío (la 404 llega por streaming); con JS y en URL que no coinciden se ve completa. `pnpm seed limpiar` borra la política mientras siga marcada como ejemplo.
 
+### D-039 — SEO on-page: títulos con modificador local, sitemap coherente con noindex, H1 sin copia oculta y /llms.txt
+Estado: Propuesta · Fecha: 2026-09-26 · Paso: 4.1 · Ajusta: docs/08 §1, §2 y §8
+Contexto: la auditoría del Paso 4.1 (21 rutas en el build de producción) dio 0 links rotos, 0 títulos duplicados, un H1 por página y ningún salto de encabezado, pero encontró títulos de más de 60 caracteres, descripciones de 64 a 200, los proyectos compartidos como `website`, el titular del home dos veces en el HTML (una copia para lectores y otra animada) y rutas fijas con página de ejemplo (`noindex`) listadas en el sitemap.
+Decisión:
+- **Títulos y descripciones en la pestaña SEO de cada documento** (no en el código): el seed completa solo los vacíos, con un test que controla los largos (título ≤ 60 con la plantilla, descripción de 140 a 160, sin repetidos). Las tipologías principales llevan el modificador local donde entra ("Cocinas a medida en Neuquén"), porque la búsqueda real es local; docs/08 sugería "en melamina", que queda en la descripción.
+- **Sitemap coherente con `noindex`**: una ruta fija que muestra una página del CMS sigue las reglas de esa página (fuera si es de ejemplo o está oculta) y toma su fecha de modificación.
+- **Proyectos con `og:type` `article`** (docs/08 §2).
+- **H1 del home con `aria-label`** en vez de una copia `sr-only`: el texto queda una sola vez en el HTML para los buscadores; los lectores de pantalla leen el nombre completo y no palabra por palabra.
+- **`/llms.txt`** generado desde el CMS con las reglas del sitemap y solo datos confirmados. Sin dependencias.
+- **Escena fija del Proceso decidida por CSS** (`@media … and (scripting: enabled)`), no por el atributo que pone la isla: en producción la hidratación agregaba ~1700 px después de que el navegador saltaba a un ancla, y `/#contacto` quedaba lejos de la sección.
+Alternativas descartadas: títulos armados en código a partir del nombre (contenido en el código, CLAUDE.md §5.3); dejar las rutas fijas siempre en el sitemap (Google recibe una URL `noindex` como candidata, señal contradictoria); sacar las máscaras del titular (se pierde la entrada del hero).
+Consecuencias: **mientras todo el contenido sea de ejemplo, el sitemap tiene solo el home y `/llms.txt` solo los datos de la empresa**: al validar cada página con TRES D (quitar "Contenido de ejemplo"), entra sola. Los 3 proyectos de ejemplo comparten descripción (son `noindex` y se reemplazan, PH-034). Después de `pnpm seed` hay que borrar `.next/cache` antes del build local: el seed escribe fuera de Next y la caché de datos no se entera (en producción los cambios pasan por /admin y sus hooks). El Rich Results Test necesita una URL pública: queda para el 4.7. Favicon y `apple-touch-icon` siguen esperando un isotipo (D-029, PH-021).
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.

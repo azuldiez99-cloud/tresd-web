@@ -1313,13 +1313,16 @@
     }
   }
 
-  @media (min-width: 64rem) and (min-height: 47.5rem) and (prefers-reduced-motion: no-preference) {
+  /* La escena la decide el CSS (con JS, que la anima) y no data-fija: así la página tiene su alto
+   * final desde el primer pintado, y un link a un ancla más abajo (/#contacto) no queda corrido
+   * cuando la isla se hidrata. data-fija sigue marcando la escena para el JS y los tests. */
+  @media (min-width: 64rem) and (min-height: 47.5rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
     /* El escenario queda fijo un tramo de 40svh por paso: la sección mide eso, no más. */
-    .proceso[data-fija] {
+    .proceso {
       height: calc(100svh + (var(--pasos) - 1) * 40svh);
     }
 
-    .proceso[data-fija] .proceso-escenario {
+    .proceso .proceso-escenario {
       position: sticky;
       top: 0;
       display: flex;
