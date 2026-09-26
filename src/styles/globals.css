@@ -1422,6 +1422,114 @@
     transform: scaleY(0);
   }
 
+  /* ── Formularios (docs/04 §7, docs/02 §6): label siempre visible arriba, ayuda y error debajo.
+   * El error no depende solo del color: lleva texto y aria-invalid. ── */
+  .formulario-grilla {
+    display: grid;
+    gap: var(--space-6) var(--gutter);
+  }
+
+  @media (min-width: 48rem) {
+    .formulario-grilla {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+    border: 0;
+  }
+
+  .campo-rotulo {
+    font-weight: 500;
+    color: var(--fg-heading);
+  }
+
+  .campo-ayuda {
+    font-size: 0.875rem;
+    color: var(--fg-muted);
+  }
+
+  .campo-error {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--accent-text);
+  }
+
+  .input[aria-invalid='true'] {
+    border-color: var(--accent-text);
+    border-width: 2px;
+  }
+
+  .input-archivo {
+    padding-block: var(--space-3);
+  }
+
+  /* Casillas y opciones como chips (radio 4 px, docs/02 §5): el control nativo queda visible. */
+  .opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .opcion {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding-inline: var(--space-4);
+    border: 1px solid var(--border-ui);
+    border-radius: var(--radius-chip);
+    background-color: var(--bg-surface);
+    cursor: pointer;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+
+    &:has(:checked) {
+      border-color: var(--fg-heading);
+      background-color: var(--bg);
+    }
+
+    & input {
+      accent-color: var(--cta);
+    }
+  }
+
+  .opcion-consentimiento {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+
+    & input {
+      flex: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-top: 0.15rem;
+      accent-color: var(--cta);
+    }
+  }
+
+  .formulario-alerta {
+    margin-bottom: var(--space-8);
+    padding: var(--space-5);
+    border: 2px solid var(--accent-text);
+    background-color: var(--bg-surface);
+  }
+
+  .formulario-exito {
+    padding: var(--space-7) var(--space-6);
+    border: 1px solid var(--border);
+    background-color: var(--bg-surface);
+
+    & h3:focus {
+      outline: none;
+    }
+  }
+
   /* ── Reveal (docs/07 §3). El estado oculto lo pone <Reveal> solo en lo que está debajo de la
    * pantalla al hidratar: sin JS todo se ve. Anima solo opacity, transform y clip-path. ── */
   .reveal {

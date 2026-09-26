@@ -1,8 +1,8 @@
 import type { DatosContacto } from '@/lib/contacto'
-import type { Home } from '@/payload-types'
+import type { Home, Pagina } from '@/payload-types'
 
-/** Un bloque del home tal como llega del CMS. */
-export type BloqueHome = NonNullable<Home['layout']>[number]
+/** Un bloque del home o de una página del CMS, tal como llega (mismas secciones, mismo componente). */
+export type BloqueHome = NonNullable<Home['layout']>[number] | NonNullable<Pagina['layout']>[number]
 
 /** Bloque de un tipo concreto: `Bloque<'hero'>`. */
 export type Bloque<T extends BloqueHome['blockType']> = Extract<BloqueHome, { blockType: T }>
@@ -19,4 +19,6 @@ export type ContextoSeccion = {
   contacto: DatosContacto | null
   /** Datos que precargan el formulario de presupuesto desde esta página (`?tipologia=`). */
   parametrosPresupuesto?: Record<string, string>
+  /** Ruta de la página (origen de las consultas que se envían desde ella). */
+  ruta?: string
 }

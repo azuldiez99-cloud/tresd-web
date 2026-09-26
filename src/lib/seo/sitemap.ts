@@ -9,7 +9,8 @@ import { rutaPublica } from '@/lib/rutas'
 export const RUTAS_ESTATICAS: { ruta: string; prioridad: number }[] = [
   { ruta: '/', prioridad: 1 },
   { ruta: '/muebles-a-medida', prioridad: 0.9 },
-  // Fase 3: '/constructoras', '/proyectos', '/materiales', '/presupuesto', '/contacto'
+  { ruta: '/constructoras', prioridad: 0.9 },
+  // Fase 3: '/proyectos', '/materiales', '/presupuesto', '/contacto'
 ]
 
 export type ColeccionConRuta = 'paginas' | 'tipologias' | 'proyectos'

@@ -310,6 +310,115 @@ const PAGINAS = [
     ],
   },
   {
+    // Landing B2B (Paso 3.2, docs/06 §6). Solo afirmaciones confirmadas (docs/01 §3.3 y §3.6):
+    // nada de plazos (PH-019) ni de unidad modelo o cronograma (PH-045) hasta que TRES D los confirme.
+    titulo: 'Mobiliario para obras de múltiples unidades',
+    slug: 'constructoras',
+    bajada:
+      'Nos hacemos cargo del mobiliario de tu obra: cocinas, vanitorys y placares fabricados en nuestro taller e instalados por nuestro equipo.',
+    layout: [
+      {
+        blockType: 'queFabricamos' as const,
+        tema: 'lino' as const,
+        titular: 'Qué resolvemos en una obra',
+        tipologias: ['cocinas', 'placares', 'banos'].map(tip),
+        variante: 'tira' as const,
+      },
+      {
+        blockType: 'quienesSomos' as const,
+        tema: 'crema' as const,
+        eyebrow: 'Capacidad',
+        titular: 'Un mismo estándar en cada unidad.',
+        texto:
+          'Fabricamos en nuestro taller de Plottier, con seccionadora, CNC y pegadora de cantos. Así controlamos el corte, los cantos y la terminación de cada módulo, en una unidad o en todo el edificio.',
+        imagenes: [m('tallerCorte'), m('detalleCantos')],
+        puntos: [
+          {
+            titulo: 'Fabricación propia',
+            frase: 'Seccionadora, CNC y pegadora de cantos en Plottier.',
+          },
+          {
+            titulo: 'Cómputo por tipología',
+            frase: 'Te entregamos el cómputo de mobiliario por tipología de unidad.',
+          },
+          { titulo: 'Instalación propia', frase: 'Instala nuestro equipo, unidad por unidad.' },
+          {
+            titulo: 'Un solo responsable',
+            frase: 'Si la obra no coincide con el plano, adaptamos la solución.',
+          },
+        ],
+        cta: cta('Conocé el taller', { link: ruta('/fabricacion'), variante: 'secundario' }),
+      },
+      {
+        blockType: 'proyectoDestacado' as const,
+        tema: 'carbon' as const,
+        proyecto: proyectos['edificio-85-departamentos']!,
+        titular: 'Un proyecto. 85 departamentos. Un mismo estándar.',
+        bajada:
+          'Cocinas, vanitorys, placares y parte del equipamiento de oficinas, fabricados en serie e instalados por nuestro equipo para una constructora.',
+        imagenesSeleccionadas: [
+          m('edificio'),
+          m('cocina'),
+          m('bano'),
+          m('placard'),
+          m('detalleCantos'),
+        ],
+        ctaPrimario: cta('Mirá el caso completo', {
+          link: interno('proyectos', proyectos['edificio-85-departamentos']!),
+          variante: 'secundario',
+        }),
+      },
+      {
+        blockType: 'proceso' as const,
+        tema: 'crema' as const,
+        titular: 'Cómo trabajamos con obras.',
+        pasos: [
+          {
+            titulo: 'Relevamos la obra',
+            frase: 'Revisamos los planos y medimos en obra.',
+            imagen: m('edificio'),
+          },
+          {
+            titulo: 'Calculamos por tipología',
+            frase: 'Te pasamos el cómputo y el presupuesto por tipo de unidad.',
+            imagen: m('detalleInterior'),
+          },
+          {
+            titulo: 'Fabricamos en el taller',
+            frase: 'Cortamos, canteamos y armamos cada módulo en Plottier.',
+            imagen: m('tallerCorte'),
+          },
+          {
+            titulo: 'Instalamos unidad por unidad',
+            frase: 'Coloca nuestro propio equipo.',
+            imagen: m('instalacion'),
+          },
+          {
+            titulo: 'Coordinamos lo que rodea al mueble',
+            frase: 'Mesadas, pintura y conexiones, sin sumar proveedores.',
+            imagen: m('cocina'),
+          },
+        ],
+      },
+      {
+        blockType: 'materialesAdelanto' as const,
+        tema: 'lino' as const,
+        titular: 'Placas Faplac, con muestras.',
+        texto: 'Elegí las terminaciones con muestras en la mano, antes de fabricar.',
+        seleccion: 'destacados' as const,
+        cta: cta('Explorá los materiales', { link: ruta('/materiales'), variante: 'secundario' }),
+      },
+      {
+        blockType: 'formularioObra' as const,
+        tema: 'crema' as const,
+        idAncla: 'cotizar',
+        titular: 'Cotizá tu obra',
+        texto:
+          'Contanos cuántas unidades tiene y qué lleva cada una. Si tenés planos, adjuntalos: con eso preparamos el cómputo por tipología.',
+      },
+    ],
+  },
+  {
     titulo: 'Nosotros',
     slug: 'nosotros',
     layout: [

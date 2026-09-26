@@ -153,6 +153,7 @@
 | PH-010 | Dominio del sitio (y acceso al DNS) | Canonical, OG, sitemap, email | PH | P1 | Usuaria | `https://tresd.example` | ¿Ya existe un dominio? ¿Quién lo administra? |
 | PH-040 | Hosting | Deploy (Paso 4.7) | PH | P1 | Usuaria | — | Ver D-013 (Vercel Pro vs. VPS). La usuaria decide más adelante |
 | PH-041 | Cuentas: email transaccional (Resend), analytics, Search Console, Turnstile | Formularios, medición (Paso 4.7) | PH | P1 | Usuaria | — | Se crean con el dominio definido. Analytics: elegir GA4 o una alternativa sin cookies (docs/08 §7) |
+| PH-045 | Proceso de obra: ¿hacen unidad modelo (prototipo) antes de producir? ¿Entregan cronograma de producción e instalación? | `/constructoras` ("Cómo trabajamos con obras"), R-13 | PH | P2 | TRES D | — | Paso 3.2: el proceso publicado solo nombra lo confirmado (relevamiento, cómputo por tipología, fabricación, instalación propia, coordinación). Si confirman, se suman los pasos desde /admin |
 
 ---
 

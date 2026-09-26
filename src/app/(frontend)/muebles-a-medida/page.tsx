@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation'
 
 import { EncabezadoPagina } from '@/components/paginas/EncabezadoPagina'
 import { RenderBlocks } from '@/components/sections/RenderBlocks'
-import type { BloqueHome } from '@/components/sections/types'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { contextoDeSecciones } from '@/lib/contexto'
 import { getAjustes, getContacto } from '@/lib/queries/globales'
@@ -52,10 +51,7 @@ export default async function MueblesAMedida() {
   return (
     <>
       <EncabezadoPagina titulo={pagina.titulo} bajada={pagina.bajada} migas={migas} />
-      <RenderBlocks
-        bloques={pagina.layout as BloqueHome[] | null | undefined}
-        contexto={contextoDeSecciones(ajustes, contacto)}
-      />
+      <RenderBlocks bloques={pagina.layout} contexto={contextoDeSecciones(ajustes, contacto)} />
       <JsonLd
         data={[
           schemaMigas(base, migas),
