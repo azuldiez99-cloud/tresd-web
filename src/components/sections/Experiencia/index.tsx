@@ -1,6 +1,6 @@
 import { BotonCta } from '@/components/layout/BotonCta.client'
 import { Reveal } from '@/components/motion'
-import { Container, Heading, Media, PlaceholderBadge, Section, Text } from '@/components/ui'
+import { Carril, Container, Heading, Media, PlaceholderBadge, Section, Text } from '@/components/ui'
 import { LinkBase } from '@/components/ui/LinkBase'
 import { resolverCta } from '@/lib/links'
 import { mediaDesdeCMS } from '@/lib/media'
@@ -9,7 +9,6 @@ import { rutaPublica } from '@/lib/rutas'
 import type { Proyecto } from '@/payload-types'
 
 import type { Bloque, ContextoSeccion } from '../types'
-import { CarrilProyectos } from './CarrilProyectos.client'
 
 const ID_TITULO = 'experiencia-titulo'
 const ID_CARRIL = 'experiencia-carril'
@@ -51,7 +50,7 @@ export function Experiencia({ bloque, contexto }: ExperienciaProps) {
         )}
       </Container>
 
-      <CarrilProyectos id={ID_CARRIL} etiqueta={bloque.titular} className="mt-12 lg:mt-16">
+      <Carril id={ID_CARRIL} etiqueta={bloque.titular} className="mt-12 lg:mt-16">
         {proyectos.map((proyecto) => {
           const portada = mediaDesdeCMS(proyecto.portada)
           const ancho = proyecto.tipo === 'multi-unidad'
@@ -92,7 +91,7 @@ export function Experiencia({ bloque, contexto }: ExperienciaProps) {
             </li>
           )
         })}
-      </CarrilProyectos>
+      </Carril>
 
       {cta && (
         <Container className="mt-10">

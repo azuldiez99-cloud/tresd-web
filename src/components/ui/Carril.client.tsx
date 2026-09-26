@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 
-import { Container } from '@/components/ui'
+import { Container } from './Container'
 import { cn } from '@/lib/cn'
 import { desplazarCarril } from '@/lib/motion/scroll'
 import { UI } from '@/lib/ui-strings'
@@ -24,7 +24,7 @@ const TOLERANCIA = 4
  * Botones anterior/siguiente que avanzan un ítem y se deshabilitan en los extremos; si todo entra
  * en pantalla, no se muestran.
  */
-export function CarrilProyectos({ id, etiqueta, className, children }: Props) {
+export function Carril({ id, etiqueta, className, children }: Props) {
   const pista = useRef<HTMLUListElement>(null)
   const [extremos, setExtremos] = useState({ atras: false, adelante: true })
 

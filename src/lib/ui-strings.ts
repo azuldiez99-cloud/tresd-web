@@ -16,6 +16,8 @@ export const UI = {
   escribirWhatsApp: 'Escribir por WhatsApp',
   // Carriles horizontales (P-STRIP).
   anterior: 'Anterior',
+  // Pista visual en tarjetas que son links (aria-hidden: el nombre del link ya lo dice).
+  ver: 'Ver',
   siguiente: 'Siguiente',
   // Respaldo si Ajustes → Aviso de imágenes ilustrativas está vacío (docs/11 §4).
   avisoImagenesIlustrativas: 'Imágenes ilustrativas. Fotos del proyecto próximamente.',

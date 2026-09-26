@@ -1,5 +1,6 @@
 // Primitivos de UI (docs/04 §5.2). Documentados con ejemplos en /dev/estilos.
 export { Button, type ButtonProps, type VarianteBoton } from './Button'
+export { Carril } from './Carril.client'
 export { Container } from './Container'
 export { Dialog } from './Dialog.client'
 export { Eyebrow, formatearIndice, Index } from './Eyebrow'

@@ -3,6 +3,8 @@
  * (docs/07 §4). Cada elemento avisa una sola vez, al entrar, y deja de observarse.
  */
 
+import { alScrollear } from './scroll'
+
 type Opciones = {
   /** Fracción del elemento que tiene que verse (0–1). Para elementos más altos que la pantalla
    * alcanza con que esa misma fracción de la pantalla esté ocupada por el elemento. */
@@ -52,6 +54,20 @@ function grupoPara(umbral: number, margen: string): Grupo {
   return grupo
 }
 
+/**
+ * Elementos que esperan entrar. Si el usuario pasa de largo (scroll rápido, salto a un ancla), el
+ * observer puede no verlos nunca intersectar: los que ya quedaron por encima de la pantalla se dan
+ * por vistos, así no queda contenido oculto al volver a subir.
+ */
+const pendientes = new Map<Element, () => void>()
+let dejarDeRevisar: (() => void) | null = null
+
+function revisarPasados() {
+  for (const [elemento, disparar] of pendientes) {
+    if (elemento.getBoundingClientRect().bottom <= 0) disparar()
+  }
+}
+
 /** Llama a `alEntrar` una vez, cuando el elemento entra al viewport. Devuelve cómo cancelarlo. */
 export function observarEntrada(
   elemento: Element,
@@ -64,10 +80,24 @@ export function observarEntrada(
     return () => undefined
   }
   const { observer, avisos } = grupoPara(umbral, margen)
-  avisos.set(elemento, alEntrar)
-  observer.observe(elemento)
-  return () => {
+
+  const cancelar = () => {
     observer.unobserve(elemento)
     avisos.delete(elemento)
+    pendientes.delete(elemento)
+    if (pendientes.size === 0 && dejarDeRevisar) {
+      dejarDeRevisar()
+      dejarDeRevisar = null
+    }
   }
+  const disparar = () => {
+    cancelar()
+    alEntrar()
+  }
+
+  avisos.set(elemento, disparar)
+  pendientes.set(elemento, disparar)
+  observer.observe(elemento)
+  dejarDeRevisar ??= alScrollear(revisarPasados)
+  return cancelar
 }
