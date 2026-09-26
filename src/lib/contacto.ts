@@ -3,6 +3,28 @@ import type { Contacto } from '@/payload-types'
 import { mediaDesdeCMS, type MediaData } from './media'
 import { buildWhatsAppUrl } from './whatsapp'
 
+/** Provincias de la zona de trabajo: opciones del CMS y nombre en el sitio (una sola fuente). */
+export const PROVINCIAS = [
+  { label: 'Neuquén', value: 'neuquen' },
+  { label: 'Río Negro', value: 'rio-negro' },
+] as const satisfies { label: string; value: string }[]
+
+export const nombreProvincia = (valor: string) =>
+  PROVINCIAS.find((p) => p.value === valor)?.label ?? valor
+
+export type ZonaProvincia = { provincia: string; localidades: string[] }
+
+/** Localidades de la zona agrupadas por provincia, en el orden cargado. */
+export function zonaPorProvincia(zona: Contacto['zonaTrabajo']): ZonaProvincia[] {
+  const grupos = new Map<string, string[]>()
+  for (const z of zona ?? [])
+    grupos.set(z.provincia, [...(grupos.get(z.provincia) ?? []), z.localidad])
+  return [...grupos].map(([valor, localidades]) => ({
+    provincia: nombreProvincia(valor),
+    localidades,
+  }))
+}
+
 type Dato = { valor?: string | null; confirmado?: boolean | null } | null | undefined
 
 /** Un dato de contacto que se puede mostrar. `confirmado: false` → lleva la marca de ejemplo. */
@@ -53,6 +75,10 @@ export type DatosContacto = {
   taller: DatoVisible | null
   horarios: DatoVisible | null
   zona: string | null
+  /** Lista completa de localidades por provincia (sección Zona de trabajo). */
+  localidades: ZonaProvincia[]
+  /** Localidad del taller, para marcarla en la lista. */
+  localidadTaller: string | null
   redes: Red[]
   /** Mapa estático que abre Google Maps: solo con imagen y link publicable. */
   mapa: { imagen: MediaData; href: string; confirmado: boolean } | null
@@ -83,6 +109,8 @@ export function datosDeContacto(contacto: Contacto, mostrarAvisos: boolean): Dat
       : null,
     horarios: datoVisible(contacto.horarios, mostrarAvisos),
     zona: contacto.zonaResumen?.trim() || null,
+    localidades: zonaPorProvincia(contacto.zonaTrabajo),
+    localidadTaller: localidad?.texto ?? null,
     redes: (contacto.redes ?? []).map(({ red, url }) => ({ red, url })),
     mapa: mapaVisible(contacto, mostrarAvisos),
   }

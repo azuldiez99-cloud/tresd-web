@@ -1,4 +1,4 @@
-import { datosDeContacto, datoVisible } from '@/lib/contacto'
+import { datosDeContacto, datoVisible, nombreProvincia } from '@/lib/contacto'
 import type { MediaData } from '@/lib/media'
 import type { Contacto } from '@/payload-types'
 
@@ -21,7 +21,6 @@ export type DatosSitio = {
 }
 
 const CONTEXTO = 'https://schema.org'
-const PROVINCIAS: Record<string, string> = { neuquen: 'Neuquén', 'rio-negro': 'Río Negro' }
 
 export const idOrganizacion = (base: string) => `${base}/#organizacion`
 export const idNegocio = (base: string) => `${base}/#negocio`
@@ -34,7 +33,7 @@ function areaServida(contacto: Contacto): Schema[] {
   return (contacto.zonaTrabajo ?? []).map((z) => ({
     '@type': 'City',
     name: z.localidad,
-    containedInPlace: { '@type': 'State', name: PROVINCIAS[z.provincia] ?? z.provincia },
+    containedInPlace: { '@type': 'State', name: nombreProvincia(z.provincia) },
   }))
 }
 

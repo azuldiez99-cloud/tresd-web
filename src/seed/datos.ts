@@ -173,6 +173,24 @@ export const IMAGENES = {
     'Imagen de ejemplo: armado de módulos en el taller',
     true,
   ),
+  tallerPlacas: img(
+    'seed-taller-placas.png',
+    'detalle',
+    'TALLER',
+    'PLACAS EN STOCK',
+    [3, 2],
+    'Imagen de ejemplo: placas apiladas en el taller',
+    true,
+  ),
+  tallerTerminacion: img(
+    'seed-taller-terminacion.png',
+    'detalle',
+    'TALLER',
+    'TERMINACIÓN',
+    [3, 2],
+    'Imagen de ejemplo: revisión de cantos y terminación',
+    true,
+  ),
 } satisfies Record<string, Placeholder>
 
 export type ClaveImagen = keyof typeof IMAGENES

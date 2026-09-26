@@ -122,6 +122,7 @@ Campos comunes a todos los bloques: `idAncla`, `tema` (`crema` | `lino` | `carbo
 | `proyectoDestacado` | `proyecto` (rel), `titular`, `bajada`, `imagenesSeleccionadas`, `cta` |
 | `ctaPresupuesto` | `titular`, `texto`, `ctaPrimario`, `mostrarWhatsApp` |
 | `contacto` | `titular`, `cta` (a `/presupuesto`), `mostrarMapa`, `mostrarDatos` (sin formulario, D-022) |
+| `zonaTrabajo` | `titular`, `texto`, `cta`; las localidades salen del global Contacto (D-036, páginas) |
 | Genéricos | `textoRico`, `galeria`, `cita`, `imagenCompleta`, `split`, `preguntasFrecuentes` |
 
 ### Campos reutilizables (`src/fields/`)

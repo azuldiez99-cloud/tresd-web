@@ -305,6 +305,17 @@ Decisión:
 Alternativas descartadas: instalar `nuqs` (resuelve lo mismo con una dependencia); filtrar en el servidor en cada cambio como `/proyectos` (con búsqueda mientras se escribe, cada tecla sería un pedido); virtualizar la grilla (una librería más y peor para buscar con Ctrl+F; con tandas alcanza).
 Consecuencias: `/materiales` no es estática. Los datos de todas las placas viajan en la página (comprimidos, ~24 KB con 244): con miles habría que paginar en el servidor. En mobile el orden se elige desde "Filtros", para que la barra fija ocupe dos líneas.
 
+### D-036 — Páginas institucionales: ruta genérica del CMS y zona de trabajo desde Contacto
+Estado: Propuesta · Fecha: 2026-09-26 · Paso: 3.5 · Ajusta: docs/05 §5 (bloques), docs/06 §9–10
+Contexto: `/nosotros` y `/fabricacion` ya existían como páginas del CMS (seed del 1.4) pero sin ruta. docs/06 §9 pide la zona de trabajo en Nosotros, y §10 el recorrido del taller en etapas "como el del home, extendido".
+Decisión:
+- **Ruta genérica `/[slug]`** para las páginas del CMS: encabezado (título = H1, bajada) y sus bloques. Una página nueva en /admin se publica sin código. Los slugs con ruta propia (hub, constructoras, proyectos, materiales) y la política de privacidad (legales, Paso 3.7) quedan fuera; cualquier otro slug inexistente da 404.
+- **Bloque `zonaTrabajo`**: titular, texto y link; las localidades salen del global Contacto (la misma lista que va al schema `areaServed`), agrupadas por provincia y con el taller marcado. Nada se carga dos veces.
+- Las páginas suman el bloque **Fabricación** (el recorrido del home, con hasta 8 etapas) y la zona de trabajo.
+- Contenido solo con lo confirmado: la maquinaria de PH-015; "embalaje" (listado en docs/06 §10) queda afuera hasta que TRES D lo confirme. El texto enriquecido del seed admite links internos `[texto](/ruta)`.
+Alternativas descartadas: rutas fijas `/nosotros` y `/fabricacion` en el código (cada página nueva pediría código); cargar las localidades en el bloque (duplica el global y se desincroniza del schema).
+Consecuencias: el sitemap lista `/nosotros` y `/fabricacion` como rutas fijas; una página nueva creada en /admin todavía no entra sola al sitemap (se resuelve con las legales en 3.7).
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.
