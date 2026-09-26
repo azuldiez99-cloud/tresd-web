@@ -20,6 +20,9 @@ const versionEsquemaCMS = createHash('sha1')
 
 const nextConfig: NextConfig = {
   env: { VERSION_ESQUEMA_CMS: versionEsquemaCMS },
+  // Dos root layouts (sitio y panel): la 404 de las URLs que no existen sale de
+  // src/app/global-not-found.tsx, que reusa el layout del sitio (docs/06 §13).
+  experimental: { globalNotFound: true },
   // CLAUDE.md lo mantiene el proyecto: que `next dev` no le agregue su bloque de reglas (D-023).
   agentRules: false,
   // Metadata siempre en el <head> del HTML inicial, para cualquier agente (no solo los bots de la

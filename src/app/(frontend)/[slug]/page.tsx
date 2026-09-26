@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { EncabezadoPagina } from '@/components/paginas/EncabezadoPagina'
 import { RenderBlocks } from '@/components/sections/RenderBlocks'
+import { mostrarAvisos } from '@/lib/ajustes'
 import { contextoDeSecciones } from '@/lib/contexto'
 import { getAjustes, getContacto } from '@/lib/queries/globales'
 import { getPagina, getSlugsDePaginas } from '@/lib/queries/paginas'
@@ -11,10 +12,7 @@ import { buildMetadata } from '@/lib/seo/metadata'
 
 type Props = { params: Promise<{ slug: string }> }
 
-/**
- * Páginas del CMS con ruta propia en el código (se arman distinto) o que todavía no se publican:
- * la política de privacidad llega con las legales (Paso 3.7, `noindex`).
- */
+/** Páginas del CMS con ruta propia en el código: se arman distinto. */
 const SLUGS_RESERVADOS = [
   'muebles-a-medida',
   'constructoras',
@@ -22,7 +20,6 @@ const SLUGS_RESERVADOS = [
   'materiales',
   'presupuesto',
   'contacto',
-  'politica-de-privacidad',
 ]
 
 export const dynamicParams = true
@@ -50,8 +47,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * Página del CMS (Nosotros, Fabricación y las que se creen en /admin): encabezado con el título y
- * la bajada, y sus secciones en el orden cargado. Una página nueva no requiere código.
+ * Página del CMS (Nosotros, Fabricación, la política de privacidad y las que se creen en /admin):
+ * encabezado con el título y la bajada, y sus secciones en el orden cargado. Una página nueva no
+ * requiere código. "Ocultar de los buscadores" (la privacidad lo trae marcado) la saca del índice
+ * y del sitemap, pero deja seguir sus links.
  */
 export default async function Pagina({ params }: Props) {
   const { slug } = await params
@@ -64,7 +63,11 @@ export default async function Pagina({ params }: Props) {
 
   return (
     <>
-      <EncabezadoPagina titulo={pagina.titulo} bajada={pagina.bajada} />
+      <EncabezadoPagina
+        titulo={pagina.titulo}
+        bajada={pagina.bajada}
+        ejemplo={Boolean(pagina.esPlaceholder) && mostrarAvisos(ajustes)}
+      />
       <RenderBlocks
         bloques={pagina.layout}
         contexto={{ ...contextoDeSecciones(ajustes, contacto), ruta: rutaPublica('paginas', slug) }}

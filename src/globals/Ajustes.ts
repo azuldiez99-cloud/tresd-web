@@ -267,6 +267,64 @@ export const Ajustes: GlobalConfig = {
           ],
         },
         {
+          label: 'Página no encontrada',
+          fields: [
+            {
+              name: 'pagina404',
+              type: 'group',
+              label: 'Página no encontrada (404)',
+              admin: {
+                description:
+                  'Lo que ve quien llega a un link roto o viejo. Los links a tipologías, proyectos, materiales y contacto se arman solos.',
+              },
+              fields: [
+                {
+                  name: 'titular',
+                  type: 'text',
+                  label: 'Titular',
+                  defaultValue: 'Esta página no existe, pero tu mueble sí puede.',
+                  required: true,
+                  maxLength: 80,
+                },
+                {
+                  name: 'texto',
+                  type: 'textarea',
+                  label: 'Texto',
+                  defaultValue:
+                    'Puede que el link esté viejo o mal escrito. Te dejamos por dónde seguir.',
+                  maxLength: 200,
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'ctaPresupuesto',
+                      type: 'text',
+                      label: 'Botón a presupuesto',
+                      defaultValue: 'Pedí tu presupuesto',
+                      required: true,
+                    },
+                    {
+                      name: 'ctaInicio',
+                      type: 'text',
+                      label: 'Link al inicio',
+                      defaultValue: 'Volvé al inicio',
+                      required: true,
+                    },
+                  ],
+                },
+                {
+                  name: 'tituloLinks',
+                  type: 'text',
+                  label: 'Título de los links',
+                  defaultValue: 'Por dónde seguir',
+                  required: true,
+                },
+              ],
+            },
+          ],
+        },
+        {
           label: 'Catálogo de materiales',
           fields: [
             {

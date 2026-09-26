@@ -328,6 +328,17 @@ Decisión:
 Alternativas descartadas: exigir Turnstile siempre (rompe el envío sin JS); instalar ya el adaptador de Resend sin cuenta ni dominio (no se puede probar y es una dependencia más sin uso); un plugin de formularios de Payload (el formulario es del sitio, no del editor, y ya tenía su esquema compartido).
 Consecuencias: hasta el Paso 4.7 no llega ningún email (las consultas se ven en /admin → Consultas). Con Turnstile activo, los envíos sin JS pasan como "sin verificar": si aparece spam por ahí, se puede endurecer.
 
+### D-038 — 404 global desde el CMS, páginas del CMS en el sitemap y privacidad por la ruta genérica
+Estado: Propuesta · Fecha: 2026-09-26 · Paso: 3.7 · Ajusta: docs/06 §12–13, docs/08 §1
+Contexto: el sitio tiene dos layouts raíz (frontend y Payload), así que una URL que no coincide con ninguna ruta mostraba la 404 por defecto de Next, no la del sitio. Además, una página nueva de /admin no entraba al sitemap (pendiente de D-036), y la política de privacidad no tenía ruta.
+Decisión:
+- **404 única del sitio** (`(frontend)/not-found.tsx`), con textos en Ajustes → Página no encontrada: titular humano, texto, botón a presupuesto (el origen del pedido es el link roto), link al inicio y "Por dónde seguir" armado solo con las tipologías y las páginas de proyectos, materiales y contacto. Para las URL que no coinciden con ninguna ruta se usa `experimental.globalNotFound` (`app/global-not-found.tsx`, que envuelve la misma 404 en el layout del frontend). Los segmentos dinámicos la reexportan, así que los tres caminos muestran lo mismo con status 404 y `noindex`.
+- **Error de servidor** (`(frontend)/error.tsx`): texto del sistema en `ui-strings`, botón para reintentar y link a contacto; al log solo va el `digest`.
+- **Sitemap**: la colección `paginas` entra entera (sin borradores, de ejemplo ni "Ocultar de los buscadores") y se deduplica contra las rutas fijas.
+- **Política de privacidad** por la ruta genérica `/[slug]`, con `noindex` y fuera del sitemap. Borrador conforme a la Ley 25.326 con el titular (nombre y CUIT, solo acá) y la leyenda de la AAIP, marcado como ejemplo hasta que TRES D lo valide (PH-042).
+Alternativas descartadas: una ruta fija `/politica-de-privacidad` (la ruta genérica ya resuelve encabezado, SEO y aviso de ejemplo); un `[...resto]` catch-all para forzar la 404 (pisa las rutas de Payload y devuelve 200 si no se cuida).
+Consecuencias: `globalNotFound` es experimental en Next 16; si cambia su API, alcanza con volver al catch-all. **Sin JavaScript**, un `notFound()` desde una ruta dinámica devuelve 404 con el cuerpo vacío (la 404 llega por streaming); con JS y en URL que no coinciden se ve completa. `pnpm seed limpiar` borra la política mientras siga marcada como ejemplo.
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.

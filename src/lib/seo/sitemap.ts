@@ -21,7 +21,7 @@ export const RUTAS_ESTATICAS: { ruta: string; prioridad: number }[] = [
 export type ColeccionConRuta = 'paginas' | 'tipologias' | 'proyectos'
 
 /** Colecciones con plantilla de página construida (Paso 3.1: tipologías; 3.3: proyectos; 3.5/3.7: páginas). */
-export const COLECCIONES_EN_SITEMAP: ColeccionConRuta[] = ['tipologias', 'proyectos']
+export const COLECCIONES_EN_SITEMAP: ColeccionConRuta[] = ['tipologias', 'proyectos', 'paginas']
 
 export type DocSitemap = {
   slug?: string | null
@@ -47,6 +47,9 @@ export function armarSitemap(
   docs: Partial<Record<ColeccionConRuta, DocSitemap[]>>,
 ): MetadataRoute.Sitemap {
   const url = (ruta: string) => new URL(ruta, `${base}/`).href
+  // Una página del CMS con ruta fija (/constructoras) aparece una sola vez: gana la entrada fija.
+  const vistas = new Set<string>()
+  const unaVez = (e: { url: string }) => !vistas.has(e.url) && Boolean(vistas.add(e.url))
   return [
     ...estaticas.map((e) => ({
       url: url(e.ruta),
@@ -60,5 +63,5 @@ export function armarSitemap(
         priority: coleccion === 'paginas' ? 0.6 : 0.8,
       })),
     ),
-  ]
+  ].filter(unaVez)
 }

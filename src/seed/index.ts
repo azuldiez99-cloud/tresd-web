@@ -660,13 +660,35 @@ const PAGINAS = [
   {
     titulo: 'Política de privacidad',
     slug: 'politica-de-privacidad',
+    // Borrador (PH-042) según la Ley 25.326 y lo que hacen los formularios (Paso 3.6). Lo valida
+    // TRES D, idealmente con un profesional; al validarlo se destilda "de ejemplo". Titular y CUIT
+    // (PH-020) van solo acá (docs/06 §12). Los datos que TRES D todavía tiene que definir, marcados.
+    bajada:
+      'Qué datos nos das cuando nos escribís, para qué los usamos y cómo podés pedir que los corrijamos o los borremos.',
     layout: [
       {
         blockType: 'textoRico' as const,
         tema: 'crema' as const,
         contenido: richText([
-          '## Política de privacidad',
-          'Borrador pendiente (PH-042). Este texto se reemplaza por la política de privacidad revisada antes de publicar el sitio.',
+          'Borrador pendiente de revisión por TRES D (PH-042). Los puntos marcados «a definir» se completan antes de publicar.',
+          '## Quién es responsable de tus datos',
+          'El responsable de la base de datos es Emanuel Fabián Diez (CUIT 23-39458948-9), titular de TRES D Amoblamientos, con taller en Plottier, Neuquén. Para cualquier pedido sobre tus datos, escribinos por los canales de la página de [contacto](/contacto).',
+          '## Qué datos juntamos',
+          'Solo los que nos das en los formularios de [presupuesto](/presupuesto) y de obras: nombre, teléfono o WhatsApp, email, localidad, qué mueble necesitás, lo que nos cuentes en el mensaje y los planos o fotos que adjuntes. Si es una obra, también la empresa, tu cargo, la cantidad de unidades, la etapa y la fecha estimada.',
+          'Junto con la consulta guardamos desde qué página del sitio la enviaste y, si llegaste desde una campaña, su identificación. Este sitio no usa cookies de seguimiento ni herramientas de analítica.',
+          '## Para qué los usamos',
+          'Para responder tu consulta, preparar el presupuesto y, si avanzamos, coordinar la medición, la fabricación y la instalación. No los vendemos ni los cedemos a nadie para publicidad.',
+          '## Con quién los compartimos',
+          'Solo con los servicios que hacen funcionar el sitio: el alojamiento del sitio y de la base de datos, el envío de emails y la verificación anti-spam de Cloudflare, que revisa la conexión del navegador para distinguir personas de robots. Algunos de estos servicios pueden guardar datos fuera de la Argentina (proveedores a definir con el alojamiento del sitio).',
+          '## Cuánto tiempo los guardamos',
+          'Mientras dure tu consulta o el trabajo, y después el tiempo que exijan las normas contables y fiscales. Las consultas que no avanzan se borran a los (plazo a definir por TRES D).',
+          '## Tus derechos',
+          'Podés pedirnos en cualquier momento acceder a tus datos, corregirlos o que los borremos, por los canales de [contacto](/contacto). Respondemos dentro de los plazos de la Ley 25.326: 10 días corridos para el acceso y 5 días hábiles para la rectificación o la supresión.',
+          'El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en el artículo 14, inciso 3 de la Ley N° 25.326. La Agencia de Acceso a la Información Pública, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.',
+          '## Cómo los cuidamos',
+          'Las consultas se guardan en un sistema al que solo accede el equipo de TRES D, y los planos y fotos que adjuntás no son públicos.',
+          '## Cambios en esta política',
+          'Si la cambiamos, publicamos la versión nueva en esta misma página. Última actualización: (fecha de publicación, a definir).',
         ]),
       },
     ],

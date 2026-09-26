@@ -2051,6 +2051,39 @@
     vertical-align: middle;
   }
 
+  /* ── Lista de links de la 404 (docs/06 §13): filas con flecha, área de toque de 44 px. ── */
+  .enlace-lista {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 2.75rem;
+    padding-block: var(--space-3);
+    color: var(--fg-heading);
+    transition: color var(--dur-fast) ease;
+
+    & > span {
+      color: var(--fg-muted);
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--link-hover);
+      }
+
+      &:hover > span {
+        transform: translateX(0.25rem);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      & > span {
+        transition: none;
+      }
+    }
+  }
+
   /* ── Texto enriquecido del CMS: ritmo vertical entre bloques y largo de línea (docs/02 §3.2). ── */
   .rich-text {
     max-width: var(--container-measure);

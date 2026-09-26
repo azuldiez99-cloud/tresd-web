@@ -4416,6 +4416,16 @@ export interface Ajuste {
     ctaCierreObra: string;
   };
   /**
+   * Lo que ve quien llega a un link roto o viejo. Los links a tipologías, proyectos, materiales y contacto se arman solos.
+   */
+  pagina404: {
+    titular: string;
+    texto?: string | null;
+    ctaPresupuesto: string;
+    ctaInicio: string;
+    tituloLinks: string;
+  };
+  /**
    * El mensaje de WhatsApp se edita en Contacto → Mensajes de WhatsApp → Desde una placa.
    */
   plantillaCatalogo: {
@@ -5241,6 +5251,15 @@ export interface AjustesSelect<T extends boolean = true> {
         ctaCierre?: T;
         tituloCierreObra?: T;
         ctaCierreObra?: T;
+      };
+  pagina404?:
+    | T
+    | {
+        titular?: T;
+        texto?: T;
+        ctaPresupuesto?: T;
+        ctaInicio?: T;
+        tituloLinks?: T;
       };
   plantillaCatalogo?:
     | T
