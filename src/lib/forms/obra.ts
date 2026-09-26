@@ -2,6 +2,18 @@ import { z } from 'zod'
 
 import { UI } from '@/lib/ui-strings'
 
+import { type EstadoFormulario as EstadoComun, lista, texto } from './comun'
+
+// Lo común de los formularios vive en comun.ts; se reexporta lo que ya usaban el formulario y las pruebas.
+export {
+  ACEPTA_ADJUNTOS,
+  ADJUNTOS,
+  adjuntosValidos,
+  archivosDelFormulario,
+  CAMPO_TRAMPA,
+  erroresPorCampo,
+} from './comun'
+
 /**
  * Formulario B2B de /constructoras (docs/09 §4.2). El mismo esquema valida en el navegador (aviso
  * inmediato) y en el servidor (fuente de verdad, docs/04 §7).
@@ -46,11 +58,6 @@ export type DatosObra = z.infer<typeof esquemaObra>
 /** Lo que la persona escribió, para devolverlo si hay errores (no se pierde nada). */
 export type ValoresObra = Record<keyof DatosObra, string | string[]>
 
-const texto = (fd: FormData, campo: string) => {
-  const v = fd.get(campo)
-  return typeof v === 'string' ? v : ''
-}
-
 export function leerFormularioObra(fd: FormData): ValoresObra {
   return {
     empresa: texto(fd, 'empresa'),
@@ -59,7 +66,7 @@ export function leerFormularioObra(fd: FormData): ValoresObra {
     email: texto(fd, 'email').trim(),
     localidad: texto(fd, 'localidad'),
     unidades: texto(fd, 'unidades'),
-    tipologias: fd.getAll('tipologias').filter((v): v is string => typeof v === 'string'),
+    tipologias: lista(fd, 'tipologias'),
     etapa: texto(fd, 'etapa'),
     fecha: texto(fd, 'fecha'),
     mensaje: texto(fd, 'mensaje'),
@@ -67,50 +74,4 @@ export function leerFormularioObra(fd: FormData): ValoresObra {
   }
 }
 
-/** Primer error de cada campo, listo para mostrar junto al campo. */
-export function erroresPorCampo(error: z.ZodError): Record<string, string> {
-  const errores: Record<string, string> = {}
-  for (const issue of error.issues) {
-    const campo = String(issue.path[0] ?? '')
-    if (campo && !errores[campo]) errores[campo] = issue.message
-  }
-  return errores
-}
-
-export type EstadoFormulario =
-  | { estado: 'inicial' }
-  | { estado: 'ok'; nombre: string }
-  | {
-      estado: 'error'
-      errores: Record<string, string>
-      valores: ValoresObra
-      /** Error que no es de un campo (servidor, límite de envíos). */
-      general?: string
-    }
-
-/** Campo trampa (honeypot): una persona no lo ve ni lo completa. */
-export const CAMPO_TRAMPA = 'sitio_web'
-
-// ── Adjuntos (docs/09 §4.2): opcionales, validados antes de guardar nada. ──
-
-export const ADJUNTOS = {
-  maximo: 5,
-  bytes: 10 * 1024 * 1024,
-  extensiones: ['.pdf', '.jpg', '.jpeg', '.png', '.dwg'],
-} as const
-
-export const ACEPTA_ADJUNTOS = ADJUNTOS.extensiones.join(',')
-
-export function archivosDelFormulario(fd: FormData): File[] {
-  return fd
-    .getAll('adjuntos')
-    .filter((f): f is File => typeof f === 'object' && f !== null && 'size' in f && f.size > 0)
-}
-
-export function adjuntosValidos(archivos: File[]): boolean {
-  if (archivos.length > ADJUNTOS.maximo) return false
-  return archivos.every((f) => {
-    const nombre = f.name.toLowerCase()
-    return f.size <= ADJUNTOS.bytes && ADJUNTOS.extensiones.some((ext) => nombre.endsWith(ext))
-  })
-}
+export type EstadoFormulario = EstadoComun<ValoresObra>

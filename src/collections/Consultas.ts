@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { isAdmin, isEditorOrAdmin } from '@/access'
+import { notificarConsulta } from '@/hooks/notificarConsulta'
 import { ETAPAS_OBRA } from '@/lib/forms/obra'
 
 // Consultas de los formularios (docs/05 §3 y §6). El sitio las crea desde un server action con
@@ -23,6 +24,8 @@ export const Consultas: CollectionConfig = {
     delete: isAdmin,
   },
   defaultSort: '-createdAt',
+  // Notificación a TRES D y acuse opcional al cliente (docs/05 §6).
+  hooks: { afterChange: [notificarConsulta] },
   fields: [
     {
       type: 'row',
@@ -76,6 +79,13 @@ export const Consultas: CollectionConfig = {
       relationTo: 'tipologias',
       hasMany: true,
       label: 'Qué necesita',
+    },
+    {
+      name: 'otroMueble',
+      type: 'checkbox',
+      label: 'Pidió otro mueble (no está en la lista)',
+      defaultValue: false,
+      admin: { condition: (data) => data?.tipo !== 'obra' },
     },
     { name: 'mensaje', type: 'textarea', label: 'Mensaje' },
     {

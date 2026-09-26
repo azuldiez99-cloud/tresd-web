@@ -45,6 +45,7 @@ export const bloquesPaginas: Block[] = [
   FormularioObra,
   Fabricacion,
   ZonaTrabajo,
+  Contacto,
   CtaPresupuesto,
 ]
 

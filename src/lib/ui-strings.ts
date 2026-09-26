@@ -104,6 +104,16 @@ export const UI = {
     enviando: 'Enviando…',
     // Honeypot: lo completan los bots, no las personas (oculto y fuera del orden de tabulación).
     trampa: 'No completar este campo',
+    // Formulario general de /presupuesto (docs/09 §4.1).
+    necesidades: '¿Qué necesitás?',
+    otroMueble: 'Otro mueble',
+    otraConsulta: 'Otra consulta',
+    nombre: 'Nombre',
+    localidad: 'Localidad',
+    mensajeProyecto: 'Contanos brevemente tu proyecto',
+    mensajeAyuda: 'Medidas aproximadas, materiales que te gustan, para cuándo lo necesitás.',
+    preferisWhatsApp: '¿Preferís WhatsApp?',
+    escribinos: 'Escribinos por acá',
     errores: {
       empresa: 'Contanos el nombre de la empresa.',
       nombre: 'Contanos tu nombre.',
@@ -116,6 +126,11 @@ export const UI = {
         'No pudimos abrir «{archivo}». Volvé a adjuntarlo o mandalo por WhatsApp; el resto de lo que escribiste quedó.',
       limite:
         'Recibimos varias consultas seguidas desde tu conexión. Probá de nuevo en unos minutos o escribinos por WhatsApp.',
+      necesidad: 'Elegí al menos una opción (si no es un mueble, "Otra consulta").',
+      localidad: 'Contanos en qué localidad es.',
+      mensajeOtra: 'Contanos tu consulta: así sabemos qué responderte.',
+      verificacion:
+        'No pudimos verificar que no seas un robot. Probá de nuevo o escribinos por WhatsApp.',
     },
     resumenErrores: 'Revisá los campos marcados:',
   },

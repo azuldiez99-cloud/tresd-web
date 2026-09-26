@@ -844,6 +844,60 @@ export interface Pagina {
              */
             oculto?: boolean | null;
             titular: string;
+            cta?: {
+              /**
+               * Verbo + objeto, en voseo, máx. 4 palabras. Ej.: "Pedí tu presupuesto".
+               */
+              label?: string | null;
+              accion?: ('link' | 'presupuesto' | 'whatsapp') | null;
+              variante?: ('primario' | 'secundario') | null;
+              link?: {
+                tipo?: ('interno' | 'ruta' | 'externo') | null;
+                nuevaPestana?: boolean | null;
+                documento?:
+                  | ({
+                      relationTo: 'paginas';
+                      value: number | Pagina;
+                    } | null)
+                  | ({
+                      relationTo: 'tipologias';
+                      value: number | Tipologia;
+                    } | null)
+                  | ({
+                      relationTo: 'proyectos';
+                      value: number | Proyecto;
+                    } | null);
+                /**
+                 * Ruta del sitio, p. ej. /constructoras, /presupuesto o /#proceso.
+                 */
+                ruta?: string | null;
+                url?: string | null;
+              };
+              /**
+               * Nombre para identificar el clic en analytics, p. ej. hero-presupuesto.
+               */
+              idTracking?: string | null;
+            };
+            mostrarDatos?: boolean | null;
+            mostrarMapa?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contacto';
+          }
+        | {
+            /**
+             * No repitas el mismo fondo en dos secciones seguidas.
+             */
+            tema: 'crema' | 'lino' | 'carbon' | 'nogal' | 'cobre';
+            /**
+             * Para links del tipo /#proceso. Minúsculas y guiones.
+             */
+            idAncla?: string | null;
+            /**
+             * La sección no se muestra, pero no se borra.
+             */
+            oculto?: boolean | null;
+            titular: string;
             texto?: string | null;
             ctaPrimario?: {
               /**
@@ -1680,6 +1734,7 @@ export interface Consulta {
   email?: string | null;
   localidad?: string | null;
   tipologias?: (number | Tipologia)[] | null;
+  otroMueble?: boolean | null;
   mensaje?: string | null;
   obra?: {
     unidades?: number | null;
@@ -2295,6 +2350,35 @@ export interface PaginasSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        contacto?:
+          | T
+          | {
+              tema?: T;
+              idAncla?: T;
+              oculto?: T;
+              titular?: T;
+              cta?:
+                | T
+                | {
+                    label?: T;
+                    accion?: T;
+                    variante?: T;
+                    link?:
+                      | T
+                      | {
+                          tipo?: T;
+                          nuevaPestana?: T;
+                          documento?: T;
+                          ruta?: T;
+                          url?: T;
+                        };
+                    idTracking?: T;
+                  };
+              mostrarDatos?: T;
+              mostrarMapa?: T;
+              id?: T;
+              blockName?: T;
+            };
         ctaPresupuesto?:
           | T
           | {
@@ -2708,6 +2792,7 @@ export interface ConsultasSelect<T extends boolean = true> {
   email?: T;
   localidad?: T;
   tipologias?: T;
+  otroMueble?: T;
   mensaje?: T;
   obra?:
     | T
@@ -4346,8 +4431,17 @@ export interface Ajuste {
      * Próximos pasos y plazo de respuesta (PH-023).
      */
     queSigue?: string | null;
+    /**
+     * Columna al lado del formulario; los pasos salen del Proceso del home.
+     */
+    tituloPasos?: string | null;
+    tituloContacto?: string | null;
     error?: string | null;
     enviarAcuse?: boolean | null;
+    asuntoAcuse?: string | null;
+    /**
+     * Va después del saludo con el nombre. Qué pasa ahora y en cuánto respondemos (PH-023). Sin este texto, el acuse no se envía.
+     */
     textoAcuse?: string | null;
   };
   analytics?: {
@@ -5159,8 +5253,11 @@ export interface AjustesSelect<T extends boolean = true> {
     | {
         exito?: T;
         queSigue?: T;
+        tituloPasos?: T;
+        tituloContacto?: T;
         error?: T;
         enviarAcuse?: T;
+        asuntoAcuse?: T;
         textoAcuse?: T;
       };
   analytics?:

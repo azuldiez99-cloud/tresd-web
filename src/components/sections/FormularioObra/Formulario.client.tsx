@@ -1,14 +1,20 @@
 'use client'
 
-import Link from 'next/link'
-import { type FormEvent, type ReactNode, useActionState, useEffect, useRef, useState } from 'react'
+import { type FormEvent, useActionState, useEffect, useRef, useState } from 'react'
 
-import { EnlaceWhatsApp } from '@/components/layout/EnlaceWhatsApp'
+import {
+  AlertaGeneral,
+  Campo,
+  CamposOcultos,
+  Consentimiento,
+  Exito,
+  type TextosFormulario,
+} from '@/components/forms/partes'
+import { Turnstile } from '@/components/forms/Turnstile.client'
 import {
   ACEPTA_ADJUNTOS,
   adjuntosValidos,
   archivosDelFormulario,
-  CAMPO_TRAMPA,
   erroresPorCampo,
   esquemaObra,
   ETAPAS_OBRA,
@@ -20,11 +26,7 @@ import { UI } from '@/lib/ui-strings'
 
 const F = UI.formulario
 
-export type TextosFormulario = {
-  exito: string
-  queSigue: string | null
-  error: string | null
-}
+export type { TextosFormulario }
 
 /** El server action llega como prop desde la sección (así este módulo no carga Payload). */
 export type AccionFormulario = (
@@ -40,6 +42,8 @@ type Props = {
   /** Ruta de la política de privacidad (link del consentimiento). */
   privacidad: string
   origen: string
+  /** Clave pública de Turnstile (null: sin verificación, solo honeypot y límite). */
+  claveTurnstile?: string | null
 }
 
 const INICIAL: EstadoFormulario = { estado: 'inicial' }
@@ -60,43 +64,6 @@ const ORDEN = [
   'consentimiento',
 ]
 
-function Campo({
-  id,
-  rotulo,
-  opcional,
-  ayuda,
-  error,
-  children,
-}: {
-  id: string
-  rotulo: string
-  opcional?: boolean
-  ayuda?: string
-  error?: string
-  children: (describe: string | undefined) => ReactNode
-}) {
-  const describe = [ayuda && `${id}-ayuda`, error && `${id}-error`].filter(Boolean).join(' ')
-  return (
-    <div className="campo">
-      <label htmlFor={id} className="campo-rotulo">
-        {rotulo}
-        {opcional && <span className="text-fg-muted"> {F.opcional}</span>}
-      </label>
-      {ayuda && (
-        <p id={`${id}-ayuda`} className="campo-ayuda">
-          {ayuda}
-        </p>
-      )}
-      {children(describe || undefined)}
-      {error && (
-        <p id={`${id}-error`} className="campo-error">
-          {error}
-        </p>
-      )}
-    </div>
-  )
-}
-
 /**
  * Formulario de obra (docs/09 §4.2, docs/04 §7). Server action con useActionState: funciona sin
  * JS. Con JS valida antes de enviar con el mismo esquema, lleva el foco al primer error y, si el
@@ -109,6 +76,7 @@ export function FormularioObra({
   whatsapp,
   privacidad,
   origen,
+  claveTurnstile = null,
 }: Props) {
   const [estado, accion, enviando] = useActionState(enviar, INICIAL)
   const [erroresLocales, setErroresLocales] = useState<Record<string, string> | null>(null)
@@ -147,17 +115,8 @@ export function FormularioObra({
     setErroresLocales(null)
   }
 
-  if (estado.estado === 'ok') {
-    return (
-      <div className="formulario-exito" role="status">
-        <h3 ref={exito} tabIndex={-1} className="text-h3 text-fg-heading">
-          {textos.exito.replace('{nombre}', estado.nombre).replace(/,\s*\./, '.')}
-        </h3>
-        {textos.queSigue && <p className="mt-3 whitespace-pre-line">{textos.queSigue}</p>}
-        {whatsapp && <EnlaceWhatsApp href={whatsapp} className="mt-6" />}
-      </div>
-    )
-  }
+  if (estado.estado === 'ok')
+    return <Exito refTitulo={exito} nombre={estado.nombre} textos={textos} whatsapp={whatsapp} />
 
   const general = estado.estado === 'error' ? estado.general : undefined
 
@@ -170,19 +129,8 @@ export function FormularioObra({
       className="formulario"
       aria-describedby={general ? 'formulario-error' : undefined}
     >
-      <input type="hidden" name="origen" value={origen} />
-      {/* Trampa para bots: fuera de la vista y del orden de tabulación. */}
-      <div className="sr-only" aria-hidden="true">
-        <label htmlFor={CAMPO_TRAMPA}>{F.trampa}</label>
-        <input id={CAMPO_TRAMPA} name={CAMPO_TRAMPA} tabIndex={-1} autoComplete="off" />
-      </div>
-
-      {general && (
-        <div id="formulario-error" role="alert" className="formulario-alerta">
-          <p>{general}</p>
-          {whatsapp && <EnlaceWhatsApp href={whatsapp} className="mt-4" />}
-        </div>
-      )}
+      <CamposOcultos origen={origen} />
+      {general && <AlertaGeneral mensaje={general} whatsapp={whatsapp} />}
 
       <div className="formulario-grilla">
         <Campo id="empresa" rotulo={F.empresa} error={errores.empresa}>
@@ -361,30 +309,12 @@ export function FormularioObra({
         </Campo>
       </div>
 
-      <div className="campo mt-8">
-        <label className="opcion-consentimiento">
-          <input
-            type="checkbox"
-            name="consentimiento"
-            defaultChecked={v('consentimiento') === 'on'}
-            aria-invalid={Boolean(errores.consentimiento) || undefined}
-            aria-describedby={errores.consentimiento ? 'consentimiento-error' : undefined}
-            required
-          />
-          <span>
-            {F.consentimiento}{' '}
-            <Link href={privacidad} className="link">
-              {F.privacidad}
-            </Link>
-            .
-          </span>
-        </label>
-        {errores.consentimiento && (
-          <p id="consentimiento-error" className="campo-error">
-            {errores.consentimiento}
-          </p>
-        )}
-      </div>
+      <Consentimiento
+        privacidad={privacidad}
+        marcado={v('consentimiento') === 'on'}
+        error={errores.consentimiento}
+      />
+      <Turnstile claveSitio={claveTurnstile} intento={estado} />
 
       <button
         type="submit"
