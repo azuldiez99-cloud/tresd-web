@@ -1,0 +1,194 @@
+# Guía de edición del sitio de TRES D
+
+Esta guía explica cómo cambiar el contenido del sitio sin tocar código: textos, fotos, proyectos, placas, datos de contacto y lo que Google muestra. Todo se hace desde el **panel de administración**.
+
+---
+
+## 1. Entrar al panel
+
+- Abrí **`tu-dominio/admin`** (por ejemplo, `tresd.com.ar/admin`) e ingresá con tu email y contraseña.
+- Hay dos tipos de usuario:
+  - **Administrador**: puede todo, incluidos los usuarios, las redirecciones y la analítica.
+  - **Editor**: carga y publica contenido, fotos, placas y proyectos, y atiende las consultas.
+- Si olvidaste la contraseña, usá "¿Olvidaste tu contraseña?" en la pantalla de ingreso (funciona cuando esté configurado el envío de emails, Paso 4.7; mientras tanto, pedile a un administrador que te la cambie).
+
+## 2. Cómo está organizado
+
+El menú de la izquierda tiene cinco grupos:
+
+| Grupo | Qué hay | Para qué |
+|---|---|---|
+| **Contenido** | Home, Páginas, Tipologías, Proyectos, Testimonios | Lo que se lee en el sitio |
+| **Catálogo** | Placas, Familias de placas, Acabados | El catálogo de `/materiales` |
+| **Consultas** | Consultas, Adjuntos de consultas | Los pedidos de presupuesto que llegan por el sitio |
+| **Biblioteca** | Todas las fotos y archivos | Subir y ordenar imágenes |
+| **Configuración** | Contacto, Navegación, Footer, Ajustes, Redirecciones, Usuarios | Datos y textos que se repiten en todo el sitio |
+
+## 3. Lo básico: guardar, ver y publicar
+
+- **Guardar borrador**: guarda sin publicar. Nadie lo ve en el sitio.
+- **Publicar cambios**: lo publica. **El sitio se actualiza al instante**, no hace falta avisarle a nadie.
+- **Vista previa en vivo** (en Home, Páginas, Tipologías y Proyectos): muestra la página mientras escribís, en celular, tablet y computadora. Usala antes de publicar.
+- **Versiones**: Home, Páginas, Tipologías y Proyectos guardan su historial; si algo sale mal, podés volver a una versión anterior.
+- Casi todos los campos tienen una ayuda gris debajo: leela, dice para qué sirve y cuánto texto entra.
+
+### "Contenido de ejemplo"
+
+Muchos documentos traen la casilla **Contenido de ejemplo** (a la derecha). Marca lo que todavía no es real: textos de muestra, imágenes ilustrativas, datos sin confirmar.
+
+- Mientras está marcada, la página **no aparece en Google** y en el sitio se ve la etiqueta "Ejemplo".
+- Cuando el contenido ya es real y lo revisaste, **desmarcala y publicá**: la página entra sola al mapa del sitio para Google.
+- La lista completa de lo que falta confirmar está en `docs/PLACEHOLDERS.md`.
+
+## 4. Tareas frecuentes
+
+### Cambiar un texto o una sección del home
+
+1. **Contenido → Home**.
+2. Cada sección es un bloque (Hero, Quiénes somos, Servicios, Proyecto destacado, Proceso…). Abrí el que quieras y editá sus textos.
+3. Podés **reordenar** las secciones arrastrándolas, **ocultar** una sin borrarla ("Ocultar sección") y cambiar su **Fondo** (Crema, Lino, Carbón, Nogal).
+4. Los botones tienen **Texto** y **Acción**: ir a un link, abrir el formulario de presupuesto o abrir WhatsApp.
+5. Revisá la vista previa y **Publicar cambios**.
+
+### Cambiar una foto
+
+1. **Biblioteca → Crear nuevo** y subí la foto (hasta 15 MB).
+2. Completá:
+   - **Texto alternativo**: qué se ve y por qué importa ("Cocina en melamina roble con isla y alacenas hasta el techo"). Lo leen los lectores de pantalla y Google. Es obligatorio.
+   - **Origen de la imagen**: Foto real, Render, Imagen generada, Stock o Gráfica. Solo una **foto real** puede presentarse como un trabajo hecho.
+   - **Punto focal**: tocá en la foto el centro de lo importante. Así, cuando se recorta para celular, no se pierde el mueble.
+3. Volvé al documento (el home, un proyecto, una placa) y elegí la foto nueva en su campo de imagen. **Publicar cambios**.
+
+Buenas fotos para el sitio:
+
+- **Tamaño**: 2560 px de ancho o más para las que van a pantalla completa y 1600 px o más para el resto, en JPG de alta calidad. El sistema genera solo los tamaños y formatos livianos.
+- **Nombre del archivo** descriptivo antes de subirlo: `placard-melamina-blanca-puertas-corredizas.jpg`, no `IMG_2034.jpg`.
+- **Estilo**: luz natural lateral, verticales derechas, el mueble como protagonista, nada de filtros ni HDR exagerado.
+- **Fotos que conviene tener**:
+  - una horizontal y una vertical por tipo de mueble;
+  - detalles: cantos, uniones, herrajes, interiores de cajones;
+  - el taller trabajando: corte, canteado, CNC, armado;
+  - el equipo, con permiso;
+  - una instalación en obra;
+  - en el edificio de 85 departamentos, la misma toma en 3 unidades para mostrar que todas quedan iguales;
+  - las placas con luz difusa y de frente.
+
+### Agregar o editar un proyecto
+
+1. **Contenido → Proyectos → Crear nuevo**.
+2. Datos principales:
+   - **Título**, **Tipo de proyecto**, **Unidades**, **Año**, **Ubicación**, **Alcance**.
+   - **Cliente**: solo con permiso. Marcá "El cliente autorizó que se lo nombre".
+   - **Resumen**: una o dos frases; se usa también en los listados.
+3. Imágenes:
+   - **Portada** (obligatoria).
+   - **Galería por ambiente**: cocina, baño, dormitorio… cada foto con su ambiente y un epígrafe si hace falta.
+   - Si las imágenes no son fotos de esa obra, marcá **Imágenes ilustrativas (demostración conceptual)**: el sitio muestra el aviso "Imágenes ilustrativas" y no las presenta como la obra real.
+4. Contenido y relaciones:
+   - **Relato del proyecto**: el caso contado con texto, citas y fotos.
+   - **Tipologías** y **Materiales usados**: arman los links a esas páginas.
+   - **Destacado**: lo lleva al home.
+5. **Publicar cambios**. Aparece solo en `/proyectos` y en su página propia.
+6. El orden de la lista se cambia arrastrando en **Proyectos**.
+
+### Agregar o editar una placa del catálogo
+
+1. **Catálogo → Placas → Crear nuevo**.
+2. Datos de la placa:
+   - **Nombre** tal como lo dice la marca, más **Código** y **Marca** si los tenés.
+   - **Familia** (Maderas, Lisos…), **Tono** (claro, medio, oscuro) y **Acabado**.
+3. Imágenes:
+   - **Textura (imagen cuadrada)**: la muestra de cerca, de 1200 px o más.
+   - **Imagen de ambiente**: opcional.
+4. Otros datos:
+   - **Carácter y uso**: una línea sobre dónde queda bien.
+   - **Espesores** y **Formato**.
+   - **Disponible**: si la desmarcás, deja de mostrarse.
+   - **Destacada**: aparece primero y en el adelanto del home.
+5. **Guardar**. Aparece en `/materiales` con sus filtros; no hace falta nada más.
+6. Las familias y los acabados se editan en su propia sección del Catálogo.
+
+### Tipologías (cocinas, placares, baños…)
+
+**Contenido → Tipologías**. Cada una es una página de `/muebles-a-medida`. Tiene:
+
+- **Nombre** y **Titular (H1)**, que es lo que la gente busca: "Cocinas a medida".
+- **Resumen**, **Imagen de portada** y **Galería** (de 3 a 12 fotos).
+- **Materiales sugeridos**, **Proyectos relacionados** y **Tipologías afines**.
+- **Contenido adicional**: textos y preguntas frecuentes.
+
+Los títulos de las secciones que comparten todas las tipologías ("Qué resolvemos", "Cómo trabajamos"…) están en **Ajustes → Páginas de tipología**.
+
+### Páginas (Nosotros, Fabricación, Contacto, legales…)
+
+- **Contenido → Páginas**. Cada página tiene **Título**, **Bajada** y sus secciones, que se agregan como en el home.
+- **Una página nueva se publica sola** en `tu-dominio/su-slug`. El **Slug** es la parte de la URL y se completa solo; ver "Cambiar una URL".
+- La **Política de privacidad** es una página más. Si cambian los datos que piden los formularios o se agrega Google Analytics, **hay que actualizarla**.
+
+### Datos de contacto y WhatsApp
+
+**Configuración → Contacto**. Cada dato (teléfono, WhatsApp, email, dirección, localidad, horarios…) tiene dos partes:
+
+- **Valor**: el dato. El WhatsApp va **solo con números**, con código de país y sin "+": `5492995958060`.
+- **Confirmado**: marcalo cuando el dato es el definitivo. Google solo recibe datos confirmados, y un dato sin confirmar no se publica cuando se apagan los avisos de ejemplo.
+
+En la misma pantalla están también:
+
+- la **zona de trabajo**, con las localidades por provincia; es la lista que se ve en Nosotros y en Contacto;
+- las **redes**;
+- los **mensajes de WhatsApp**, el texto con el que se abre la conversación, uno por contexto: general, obra, tipología y placa.
+
+### Menú y footer
+
+- **Configuración → Navegación**: los ítems del menú (con sus submenús) y el botón de presupuesto del header.
+- **Configuración → Footer**: la frase, las columnas de links, los links legales y si se muestran los datos de contacto.
+
+### Lo que Google muestra (SEO)
+
+Páginas, Tipologías, Proyectos y Home tienen una pestaña **SEO**:
+
+- **Título**: lo que aparece en Google y en la pestaña del navegador. Hasta **60 caracteres**; el sitio le agrega " · TRES D Amoblamientos".
+- **Descripción**: el texto debajo del título en Google. Entre **140 y 160 caracteres**: qué es, un beneficio y una acción ("Pedí tu presupuesto").
+- **Imagen**: la que se ve al compartir el link por WhatsApp o redes; si no ponés una, se usa la principal.
+- **Ocultar de los buscadores**: para páginas que no tienen que aparecer en Google, como la política de privacidad.
+
+La plantilla del título y la descripción por defecto están en **Ajustes → General → SEO por defecto**.
+
+### Cambiar una URL (slug)
+
+Si cambiás el **Slug** de algo ya publicado, el sistema crea **solo** una redirección desde la dirección vieja: los links y Google no se rompen. Las redirecciones se ven en **Configuración → Redirecciones**.
+
+### Consultas que llegan por el sitio
+
+- **Consultas** reúne cada pedido de `/presupuesto` y del formulario de obras de `/constructoras`. Cada uno trae:
+  - los datos de la persona y qué necesita;
+  - los adjuntos (planos o fotos);
+  - desde qué página llegó y de qué campaña.
+- Usá el **Estado** (Nueva, En curso, Presupuestada, Cerrada) y las **Notas internas** para el seguimiento; filtrá la lista por estado o tipo.
+- Cada consulta nueva también llega por email, en cuanto esté configurado el envío (Paso 4.7).
+- El mensaje de éxito, el error y el email de acuse al cliente se editan en **Ajustes → Formularios**.
+
+### Textos fijos del sitio
+
+**Configuración → Ajustes** tiene, por pestañas:
+
+- los textos que comparten las tipologías, los proyectos y la ficha de una placa;
+- la **página no encontrada** (404);
+- los **formularios**;
+- el **aviso de imágenes ilustrativas**;
+- el interruptor **Mostrar avisos de contenido de ejemplo**, que se apaga una sola vez, al lanzar, cuando todo el contenido es real.
+
+## 5. Qué conviene evitar
+
+- **Borrar** una foto de la Biblioteca que se usa en otro lado: primero reemplazala en el documento.
+- Presentar como obra propia imágenes que no lo son: para eso están "Origen de la imagen" e "Imágenes ilustrativas".
+- Nombrar clientes o publicar testimonios sin su permiso.
+- Títulos en mayúsculas o con signos de exclamación: el diseño ya da la jerarquía.
+- Cambiar slugs sin necesidad: funciona, pero la URL nueva tarda en posicionarse en Google.
+
+## 6. Cuándo llamar al desarrollo
+
+- Una sección o un tipo de página que no existe (el panel solo arma con las secciones disponibles).
+- Cambiar colores, tipografías o el diseño de una sección.
+- Problemas para ingresar, usuarios nuevos de administrador, dominio, emails que no llegan.
+- Cualquier error que se repita: anotá la página, qué hiciste y, si podés, una captura.
