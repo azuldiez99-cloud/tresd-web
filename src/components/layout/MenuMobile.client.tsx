@@ -101,7 +101,7 @@ export function MenuMobile({ id, abierto, onCerrar, items, cta, telefono, whatsa
             <ul className="flex flex-wrap gap-x-8 gap-y-3 text-lead">
               {telefono && (
                 <li>
-                  <a href={telefono.href} className="link">
+                  <a href={telefono.href} className="link inline-flex min-h-11 items-center">
                     {telefono.texto}
                   </a>
                 </li>
@@ -112,7 +112,7 @@ export function MenuMobile({ id, abierto, onCerrar, items, cta, telefono, whatsa
                     href={whatsapp.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link inline-flex items-center gap-2"
+                    className="link inline-flex min-h-11 items-center gap-2"
                   >
                     <IconoWhatsApp />
                     {UI.contacto.whatsapp}

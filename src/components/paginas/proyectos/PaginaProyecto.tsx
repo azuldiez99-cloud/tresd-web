@@ -40,7 +40,9 @@ function Enlaces({ items }: { items: { nombre: string; href: string }[] }) {
       {items.map((item, i) => (
         <Fragment key={item.href}>
           {i > 0 && (i === items.length - 1 ? ' y ' : ', ')}
-          <TextLink href={item.href}>{item.nombre}</TextLink>
+          <TextLink href={item.href} className="area-tactil">
+            {item.nombre}
+          </TextLink>
         </Fragment>
       ))}
     </>

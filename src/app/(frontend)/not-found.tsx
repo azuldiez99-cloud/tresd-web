@@ -48,7 +48,7 @@ export default async function NoEncontrada() {
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
             {cta && <BotonCta cta={cta} />}
             {t?.ctaInicio && (
-              <Link href="/" className="link">
+              <Link href="/" className="link area-tactil">
                 {t.ctaInicio}
               </Link>
             )}

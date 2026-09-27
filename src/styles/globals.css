@@ -255,6 +255,21 @@
     }
   }
 
+  /* Área táctil de 44 × 44 px (docs/10 §1.3) para links sueltos de una línea (migas, "Volvé al
+   * inicio", datos de contacto) sin mover el layout: una capa invisible centrada que agranda la zona
+   * que recibe el toque. Los porcentajes son del propio link; si ya mide 44, no crece. No usar en
+   * listas apiladas (las zonas se pisarían): ahí va min-h-11 en el link. */
+  .area-tactil {
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: min(0px, calc((100% - 2.75rem) / 2));
+      inset-inline: min(0px, calc((100% - 2.75rem) / 2));
+    }
+  }
+
   .input {
     width: 100%;
     min-height: 3rem;
@@ -1689,6 +1704,8 @@
   .filtro-opcion {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
     min-height: 2.75rem;
     color: var(--fg-muted);
     text-decoration-line: underline;

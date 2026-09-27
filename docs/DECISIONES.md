@@ -352,6 +352,18 @@ Decisión:
 Alternativas descartadas: títulos armados en código a partir del nombre (contenido en el código, CLAUDE.md §5.3); dejar las rutas fijas siempre en el sitemap (Google recibe una URL `noindex` como candidata, señal contradictoria); sacar las máscaras del titular (se pierde la entrada del hero).
 Consecuencias: **mientras todo el contenido sea de ejemplo, el sitemap tiene solo el home y `/llms.txt` solo los datos de la empresa**: al validar cada página con TRES D (quitar "Contenido de ejemplo"), entra sola. Los 3 proyectos de ejemplo comparten descripción (son `noindex` y se reemplazan, PH-034). Después de `pnpm seed` hay que borrar `.next/cache` antes del build local: el seed escribe fuera de Next y la caché de datos no se entera (en producción los cambios pasan por /admin y sus hooks). El Rich Results Test necesita una URL pública: queda para el 4.7. Favicon y `apple-touch-icon` siguen esperando un isotipo (D-029, PH-021).
 
+### D-040 — Zonas de toque de 44 px sin mover el layout y auditoría de accesibilidad permanente
+Estado: Propuesta · Fecha: 2026-09-26 · Paso: 4.2 · Ajusta: docs/10 §1.3 y §1.6
+Contexto: la auditoría del Paso 4.2 (axe con WCAG 2.2 AA y best-practice en 16 rutas × 2 anchos y en los estados abiertos, Tab por cada página, reflow a 320, texto al 200 %, árbol de accesibilidad) dio 0 violaciones de axe. Lo que no cumplía docs/10 eran las zonas de toque: links del footer de 26 px, migas de 21, teléfono/WhatsApp/email/redes y links sueltos ("Volvé al inicio", "Limpiar filtros", la ficha del proyecto) por debajo de 44 px. WCAG 2.2 AA pide 24; docs/10, 44.
+Decisión:
+- **Listas apiladas** (columnas del footer, contactos del menú): el link mide 44 px de alto (`min-h-11`), sin separación extra entre ítems.
+- **Links sueltos de una línea** (migas, contacto, redes, links de sección, ficha del proyecto): clase **`.area-tactil`**, una capa invisible centrada que lleva la zona a 44 × 44 sin cambiar el diseño; si el link ya mide eso, no crece.
+- **Links dentro de un párrafo** quedan como están: es la excepción de WCAG 2.5.8 para texto corrido.
+- El email del formulario comparte la ayuda y el error de "teléfono o email" (`aria-describedby`).
+- **`tests/e2e/a11y.e2e.spec.ts`**: axe en todas las rutas (1440 y 360), estados abiertos, primer Tab al skip link, zonas de toque y reflow a 320. Una ruta nueva se suma a su lista.
+Alternativas descartadas: subir todos los links a 44 px de alto (el footer y las migas crecían sin necesidad visual); padding en links inline (el área crece pero se pisa entre líneas).
+Consecuencias: la prueba con lector de pantalla real (NVDA o VoiceOver) no se puede automatizar: queda como verificación manual (checklist en PROGRESO). Los specs que usan /dev/estilos solo corren contra dev.
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.

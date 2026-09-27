@@ -35,7 +35,7 @@ export default function ErrorDePagina({
           <button type="button" className="btn btn-primary" onClick={reset}>
             {UI.error.reintentar}
           </button>
-          <Link href="/contacto" className="link">
+          <Link href="/contacto" className="link area-tactil">
             {UI.error.contacto}
           </Link>
         </div>

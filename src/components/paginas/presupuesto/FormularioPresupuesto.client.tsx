@@ -7,6 +7,7 @@ import {
   Campo,
   CamposOcultos,
   Consentimiento,
+  describeEmail,
   Exito,
   type TextosFormulario,
 } from '@/components/forms/partes'
@@ -202,7 +203,7 @@ export function FormularioPresupuesto({
               autoComplete="email"
               defaultValue={v('email')}
               aria-invalid={Boolean(errores.email) || undefined}
-              aria-describedby={d}
+              aria-describedby={describeEmail(d, errores.telefono)}
             />
           )}
         </Campo>

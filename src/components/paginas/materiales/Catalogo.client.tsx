@@ -228,7 +228,7 @@ export function Catalogo({ placas, familias, whatsapp, textos, mostrarAvisos, ru
             {C.cantidad(visibles.length)}
           </p>
           {hayFiltros(actual) && (
-            <button type="button" className="link text-small" onClick={limpiar}>
+            <button type="button" className="link area-tactil text-small" onClick={limpiar}>
               {C.limpiar}
             </button>
           )}

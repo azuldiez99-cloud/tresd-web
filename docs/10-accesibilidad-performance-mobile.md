@@ -41,6 +41,7 @@ Ver `docs/07` §5 (`prefers-reduced-motion`).
 - `@axe-core/playwright` en todas las rutas en CI (0 violaciones serias/críticas).
 - Recorrido manual con teclado en cada paso de UI.
 - Prueba con lector de pantalla (VoiceOver o NVDA) en el Paso 4.2: header, menú, hero, catálogo, formulario.
+- **Implementado (Paso 4.2, D-040):** `tests/e2e/a11y.e2e.spec.ts` corre axe (WCAG 2.2 AA) en todas las rutas en 1440 y 360 y en los estados abiertos, el skip link como primer Tab, zonas de toque de 44 px y reflow a 320. Links sueltos: clase `.area-tactil`; listas apiladas: `min-h-11`. El lector de pantalla real queda como prueba manual.
 
 ---
 
