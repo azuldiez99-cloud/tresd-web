@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { FormularioObra } from '@/components/sections/FormularioObra/Formulario.client'
@@ -177,14 +177,27 @@ describe('FormularioObra (componente)', () => {
     )
   })
 
-  it('al enviar incompleto marca los errores y lleva el foco al primero, sin enviar', () => {
+  it('al enviar incompleto marca los errores y lleva el foco al primero, sin enviar', async () => {
     render(<FormularioObra {...props} />)
+    // La validación llega cuando la persona entra al formulario (D-041).
+    fireEvent.focusIn(screen.getByLabelText('Empresa'))
+    await vi.dynamicImportSettled()
     fireEvent.submit(screen.getByRole('button', { name: 'Enviar consulta' }).closest('form')!)
     const empresa = screen.getByLabelText('Empresa')
     expect(empresa.getAttribute('aria-invalid')).toBe('true')
     expect(document.activeElement).toBe(empresa)
     expect(screen.getByText('Contanos el nombre de la empresa.').id).toBe('empresa-error')
     expect(empresa.getAttribute('aria-describedby')).toContain('empresa-error')
+    expect(guardar).not.toHaveBeenCalled()
+  })
+
+  it('si se envía antes de que llegue la validación, el envío sigue y valida el servidor', async () => {
+    render(<FormularioObra {...props} />)
+    fireEvent.submit(screen.getByRole('button', { name: 'Enviar consulta' }).closest('form')!)
+    // Los errores llegan igual, desde el server action (como sin JavaScript).
+    await waitFor(() =>
+      expect(screen.getByLabelText('Empresa').getAttribute('aria-invalid')).toBe('true'),
+    )
     expect(guardar).not.toHaveBeenCalled()
   })
 })

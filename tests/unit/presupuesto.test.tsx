@@ -285,8 +285,10 @@ describe('FormularioPresupuesto (componente)', () => {
     )
   })
 
-  it('"Otra consulta" sin mensaje: marca el mensaje y no envía', () => {
+  it('"Otra consulta" sin mensaje: marca el mensaje y no envía', async () => {
     render(<FormularioPresupuesto {...props} preseleccion={[]} />)
+    fireEvent.focusIn(screen.getByLabelText('Nombre'))
+    await vi.dynamicImportSettled()
     fireEvent.click(screen.getByRole('checkbox', { name: 'Otra consulta' }))
     fireEvent.change(screen.getByLabelText('Nombre'), { target: { value: 'Laura' } })
     fireEvent.change(screen.getByLabelText('Teléfono o WhatsApp'), { target: { value: '299' } })

@@ -10,9 +10,9 @@ import { type EstadoFormulario as EstadoComun, lista, texto } from './comun'
  * el servidor (docs/04 §7).
  */
 
-/** Opciones que no son tipologías del CMS. */
-export const OTRO_MUEBLE = 'otro-mueble'
-export const OTRA_CONSULTA = 'otra-consulta'
+import { OTRA_CONSULTA } from './opciones'
+
+export { OTRA_CONSULTA, OTRO_MUEBLE } from './opciones'
 
 const E = UI.formulario.errores
 

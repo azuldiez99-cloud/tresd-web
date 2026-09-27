@@ -12,17 +12,10 @@ import {
   type TextosFormulario,
 } from '@/components/forms/partes'
 import { Turnstile } from '@/components/forms/Turnstile.client'
-import {
-  ACEPTA_ADJUNTOS,
-  adjuntosValidos,
-  archivosDelFormulario,
-  erroresPorCampo,
-  esquemaObra,
-  ETAPAS_OBRA,
-  type EstadoFormulario,
-  leerFormularioObra,
-  type ValoresObra,
-} from '@/lib/forms/obra'
+import { useValidador } from '@/components/forms/useValidador'
+import { ACEPTA_ADJUNTOS } from '@/lib/forms/comun'
+import type { EstadoFormulario, ValoresObra } from '@/lib/forms/obra'
+import { ETAPAS_OBRA } from '@/lib/forms/opciones'
 import { UI } from '@/lib/ui-strings'
 
 const F = UI.formulario
@@ -83,6 +76,7 @@ export function FormularioObra({
   const [erroresLocales, setErroresLocales] = useState<Record<string, string> | null>(null)
   const formulario = useRef<HTMLFormElement>(null)
   const exito = useRef<HTMLHeadingElement>(null)
+  const { validador, precargar } = useValidador()
 
   const errores = erroresLocales ?? (estado.estado === 'error' ? estado.errores : {})
   const valores: Partial<ValoresObra> = estado.estado === 'error' ? estado.valores : {}
@@ -103,10 +97,8 @@ export function FormularioObra({
   }, [estado])
 
   const alEnviar = (e: FormEvent<HTMLFormElement>) => {
-    const fd = new FormData(e.currentTarget)
-    const resultado = esquemaObra.safeParse(leerFormularioObra(fd))
-    const lista = resultado.success ? {} : erroresPorCampo(resultado.error)
-    if (!adjuntosValidos(archivosDelFormulario(fd))) lista.adjuntos = F.errores.archivos
+    // Sin el validador todavía (caso raro: se envía apenas carga), valida el servidor.
+    const lista = validador.current?.validarObra(new FormData(e.currentTarget)) ?? {}
     if (Object.keys(lista).length > 0) {
       e.preventDefault()
       setErroresLocales(lista)
@@ -126,6 +118,9 @@ export function FormularioObra({
       ref={formulario}
       action={accion}
       onSubmit={alEnviar}
+      onFocus={precargar}
+      onPointerEnter={precargar}
+      onTouchStart={precargar}
       noValidate
       className="formulario"
       aria-describedby={general ? 'formulario-error' : undefined}

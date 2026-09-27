@@ -32,6 +32,11 @@ const nextConfig: NextConfig = {
   // La imagen para compartir lee la paleta de tokens.css en el servidor (docs/08 §2).
   outputFileTracingIncludes: { '/og': ['./src/styles/tokens.css'] },
   images: {
+    // Anchos de los srcset (D-041): los de pantallas reales (mobile 1x–3x, desktop hasta 1440 en
+    // retina) sin los intermedios de Next. Con 60 imágenes en el home, cada ancho de más son ~1 KB
+    // de HTML y una variante más que generar y cachear.
+    deviceSizes: [640, 828, 1080, 1440, 1920, 2560],
+    imageSizes: [64, 128, 256, 384],
     localPatterns: [
       {
         pathname: '/api/media/file/**',

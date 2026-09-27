@@ -364,6 +364,18 @@ Decisión:
 Alternativas descartadas: subir todos los links a 44 px de alto (el footer y las migas crecían sin necesidad visual); padding en links inline (el área crece pero se pisa entre líneas).
 Consecuencias: la prueba con lector de pantalla real (NVDA o VoiceOver) no se puede automatizar: queda como verificación manual (checklist en PROGRESO). Los specs que usan /dev/estilos solo corren contra dev.
 
+### D-041 — Performance: fuentes livianas, validación diferida, srcset recortado y presupuesto de JS a revisar
+Estado: Propuesta (el presupuesto de JS espera confirmación de la usuaria) · Fecha: 2026-09-27 · Paso: 4.3 · Ajusta: docs/10 §3.2
+Contexto: Lighthouse mobile en el build de producción dio Performance 49 en el home, A11y 100, CLS 0. Se encontró: 4 archivos de fuentes precargados (~257 KB, `latin` + `latin-ext` y la mono), **zod y el código de los formularios en todas las páginas** (96 KB gzip, 88 sin usar: Turbopack junta en un grupo todas las islas que la página referencia, y RenderBlocks referencia el formulario de obra), `srcset` con 8 anchos hasta 3840 en 60 imágenes. El JS de base de Next 16 + React 19 (react-dom, router, runtime) ya son ~118 KB gzip. Esta PC (benchmark de CPU 590–914, 3,8 GB de RAM) da resultados que varían ±50 % entre corridas (una misma página: 39 y 90).
+Decisión:
+- **Fuentes solo con el subset `latin`** (cubre el español) y la mono **sin precarga**: se precargan solo la del H1 y la del cuerpo (docs/10 §3.2), 112 KB en total.
+- **Validación de los formularios diferida**: las opciones que usa la UI pasan a `lib/forms/opciones.ts` (sin zod) y la validación (`lib/forms/validar.ts`, con zod) llega con `import()` al primer foco, puntero o toque sobre el formulario (`useValidador`). Si alguien envía antes de que llegue, valida el servidor, igual que sin JS. `next/dynamic` desde el servidor no alcanzaba: Turbopack igual lo agrupaba.
+- **`images.deviceSizes` [640, 828, 1080, 1440, 1920, 2560] e `imageSizes` [64, 128, 256, 384]**: srcset más cortos y menos variantes que generar y cachear.
+- **Medición calibrada**: en esta PC, Lighthouse con `--throttling.cpuSlowdownMultiplier=2` (la calibración que Lighthouse indica para un benchmark de ~800); la medición que vale es **PageSpeed Insights sobre la URL publicada** (Paso 4.7).
+- **Propuesta: presupuesto de JS del home en "código propio ≤ 60 KB gzip" más la base del framework**, en lugar de 130 KB totales: la base de Next 16 + React 19 ya ocupa ~118 KB y no se puede recortar sin cambiar de stack. Hoy el código propio del home suma ~55 KB.
+Alternativas descartadas: `content-visibility: auto` en las secciones bajo el pliegue (la ganancia no se pudo medir en esta PC y complica las anclas y la escena fija del Proceso; queda como candidata si PSI da < 90); quitar el eje `opsz` de Fraunces (docs/02 lo usa en los titulares grandes); sacar animaciones o islas (identidad > performance mientras se cumplan los mínimos).
+Consecuencias: JS del home de 173 KB gzip transferidos (antes ~270 con zod); fuentes 131 KB (antes ~257); A11y 100 y CLS 0 en todas las rutas medidas; BP 96 solo por el `favicon.ico` que falta (va con las imágenes, al final) y SEO 69 solo por el `noindex` local. Performance calibrada 57–90 según la corrida y la página: **el criterio "≥ 90" queda sin verificar hasta medir con PSI en el 4.7**. Si ahí no llega, los siguientes candidatos son `content-visibility`, reducir el DOM duplicado del menú y el placeholder blur solo en imágenes grandes.
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.

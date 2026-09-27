@@ -90,6 +90,7 @@ Ver `docs/07` §5 (`prefers-reduced-motion`).
 - Mapas: imagen estática o link; nada de iframe de Google Maps en el home.
 - Sin scripts de terceros en la carga inicial; analytics con `strategy="afterInteractive"` o `lazyOnload`.
 - Revisar el bundle con `@next/bundle-analyzer` en el Paso 4.3.
+- **Medido en el Paso 4.3 (D-041):** Lighthouse 12 con npx (sin dependencia nueva) y perfiles de Chrome en lugar del bundle-analyzer. Fuentes solo `latin` con 2 precargadas; la validación de formularios (zod) llega con `import()`; `deviceSizes`/`imageSizes` recortados. En una PC lenta, calibrar Lighthouse con `--throttling.cpuSlowdownMultiplier` según su benchmark; la medición válida es PageSpeed Insights sobre la URL publicada. El presupuesto de JS de 130 KB no deja lugar a la base de Next 16 + React 19 (~118 KB): propuesta de medir el código propio (≤ 60 KB).
 
 ---
 
