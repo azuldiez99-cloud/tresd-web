@@ -859,6 +859,23 @@
     }
   }
 
+  /* Sin JS el visor no cambia de imagen: cada servicio muestra la suya en una tercera columna,
+   * como la miniatura de mobile (docs/07 §4: contenido visible sin JS). */
+  @media (min-width: 64rem) and (scripting: none) {
+    .servicio {
+      grid-template-columns: 3rem 1fr 10rem;
+    }
+
+    .servicio-miniatura {
+      display: block;
+      width: 10rem;
+    }
+
+    .servicio-visor {
+      display: none;
+    }
+  }
+
   /* ── Carril horizontal (P-STRIP, docs/07 §3): scroll nativo con scroll-snap. El primer ítem se
    * alinea con el contenido y la tira sangra hasta el borde derecho de la pantalla. ── */
   .carril-pista {
