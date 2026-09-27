@@ -125,14 +125,23 @@ test.describe('Accesibilidad · mobile 360', () => {
     expect(await tactilesChicos(page)).toEqual([])
   })
 
-  test('a 320 px ninguna ruta scrollea en horizontal (reflow, WCAG 1.4.10)', async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 640 })
-    for (const ruta of RUTAS) {
-      await page.goto(ruta)
-      expect(
-        await page.evaluate(() => document.documentElement.scrollWidth),
-        ruta,
-      ).toBeLessThanOrEqual(320)
-    }
-  })
+  // 320 (reflow, WCAG 1.4.10), tablet vertical y celular apaisado (QA del Paso 4.4, docs/10 §2).
+  for (const vista of [
+    { width: 320, height: 640 },
+    { width: 820, height: 1180 },
+    { width: 844, height: 390 },
+  ]) {
+    test(`a ${vista.width} × ${vista.height} ninguna ruta scrollea en horizontal`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(vista)
+      for (const ruta of RUTAS) {
+        await page.goto(ruta)
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+          ruta,
+        ).toBeLessThanOrEqual(vista.width)
+      }
+    })
+  }
 })
