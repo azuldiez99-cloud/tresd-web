@@ -41,7 +41,7 @@ export function ProcesoResumido({
             </li>
           ))}
         </Reveal>
-        <Link href={link.href} className="link mt-10 inline-block">
+        <Link href={link.href} className="link area-tactil mt-10 inline-block">
           {link.label}
           <span aria-hidden="true"> →</span>
         </Link>

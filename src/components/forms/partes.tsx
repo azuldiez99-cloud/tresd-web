@@ -55,6 +55,14 @@ export function Campo({
   )
 }
 
+/**
+ * El email comparte la ayuda y el error de contacto del teléfono ("dejanos al menos uno de los
+ * dos"): quien llega al email con el lector de pantalla también los escucha.
+ */
+export function describeEmail(propio: string | undefined, errorContacto?: string): string {
+  return [propio, 'telefono-ayuda', errorContacto && 'telefono-error'].filter(Boolean).join(' ')
+}
+
 const sinSuscripcion = () => () => {}
 
 /**

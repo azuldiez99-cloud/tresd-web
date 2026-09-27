@@ -43,10 +43,10 @@ test.describe('Institucionales · desktop 1440', () => {
     expect((await axe(page)).violations).toEqual([])
   })
 
-  test('la ruta genérica no publica la privacidad todavía ni páginas inexistentes', async ({
+  test('la ruta genérica publica la privacidad (desde el 3.7) y da 404 en páginas inexistentes', async ({
     request,
   }) => {
-    expect((await request.get('/politica-de-privacidad')).status()).toBe(404)
+    expect((await request.get('/politica-de-privacidad')).status()).toBe(200)
     expect((await request.get('/pagina-que-no-existe')).status()).toBe(404)
   })
 })

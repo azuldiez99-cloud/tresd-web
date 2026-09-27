@@ -75,10 +75,13 @@ export async function Footer() {
               {columnas.map((col) => (
                 <div key={col.id ?? col.titulo}>
                   <h2 className="text-eyebrow text-fg-muted">{col.titulo}</h2>
-                  <ul className="mt-4 space-y-2">
+                  <ul className="mt-3">
                     {col.links.map((l) => (
                       <li key={l.id}>
-                        <Link href={l.href} className="link-nav inline-block py-1">
+                        <Link
+                          href={l.href}
+                          className="link-nav inline-flex min-h-11 min-w-11 items-center"
+                        >
                           {l.label}
                         </Link>
                       </li>
@@ -109,7 +112,7 @@ export async function Footer() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {legales.map((l) => (
                 <li key={l.id}>
-                  <Link href={l.href} className="link-nav">
+                  <Link href={l.href} className="link-nav area-tactil">
                     {l.label}
                   </Link>
                 </li>

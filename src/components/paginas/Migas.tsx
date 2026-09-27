@@ -17,7 +17,7 @@ export function Migas({ migas, className }: Props) {
         {migas.map((miga, i) =>
           i < migas.length - 1 ? (
             <li key={miga.ruta} className="flex items-center gap-x-2">
-              <Link href={miga.ruta} className="link">
+              <Link href={miga.ruta} className="link area-tactil">
                 {miga.nombre}
               </Link>
               <span aria-hidden="true">/</span>
