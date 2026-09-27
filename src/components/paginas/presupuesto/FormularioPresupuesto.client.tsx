@@ -13,20 +13,10 @@ import {
 } from '@/components/forms/partes'
 import { Turnstile } from '@/components/forms/Turnstile.client'
 import { TextLink } from '@/components/ui/TextLink'
-import {
-  ACEPTA_ADJUNTOS,
-  adjuntosValidos,
-  archivosDelFormulario,
-  erroresPorCampo,
-} from '@/lib/forms/comun'
-import {
-  type EstadoPresupuesto,
-  esquemaPresupuesto,
-  leerFormularioPresupuesto,
-  OTRA_CONSULTA,
-  OTRO_MUEBLE,
-  type ValoresPresupuesto,
-} from '@/lib/forms/presupuesto'
+import { useValidador } from '@/components/forms/useValidador'
+import { ACEPTA_ADJUNTOS } from '@/lib/forms/comun'
+import { OTRA_CONSULTA, OTRO_MUEBLE } from '@/lib/forms/opciones'
+import type { EstadoPresupuesto, ValoresPresupuesto } from '@/lib/forms/presupuesto'
 import { UI } from '@/lib/ui-strings'
 
 const F = UI.formulario
@@ -82,6 +72,7 @@ export function FormularioPresupuesto({
   const [erroresLocales, setErroresLocales] = useState<Record<string, string> | null>(null)
   const formulario = useRef<HTMLFormElement>(null)
   const exito = useRef<HTMLHeadingElement>(null)
+  const { validador, precargar } = useValidador()
 
   const errores = erroresLocales ?? (estado.estado === 'error' ? estado.errores : {})
   const valores: Partial<ValoresPresupuesto> = estado.estado === 'error' ? estado.valores : {}
@@ -103,10 +94,8 @@ export function FormularioPresupuesto({
   }, [estado])
 
   const alEnviar = (e: FormEvent<HTMLFormElement>) => {
-    const fd = new FormData(e.currentTarget)
-    const resultado = esquemaPresupuesto.safeParse(leerFormularioPresupuesto(fd))
-    const lista = resultado.success ? {} : erroresPorCampo(resultado.error)
-    if (!adjuntosValidos(archivosDelFormulario(fd))) lista.adjuntos = F.errores.archivos
+    // Sin el validador todavía (caso raro: se envía apenas carga), valida el servidor.
+    const lista = validador.current?.validarPresupuesto(new FormData(e.currentTarget)) ?? {}
     if (Object.keys(lista).length > 0) {
       e.preventDefault()
       setErroresLocales(lista)
@@ -131,6 +120,9 @@ export function FormularioPresupuesto({
       ref={formulario}
       action={accion}
       onSubmit={alEnviar}
+      onFocus={precargar}
+      onPointerEnter={precargar}
+      onTouchStart={precargar}
       noValidate
       className="formulario"
       aria-describedby={general ? 'formulario-error' : undefined}

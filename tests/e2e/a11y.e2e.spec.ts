@@ -21,10 +21,21 @@ const RUTAS = [
   '/no-existe',
 ]
 
-const axe = (page: Page) =>
-  new AxeBuilder({ page })
+/**
+ * axe mide colores: en plena transición (una frase del Proceso que se desvanece al hidratar) vería
+ * un contraste intermedio que nadie lee. Espera a que terminen las transiciones y animaciones
+ * finitas; las atadas al scroll (parallax) no terminan nunca y no cuentan.
+ */
+const axe = async (page: Page) => {
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every((a) => a.timeline !== document.timeline || a.playState !== 'running'),
+  )
+  return new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze()
+}
 
 /** Controles con zona de toque menor a 44 px (la capa de .area-tactil cuenta; los links dentro de un texto, no). */
 const tactilesChicos = (page: Page) =>

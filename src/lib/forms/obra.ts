@@ -19,12 +19,9 @@ export {
  * inmediato) y en el servidor (fuente de verdad, docs/04 §7).
  */
 
-/** Etapas de la obra: opciones del formulario y del CMS (una sola fuente). */
-export const ETAPAS_OBRA = [
-  { label: 'Proyecto', value: 'proyecto' },
-  { label: 'En construcción', value: 'construccion' },
-  { label: 'Terminación', value: 'terminacion' },
-] as const
+import { ETAPAS_OBRA } from './opciones'
+
+export { ETAPAS_OBRA }
 
 const E = UI.formulario.errores
 
