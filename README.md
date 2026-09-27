@@ -9,6 +9,8 @@ Next.js 16 + Payload CMS 3 (embebido en `/admin`) + PostgreSQL + Tailwind CSS 4.
 
 ## Primer arranque
 
+> Para probar el MVP paso a paso (qué completar, qué recorrer y qué es normal ver): **`docs/MVP.md`**.
+
 ```bash
 pnpm install
 cp .env.example .env        # completar DATABASE_URL y PAYLOAD_SECRET
