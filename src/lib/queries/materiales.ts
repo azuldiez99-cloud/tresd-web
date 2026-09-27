@@ -1,0 +1,97 @@
+import { cacheado, payload } from './cache'
+
+/** Placas marcadas como destacadas y disponibles, en el orden del catálogo (adelanto del home). */
+export const getPlacasDestacadas = cacheado(
+  async (limite: number) =>
+    (
+      await (
+        await payload()
+      ).find({
+        collection: 'materiales',
+        where: { and: [{ destacado: { equals: true } }, { disponible: { not_equals: false } }] },
+        sort: '_order',
+        limit: limite,
+        depth: 1,
+      })
+    ).docs,
+  'placas-destacadas',
+  ['materiales', 'media'],
+)
+
+/** El catálogo completo: placas disponibles, en el orden de /admin, con familia, acabado e imágenes. */
+export const getCatalogo = cacheado(
+  async () =>
+    (
+      await (
+        await payload()
+      ).find({
+        collection: 'materiales',
+        where: { disponible: { not_equals: false } },
+        sort: '_order',
+        depth: 1,
+        limit: 1000,
+        pagination: false,
+        select: {
+          nombre: true,
+          slug: true,
+          codigo: true,
+          marca: true,
+          familia: true,
+          tono: true,
+          acabado: true,
+          descripcion: true,
+          imagenTextura: true,
+          imagenAmbiente: true,
+          colorReferencia: true,
+          formato: true,
+          espesores: true,
+          destacado: true,
+          esPlaceholder: true,
+        },
+        populate: {
+          categoriasMaterial: { nombre: true, slug: true },
+          acabadosMaterial: { nombre: true },
+        },
+      })
+    ).docs,
+  'catalogo',
+  ['materiales', 'media'],
+)
+
+/** Familias del filtro, en el orden de /admin. */
+export const getFamilias = cacheado(
+  async () =>
+    (
+      await (
+        await payload()
+      ).find({
+        collection: 'categoriasMaterial',
+        sort: '_order',
+        depth: 0,
+        limit: 50,
+        select: { nombre: true, slug: true, descripcion: true },
+      })
+    ).docs,
+  'familias',
+  // Familias y acabados revalidan con el tag de materiales (src/collections/CategoriasMaterial.ts).
+  ['materiales'],
+)
+
+/** Tipologías publicadas con sus placas sugeridas (para "Usala en cocinas…" en la ficha). */
+export const getUsosDePlacas = cacheado(
+  async () =>
+    (
+      await (
+        await payload()
+      ).find({
+        collection: 'tipologias',
+        overrideAccess: false,
+        sort: '_order',
+        depth: 0,
+        limit: 50,
+        select: { nombre: true, slug: true, materialesSugeridos: true },
+      })
+    ).docs,
+  'usos-placas',
+  ['tipologias'],
+)

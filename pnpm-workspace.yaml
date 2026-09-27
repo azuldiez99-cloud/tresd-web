@@ -1,0 +1,5 @@
+# Dependencias autorizadas a correr scripts de instalación (pnpm 11)
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true

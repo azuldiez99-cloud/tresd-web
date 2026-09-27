@@ -1,0 +1,34 @@
+# Dependencias
+/node_modules
+
+# Next.js / build
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# Variables de entorno (nunca commitear; ver .env.example)
+.env
+.env*.local
+
+# Media y adjuntos subidos localmente por Payload (los adjuntos de consultas tienen datos personales)
+/media
+/adjuntos-consultas
+
+# Tests
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Varios
+.DS_Store
+*.pem
+*.log
+.vercel
+/.idea/*
+
+# Material de referencia de terceros (catálogos de proveedores): pesado y con derechos de autor
+images/*.pdf

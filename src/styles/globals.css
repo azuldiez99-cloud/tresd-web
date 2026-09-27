@@ -1,0 +1,2414 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* ── Base ── */
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 64rem) {
+    body {
+      font-size: 1.0625rem;
+    }
+  }
+
+  /* Cada sección con tema pinta su fondo y reasigna los tokens (tokens.css). */
+  [data-theme] {
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--fg-heading);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+
+  /* Foco visible en todo elemento interactivo (docs/02 §6). */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  /* Anclas de la misma página (#cotizar, saltar al contenido) con scroll suave, salvo movimiento
+   * reducido. Al cambiar de página, Next lo desactiva por el atributo data-scroll-behavior del <html>. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* ── Estilos tipográficos (docs/02 §3.1). El nivel (h1…h6) es semántica; el tamaño, una de estas clases. ── */
+@utility text-h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 1.6rem + 4.5vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+
+  & em {
+    font-family: var(--font-display-italic);
+    font-style: italic;
+  }
+}
+
+@utility text-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 1.4rem + 2.8vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
+
+  & em {
+    font-family: var(--font-display-italic);
+    font-style: italic;
+  }
+}
+
+@utility text-h3 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+@utility text-h4 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+@utility text-lead {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  line-height: 1.55;
+}
+
+@utility text-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.6;
+
+  @media (min-width: 64rem) {
+    font-size: 1.0625rem;
+  }
+}
+
+@utility text-small {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+}
+
+@utility text-nav {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+@utility text-eyebrow {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  @media (min-width: 64rem) {
+    font-size: 0.8125rem;
+  }
+}
+
+@utility text-caption {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+@utility text-medida {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Controles (docs/02 §6). Los primitivos Button y TextLink del Paso 1.5 usan estas clases. ── */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 3rem;
+    padding-inline: var(--space-5);
+    border-radius: var(--radius-control);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) ease,
+      color var(--dur-fast) ease,
+      text-decoration-thickness var(--dur-fast) ease,
+      transform 160ms var(--ease-out);
+
+    @media (min-width: 48rem) {
+      font-size: 0.9375rem;
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+  }
+
+  .btn-primary {
+    background-color: var(--cta);
+    color: var(--on-cta);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background-color: var(--cta-hover);
+        color: var(--on-cta-hover);
+      }
+    }
+  }
+
+  .btn-secondary {
+    padding-inline: 0;
+    color: var(--fg-heading);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        text-decoration-thickness: 2px;
+      }
+    }
+  }
+
+  /* Flecha opcional dentro del botón: se desplaza 4 px en hover. */
+  .btn-arrow {
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover .btn-arrow {
+      transform: translateX(4px);
+    }
+  }
+
+  .link {
+    color: var(--link);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition:
+      color var(--dur-fast) ease,
+      text-decoration-thickness var(--dur-fast) ease;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--link-hover);
+        text-decoration-thickness: 2px;
+      }
+    }
+  }
+
+  /* Área táctil de 44 × 44 px (docs/10 §1.3) para links sueltos de una línea (migas, "Volvé al
+   * inicio", datos de contacto) sin mover el layout: una capa invisible centrada que agranda la zona
+   * que recibe el toque. Los porcentajes son del propio link; si ya mide 44, no crece. No usar en
+   * listas apiladas (las zonas se pisarían): ahí va min-h-11 en el link. */
+  .area-tactil {
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: min(0px, calc((100% - 2.75rem) / 2));
+      inset-inline: min(0px, calc((100% - 2.75rem) / 2));
+    }
+  }
+
+  .input {
+    width: 100%;
+    min-height: 3rem;
+    padding-inline: var(--space-4);
+    background-color: var(--bg-surface);
+    color: var(--fg);
+    border: 1px solid var(--border-ui);
+    border-radius: var(--radius-control);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn:active,
+    .btn:hover .btn-arrow {
+      transform: none;
+    }
+  }
+
+  /* ── Dialog y Sheet (<dialog> nativo). Entrada con @starting-style; salida animada donde el
+   * navegador soporta `allow-discrete` (en el resto, cierra sin animación). ── */
+  .dialogo {
+    --desde: scale(0.97);
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    transform: var(--desde);
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out),
+      overlay var(--dur-base) allow-discrete,
+      display var(--dur-base) allow-discrete;
+
+    &[open] {
+      opacity: 1;
+      transform: none;
+
+      @starting-style {
+        opacity: 0;
+        transform: var(--desde);
+      }
+    }
+
+    &::backdrop {
+      background-color: transparent;
+      transition:
+        background-color var(--dur-base) var(--ease-out),
+        overlay var(--dur-base) allow-discrete,
+        display var(--dur-base) allow-discrete;
+    }
+
+    &[open]::backdrop {
+      background-color: color-mix(in srgb, var(--p-carbon) 55%, transparent);
+
+      @starting-style {
+        background-color: transparent;
+      }
+    }
+
+    &[data-variante='modal'] {
+      width: min(40rem, 100% - 2 * var(--margin-x));
+      max-height: calc(100dvh - 2 * var(--space-6));
+      margin: auto;
+      box-shadow: var(--shadow-float);
+    }
+
+    &[data-variante='derecha'] {
+      --desde: translateX(100%);
+      width: min(28rem, 100%);
+      height: 100dvh;
+      max-height: 100dvh;
+      margin: 0 0 0 auto;
+    }
+
+    &[data-variante='abajo'] {
+      --desde: translateY(100%);
+      width: 100%;
+      max-height: 85dvh;
+      margin: auto 0 0;
+    }
+
+    &[data-variante='completo'] {
+      --desde: none;
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      margin: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      --desde: none;
+    }
+  }
+
+  /* Con un modal abierto, la página de atrás no scrollea. */
+  html:has(dialog:modal) {
+    overflow: hidden;
+  }
+
+  /* ── Layout global (Paso 1.6) ── */
+
+  /* Saltar al contenido: invisible hasta que recibe foco con Tab (docs/10 §1.1). */
+  .skip-link {
+    position: fixed;
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: 60;
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--cta);
+    color: var(--on-cta);
+    font-weight: 500;
+    transform: translateY(calc(-100% - var(--space-4)));
+
+    &:focus-visible {
+      transform: none;
+    }
+  }
+
+  /* Links de navegación: sin subrayado; aparece al pasar y marca la página actual. */
+  .link-nav {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    color: var(--fg-heading);
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+    transition: text-decoration-color var(--dur-fast) ease;
+
+    &[aria-current='page'],
+    &[data-activo] {
+      text-decoration-color: currentColor;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        text-decoration-color: currentColor;
+      }
+    }
+  }
+
+  /*
+   * Header fijo (docs/06 §3). Compacto = 88 → 64 px en desktop, hecho solo con transform: el header
+   * sube lo que sobra y el contenido baja la mitad, así nada del layout se mueve. Oculto = sube entero.
+   */
+  .header {
+    --sobrante: calc(var(--header-h) - 4rem);
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 40;
+    height: var(--header-h);
+    color: var(--fg-heading);
+    background-color: transparent;
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      color var(--dur-base) ease;
+
+    &[data-compacto='true'] {
+      transform: translateY(calc(-1 * var(--sobrante)));
+    }
+
+    &[data-oculto='true'] {
+      transform: translateY(-100%);
+    }
+  }
+
+  .header-fondo {
+    position: absolute;
+    inset: 0;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+    transition: opacity var(--dur-base) ease;
+
+    .header[data-compacto='true'] & {
+      box-shadow: var(--shadow-float);
+    }
+  }
+
+  .header-contenido {
+    position: relative;
+    transition: transform var(--dur-base) var(--ease-out);
+
+    .header[data-compacto='true'] & {
+      transform: translateY(calc(var(--sobrante) / 2));
+    }
+  }
+
+  /* Logo para fondos oscuros: solo sobre la foto del hero con texto claro. */
+  .logo-sobre-imagen {
+    display: none;
+  }
+
+  /* Header transparente sobre la foto del hero (sobreImagen.ts): desde tablet, arriba de todo y sin
+   * el submenú abierto. En mobile la foto va debajo del header, que queda con fondo. */
+  @media (min-width: 48rem) {
+    body:has([data-header-sobre-imagen])
+      .header:not([data-compacto='true'], [data-submenu='true'])
+      .header-fondo {
+      opacity: 0;
+    }
+
+    body:has([data-header-sobre-imagen='claro'])
+      .header:not([data-compacto='true'], [data-submenu='true']) {
+      & .header-logo:has(.logo-sobre-imagen) .logo-normal {
+        display: none;
+      }
+
+      & .logo-sobre-imagen {
+        display: block;
+      }
+    }
+  }
+
+  /* Panel de "Muebles a medida" bajo el header. */
+  .submenu {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-float);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-2)));
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out),
+      visibility 0s linear var(--dur-base);
+
+    &[data-abierto='true'] {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity var(--dur-base) var(--ease-out),
+        transform var(--dur-base) var(--ease-out),
+        visibility 0s;
+    }
+  }
+
+  .submenu-link {
+    color: var(--fg-heading);
+    transition: color var(--dur-fast) ease;
+
+    &[aria-current='page'] {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--accent-text);
+      }
+    }
+  }
+
+  /* WhatsApp flotante (docs/09 §3): círculo de 52 px, solo mobile y tablet. */
+  .whatsapp-flotante {
+    position: fixed;
+    right: var(--space-4);
+    bottom: max(var(--space-4), env(safe-area-inset-bottom));
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background-color: var(--cta);
+    color: var(--on-cta);
+    box-shadow: var(--shadow-float);
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out),
+      visibility 0s linear var(--dur-base);
+
+    &[data-visible='false'] {
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(var(--space-3));
+    }
+
+    &[data-visible='true'] {
+      transition-delay: 0s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header,
+    .header-contenido,
+    .skip-link {
+      transition-property: color, opacity;
+    }
+
+    .submenu,
+    .whatsapp-flotante[data-visible] {
+      transform: none;
+    }
+  }
+
+  /* ── Hero del home (docs/06 §4.1, D-031). ── */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    /* Mobile: llena la primera pantalla debajo del header; la foto ocupa el alto que deja el texto,
+     * así el CTA siempre queda a la vista sin scrollear. */
+    min-height: calc(100svh - var(--header-h));
+    overflow-x: clip;
+  }
+
+  .hero-media {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 10rem;
+    overflow: hidden;
+  }
+
+  .hero-imagen {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Sombra suave arriba para que el menú claro se lea sobre la foto (única excepción de gradiente,
+   * docs/02 §2.4). Solo desde tablet, que es donde el header queda encima. */
+  .hero-sombra {
+    display: none;
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: calc(var(--header-h) * 2.5);
+    background-image: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--p-carbon) 55%, transparent),
+      transparent
+    );
+  }
+
+  .hero-cuerpo {
+    position: relative;
+  }
+
+  .hero-placa {
+    padding-block: var(--space-5) var(--space-7);
+  }
+
+  @media (min-width: 48rem) {
+    /* Foto a pantalla completa bajo el header transparente; el texto en una placa abajo a la
+     * izquierda, del color de la sección: se lee con cualquier foto, sin scrim. */
+    .hero {
+      justify-content: flex-end;
+      min-height: 100svh;
+      margin-top: calc(-1 * var(--header-h));
+      padding-top: calc(var(--header-h) + var(--space-9));
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      min-height: 0;
+    }
+
+    .hero-sombra {
+      display: block;
+    }
+
+    .hero-placa {
+      --columnas: 10;
+      position: relative;
+      width: calc(
+        (100% - 11 * var(--gutter)) / 12 * var(--columnas) + (var(--columnas) - 1) * var(--gutter)
+      );
+      padding: var(--space-7) var(--space-7) var(--space-8) 0;
+      background-color: var(--bg);
+
+      /* La placa sigue hasta el borde izquierdo de la pantalla. */
+      &::before {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        right: 100%;
+        width: 100vw;
+        background-color: inherit;
+      }
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hero-placa {
+      --columnas: 7;
+      padding-right: var(--space-8);
+    }
+  }
+
+  /* Máscara por palabra: todas suben juntas, así cada línea aparece desde su propio borde. */
+  .hero-mascara {
+    display: inline-block;
+    overflow: clip;
+    vertical-align: top;
+    /* Aire para acentos y descendentes, que la máscara no los corte. */
+    padding-block: 0.08em 0.12em;
+    margin-block: -0.08em -0.12em;
+
+    & > span {
+      display: inline-block;
+    }
+  }
+
+  /* La foto parte visible (escala 1.06, opacidad 1): el LCP no espera a la animación. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-imagen {
+      animation: asentar var(--dur-slower) var(--ease-out) both;
+    }
+
+    .hero-mascara > span {
+      animation: subir-linea var(--dur-slow) var(--ease-out) 120ms both;
+    }
+  }
+
+  /* ── Quiénes somos (docs/06 §4.2): fotos en dos planos. Mobile y tablet: principal y detalle
+   * en fila, alineadas abajo. Desde 1024 px: la principal a la derecha y el detalle encima,
+   * sobresaliendo abajo a la izquierda; la tercera (opcional) arriba a la izquierda. ── */
+  .qs-fotos {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: var(--gutter);
+  }
+
+  .qs-tercera {
+    display: none;
+  }
+
+  @media (min-width: 48rem) {
+    .qs-tercera {
+      display: block;
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .qs-fotos {
+      --columna: calc((100% - 6 * var(--gutter)) / 7);
+      display: block;
+      position: relative;
+      padding-bottom: var(--space-9);
+    }
+
+    .qs-principal {
+      width: calc(6 * var(--columna) + 5 * var(--gutter));
+      margin-left: auto;
+    }
+
+    /* Otro plano: un marco del color de la sección la separa de la principal (sin sombras). */
+    .qs-detalle,
+    .qs-tercera {
+      position: absolute;
+      z-index: 1;
+      left: 0;
+      padding: var(--space-2);
+      margin: calc(-1 * var(--space-2));
+      background-color: var(--bg);
+    }
+
+    .qs-detalle {
+      bottom: 0;
+      width: calc(3 * var(--columna) + 2 * var(--gutter));
+    }
+
+    .qs-tercera {
+      top: var(--space-9);
+      width: calc(2 * var(--columna) + var(--gutter));
+    }
+  }
+
+  /* ── Servicios (docs/06 §4.3): P-INDEX con imagen asociada. Mobile: número arriba, título,
+   * frase y link, con la miniatura a la derecha. Desde 1024 px: número en su columna y la imagen
+   * del ítem activo en un visor fijo a la derecha (crossfade de 240 ms, docs/07 §3). ── */
+  .servicio {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-2) var(--space-4);
+    align-items: start;
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--border);
+
+    &:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+  }
+
+  .servicio-numero {
+    grid-column: 1 / -1;
+  }
+
+  .servicio-titulo {
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  /* Toda la fila es el link (el nombre accesible es el texto del CTA). */
+  .servicio-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+    font-weight: 500;
+    color: var(--fg-heading);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  .servicio-flecha {
+    display: inline-block;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .servicio-miniatura {
+    width: 4.5rem;
+  }
+
+  .servicio-visor {
+    display: none;
+  }
+
+  @media (min-width: 40rem) {
+    .servicio-miniatura {
+      width: 7rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .servicio {
+      grid-template-columns: 3rem 1fr;
+      gap: var(--gutter);
+      padding-block: var(--space-7);
+    }
+
+    .servicio-numero {
+      grid-column: auto;
+      padding-top: 0.75em;
+    }
+
+    .servicio-miniatura {
+      display: none;
+    }
+
+    .servicio[data-activo] .servicio-flecha {
+      transform: translateX(var(--space-1));
+    }
+
+    .servicio-visor {
+      display: block;
+      grid-column: 9 / -1;
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-6));
+      align-self: start;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+    }
+
+    .servicio-imagen {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity var(--dur-base) var(--ease-out);
+
+      &[data-activo] {
+        opacity: 1;
+      }
+    }
+  }
+
+  /* Sin JS el visor no cambia de imagen: cada servicio muestra la suya en una tercera columna,
+   * como la miniatura de mobile (docs/07 §4: contenido visible sin JS). */
+  @media (min-width: 64rem) and (scripting: none) {
+    .servicio {
+      grid-template-columns: 3rem 1fr 10rem;
+    }
+
+    .servicio-miniatura {
+      display: block;
+      width: 10rem;
+    }
+
+    .servicio-visor {
+      display: none;
+    }
+  }
+
+  /* ── Carril horizontal (P-STRIP, docs/07 §3): scroll nativo con scroll-snap. El primer ítem se
+   * alinea con el contenido y la tira sangra hasta el borde derecho de la pantalla. ── */
+  .carril-pista {
+    --carril-margen: max(
+      var(--margin-x),
+      calc((100% - var(--container-content)) / 2 + var(--margin-x))
+    );
+    display: flex;
+    gap: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding-inline: var(--carril-margen);
+    scroll-padding-inline: var(--carril-margen);
+    padding-block: var(--space-1) var(--space-2);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  .carril-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--border-ui);
+    border-radius: var(--radius-control);
+    color: var(--fg-heading);
+    font-size: 1.125rem;
+    transition:
+      background-color var(--dur-fast) ease,
+      color var(--dur-fast) ease;
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:not(:disabled):hover {
+        background-color: var(--fg-heading);
+        color: var(--bg);
+      }
+    }
+  }
+
+  /* ── Proyectos en el carril de Experiencia (docs/06 §4.4). Mobile: 4:5 al 78 % del ancho, así
+   * asoma el siguiente. Desde 1024 px, todos del mismo alto; el de múltiples unidades, 3:2. ── */
+  .proyecto {
+    position: relative;
+    flex: none;
+    width: 78vw;
+    scroll-snap-align: start;
+  }
+
+  .proyecto-imagen {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+
+    & img {
+      transition: transform 400ms var(--ease-out);
+    }
+  }
+
+  /* Toda la tarjeta es el link del título. */
+  .proyecto-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .proyecto:has(.proyecto-link:focus-visible) .proyecto-imagen img {
+      transform: scale(var(--motion-escala-hover));
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .proyecto:has(.proyecto-link:hover) .proyecto-imagen img {
+        transform: scale(var(--motion-escala-hover));
+      }
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .proyecto {
+      width: 44vw;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .proyecto {
+      --alto: min(34rem, 62svh);
+      width: calc(var(--alto) * 4 / 5);
+
+      &[data-ancho] {
+        width: calc(var(--alto) * 3 / 2);
+
+        & .proyecto-imagen {
+          aspect-ratio: 3 / 2;
+        }
+      }
+    }
+  }
+
+  /* ── Qué fabricamos (docs/06 §4.5): tarjeta de tipología = foto + nombre. Con puntero fino,
+   * "Ver →" aparece con el hover o el foco; en pantallas táctiles queda siempre a la vista. ── */
+  .tipologia {
+    display: block;
+
+    &:focus-visible {
+      outline-offset: 6px;
+    }
+  }
+
+  .tipologia-ver {
+    color: var(--fg-muted);
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tipologia-ver {
+      opacity: 0;
+      transform: translateX(calc(-1 * var(--space-2)));
+    }
+
+    .tipologia:is(:hover, :focus-visible) .tipologia-ver {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tipologia-ver {
+      transform: none;
+    }
+  }
+
+  .tipologia-tira {
+    flex: none;
+    width: 70vw;
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 64rem) {
+    .tipologia-tira {
+      width: 24vw;
+    }
+  }
+
+  /* ── Muestrario de placas (docs/06 §4.6): como un muestrario físico, bordes finos y nombre en
+   * mono. Desde 1024 px, la muestra ampliada con su ficha (P-SHEET) y una cota con el formato. ── */
+  .muestrario {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-3);
+  }
+
+  .muestra {
+    display: block;
+  }
+
+  .muestra-textura {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-chip);
+    background-color: var(--muestra-color, var(--bg-surface));
+    outline: 1px solid transparent;
+    outline-offset: 3px;
+    transition: outline-color var(--dur-fast) var(--ease-out);
+  }
+
+  .muestra-ficha {
+    display: none;
+  }
+
+  .muestra-ampliada {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background-color: var(--muestra-color, var(--bg-surface));
+  }
+
+  .muestra-capa {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease-out);
+
+    &[data-activo] {
+      opacity: 1;
+    }
+  }
+
+  /* Cota: línea con remates en los extremos y la medida al centro (firma de marca, docs/02 §1). */
+  .cota {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    height: 0.75rem;
+    margin-bottom: var(--space-3);
+    border-inline: 1px solid var(--fg-heading);
+    color: var(--fg-heading);
+
+    &::before,
+    &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background-color: currentColor;
+    }
+  }
+
+  /* Ficha técnica en mono (P-SHEET): rótulo y valor por fila, con hairlines. */
+  .ficha-datos {
+    margin-top: var(--space-5);
+    border-top: 1px solid var(--border);
+
+    & > div {
+      display: grid;
+      grid-template-columns: 7rem 1fr;
+      gap: var(--gutter);
+      padding-block: var(--space-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    & dt {
+      color: var(--fg-muted);
+      text-transform: uppercase;
+    }
+
+    & dd {
+      color: var(--fg-heading);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .muestrario {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-6) var(--gutter);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .muestrario {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-7) var(--gutter);
+    }
+
+    .muestra-ficha {
+      display: block;
+      align-self: start;
+    }
+
+    .muestrario [data-activo] .muestra-textura {
+      outline-color: var(--fg-heading);
+    }
+  }
+
+  /* ── Fabricación propia (P-STICKY, docs/06 §4.7): desde 1024 px la columna del texto queda fija
+   * mientras pasan las capacidades; en mobile y tablet, tira horizontal. ── */
+  .capacidad-tira {
+    flex: none;
+    width: 78vw;
+    scroll-snap-align: start;
+  }
+
+  .capacidades-indice {
+    margin-top: var(--space-8);
+    border-top: 1px solid var(--border);
+
+    & li {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-4);
+      padding-block: var(--space-2);
+      border-bottom: 1px solid var(--border);
+      color: var(--fg-muted);
+      transition: color var(--dur-base) var(--ease-out);
+    }
+
+    & li[data-activo] {
+      color: var(--fg-heading);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .capacidad-tira {
+      width: 44vw;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    /* Dos columnas desfasadas: la mitad de alto que una sola columna de fotos grandes (Paso 2.11). */
+    .capacidades {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-9) var(--gutter);
+
+      & > li:nth-child(even) {
+        margin-top: var(--space-10);
+      }
+    }
+
+    .fabricacion-fija {
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-5));
+      align-self: start;
+    }
+  }
+
+  /* En pantallas bajas (laptops de 768 px) el índice no entra entero en la columna fija: se omite.
+   * Es una pista visual; cada capacidad ya tiene su nombre junto a la foto. */
+  @media (min-width: 64rem) and (max-height: 50rem) {
+    .capacidades-indice {
+      display: none;
+    }
+  }
+
+  /* ── Proceso (docs/06 §4.8, docs/07 §3): pasos unidos por una línea de cota que se dibuja con el
+   * scroll (--trazo, 0–1, lo escribe la isla en cada tramo; sin JS vale 1). Mobile y tablet: lista
+   * vertical con la línea a la izquierda. Desktop: pasos en columnas y, con alto suficiente y sin
+   * movimiento reducido, escenario fijo (data-fija). La consulta es CONSULTA.escenaFija. ── */
+  .proceso-pasos {
+    margin-top: var(--space-9);
+  }
+
+  .proceso-paso {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    column-gap: var(--space-4);
+    padding-bottom: var(--space-9);
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  .proceso-numero {
+    grid-row: 1 / span 2;
+    font-family: var(--font-mono);
+    font-size: 1.75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--accent-text);
+    transition: color var(--dur-base) var(--ease-out);
+  }
+
+  .proceso-texto,
+  .proceso-imagen {
+    grid-column: 2;
+  }
+
+  .proceso-imagen {
+    margin-top: var(--space-5);
+    clip-path: inset(0);
+    transition: clip-path var(--dur-slow) var(--ease-out);
+  }
+
+  .proceso-frase {
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+
+  /* Línea vertical: de abajo del número hasta el número siguiente. */
+  .proceso-linea {
+    position: absolute;
+    top: 2.5rem;
+    bottom: var(--space-2);
+    left: 1rem;
+    width: 1px;
+    background-color: var(--border);
+  }
+
+  .proceso-paso:last-child .proceso-linea {
+    display: none;
+  }
+
+  .proceso-trazo {
+    position: absolute;
+    inset: 0;
+    background-color: var(--fg-heading);
+    transform: scaleY(var(--trazo, 1));
+    transform-origin: top;
+  }
+
+  .proceso-paso[data-estado='pendiente'] {
+    & .proceso-numero {
+      color: var(--fg-muted);
+    }
+
+    & .proceso-frase {
+      opacity: 0;
+      transform: translateY(var(--motion-desplazamiento));
+    }
+
+    & .proceso-imagen {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .proceso-pasos {
+      display: grid;
+      grid-template-columns: repeat(var(--pasos), minmax(0, 1fr));
+      column-gap: var(--gutter);
+      margin-top: var(--space-8);
+    }
+
+    .proceso-paso {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 0;
+    }
+
+    .proceso-imagen {
+      order: -1;
+      margin: 0 0 var(--space-5);
+    }
+
+    .proceso-numero {
+      font-size: 2.5rem;
+    }
+
+    /* Línea horizontal: una cota de cada paso al siguiente, con el remate en cada paso. */
+    .proceso-linea,
+    .proceso-paso:last-child .proceso-linea {
+      position: relative;
+      inset: auto;
+      display: block;
+      width: calc(100% + var(--gutter));
+      height: 1px;
+      margin-block: var(--space-4) var(--space-5);
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: -0.375rem;
+        left: 0;
+        width: 1px;
+        height: 0.75rem;
+        background-color: var(--fg-heading);
+      }
+    }
+
+    .proceso-paso:last-child .proceso-linea {
+      width: 1px;
+    }
+
+    .proceso-trazo {
+      transform: scaleX(var(--trazo, 1));
+      transform-origin: left;
+    }
+  }
+
+  /* La escena la decide el CSS (con JS, que la anima) y no data-fija: así la página tiene su alto
+   * final desde el primer pintado, y un link a un ancla más abajo (/#contacto) no queda corrido
+   * cuando la isla se hidrata. data-fija sigue marcando la escena para el JS y los tests. */
+  @media (min-width: 64rem) and (min-height: 47.5rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    /* El escenario queda fijo un tramo de 40svh por paso: la sección mide eso, no más. */
+    .proceso {
+      height: calc(100svh + (var(--pasos) - 1) * 40svh);
+    }
+
+    .proceso .proceso-escenario {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100svh;
+      padding-top: var(--header-h);
+    }
+  }
+
+  /* ── Guías (Paso 5.4, D-043): índice, cuerpo de lectura, tabla de medidas y listados. ── */
+
+  /* Índice "En esta guía": en mobile va antes del texto; desde 1024 px, fijo al costado. */
+  .guia-indice {
+    & ol {
+      margin-top: var(--space-3);
+      border-top: 1px solid var(--border);
+    }
+
+    & li {
+      border-bottom: 1px solid var(--border);
+    }
+
+    & a {
+      display: flex;
+      gap: var(--space-3);
+      align-items: baseline;
+      min-height: 2.75rem;
+      padding-block: var(--space-3);
+      font-size: 0.875rem;
+      line-height: 1.4;
+      color: var(--fg);
+      text-decoration-line: underline;
+      text-decoration-color: transparent;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+      transition: text-decoration-color var(--dur-fast) ease;
+
+      &:focus-visible {
+        text-decoration-color: currentColor;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          text-decoration-color: currentColor;
+        }
+      }
+    }
+  }
+
+  .guia-indice-numero {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-text);
+  }
+
+  @media (min-width: 64rem) {
+    .guia-indice {
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-6));
+      align-self: start;
+    }
+  }
+
+  /* Cuerpo: bloques en una columna de lectura, con más aire entre temas que entre párrafos. */
+  .cuerpo-guia > * + * {
+    margin-top: var(--space-8);
+  }
+
+  /* Tabla de medidas (P-SHEET): concepto a la izquierda, medida en mono a la derecha, con hairlines. */
+  .tabla-medidas {
+    & dl {
+      margin-top: var(--space-4);
+      border-top: 1px solid var(--border);
+    }
+
+    & dl > div {
+      display: flex;
+      gap: var(--gutter);
+      align-items: baseline;
+      justify-content: space-between;
+      padding-block: var(--space-3);
+      border-bottom: 1px solid var(--border);
+    }
+
+    & dt {
+      color: var(--fg);
+    }
+
+    & dd {
+      flex: none;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg-heading);
+      text-align: right;
+    }
+  }
+
+  /* Listado de /guias (P-INDEX): número, texto y portada por fila; toda la fila es el link. */
+  .lista-guias {
+    border-top: 1px solid var(--border);
+  }
+
+  .guia-fila {
+    position: relative;
+  }
+
+  .lista-guias > .guia-fila {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: var(--space-6) var(--space-3);
+    padding-block: var(--space-7);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .guia-fila-numero {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--accent-text);
+  }
+
+  .lista-guias .guia-fila-imagen {
+    position: relative;
+    grid-column: 1 / -1;
+    overflow: hidden;
+
+    & img {
+      transition: transform 400ms var(--ease-out);
+    }
+  }
+
+  .guia-link {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+    transition: text-decoration-color var(--dur-fast) ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    &:focus-visible {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .guia-fila:has(.guia-link:hover) .guia-link {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .guia-fila:has(.guia-link:focus-visible) .guia-fila-imagen img {
+      transform: scale(var(--motion-escala-hover));
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .guia-fila:has(.guia-link:hover) .guia-fila-imagen img {
+        transform: scale(var(--motion-escala-hover));
+      }
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lista-guias > .guia-fila {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 0 var(--gutter);
+      align-items: start;
+      padding-block: var(--space-8);
+    }
+
+    .lista-guias .guia-fila-numero {
+      grid-column: 1 / span 1;
+      padding-top: var(--space-1);
+    }
+
+    .lista-guias .guia-fila-texto {
+      grid-column: 2 / span 6;
+    }
+
+    .lista-guias .guia-fila-imagen {
+      grid-column: 9 / span 4;
+    }
+  }
+
+  /* Variante compacta (tipologías, "Otras guías"): columnas, sin portada. */
+  .lista-guias-compacta {
+    display: grid;
+    gap: var(--space-6) var(--gutter);
+
+    & > .guia-fila {
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border);
+    }
+
+    & .guia-fila-texto {
+      margin-top: var(--space-4);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .lista-guias-compacta {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* ── Páginas de tipología (docs/06 §5): proceso resumido y preguntas frecuentes. ── */
+  .proceso-resumen {
+    display: grid;
+    gap: var(--space-6) var(--gutter);
+    margin-top: var(--space-8);
+
+    & > li {
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border);
+    }
+  }
+
+  .proceso-resumen-numero {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--accent-text);
+  }
+
+  @media (min-width: 48rem) {
+    .proceso-resumen {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .proceso-resumen {
+      grid-template-columns: none;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+    }
+  }
+
+  .preguntas {
+    border-top: 1px solid var(--border);
+  }
+
+  .pregunta {
+    border-bottom: 1px solid var(--border);
+
+    & summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-5);
+      min-height: 2.75rem;
+      padding-block: var(--space-5);
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+    }
+  }
+
+  /* "+" que se cierra en "−" al abrir: solo transform. */
+  .pregunta-marca {
+    position: relative;
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    color: var(--accent-text);
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      background-color: currentColor;
+    }
+
+    &::before {
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 1px;
+    }
+
+    &::after {
+      top: 0;
+      left: 50%;
+      width: 1px;
+      height: 100%;
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+  }
+
+  .pregunta[open] .pregunta-marca::after {
+    transform: scaleY(0);
+  }
+
+  /* ── Formularios (docs/04 §7, docs/02 §6): label siempre visible arriba, ayuda y error debajo.
+   * El error no depende solo del color: lleva texto y aria-invalid. ── */
+  .formulario-grilla {
+    display: grid;
+    gap: var(--space-6) var(--gutter);
+  }
+
+  @media (min-width: 48rem) {
+    .formulario-grilla {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+    border: 0;
+  }
+
+  .campo-rotulo {
+    font-weight: 500;
+    color: var(--fg-heading);
+  }
+
+  .campo-ayuda {
+    font-size: 0.875rem;
+    color: var(--fg-muted);
+  }
+
+  .campo-error {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--accent-text);
+  }
+
+  .input[aria-invalid='true'] {
+    border-color: var(--accent-text);
+    border-width: 2px;
+  }
+
+  .input-archivo {
+    padding-block: var(--space-3);
+  }
+
+  /* Casillas y opciones como chips (radio 4 px, docs/02 §5): el control nativo queda visible. */
+  .opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .opcion {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding-inline: var(--space-4);
+    border: 1px solid var(--border-ui);
+    border-radius: var(--radius-chip);
+    background-color: var(--bg-surface);
+    cursor: pointer;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+
+    &:has(:checked) {
+      border-color: var(--fg-heading);
+      background-color: var(--bg);
+    }
+
+    & input {
+      accent-color: var(--cta);
+    }
+  }
+
+  .opcion-consentimiento {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+
+    & input {
+      flex: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-top: 0.15rem;
+      accent-color: var(--cta);
+    }
+  }
+
+  .formulario-alerta {
+    margin-bottom: var(--space-8);
+    padding: var(--space-5);
+    border: 2px solid var(--accent-text);
+    background-color: var(--bg-surface);
+  }
+
+  .formulario-exito {
+    padding: var(--space-7) var(--space-6);
+    border: 1px solid var(--border);
+    background-color: var(--bg-surface);
+
+    & h3:focus {
+      outline: none;
+    }
+  }
+
+  /* ── Reveal (docs/07 §3). El estado oculto lo pone <Reveal> solo en lo que está debajo de la
+   * pantalla al hidratar: sin JS todo se ve. Anima solo opacity, transform y clip-path. ── */
+  .reveal {
+    --reveal-opacidad: 0;
+    --reveal-transform: translateY(var(--motion-desplazamiento));
+    --reveal-recorte: inset(0);
+    --reveal-duracion: var(--dur-slow);
+
+    &[data-reveal-tipo='fundido'] {
+      --reveal-transform: none;
+    }
+
+    /* La imagen se descubre de arriba hacia abajo: misma dirección en todo el sitio. */
+    &[data-reveal-tipo='recorte'] {
+      --reveal-opacidad: 1;
+      --reveal-transform: none;
+      --reveal-recorte: inset(0 0 100% 0);
+      --reveal-duracion: var(--dur-slower);
+    }
+
+    /* La imagen "se asienta": el marco no se mueve, la imagen adentro pasa de 1.06 a 1. */
+    &[data-reveal-tipo='asentar'] {
+      --reveal-transform: none;
+      --reveal-duracion: var(--dur-slower);
+      overflow: hidden;
+
+      & > * {
+        transition: transform var(--dur-slower) var(--ease-out);
+      }
+    }
+  }
+
+  /* Lo que se anima: el bloque entero o, si es escalonado, cada hijo directo (máximo 3 pasos). */
+  .reveal:not([data-reveal-escalonado]),
+  .reveal[data-reveal-escalonado] > * {
+    transition-property: opacity, transform, clip-path;
+    transition-duration: var(--reveal-duracion);
+    transition-timing-function: var(--ease-out);
+    transition-delay: calc(var(--motion-escalonado) * var(--reveal-orden, 0));
+  }
+
+  .reveal[data-reveal-escalonado] > :nth-child(2) {
+    --reveal-orden: 1;
+  }
+
+  .reveal[data-reveal-escalonado] > :nth-child(n + 3) {
+    --reveal-orden: 2;
+  }
+
+  /* Ocultarse es instantáneo (pasa fuera de la pantalla); la transición es solo la de entrada. */
+  .reveal[data-reveal='oculto']:not([data-reveal-escalonado]),
+  .reveal[data-reveal='oculto'][data-reveal-escalonado] > * {
+    opacity: var(--reveal-opacidad);
+    transform: var(--reveal-transform);
+    clip-path: var(--reveal-recorte);
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
+
+  .reveal[data-reveal='oculto'][data-reveal-tipo='asentar'] > * {
+    transform: scale(var(--motion-escala-entrada));
+    transition-duration: 0s;
+  }
+
+  /* Movimiento reducido: un fundido corto, sin desplazamiento, sin recorte y sin escalonar. */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal[data-reveal-tipo] {
+      --reveal-opacidad: 0;
+      --reveal-transform: none;
+      --reveal-recorte: inset(0);
+      --reveal-duracion: var(--dur-fast);
+      --motion-escalonado: 0ms;
+    }
+
+    .reveal[data-reveal='oculto'][data-reveal-tipo='asentar'] > * {
+      transform: none;
+    }
+  }
+
+  /* Al imprimir no hay scroll que los revele: todo visible. */
+  @media print {
+    .reveal[data-reveal-tipo] {
+      --reveal-opacidad: 1;
+      --reveal-transform: none;
+      --reveal-recorte: inset(0);
+    }
+
+    .reveal[data-reveal='oculto'][data-reveal-tipo='asentar'] > * {
+      transform: none;
+    }
+  }
+
+  /* ── Parallax (docs/07 §3): la capa es un poco más alta que el marco y se desplaza como mucho
+   * 8 % de su altura. Solo desde desktop y sin movimiento reducido; si no, imagen quieta.
+   * Ojo: entre el marco y la página no puede haber un ancestro con overflow: hidden (usar clip). ── */
+  .parallax {
+    position: relative;
+    overflow: hidden;
+    view-timeline: --parallax block;
+  }
+
+  .parallax-capa {
+    position: absolute;
+    inset: 0;
+  }
+
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    .parallax-capa {
+      --recorrido: calc(var(--parallax-recorrido) * var(--parallax-intensidad, 1));
+      inset: calc(var(--recorrido) * -50%) 0;
+    }
+
+    /* Atado al scroll en CSS, fuera del hilo principal. Sin soporte, MarcoParallax lo hace en JS. */
+    @supports (animation-timeline: view()) {
+      .parallax-capa {
+        animation: parallax linear both;
+        animation-timeline: --parallax;
+      }
+    }
+  }
+
+  /* ── Imagen que se acerca con hover o con foco de teclado (mosaicos, muestras; docs/07 §3). ── */
+  .media-hover {
+    overflow: hidden;
+
+    & :is(img, video) {
+      transition: transform 400ms var(--ease-out);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .media-hover:has(:focus-visible) :is(img, video),
+    :focus-visible .media-hover :is(img, video) {
+      transform: scale(var(--motion-escala-hover));
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .media-hover:hover :is(img, video),
+      a:hover .media-hover :is(img, video) {
+        transform: scale(var(--motion-escala-hover));
+      }
+    }
+  }
+
+  /* ── Proyectos (docs/06 §7): filtro por tipo, listado editorial, galería con visor. ── */
+
+  /* Filtro: palabras subrayadas, no botones pill (docs/02 §Anti-patrones). Caja de 44 px de alto. */
+  .filtro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-6);
+  }
+
+  .filtro-opcion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    color: var(--fg-muted);
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+    transition:
+      color var(--dur-fast) ease,
+      text-decoration-color var(--dur-fast) ease;
+
+    &[aria-current='true'] {
+      color: var(--fg-heading);
+      text-decoration-color: var(--accent);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--fg-heading);
+      }
+    }
+  }
+
+  /* Tarjeta del listado y del proyecto siguiente: todo el bloque es el link del título. */
+  :is(.proyecto-listado, .proyecto-siguiente) {
+    position: relative;
+  }
+
+  .proyecto-imagen-listado {
+    position: relative;
+    overflow: hidden;
+
+    & img {
+      transition: transform 400ms var(--ease-out);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.proyecto-listado, .proyecto-siguiente):has(.proyecto-link:focus-visible)
+      .proyecto-imagen-listado
+      img {
+      transform: scale(var(--motion-escala-hover));
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      :is(.proyecto-listado, .proyecto-siguiente):has(.proyecto-link:hover)
+        .proyecto-imagen-listado
+        img {
+        transform: scale(var(--motion-escala-hover));
+      }
+    }
+  }
+
+  /* Ficha de un proyecto: rótulos más anchos que en la de una placa ("Ubicación", "Muebles"). */
+  .ficha-proyecto > div {
+    grid-template-columns: 6.5rem 1fr;
+  }
+
+  /* Miniatura de la galería: la imagen es el botón que abre el visor. */
+  .galeria-ampliar {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    cursor: zoom-in;
+
+    & img {
+      transition: transform 400ms var(--ease-out);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .galeria-ampliar:focus-visible img {
+      transform: scale(var(--motion-escala-hover));
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .galeria-ampliar:hover img {
+        transform: scale(var(--motion-escala-hover));
+      }
+    }
+  }
+
+  /* Visor: la imagen entera (sin recorte) y abajo la posición, el ambiente y las flechas. */
+  .visor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  /* Alto fijo: lo que deja la pantalla después de Cerrar y del pie (el panel no tiene alto definido). */
+  .visor-imagen {
+    position: relative;
+    height: max(16rem, calc(100dvh - 12rem));
+  }
+
+  .visor-pie {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+  }
+
+  /* ── Catálogo de materiales (docs/06 §8): barra fija bajo el header, grilla y ficha con lupa. ── */
+
+  /* La barra queda pegada bajo el header (y sube cuando el header se compacta o se esconde; esas
+   * reglas van fuera de capas, al final). El fondo se extiende a todo el ancho sin mover el layout. */
+  .catalogo-barra {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 30;
+    padding-block: var(--space-4);
+    background-color: var(--bg);
+    box-shadow: 0 0 0 100vmax var(--bg);
+    clip-path: inset(0 -100vmax);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .catalogo-fila {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .catalogo-busqueda {
+    flex: 1;
+    max-width: 26rem;
+  }
+
+  .catalogo-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-4) var(--space-6);
+    margin-top: var(--space-4);
+  }
+
+  .catalogo-faceta {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .catalogo-leyenda {
+    display: block;
+    margin-bottom: var(--space-2);
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--fg-muted);
+  }
+
+  .catalogo-orden {
+    margin-left: auto;
+
+    & .input {
+      width: auto;
+      min-width: 11rem;
+    }
+  }
+
+  .catalogo-estado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-5);
+    margin-top: var(--space-3);
+  }
+
+  /* Con JS los filtros se aplican al tocarlos; el botón es para el formulario sin JS. */
+  .solo-sin-js {
+    display: none;
+  }
+
+  @media (scripting: none) {
+    .solo-sin-js {
+      display: inline-flex;
+    }
+
+    .catalogo-abrir-filtros {
+      display: none;
+    }
+  }
+
+  /* Mobile y tablet: los filtros se despliegan con el botón (sin JS quedan siempre a la vista) y
+   * nunca pasan del alto de la pantalla. */
+  @media (max-width: 63.99rem) and (scripting: enabled) {
+    .catalogo-filtros:not([data-abierto]) {
+      display: none;
+    }
+
+    .catalogo-filtros[data-abierto] {
+      max-height: calc(100dvh - var(--header-h) - 10rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    /* El orden aparece con los filtros abiertos: cerrada, la barra fija ocupa dos líneas. */
+    .catalogo-barra:not(:has(.catalogo-filtros[data-abierto])) .catalogo-orden {
+      display: none;
+    }
+  }
+
+  /* Desktop: una sola fila (búsqueda, familias, tonos, orden), así la barra fija ocupa poco. Las
+   * leyendas quedan para lectores de pantalla: las opciones se explican solas. */
+  @media (min-width: 64rem) {
+    .catalogo-barra {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3) var(--space-6);
+      padding-block: var(--space-3);
+    }
+
+    .catalogo-fila {
+      flex: 0 1 17rem;
+    }
+
+    .catalogo-abrir-filtros {
+      display: none;
+    }
+
+    .catalogo-filtros {
+      flex: 1;
+      align-items: center;
+      gap: var(--space-3) var(--space-6);
+      margin-top: 0;
+    }
+
+    .catalogo-leyenda {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .catalogo-barra .opciones {
+      gap: var(--space-2);
+    }
+
+    .opcion-filtro {
+      padding-inline: var(--space-3);
+    }
+
+    .catalogo-estado {
+      flex-basis: 100%;
+      margin-top: 0;
+    }
+  }
+
+  /* Grilla: 2 / 3 / 4 / 5 columnas. Lo que está fuera de pantalla no se pinta hasta acercarse
+   * (content-visibility), así 200+ placas siguen fluidas. */
+  .catalogo-grilla {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--gutter);
+    margin-top: var(--space-7);
+  }
+
+  .catalogo-item {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 20rem;
+  }
+
+  @media (min-width: 48rem) {
+    .catalogo-grilla {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .catalogo-grilla {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-7) var(--gutter);
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .catalogo-grilla {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  .catalogo-vacio {
+    padding-block: var(--space-9);
+  }
+
+  /* Ficha de una placa: textura grande con lupa y los datos al lado desde 1024 px. */
+  .ficha-placa {
+    display: grid;
+    gap: var(--space-7);
+
+    @media (min-width: 64rem) {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: start;
+    }
+  }
+
+  .lupa {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--radius-chip);
+    background-color: var(--muestra-color, var(--bg-surface));
+    cursor: zoom-in;
+
+    & img {
+      transform-origin: var(--lupa-origen, 50% 50%);
+      transition: transform var(--dur-base) var(--ease-out);
+    }
+
+    &[data-cerca] {
+      cursor: zoom-out;
+      touch-action: none;
+    }
+
+    &[data-cerca] img {
+      transform: scale(2.5);
+    }
+
+    @media (min-width: 64rem) {
+      width: min(100%, calc(100dvh - 12rem));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      & img {
+        transition: none;
+      }
+    }
+  }
+
+  .ficha-placa-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  /* ── Zona de trabajo (docs/06 §9): las localidades en la serif, como un cartel de destinos. ── */
+  .zona-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-4);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--fg-heading);
+  }
+
+  .zona-taller {
+    margin-left: var(--space-2);
+    padding: 0.1em 0.4em;
+    border: 1px solid var(--accent-text);
+    border-radius: var(--radius-chip);
+    color: var(--accent-text);
+    vertical-align: middle;
+  }
+
+  /* ── Lista de links de la 404 (docs/06 §13): filas con flecha, área de toque de 44 px. ── */
+  .enlace-lista {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 2.75rem;
+    padding-block: var(--space-3);
+    color: var(--fg-heading);
+    transition: color var(--dur-fast) ease;
+
+    & > span {
+      color: var(--fg-muted);
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--link-hover);
+      }
+
+      &:hover > span {
+        transform: translateX(0.25rem);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      & > span {
+        transition: none;
+      }
+    }
+  }
+
+  /* ── Texto enriquecido del CMS: ritmo vertical entre bloques y largo de línea (docs/02 §3.2). ── */
+  .rich-text {
+    max-width: var(--container-measure);
+
+    & > * + * {
+      margin-top: var(--space-4);
+    }
+
+    & > :is(h2, h3, h4, h5, h6) {
+      margin-top: var(--space-7);
+    }
+
+    & > :is(h2, h3, h4, h5, h6) + * {
+      margin-top: var(--space-3);
+    }
+
+    & > :first-child {
+      margin-top: 0;
+    }
+  }
+}
+
+/* ── Keyframes (docs/07): solo transform, opacity y clip-path. ── */
+
+/* De arriba hacia abajo mientras el marco cruza la pantalla: la imagen va más lenta que la página.
+ * El recorrido en % de la capa equivale a ±(recorrido / 2) de la altura del marco. */
+@keyframes parallax {
+  from {
+    transform: translateY(calc(var(--recorrido) / (2 + 2 * var(--recorrido)) * -100%));
+  }
+  to {
+    transform: translateY(calc(var(--recorrido) / (2 + 2 * var(--recorrido)) * 100%));
+  }
+}
+
+/* La imagen se asienta: parte visible y un poco más grande (hero, aperturas de proyecto). */
+@keyframes asentar {
+  from {
+    transform: scale(var(--motion-escala-entrada));
+  }
+}
+
+/* Una línea del titular sube desde el borde de su máscara. */
+@keyframes subir-linea {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+/* ── Fuera de capas: pisa los temas de tokens.css, que tampoco están en una capa. ── */
+
+/* Header transparente con texto claro sobre la foto del hero (sobreImagen.ts, globals @layer
+ * components). Las variables del tema se reasignan acá porque una regla dentro de @layer no puede
+ * ganarle a [data-theme='crema'], que no tiene capa. */
+@media (min-width: 48rem) {
+  body:has([data-header-sobre-imagen='claro'])
+    .header:not([data-compacto='true'], [data-submenu='true']) {
+    --fg-heading: var(--p-sobre-oscuro);
+    --focus: var(--p-cobre-claro);
+  }
+}
+
+/* Si la página ya cierra con su llamado a presupuesto, el footer no lo repite (llamadoFinal.ts).
+ * Fuera de las capas: tiene que ganarle a la utilidad "grid" de la banda. */
+body:has([data-llamado-final]) .footer-llamado {
+  display: none;
+}
+
+/* La barra del catálogo sigue al header: pegada bajo él, bajo su versión compacta o arriba de todo si
+ * se escondió (header.tsx). Fuera de capas por la misma razón que el header transparente. */
+@media (min-width: 64rem) {
+  body:has(.header[data-compacto='true']) .catalogo-barra {
+    top: 4rem;
+  }
+}
+
+body:has(.header[data-oculto='true']) .catalogo-barra {
+  top: 0;
+}
+
+/* Los H2 de una guía ordenan un texto corrido, no abren una sección: escala intermedia entre la H2
+ * de sección (hasta 60 px) y la H3, en la misma serif. Valor propio justificado (docs/04 §1.4). Fuera
+ * de capas: tiene que ganarle a la utilidad text-h2 que pone el texto enriquecido. */
+.texto-guia > h2 {
+  font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
+}

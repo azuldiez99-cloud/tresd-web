@@ -1,0 +1,11 @@
+# Documentación: se edita a mano (tablas y formato propio)
+*.md
+docs/
+images/
+
+# Generados
+src/payload-types.ts
+src/migrations/
+src/app/(payload)/
+pnpm-lock.yaml
+.next/
