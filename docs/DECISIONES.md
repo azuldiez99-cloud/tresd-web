@@ -376,6 +376,13 @@ Decisión:
 Alternativas descartadas: `content-visibility: auto` en las secciones bajo el pliegue (la ganancia no se pudo medir en esta PC y complica las anclas y la escena fija del Proceso; queda como candidata si PSI da < 90); quitar el eje `opsz` de Fraunces (docs/02 lo usa en los titulares grandes); sacar animaciones o islas (identidad > performance mientras se cumplan los mínimos).
 Consecuencias: JS del home de 173 KB gzip transferidos (antes ~270 con zod); fuentes 131 KB (antes ~257); A11y 100 y CLS 0 en todas las rutas medidas; BP 96 solo por el `favicon.ico` que falta (va con las imágenes, al final) y SEO 69 solo por el `noindex` local. Performance calibrada 57–90 según la corrida y la página: **el criterio "≥ 90" queda sin verificar hasta medir con PSI en el 4.7**. Si ahí no llega, los siguientes candidatos son `content-visibility`, reducir el DOM duplicado del menú y el placeholder blur solo en imágenes grandes.
 
+### D-042 — Primero un MVP local; imágenes y configuraciones después
+Estado: Vigente · Fecha: 2026-09-27 · Paso: 4.7a · Ajusta: el orden de la Fase 4
+Contexto: la usuaria pidió priorizar un MVP que pueda levantar y probar, y dejar para después todo lo de imágenes y configuraciones, sin correr tests ni builds.
+Decisión: el 4.7 se divide en **4.7a MVP local** (hecho: `docs/MVP.md`) y **4.7b Deploy y configuraciones** (diferido). Quedan diferidos con él la medición PSI del 4.3, las imágenes (4.6b), los datos de TRES D (4.6a) y las pruebas manuales (4.6c). El MVP corre solo con `DATABASE_URL` y `PAYLOAD_SECRET`: email, Turnstile, Blob y analytics ya eran opcionales en el código (docs/03 §6), así que no hizo falta tocarlo.
+Alternativas descartadas: un deploy de preview (necesita hosting y cuentas: justo lo que se difiere).
+Consecuencias: en el MVP no salen emails (las consultas quedan en /admin), el anti-spam es el campo trampa más el límite de envíos, se ven las imágenes y marcas de "Ejemplo" y no hay favicon. Con `pnpm start` sobre una base nueva faltan las tablas hasta crear las migraciones en el 4.7b: el esquema se crea con `pnpm dev`.
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.
