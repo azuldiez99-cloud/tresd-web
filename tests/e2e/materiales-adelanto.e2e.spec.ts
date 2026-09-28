@@ -1,6 +1,10 @@
 import { expect, type Page, test } from '@playwright/test'
 
-// Materiales (Paso 2.6): muestrario de placas + muestra ampliada con ficha desde 1024 px.
+// Materiales (Paso 2.6): muestrario de placas + muestra ampliada con ficha desde 1024 px. Desde el
+// Paso 5.2d el home usa el muestrario animado (muestrario.e2e); esta sección sigue en las tipologías,
+// con sus placas sugeridas.
+
+const RUTA = '/muebles-a-medida/cocinas'
 
 const seccion = (page: Page) => page.locator('section[aria-labelledby="materiales-titulo"]')
 
@@ -8,7 +12,7 @@ test.describe('Materiales · desktop 1440', () => {
   test.use({ viewport: { width: 1440, height: 900 } })
 
   test('el hover y el foco de teclado cambian la muestra ampliada y su ficha', async ({ page }) => {
-    await page.goto('/')
+    await page.goto(RUTA)
     const s = seccion(page)
     const ficha = s.locator('.muestra-ficha')
     const muestras = s.locator('.muestrario > li')
@@ -30,10 +34,10 @@ test.describe('Materiales · desktop 1440', () => {
       'rgba(0, 0, 0, 0)',
     )
 
-    const quinta = await nombre(4)
-    await muestras.nth(4).locator('a').focus()
-    await expect(ficha.locator('p.text-h3')).toHaveText(quinta)
-    await expect(muestras.nth(4).locator('a')).toHaveAttribute('href', /^\/materiales\?placa=/)
+    const cuarta = await nombre(3)
+    await muestras.nth(3).locator('a').focus()
+    await expect(ficha.locator('p.text-h3')).toHaveText(cuarta)
+    await expect(muestras.nth(3).locator('a')).toHaveAttribute('href', /^\/materiales\?placa=/)
   })
 })
 
@@ -43,7 +47,7 @@ test.describe('Materiales · mobile 360', () => {
   test('tres columnas de muestras, sin ficha, link al catálogo al final y sin scroll horizontal', async ({
     page,
   }) => {
-    await page.goto('/')
+    await page.goto(RUTA)
     const s = seccion(page)
     await s.scrollIntoViewIfNeeded()
     await expect(s.locator('.muestra-ficha')).toBeHidden()
@@ -61,7 +65,7 @@ test.describe('Materiales · mobile 360', () => {
       .toBe(3)
 
     const ultima = (await medir()).at(-1)!
-    const cta = await s.getByRole('link', { name: 'Explorá los materiales' }).boundingBox()
+    const cta = await s.getByRole('link', { name: /materiales/i }).boundingBox()
     expect(cta!.y).toBeGreaterThan(ultima)
 
     const ancho = await page.evaluate(() => document.documentElement.scrollWidth)

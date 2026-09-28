@@ -1147,6 +1147,156 @@
     }
   }
 
+  /* ── Muestrario animado (Paso 5.2d): dos filas de fichas 4:5 a lo ancho de la pantalla, con los
+   * bordes desvanecidos. Sin `data-animado` (movimiento reducido o sin JS) cada fila es un carril con
+   * scroll manual y se ve solo la copia real; con movimiento, Muestrario.client.tsx mueve la pista
+   * con transform y las copias completan el loop. ── */
+  .muestrario-filas {
+    --chip-ancho: 7.5rem;
+    --chip-gap: var(--space-3);
+    --desvanecido: clamp(2rem, 8%, 6rem);
+    display: grid;
+    margin-block: var(--space-7) var(--space-6);
+  }
+
+  .muestrario-fila {
+    /* Con overflow: clip la fila no es contenedor de scroll: sin esto, como ítem de la grilla tomaría el
+     * ancho de la pista (y cada copia nueva pediría otra). */
+    min-width: 0;
+    --margen: max(var(--margin-x), calc((100% - var(--container-content)) / 2 + var(--margin-x)));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--margen);
+    /* Aire arriba y abajo para que la ficha se levante con hover sin recortarse. */
+    padding: var(--space-3) var(--margen);
+    scrollbar-width: none;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black var(--desvanecido),
+      black calc(100% - var(--desvanecido)),
+      transparent
+    );
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .muestrario-pista {
+    display: flex;
+    width: max-content;
+  }
+
+  .muestrario-copia {
+    display: flex;
+    gap: var(--chip-gap);
+    /* El espacio hasta la copia siguiente es parte de la copia: el período del loop es su ancho. */
+    padding-inline-end: var(--chip-gap);
+
+    & > li {
+      flex: none;
+      scroll-snap-align: start;
+    }
+  }
+
+  .muestrario-filas:not([data-animado]) [data-copia] {
+    display: none;
+  }
+
+  .muestra-chip {
+    position: relative;
+    display: block;
+    width: var(--chip-ancho);
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-chip);
+    background-color: var(--muestra-color, var(--bg-surface));
+    box-shadow: var(--muestra-sombra);
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+  }
+
+  .muestra-chip-foto {
+    border-radius: inherit;
+  }
+
+  /* Rótulo de la muestra: "231 · BORDEAUX"; con hover o foco suma la línea encima. */
+  .muestra-chip-rotulo {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    padding: var(--space-1) var(--space-2);
+    border-radius: 0 0 var(--radius-chip) var(--radius-chip);
+    background-color: var(--muestra-rotulo-bg);
+    color: var(--muestra-rotulo-fg);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.625rem;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .muestra-chip-linea {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+    padding: var(--space-1) var(--space-2) 0;
+    background-color: var(--muestra-rotulo-bg);
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .muestra-chip:focus-visible .muestra-chip-linea {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .muestra-chip:hover .muestra-chip-linea {
+      opacity: 1;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .muestrario-filas {
+      --chip-ancho: 10rem;
+      --chip-gap: var(--space-4);
+      margin-block: var(--space-8) var(--space-7);
+    }
+
+    .muestra-chip-rotulo {
+      font-size: 0.6875rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Con movimiento: la ventana recorta (no se desplaza al recibir foco) y el dedo arrastra la fila
+     * en horizontal sin quitarle el scroll vertical a la página. */
+    .muestrario-filas[data-animado] .muestrario-fila {
+      overflow: clip;
+      padding-inline: 0;
+      scroll-snap-type: none;
+      touch-action: pan-y;
+    }
+
+    .muestra-chip {
+      transition: transform var(--dur-base) var(--ease-out);
+    }
+
+    .muestra-chip:focus-visible {
+      transform: translateY(-6px) scale(1.04);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .muestra-chip:hover {
+        transform: translateY(-6px) scale(1.04);
+      }
+    }
+  }
+
+
   /* ── Fabricación propia (P-STICKY, docs/06 §4.7): desde 1024 px la columna del texto queda fija
    * mientras pasan las capacidades; en mobile y tablet, tira horizontal. ── */
   .capacidad-tira {

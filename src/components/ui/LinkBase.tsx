@@ -10,6 +10,8 @@ export type LinkBaseProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'
   href: string
   /** Abre en otra pestaña con aviso para lectores de pantalla (docs/04 §5.3). */
   nuevaPestana?: boolean
+  /** Solo rutas internas: false para links que no conviene precargar (muchos al mismo destino). */
+  prefetch?: boolean
   children: ReactNode
 }
 
@@ -17,7 +19,14 @@ export type LinkBaseProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'
  * Elige el elemento correcto para un link: `next/link` para rutas internas (prefetch y navegación
  * del lado del cliente) y `<a>` para otros dominios, teléfono, email y WhatsApp.
  */
-export function LinkBase({ href, nuevaPestana = false, rel, children, ...resto }: LinkBaseProps) {
+export function LinkBase({
+  href,
+  nuevaPestana = false,
+  prefetch,
+  rel,
+  children,
+  ...resto
+}: LinkBaseProps) {
   const contenido = (
     <>
       {children}
@@ -36,7 +45,7 @@ export function LinkBase({ href, nuevaPestana = false, rel, children, ...resto }
   }
 
   return (
-    <Link href={href} target={target} rel={rel} {...resto}>
+    <Link href={href} target={target} rel={rel} prefetch={prefetch} {...resto}>
       {contenido}
     </Link>
   )

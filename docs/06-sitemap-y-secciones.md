@@ -210,6 +210,7 @@ Reglas: nunca dos secciones seguidas con el mismo patrón o el mismo fondo; cada
 - **Contenido:** titular, frase, 8–12 muestras (textura cuadrada + nombre + familia), CTA "Ver catálogo de materiales".
 - **Composición:** grilla de muestras tipo "muestrario físico" (bordes finos, nombre en mono, sin sombras) + una muestra ampliada con ficha `P-SHEET` a un costado en desktop.
 - **Datos:** placeholders marcados hasta el catálogo real (PH-016).
+- **Nota 2026-09-28 (Paso 5.2d, D-049):** en el home, Constructoras y Arquitectos esta sección pasa a ser el **muestrario animado** (bloque `muestrario`): etiqueta "MATERIALES", titular con el número del catálogo, bajada, dos filas de fichas 4:5 en el orden de `faplac-web/muestrario.json` que se desplazan en sentidos opuestos, línea de datos (diseños · líneas · RH) y botón al catálogo. La grilla con muestra ampliada de arriba queda solo en las tipologías (4 placas sugeridas no alcanzan para un loop).
 
 ### 4.7 Fabricación propia
 - **Para qué:** que sea evidente que hay un taller detrás. Diferenciarse del revendedor.

@@ -8,6 +8,7 @@ import { FormularioObraSeccion } from './FormularioObra'
 import { Cita, Galeria, ImagenCompleta, PreguntasFrecuentes, Split, TextoRico } from './Genericos'
 import { Hero } from './Hero'
 import { MaterialesAdelanto } from './MaterialesAdelanto'
+import { Muestrario } from './Muestrario'
 import { Proceso } from './Proceso'
 import { ProyectoDestacado } from './ProyectoDestacado'
 import { QueFabricamos } from './QueFabricamos'
@@ -42,6 +43,7 @@ const SECCIONES: Renderizadores = {
   materialesAdelanto: (bloque, contexto) => (
     <MaterialesAdelanto bloque={bloque} contexto={contexto} />
   ),
+  muestrario: (bloque, contexto) => <Muestrario bloque={bloque} contexto={contexto} />,
   zonaTrabajo: (bloque, contexto) => <ZonaTrabajo bloque={bloque} contexto={contexto} />,
   // Genéricos (páginas, tipologías y relato de proyectos).
   textoRico: (bloque, contexto) => <TextoRico bloque={bloque} contexto={contexto} />,

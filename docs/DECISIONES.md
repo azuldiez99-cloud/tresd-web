@@ -448,6 +448,18 @@ Decisión:
 Alternativas descartadas: copiar las fotos a `public/` y leer un JSON (dos fuentes de verdad, sin optimización de imágenes, contra la regla 3 de CLAUDE.md); una ficha nueva (duplicaba lupa, URL y foco); mantener la grilla con filtros como segunda vista (opción B, descartada por la usuaria).
 Consecuencias: sin búsqueda ni filtros por familia, tono, línea o RH. Las fotos de ~400 × 200 px se ven blandas en el panel abierto (≈ 600 × 620): se resuelve reemplazándolas por las de 1200 px con el mismo nombre (`pnpm seed`). Los paneles de la primera línea cargan con prioridad y el resto en diferido.
 
+### D-049 — Muestrario animado de placas en el home
+Estado: Vigente (plan aprobado por la usuaria) · Fecha: 2026-09-28 · Paso: 5.2d · Ajusta: docs/06 §4.6
+Contexto: la usuaria pidió reemplazar "Placas para elegir con nosotros." del home por un resumen del catálogo como "muestrario de taller" animado, con el orden de las filas dado en `muestrario.json`.
+Decisión:
+- **Bloque nuevo `muestrario`**, no una variante de `materialesAdelanto`: el viejo queda para las tipologías (4 placas sugeridas no alcanzan para un loop). El seed lo pone en el home (si la sección seguía con el titular del seed), Constructoras y Arquitectos (páginas de ejemplo, con sus textos). Migración `20260928_025534_muestrario_animado`.
+- **Datos del CMS, no del JSON en tiempo de ejecución** (regla 3, D-048): `faplac-web/muestrario.json` carga por seed los campos **Fila 1 / Fila 2** (relaciones ordenadas, editables). Una placa inexistente, no disponible o sin foto se saltea. Los números salen de las placas publicadas (hoy 57 · 10 · 12; titular "Más de 50") y se escriben en el CMS como plantillas `{total}`, `{decena}`, `{lineas}`, `{rh}`.
+- **Movimiento sin librería**: un solo `requestAnimationFrame` para las dos filas; la velocidad se acerca al objetivo (20 px/s) con una interpolación exponencial (τ = 150 ms, ≈ 95 % a los 450 ms) que no depende de la tasa de refresco; solo `transform`. Tres copias de la lista (más si una no cubre la fila, tope 8); la del medio es la real (enfocable, anunciada) y las otras llevan `aria-hidden` y `tabindex=-1`. Mouse: quieto hasta entrar en la sección; hover o foco en una ficha frena su fila. Touch: se mueve solo a la vista, arrastre con `touch-action: pan-y`, retoma a los 2 s. Se apaga fuera de pantalla, con la pestaña oculta y cuando todo está quieto. Movimiento reducido o sin JS: carril con scroll manual y una sola copia.
+- **`?placa=` acepta también el `id` de Faplac** (`imperial_bordeaux` → `imperial-bordeaux`); los links del sitio siguen usando el slug.
+- **La sombra de las fichas es exclusiva de esta sección** (`--muestra-sombra` en tokens.css), pedida por la usuaria para que parezcan muestras físicas. No es una regla general: el resto del sitio sigue docs/02.
+Alternativas descartadas: leer `muestrario.json` desde el componente (dos fuentes de verdad, sin optimización de imágenes); animación CSS con `@keyframes` (no permite la rampa de velocidad ni el arrastre); reemplazar también la sección de las tipologías.
+Consecuencias: la fila con `overflow: clip` no es contenedor de scroll y necesita `min-width: 0` en la grilla (sin eso, cada copia ensanchaba la fila y pedía otra: un bucle que congelaba la página). Unas 168 fichas en el DOM (56 × 3), con imágenes diferidas.
+
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7
 Decisión: **Vercel** (compatibilidad nativa con Next.js y Payload) con base Postgres gestionada. Alternativa: VPS con Node 20+ y PM2 si se busca costo fijo.

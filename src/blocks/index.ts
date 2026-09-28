@@ -10,6 +10,7 @@ import { Galeria } from './Galeria/config'
 import { Hero } from './Hero/config'
 import { ImagenCompleta } from './ImagenCompleta/config'
 import { MaterialesAdelanto } from './MaterialesAdelanto/config'
+import { Muestrario } from './Muestrario/config'
 import { PreguntasFrecuentes } from './PreguntasFrecuentes/config'
 import { Proceso } from './Proceso/config'
 import { ProyectoDestacado } from './ProyectoDestacado/config'
@@ -42,6 +43,7 @@ export const bloquesPaginas: Block[] = [
   { ...ProyectoDestacado, dbName: 'destacado' },
   Proceso,
   MaterialesAdelanto,
+  Muestrario,
   FormularioObra,
   Fabricacion,
   ZonaTrabajo,
@@ -56,6 +58,7 @@ export const bloquesHome: Block[] = [
   Servicios,
   Experiencia,
   QueFabricamos,
+  Muestrario,
   MaterialesAdelanto,
   Fabricacion,
   Proceso,

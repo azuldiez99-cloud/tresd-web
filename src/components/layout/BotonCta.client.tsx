@@ -26,6 +26,8 @@ type BotonCtaProps = {
   /** Solo el CTA del header apunta a #cotizar dentro de /constructoras. */
   anclaEnB2B?: boolean
   anchoCompleto?: boolean
+  /** Flecha → que se desplaza 4 px en hover (links que llevan a otra página). */
+  flecha?: boolean
   className?: string
 }
 
@@ -35,6 +37,7 @@ export function BotonCta({
   labelMobile,
   anclaEnB2B,
   anchoCompleto,
+  flecha,
   className,
 }: BotonCtaProps) {
   const ruta = usePathname()
@@ -51,6 +54,7 @@ export function BotonCta({
       variante={cta.variante}
       nuevaPestana={cta.nuevaPestana}
       anchoCompleto={anchoCompleto}
+      flecha={flecha}
       className={className}
       data-tracking={cta.idTracking}
     >
