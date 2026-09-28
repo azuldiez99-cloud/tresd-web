@@ -148,9 +148,9 @@
 
 | ID | Dato | Dónde se usa | Estado | Prio | Lo aporta | Valor | Notas |
 |---|---|---|---|---|---|---|---|
-| PH-016 | Catálogo de placas (líneas, nombres, códigos, espesores, formatos, acabados) | `/materiales`, home 4.6, tipologías | PARCIAL | P1 | TRES D | Marca: Faplac. Catálogos: Línea Táctil 2025, General 2026, Imperial 2026 (`images/`, fuera del repo) | Usuaria, 2026-09-24. Falta: qué líneas o colores trabajan y qué espesores. La carga del catálogo real se hace en el Paso 5.2 (o antes si está listo) |
-| PH-037 | Imágenes de textura de cada placa y permiso de uso | `/materiales` | PH | P1 | TRES D | Texturas genéricas | Si se usan las imágenes de Faplac, confirmar el permiso (con Faplac o con el distribuidor). Alternativa: fotografiar las muestras propias (PH-031, docs/11 §7) |
-| PH-044 | Descripción de uso por placa (una línea, R-02) | Vista ampliada de `/materiales` | PH | P3 | Desarrollo (borrador) · TRES D (valida) | — | Se puede redactar a partir de los catálogos Faplac |
+| PH-016 | Catálogo de placas (líneas, nombres, códigos, espesores, formatos, acabados) | `/materiales`, home 4.6, tipologías | PARCIAL | P1 | TRES D | Marca: Faplac | Cargado el Catálogo Faplac 2026 (56 placas, `faplac-web/`, D-047), 2026-09-27. Falta: confirmar que trabajan todas esas líneas, y espesores y formatos |
+| PH-037 | Imágenes de textura de cada placa y permiso de uso | `/materiales` | PARCIAL | P1 | TRES D | Fotos del catálogo Faplac 2026 (chicas, ≈ 400 × 200 px); 7 unicolores con muestra de color generada | Confirmar el permiso para usar las fotos de Faplac (con Faplac o con el distribuidor) y reemplazarlas por las oficiales de 1200 × 1200 con el mismo nombre en `faplac-web/imagenes/` (D-047). Alternativa: fotografiar las muestras propias (PH-031) |
+| PH-044 | Descripción de uso por placa (una línea, R-02) | Vista ampliada de `/materiales` | PARCIAL | P3 | Desarrollo (borrador) · TRES D (valida) | Primera oración de la ficha de `faplac-web/placas-faplac.json` | Cargada para las 56 placas (D-047); TRES D la revisa |
 
 ### G. Infraestructura y cuentas
 

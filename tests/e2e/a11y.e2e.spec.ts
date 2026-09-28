@@ -85,7 +85,7 @@ test.describe('Accesibilidad · desktop 1440', () => {
     expect((await axe(page)).violations).toEqual([])
 
     await page.goto('/materiales')
-    await page.locator('.catalogo-grilla a, .catalogo-grilla button').first().click()
+    await page.locator('.acordeon-boton').first().click()
     await expect(page.locator('dialog[open]')).toBeVisible()
     expect((await axe(page)).violations).toEqual([])
 

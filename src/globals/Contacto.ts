@@ -159,8 +159,11 @@ export const Contacto: GlobalConfig = {
                   name: 'material',
                   type: 'textarea',
                   label: 'Desde una placa',
-                  defaultValue: 'Hola TRES D, quiero consultar por el material {nombre}.',
-                  admin: { description: '{nombre} se reemplaza por el nombre de la placa.' },
+                  defaultValue: 'Hola, quiero consultar por la placa {nombre} – Línea {linea}',
+                  admin: {
+                    description:
+                      '{nombre} se reemplaza por el nombre de la placa y {linea} por su línea.',
+                  },
                 },
                 {
                   name: 'obra',

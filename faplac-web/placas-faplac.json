@@ -1,0 +1,2858 @@
+{
+  "fuente": "Catálogo Faplac 2026 (tableros melamínicos MDP/MDF, Arauco Argentina)",
+  "total_placas": 57,
+  "clave_de_union": "El campo 'id' es único. El archivo de imagen de cada placa es exactamente '<id>.jpg' y está en imagenes/. Buscar la foto por imagen.ruta; no usar codigo_faplac como clave (hay códigos repetidos: 135 y 303).",
+  "categorias": [
+    "Hilados",
+    "Maderados",
+    "Piedras",
+    "Unicolores"
+  ],
+  "lineas": [
+    "Imperial",
+    "Mesopotamia",
+    "Blend",
+    "Étnica",
+    "Urban Concept",
+    "Hilados",
+    "Nórdica",
+    "Nature",
+    "Clásicas",
+    "Lisos"
+  ],
+  "placas": [
+    {
+      "id": "imperial_bordeaux",
+      "linea": "Imperial",
+      "modelo": "Bordeaux",
+      "codigo_faplac": "231",
+      "categoria_web": "Maderados",
+      "acabado": "Nature",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "imperial_bordeaux.jpg",
+      "imagen": {
+        "archivo": "imperial_bordeaux.jpg",
+        "ruta": "imagenes/imperial_bordeaux.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img59.jpg",
+        "ancho": 565,
+        "alto": 1130
+      },
+      "imagenes_extra": [
+        {
+          "archivo": "imperial_bordeaux_muestra.jpg",
+          "ruta": "imagenes/muestras/imperial_bordeaux_muestra.jpg",
+          "foto_original": "img45.jpg",
+          "uso": "muestra recortada de la portada de la línea"
+        }
+      ],
+      "ficha": {
+        "titulo": "Bordeaux – Línea Imperial",
+        "descripcion": "Un bordó profundo con veta de madera marcada, que lleva la calidez de lo natural a un color con carácter propio. Ideal para muebles protagonistas: un respaldo de cama, un nicho iluminado o una puerta de placard que se convierte en el punto focal del ambiente.",
+        "estilos_recomendados": [
+          "Contemporáneo",
+          "Clásico renovado",
+          "Art Déco",
+          "Ecléctico"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Castaño",
+            "id": "imperial_castano"
+          },
+          {
+            "modelo": "Sándalo",
+            "id": "imperial_sandalo"
+          },
+          {
+            "modelo": "Travertino",
+            "id": "imperial_travertino"
+          },
+          {
+            "modelo": "Scotch",
+            "id": "blend_scotch"
+          }
+        ],
+        "origen_combinaciones": "catalogo_faplac"
+      }
+    },
+    {
+      "id": "imperial_beige-imperial",
+      "linea": "Imperial",
+      "modelo": "Beige Imperial",
+      "codigo_faplac": "233",
+      "categoria_web": "Unicolores",
+      "acabado": "Supermate",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "imperial_beige-imperial.jpg",
+      "imagen": {
+        "archivo": "imperial_beige-imperial.jpg",
+        "ruta": "imagenes/imperial_beige-imperial.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img61.jpg",
+        "ancho": 576,
+        "alto": 288
+      },
+      "imagenes_extra": [
+        {
+          "archivo": "imperial_beige-imperial_muestra.jpg",
+          "ruta": "imagenes/muestras/imperial_beige-imperial_muestra.jpg",
+          "foto_original": "img46.jpg",
+          "uso": "muestra recortada de la portada de la línea"
+        }
+      ],
+      "ficha": {
+        "titulo": "Beige Imperial – Línea Imperial",
+        "descripcion": "Un beige cálido con acabado supermate, sin brillo ni reflejos, que aporta serenidad y luz al mismo tiempo. Sobrio y elegante, es la base perfecta para muebles de baño, vestidores o cocinas que buscan un look limpio pero no frío.",
+        "estilos_recomendados": [
+          "Minimalista",
+          "Japandi",
+          "Contemporáneo cálido",
+          "Nórdico"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Travertino",
+            "id": "imperial_travertino"
+          },
+          {
+            "modelo": "Sándalo",
+            "id": "imperial_sandalo"
+          },
+          {
+            "modelo": "Kisa",
+            "id": "imperial_kisa"
+          },
+          {
+            "modelo": "Yute",
+            "id": "mesopotamia_yute"
+          }
+        ],
+        "origen_combinaciones": "catalogo_faplac"
+      }
+    },
+    {
+      "id": "imperial_travertino",
+      "linea": "Imperial",
+      "modelo": "Travertino",
+      "codigo_faplac": "232",
+      "categoria_web": "Piedras",
+      "acabado": "Stucco",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "imperial_travertino.jpg",
+      "imagen": {
+        "archivo": "imperial_travertino.jpg",
+        "ruta": "imagenes/imperial_travertino.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img66.jpg",
+        "ancho": 565,
+        "alto": 1130
+      },
+      "imagenes_extra": [
+        {
+          "archivo": "imperial_travertino_muestra.jpg",
+          "ruta": "imagenes/muestras/imperial_travertino_muestra.jpg",
+          "foto_original": "img47.jpg",
+          "uso": "muestra recortada de la portada de la línea"
+        }
+      ],
+      "ficha": {
+        "titulo": "Travertino – Línea Imperial",
+        "descripcion": "Inspirado en la piedra travertino, con textura stucco y tonos marfil que imitan las vetas minerales naturales. Da la nobleza de la piedra con la practicidad de la melamina, ideal para frentes de cocina, revestimientos y muebles de baño.",
+        "estilos_recomendados": [
+          "Mediterráneo",
+          "Wabi-sabi",
+          "Clásico",
+          "Contemporáneo orgánico"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Castaño",
+            "id": "imperial_castano"
+          },
+          {
+            "modelo": "Beige Imperial",
+            "id": "imperial_beige-imperial"
+          },
+          {
+            "modelo": "Bordeaux",
+            "id": "imperial_bordeaux"
+          },
+          {
+            "modelo": "Tribal",
+            "id": "etnica_tribal"
+          }
+        ],
+        "origen_combinaciones": "catalogo_faplac"
+      }
+    },
+    {
+      "id": "imperial_kisa",
+      "linea": "Imperial",
+      "modelo": "Kisa",
+      "codigo_faplac": "230",
+      "categoria_web": "Hilados",
+      "acabado": "Hilado",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "imperial_kisa.jpg",
+      "imagen": {
+        "archivo": "imperial_kisa.jpg",
+        "ruta": "imagenes/imperial_kisa.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img68.jpg",
+        "ancho": 490,
+        "alto": 981
+      },
+      "imagenes_extra": [
+        {
+          "archivo": "imperial_kisa_muestra.jpg",
+          "ruta": "imagenes/muestras/imperial_kisa_muestra.jpg",
+          "foto_original": "img49.jpg",
+          "uso": "muestra recortada de la portada de la línea"
+        }
+      ],
+      "ficha": {
+        "titulo": "Kisa – Línea Imperial",
+        "descripcion": "Un entramado textil gris claro con acabado hilado, que se ve y se siente como un tejido natural. Suma textura sin sumar color: perfecto para frentes de placard, aparadores y cabeceras en ambientes luminosos y equilibrados.",
+        "estilos_recomendados": [
+          "Japandi",
+          "Nórdico",
+          "Minimalista",
+          "Boho sutil"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Beige Imperial",
+            "id": "imperial_beige-imperial"
+          },
+          {
+            "modelo": "Sándalo",
+            "id": "imperial_sandalo"
+          },
+          {
+            "modelo": "Tuareg",
+            "id": "etnica_tuareg"
+          },
+          {
+            "modelo": "Gris Tapir",
+            "id": "mesopotamia_gris-tapir"
+          }
+        ],
+        "origen_combinaciones": "catalogo_faplac"
+      }
+    },
+    {
+      "id": "imperial_castano",
+      "linea": "Imperial",
+      "modelo": "Castaño",
+      "codigo_faplac": "229",
+      "categoria_web": "Maderados",
+      "acabado": "Bark",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "imperial_castano.jpg",
+      "imagen": {
+        "archivo": "imperial_castano.jpg",
+        "ruta": "imagenes/imperial_castano.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img72.jpg",
+        "ancho": 345,
+        "alto": 689
+      },
+      "imagenes_extra": [
+        {
+          "archivo": "imperial_castano_muestra.jpg",
+          "ruta": "imagenes/muestras/imperial_castano_muestra.jpg",
+          "foto_original": "img48.jpg",
+          "uso": "muestra recortada de la portada de la línea"
+        }
+      ],
+      "ficha": {
+        "titulo": "Castaño – Línea Imperial",
+        "descripcion": "Un maderado de tono medio con acabado bark y vetas suaves que dan profundidad sin recargar. Transmite calidez y distinción, ideal para bibliotecas, racks de TV y cocinas con presencia.",
+        "estilos_recomendados": [
+          "Clásico moderno",
+          "Mid-century",
+          "Contemporáneo",
+          "Industrial cálido"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Travertino",
+            "id": "imperial_travertino"
+          },
+          {
+            "modelo": "Bordeaux",
+            "id": "imperial_bordeaux"
+          },
+          {
+            "modelo": "Beige Imperial",
+            "id": "imperial_beige-imperial"
+          },
+          {
+            "modelo": "Safari",
+            "id": "etnica_safari"
+          }
+        ],
+        "origen_combinaciones": "catalogo_faplac"
+      }
+    },
+    {
+      "id": "imperial_sandalo",
+      "linea": "Imperial",
+      "modelo": "Sándalo",
+      "codigo_faplac": "228",
+      "categoria_web": "Maderados",
+      "acabado": "Nature",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "imperial_sandalo.jpg",
+      "imagen": {
+        "archivo": "imperial_sandalo.jpg",
+        "ruta": "imagenes/imperial_sandalo.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img74.jpg",
+        "ancho": 329,
+        "alto": 658
+      },
+      "imagenes_extra": [
+        {
+          "archivo": "imperial_sandalo_muestra.jpg",
+          "ruta": "imagenes/muestras/imperial_sandalo_muestra.jpg",
+          "foto_original": "img50.jpg",
+          "uso": "muestra recortada de la portada de la línea"
+        }
+      ],
+      "ficha": {
+        "titulo": "Sándalo – Línea Imperial",
+        "descripcion": "Una madera clara de veta delicada y tono suave que aporta luminosidad y calma. Su belleza atemporal agranda visualmente los ambientes chicos y rinde muy bien en revestimientos, placares y muebles de living.",
+        "estilos_recomendados": [
+          "Nórdico",
+          "Japandi",
+          "Minimalista",
+          "Mediterráneo"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Beige Imperial",
+            "id": "imperial_beige-imperial"
+          },
+          {
+            "modelo": "Kisa",
+            "id": "imperial_kisa"
+          },
+          {
+            "modelo": "Travertino",
+            "id": "imperial_travertino"
+          },
+          {
+            "modelo": "Terracota",
+            "id": "mesopotamia_terracota"
+          }
+        ],
+        "origen_combinaciones": "catalogo_faplac"
+      }
+    },
+    {
+      "id": "mesopotamia_yute",
+      "linea": "Mesopotamia",
+      "modelo": "Yute",
+      "codigo_faplac": "224",
+      "categoria_web": "Hilados",
+      "acabado": "Hilado",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "mesopotamia_yute.jpg",
+      "imagen": {
+        "archivo": "mesopotamia_yute.jpg",
+        "ruta": "imagenes/mesopotamia_yute.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img82.jpg",
+        "ancho": 1772,
+        "alto": 3544
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Yute – Línea Mesopotamia",
+        "descripcion": "Un textil tono arena con trama visible que recuerda a las fibras naturales tejidas a mano. Aporta calidez artesanal y una textura suave al tacto, ideal para frentes de placard, vestidores y cabeceras.",
+        "estilos_recomendados": [
+          "Boho",
+          "Rústico moderno",
+          "Japandi",
+          "Mediterráneo"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Petiribí",
+            "id": "mesopotamia_petiribi"
+          },
+          {
+            "modelo": "Sándalo",
+            "id": "imperial_sandalo"
+          },
+          {
+            "modelo": "Beige Imperial",
+            "id": "imperial_beige-imperial"
+          },
+          {
+            "modelo": "Terracota",
+            "id": "mesopotamia_terracota"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "mesopotamia_petiribi",
+      "linea": "Mesopotamia",
+      "modelo": "Petiribí",
+      "codigo_faplac": "225",
+      "categoria_web": "Maderados",
+      "acabado": "Nativa",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "mesopotamia_petiribi.jpg",
+      "imagen": {
+        "archivo": "mesopotamia_petiribi.jpg",
+        "ruta": "imagenes/mesopotamia_petiribi.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img88.jpg",
+        "ancho": 564,
+        "alto": 1129
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Petiribí – Línea Mesopotamia",
+        "descripcion": "Un maderado inspirado en una especie autóctona, de vetas lineales con leve movimiento y un tono dorado profundo. Su terminación Nativa realza la riqueza del color y le da a cocinas y placares una elegancia cálida y atemporal.",
+        "estilos_recomendados": [
+          "Contemporáneo",
+          "Mid-century",
+          "Rústico moderno",
+          "Clásico renovado"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Jade",
+            "id": "mesopotamia_jade"
+          },
+          {
+            "modelo": "Yute",
+            "id": "mesopotamia_yute"
+          },
+          {
+            "modelo": "Gris Caliza",
+            "id": "mesopotamia_gris-caliza"
+          },
+          {
+            "modelo": "Terracota",
+            "id": "mesopotamia_terracota"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "mesopotamia_terracota",
+      "linea": "Mesopotamia",
+      "modelo": "Terracota",
+      "codigo_faplac": "223",
+      "categoria_web": "Unicolores",
+      "acabado": "Supermate",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "mesopotamia_terracota.jpg",
+      "imagen": {
+        "archivo": "mesopotamia_terracota.jpg",
+        "ruta": "imagenes/mesopotamia_terracota.jpg",
+        "disponible": true,
+        "origen": "color_plano_generado",
+        "nota": "El PDF no trae foto de este unicolor; se generó una muestra con el color medido en la página del catálogo. Reemplazar por la foto oficial cuando se tenga.",
+        "ancho": 800,
+        "alto": 400
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Terracota – Línea Mesopotamia",
+        "descripcion": "Un unicolor vivo que evoca la tierra rojiza del litoral argentino, con acabado supermate de tacto aterciopelado. Aporta identidad y carácter como color de acento en vanitorys, islas de cocina o nichos.",
+        "estilos_recomendados": [
+          "Mediterráneo",
+          "Boho",
+          "Contemporáneo cálido",
+          "Ecléctico"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Sándalo",
+            "id": "imperial_sandalo"
+          },
+          {
+            "modelo": "Paraíso",
+            "id": "mesopotamia_paraiso"
+          },
+          {
+            "modelo": "Travertino",
+            "id": "imperial_travertino"
+          },
+          {
+            "modelo": "Yute",
+            "id": "mesopotamia_yute"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "mesopotamia_kiri",
+      "linea": "Mesopotamia",
+      "modelo": "Kiri",
+      "codigo_faplac": "219",
+      "categoria_web": "Maderados",
+      "acabado": "Bark",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "mesopotamia_kiri.jpg",
+      "imagen": {
+        "archivo": "mesopotamia_kiri.jpg",
+        "ruta": "imagenes/mesopotamia_kiri.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img95.jpg",
+        "ancho": 1994,
+        "alto": 910
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Kiri – Línea Mesopotamia",
+        "descripcion": "Una madera muy clara, casi blanca, con vetas suaves y ondulantes y acabado bark. Transmite frescura y amplitud, perfecta para revestimientos, cocinas luminosas y dormitorios serenos.",
+        "estilos_recomendados": [
+          "Nórdico",
+          "Japandi",
+          "Minimalista",
+          "Costero"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Gris Tapir",
+            "id": "mesopotamia_gris-tapir"
+          },
+          {
+            "modelo": "Jade",
+            "id": "mesopotamia_jade"
+          },
+          {
+            "modelo": "Gris Basalto",
+            "id": "mesopotamia_gris-basalto"
+          },
+          {
+            "modelo": "Beige Imperial",
+            "id": "imperial_beige-imperial"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "mesopotamia_paraiso",
+      "linea": "Mesopotamia",
+      "modelo": "Paraíso",
+      "codigo_faplac": "218",
+      "categoria_web": "Maderados",
+      "acabado": "Nature",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "mesopotamia_paraiso.jpg",
+      "imagen": {
+        "archivo": "mesopotamia_paraiso.jpg",
+        "ruta": "imagenes/mesopotamia_paraiso.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img98.jpg",
+        "ancho": 587,
+        "alto": 293
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Paraíso – Línea Mesopotamia",
+        "descripcion": "Un maderado claro de tono miel suave, con vetas marcadas y acabado nature que se siente como madera real. Cálido y versátil, funciona tanto en tapas y mesadas como en frentes de living y dormitorio.",
+        "estilos_recomendados": [
+          "Nórdico",
+          "Contemporáneo",
+          "Japandi",
+          "Rústico moderno"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Gris Tapir",
+            "id": "mesopotamia_gris-tapir"
+          },
+          {
+            "modelo": "Terracota",
+            "id": "mesopotamia_terracota"
+          },
+          {
+            "modelo": "Jade",
+            "id": "mesopotamia_jade"
+          },
+          {
+            "modelo": "Gris Caliza",
+            "id": "mesopotamia_gris-caliza"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "mesopotamia_gris-tapir",
+      "linea": "Mesopotamia",
+      "modelo": "Gris Tapir",
+      "codigo_faplac": "216",
+      "categoria_web": "Unicolores",
+      "acabado": "Supermate",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "mesopotamia_gris-tapir.jpg",
+      "imagen": {
+        "archivo": "mesopotamia_gris-tapir.jpg",
+        "ruta": "imagenes/mesopotamia_gris-tapir.jpg",
+        "disponible": true,
+        "origen": "color_plano_generado",
+        "nota": "El PDF no trae foto de este unicolor; se generó una muestra con el color medido en la página del catálogo. Reemplazar por la foto oficial cuando se tenga.",
+        "ancho": 800,
+        "alto": 400
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Gris Tapir – Línea Mesopotamia",
+        "descripcion": "Un gris cálido con matices topo y acabado supermate, sin reflejos ni marcas de huellas. Es un neutro sofisticado que ordena el ambiente y combina tanto con maderas claras como oscuras.",
+        "estilos_recomendados": [
+          "Minimalista",
+          "Japandi",
+          "Contemporáneo",
+          "Nórdico"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Kiri",
+            "id": "mesopotamia_kiri"
+          },
+          {
+            "modelo": "Paraíso",
+            "id": "mesopotamia_paraiso"
+          },
+          {
+            "modelo": "Kisa",
+            "id": "imperial_kisa"
+          },
+          {
+            "modelo": "Petiribí",
+            "id": "mesopotamia_petiribi"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "mesopotamia_gris-basalto",
+      "linea": "Mesopotamia",
+      "modelo": "Gris Basalto",
+      "codigo_faplac": "214",
+      "categoria_web": "Unicolores",
+      "acabado": "Supermate",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "mesopotamia_gris-basalto.jpg",
+      "imagen": {
+        "archivo": "mesopotamia_gris-basalto.jpg",
+        "ruta": "imagenes/mesopotamia_gris-basalto.jpg",
+        "disponible": true,
+        "origen": "color_plano_generado",
+        "nota": "El PDF no trae foto de este unicolor; se generó una muestra con el color medido en la página del catálogo. Reemplazar por la foto oficial cuando se tenga.",
+        "ancho": 800,
+        "alto": 400
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Gris Basalto – Línea Mesopotamia",
+        "descripcion": "Un gris medio de base mineral, inspirado en la roca volcánica, con acabado supermate. Aporta sobriedad y un aire urbano a cocinas y placares, y resalta mucho junto a maderas cálidas.",
+        "estilos_recomendados": [
+          "Industrial",
+          "Contemporáneo",
+          "Minimalista",
+          "Urbano"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Kiri",
+            "id": "mesopotamia_kiri"
+          },
+          {
+            "modelo": "Paraíso",
+            "id": "mesopotamia_paraiso"
+          },
+          {
+            "modelo": "Street",
+            "id": "urban-concept_street"
+          },
+          {
+            "modelo": "Carvalho Mezzo",
+            "id": "nature_carvalho-mezzo"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "mesopotamia_gris-caliza",
+      "linea": "Mesopotamia",
+      "modelo": "Gris Caliza",
+      "codigo_faplac": "215",
+      "categoria_web": "Unicolores",
+      "acabado": "Supermate",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "mesopotamia_gris-caliza.jpg",
+      "imagen": {
+        "archivo": "mesopotamia_gris-caliza.jpg",
+        "ruta": "imagenes/mesopotamia_gris-caliza.jpg",
+        "disponible": true,
+        "origen": "color_plano_generado",
+        "nota": "El PDF no trae foto de este unicolor; se generó una muestra con el color medido en la página del catálogo. Reemplazar por la foto oficial cuando se tenga.",
+        "ancho": 800,
+        "alto": 400
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Gris Caliza – Línea Mesopotamia",
+        "descripcion": "Un gris claro con un leve fondo verdoso, como la piedra caliza, en acabado supermate. Luminoso y calmo, es ideal para dormitorios, vestidores y cocinas que buscan un neutro distinto al blanco.",
+        "estilos_recomendados": [
+          "Japandi",
+          "Nórdico",
+          "Minimalista",
+          "Wabi-sabi"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Petiribí",
+            "id": "mesopotamia_petiribi"
+          },
+          {
+            "modelo": "Sándalo",
+            "id": "imperial_sandalo"
+          },
+          {
+            "modelo": "Jade",
+            "id": "mesopotamia_jade"
+          },
+          {
+            "modelo": "Roble Escandinavo",
+            "id": "nordica_roble-escandinavo"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "mesopotamia_amatista",
+      "linea": "Mesopotamia",
+      "modelo": "Amatista",
+      "codigo_faplac": "213",
+      "categoria_web": "Unicolores",
+      "acabado": "Supermate",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "mesopotamia_amatista.jpg",
+      "imagen": {
+        "archivo": "mesopotamia_amatista.jpg",
+        "ruta": "imagenes/mesopotamia_amatista.jpg",
+        "disponible": true,
+        "origen": "color_plano_generado",
+        "nota": "El PDF no trae foto de este unicolor; se generó una muestra con el color medido en la página del catálogo. Reemplazar por la foto oficial cuando se tenga.",
+        "ancho": 800,
+        "alto": 400
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Amatista – Línea Mesopotamia",
+        "descripcion": "Un lila suave y empolvado con acabado supermate, delicado pero con personalidad. Es perfecto para dormitorios infantiles y juveniles, vestidores o un mueble de acento que se anima al color.",
+        "estilos_recomendados": [
+          "Contemporáneo",
+          "Escandinavo",
+          "Infantil",
+          "Romántico moderno"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Kiri",
+            "id": "mesopotamia_kiri"
+          },
+          {
+            "modelo": "Sándalo",
+            "id": "imperial_sandalo"
+          },
+          {
+            "modelo": "Gris Caliza",
+            "id": "mesopotamia_gris-caliza"
+          },
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "mesopotamia_jade",
+      "linea": "Mesopotamia",
+      "modelo": "Jade",
+      "codigo_faplac": "217",
+      "categoria_web": "Unicolores",
+      "acabado": "Supermate",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "mesopotamia_jade.jpg",
+      "imagen": {
+        "archivo": "mesopotamia_jade.jpg",
+        "ruta": "imagenes/mesopotamia_jade.jpg",
+        "disponible": true,
+        "origen": "color_plano_generado",
+        "nota": "El PDF no trae foto de este unicolor; se generó una muestra con el color medido en la página del catálogo. Reemplazar por la foto oficial cuando se tenga.",
+        "ancho": 800,
+        "alto": 400
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Jade – Línea Mesopotamia",
+        "descripcion": "Un verde salvia sereno con acabado supermate, que trae la naturaleza al interior sin estridencias. Es tendencia en cocinas y baños, y luce especialmente bien junto a maderas claras y doradas.",
+        "estilos_recomendados": [
+          "Contemporáneo",
+          "Mediterráneo",
+          "Japandi",
+          "Retro moderno"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Petiribí",
+            "id": "mesopotamia_petiribi"
+          },
+          {
+            "modelo": "Paraíso",
+            "id": "mesopotamia_paraiso"
+          },
+          {
+            "modelo": "Kiri",
+            "id": "mesopotamia_kiri"
+          },
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "blend_pinot-gris",
+      "linea": "Blend",
+      "modelo": "Pinot Gris",
+      "codigo_faplac": "120",
+      "categoria_web": "Maderados",
+      "acabado": "Bark",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "blend_pinot-gris.jpg",
+      "imagen": {
+        "archivo": "blend_pinot-gris.jpg",
+        "ruta": "imagenes/blend_pinot-gris.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img117.jpg",
+        "ancho": 399,
+        "alto": 201
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Pinot Gris – Línea Blend",
+        "descripcion": "Un maderado gris con reflejos lavanda y vetas finas y rectas, en acabado bark. Moderno y elegante, ideal para revestimientos de living, racks de TV y placares de líneas limpias.",
+        "estilos_recomendados": [
+          "Contemporáneo",
+          "Minimalista",
+          "Nórdico",
+          "Urbano"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Grafito",
+            "id": "lisos_grafito"
+          },
+          {
+            "modelo": "Gris Humo",
+            "id": "lisos_gris-humo"
+          },
+          {
+            "modelo": "Lino Blanco",
+            "id": "hilados_lino-blanco"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "blend_camellia",
+      "linea": "Blend",
+      "modelo": "Camellia",
+      "codigo_faplac": "140",
+      "categoria_web": "Maderados",
+      "acabado": "Bark",
+      "disponible_rh": true,
+      "nombre_archivo_sugerido": "blend_camellia.jpg",
+      "imagen": {
+        "archivo": "blend_camellia.jpg",
+        "ruta": "imagenes/blend_camellia.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img122.jpg",
+        "ancho": 399,
+        "alto": 201
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Camellia – Línea Blend",
+        "descripcion": "Una madera clara de tono beige rosado con vetas suaves y acabado bark. Luminosa y cálida, también se fabrica en tablero RH, lo que la hace una gran opción para vanitorys y muebles de cocina.",
+        "estilos_recomendados": [
+          "Nórdico",
+          "Japandi",
+          "Contemporáneo cálido",
+          "Minimalista"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Ceniza",
+            "id": "lisos_ceniza"
+          },
+          {
+            "modelo": "Grafito",
+            "id": "lisos_grafito"
+          },
+          {
+            "modelo": "Seda Giorno",
+            "id": "hilados_seda-giorno"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "blend_merlot",
+      "linea": "Blend",
+      "modelo": "Merlot",
+      "codigo_faplac": "141",
+      "categoria_web": "Maderados",
+      "acabado": "Bark",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "blend_merlot.jpg",
+      "imagen": {
+        "archivo": "blend_merlot.jpg",
+        "ruta": "imagenes/blend_merlot.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img124.jpg",
+        "ancho": 399,
+        "alto": 201
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Merlot – Línea Blend",
+        "descripcion": "Un maderado oscuro de tono chocolate con vetas verticales marcadas y acabado bark. Aporta profundidad y elegancia a cocinas y bibliotecas, sobre todo en contraste con tonos claros.",
+        "estilos_recomendados": [
+          "Contemporáneo",
+          "Clásico moderno",
+          "Industrial",
+          "Masculino elegante"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Ceniza",
+            "id": "lisos_ceniza"
+          },
+          {
+            "modelo": "Almendra",
+            "id": "lisos_almendra"
+          },
+          {
+            "modelo": "Travertino",
+            "id": "imperial_travertino"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "blend_scotch",
+      "linea": "Blend",
+      "modelo": "Scotch",
+      "codigo_faplac": "142",
+      "categoria_web": "Maderados",
+      "acabado": "Bark",
+      "disponible_rh": true,
+      "nombre_archivo_sugerido": "blend_scotch.jpg",
+      "imagen": {
+        "archivo": "blend_scotch.jpg",
+        "ruta": "imagenes/blend_scotch.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img130.jpg",
+        "ancho": 398,
+        "alto": 199
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Scotch – Línea Blend",
+        "descripcion": "Un maderado natural de tono medio con vetas curvas bien dibujadas y acabado bark. Muy versátil y disponible en tablero RH, rinde excelente en cocinas, baños y muebles de uso intensivo.",
+        "estilos_recomendados": [
+          "Rústico moderno",
+          "Industrial",
+          "Contemporáneo",
+          "Nórdico"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Negro",
+            "id": "lisos_negro"
+          },
+          {
+            "modelo": "Grafito",
+            "id": "lisos_grafito"
+          },
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Sauco",
+            "id": "blend_sauco"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "blend_sauco",
+      "linea": "Blend",
+      "modelo": "Sauco",
+      "codigo_faplac": "212",
+      "categoria_web": "Maderados",
+      "acabado": "Bark",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "blend_sauco.jpg",
+      "imagen": {
+        "archivo": "blend_sauco.jpg",
+        "ruta": "imagenes/blend_sauco.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img133.jpg",
+        "ancho": 399,
+        "alto": 199
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Sauco – Línea Blend",
+        "descripcion": "Una madera negra con textura de madera quemada, inspirada en la técnica japonesa shou sugi ban. Audaz y con mucho carácter, es ideal para frentes de cocina, revestimientos y muebles de diseño.",
+        "estilos_recomendados": [
+          "Industrial",
+          "Japandi oscuro",
+          "Contemporáneo",
+          "Urbano"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Scotch",
+            "id": "blend_scotch"
+          },
+          {
+            "modelo": "Carvalho Mezzo",
+            "id": "nature_carvalho-mezzo"
+          },
+          {
+            "modelo": "Ceniza",
+            "id": "lisos_ceniza"
+          },
+          {
+            "modelo": "Street",
+            "id": "urban-concept_street"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "etnica_safari",
+      "linea": "Étnica",
+      "modelo": "Safari",
+      "codigo_faplac": "115",
+      "categoria_web": "Unicolores",
+      "acabado": "Supermate",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "etnica_safari.jpg",
+      "imagen": {
+        "archivo": "etnica_safari.jpg",
+        "ruta": "imagenes/etnica_safari.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img141.jpg",
+        "ancho": 399,
+        "alto": 201
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Safari – Línea Étnica",
+        "descripcion": "Un verde oliva profundo con acabado supermate, que remite a la sabana y a los tonos de la tierra. Da personalidad a cómodas, aparadores y muebles de living, sobre todo combinado con maderas.",
+        "estilos_recomendados": [
+          "Boho",
+          "Mid-century",
+          "Contemporáneo",
+          "Étnico"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Castaño",
+            "id": "imperial_castano"
+          },
+          {
+            "modelo": "Scotch",
+            "id": "blend_scotch"
+          },
+          {
+            "modelo": "Sándalo",
+            "id": "imperial_sandalo"
+          },
+          {
+            "modelo": "Sahara",
+            "id": "etnica_sahara"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "etnica_tuareg",
+      "linea": "Étnica",
+      "modelo": "Tuareg",
+      "codigo_faplac": "114",
+      "categoria_web": "Unicolores",
+      "acabado": "Supermate",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "etnica_tuareg.jpg",
+      "imagen": {
+        "archivo": "etnica_tuareg.jpg",
+        "ruta": "imagenes/etnica_tuareg.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img149.jpg",
+        "ancho": 664,
+        "alto": 335
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Tuareg – Línea Étnica",
+        "descripcion": "Un azul petróleo muy profundo con acabado supermate, elegante y envolvente. Funciona como color protagonista en mesas, frentes y bibliotecas, y aporta un contraste sofisticado a maderas y hilados claros.",
+        "estilos_recomendados": [
+          "Contemporáneo",
+          "Clásico moderno",
+          "Art Déco",
+          "Ecléctico"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Kisa",
+            "id": "imperial_kisa"
+          },
+          {
+            "modelo": "Sándalo",
+            "id": "imperial_sandalo"
+          },
+          {
+            "modelo": "Olmo Finlandés",
+            "id": "nordica_olmo-finlandes"
+          },
+          {
+            "modelo": "Sahara",
+            "id": "etnica_sahara"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "etnica_sahara",
+      "linea": "Étnica",
+      "modelo": "Sahara",
+      "codigo_faplac": "112",
+      "categoria_web": "Unicolores",
+      "acabado": "Supermate",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "etnica_sahara.jpg",
+      "imagen": {
+        "archivo": "etnica_sahara.jpg",
+        "ruta": "imagenes/etnica_sahara.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img151.jpg",
+        "ancho": 399,
+        "alto": 201
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Sahara – Línea Étnica",
+        "descripcion": "Un beige arena cálido con acabado supermate, inspirado en los tonos del desierto. Neutro y acogedor, es ideal para placares y muebles de living que buscan calidez sin perder luminosidad.",
+        "estilos_recomendados": [
+          "Minimalista",
+          "Mediterráneo",
+          "Japandi",
+          "Contemporáneo cálido"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Tuareg",
+            "id": "etnica_tuareg"
+          },
+          {
+            "modelo": "Safari",
+            "id": "etnica_safari"
+          },
+          {
+            "modelo": "Gaudí",
+            "id": "nature_gaudi"
+          },
+          {
+            "modelo": "Cajú",
+            "id": "nature_caju"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "etnica_tribal",
+      "linea": "Étnica",
+      "modelo": "Tribal",
+      "codigo_faplac": "111",
+      "categoria_web": "Unicolores",
+      "acabado": "Supermate",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "etnica_tribal.jpg",
+      "imagen": {
+        "archivo": "etnica_tribal.jpg",
+        "ruta": "imagenes/etnica_tribal.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img161.jpg",
+        "ancho": 398,
+        "alto": 201
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Tribal – Línea Étnica",
+        "descripcion": "Un topo tostado de acabado supermate, entre el gris y el marrón, con un aire cálido y terroso. Es un neutro con carácter que queda muy bien en placares, dormitorios y muebles de guardado.",
+        "estilos_recomendados": [
+          "Contemporáneo",
+          "Boho",
+          "Japandi",
+          "Étnico"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Travertino",
+            "id": "imperial_travertino"
+          },
+          {
+            "modelo": "Everest",
+            "id": "etnica_everest"
+          },
+          {
+            "modelo": "Sándalo",
+            "id": "imperial_sandalo"
+          },
+          {
+            "modelo": "Himalaya",
+            "id": "etnica_himalaya"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "etnica_everest",
+      "linea": "Étnica",
+      "modelo": "Everest",
+      "codigo_faplac": "116",
+      "categoria_web": "Unicolores",
+      "acabado": "Deep Matt",
+      "disponible_rh": true,
+      "nombre_archivo_sugerido": "etnica_everest.jpg",
+      "imagen": {
+        "archivo": "etnica_everest.jpg",
+        "ruta": "imagenes/etnica_everest.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img159.jpg",
+        "ancho": 398,
+        "alto": 201
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Everest – Línea Étnica",
+        "descripcion": "Un blanco puro con acabado deep matt, de tacto aterciopelado y sin brillo. Aporta limpieza y luz, y al estar disponible en tablero RH es ideal para cocinas y baños modernos.",
+        "estilos_recomendados": [
+          "Minimalista",
+          "Nórdico",
+          "Contemporáneo",
+          "Escandinavo"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Nogal Terracota",
+            "id": "nature_nogal-terracota"
+          },
+          {
+            "modelo": "Scotch",
+            "id": "blend_scotch"
+          },
+          {
+            "modelo": "Tribal",
+            "id": "etnica_tribal"
+          },
+          {
+            "modelo": "Gaudí",
+            "id": "nature_gaudi"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "etnica_himalaya",
+      "linea": "Étnica",
+      "modelo": "Himalaya",
+      "codigo_faplac": "113",
+      "categoria_web": "Unicolores",
+      "acabado": "Supermate",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "etnica_himalaya.jpg",
+      "imagen": {
+        "archivo": "etnica_himalaya.jpg",
+        "ruta": "imagenes/etnica_himalaya.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img167.jpg",
+        "ancho": 399,
+        "alto": 399
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Himalaya – Línea Étnica",
+        "descripcion": "Un rosa nude, cálido y empolvado, con acabado supermate. Suave y contemporáneo, suma calidez a cocinas y dormitorios sin volverse infantil, y combina muy bien con grises y maderas claras.",
+        "estilos_recomendados": [
+          "Contemporáneo",
+          "Romántico moderno",
+          "Nórdico",
+          "Mid-century"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Grafito",
+            "id": "lisos_grafito"
+          },
+          {
+            "modelo": "Ceniza",
+            "id": "lisos_ceniza"
+          },
+          {
+            "modelo": "Tribal",
+            "id": "etnica_tribal"
+          },
+          {
+            "modelo": "Kiri",
+            "id": "mesopotamia_kiri"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "urban-concept_amberes",
+      "linea": "Urban Concept",
+      "modelo": "Amberes",
+      "codigo_faplac": "058",
+      "categoria_web": "Piedras",
+      "acabado": "Deep Matt",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "urban-concept_amberes.jpg",
+      "imagen": {
+        "archivo": "urban-concept_amberes.jpg",
+        "ruta": "imagenes/urban-concept_amberes.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img174.jpg",
+        "ancho": 397,
+        "alto": 200
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Amberes – Línea Urban Concept",
+        "descripcion": "Un mármol negro con vetas grises sutiles y acabado deep matt. Aporta dramatismo y sofisticación a islas de cocina, revestimientos y muebles de baño de estilo moderno.",
+        "estilos_recomendados": [
+          "Industrial",
+          "Contemporáneo",
+          "Urbano",
+          "Lujo moderno"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Scotch",
+            "id": "blend_scotch"
+          },
+          {
+            "modelo": "Carvalho Mezzo",
+            "id": "nature_carvalho-mezzo"
+          },
+          {
+            "modelo": "Aluminio",
+            "id": "lisos_aluminio"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "urban-concept_home",
+      "linea": "Urban Concept",
+      "modelo": "Home",
+      "codigo_faplac": "025",
+      "categoria_web": "Piedras",
+      "acabado": "Stucco",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "urban-concept_home.jpg",
+      "imagen": {
+        "archivo": "urban-concept_home.jpg",
+        "ruta": "imagenes/urban-concept_home.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img179.jpg",
+        "ancho": 399,
+        "alto": 201
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Home – Línea Urban Concept",
+        "descripcion": "Un efecto piedra cálido en tonos beige y rosados, con textura stucco que imita el cemento alisado. Suma calidez urbana a racks, revestimientos y frentes de cocina.",
+        "estilos_recomendados": [
+          "Industrial cálido",
+          "Urbano",
+          "Wabi-sabi",
+          "Contemporáneo"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Grafito",
+            "id": "lisos_grafito"
+          },
+          {
+            "modelo": "Merlot",
+            "id": "blend_merlot"
+          },
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Negro",
+            "id": "lisos_negro"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "urban-concept_street",
+      "linea": "Urban Concept",
+      "modelo": "Street",
+      "codigo_faplac": "024",
+      "categoria_web": "Piedras",
+      "acabado": "Stucco",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "urban-concept_street.jpg",
+      "imagen": {
+        "archivo": "urban-concept_street.jpg",
+        "ruta": "imagenes/urban-concept_street.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img182.jpg",
+        "ancho": 398,
+        "alto": 201
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Street – Línea Urban Concept",
+        "descripcion": "Un gris cemento con manchas y matices naturales, en textura stucco. Es el material estrella del estilo industrial: ideal para bajo mesadas, revestimientos y muebles de living.",
+        "estilos_recomendados": [
+          "Industrial",
+          "Urbano",
+          "Loft",
+          "Contemporáneo"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Scotch",
+            "id": "blend_scotch"
+          },
+          {
+            "modelo": "Negro",
+            "id": "lisos_negro"
+          },
+          {
+            "modelo": "Sauco",
+            "id": "blend_sauco"
+          },
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "hilados_lino-chiaro",
+      "linea": "Hilados",
+      "modelo": "Lino Chiaro",
+      "codigo_faplac": "153",
+      "categoria_web": "Hilados",
+      "acabado": "Hilado",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "hilados_lino-chiaro.jpg",
+      "imagen": {
+        "archivo": "hilados_lino-chiaro.jpg",
+        "ruta": "imagenes/hilados_lino-chiaro.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img191.jpg",
+        "ancho": 399,
+        "alto": 201
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Lino Chiaro – Línea Hilados",
+        "descripcion": "Un lino claro color crema con trama textil muy suave. Aporta calidez y textura a placares corredizos y vestidores, creando ambientes serenos y luminosos.",
+        "estilos_recomendados": [
+          "Nórdico",
+          "Minimalista",
+          "Clásico",
+          "Japandi"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Merlot",
+            "id": "blend_merlot"
+          },
+          {
+            "modelo": "Sándalo",
+            "id": "imperial_sandalo"
+          },
+          {
+            "modelo": "Grafito",
+            "id": "lisos_grafito"
+          },
+          {
+            "modelo": "Carvalho Mezzo",
+            "id": "nature_carvalho-mezzo"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "hilados_seda-giorno",
+      "linea": "Hilados",
+      "modelo": "Seda Giorno",
+      "codigo_faplac": "150",
+      "categoria_web": "Hilados",
+      "acabado": "Hilado",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "hilados_seda-giorno.jpg",
+      "imagen": {
+        "archivo": "hilados_seda-giorno.jpg",
+        "ruta": "imagenes/hilados_seda-giorno.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img198.jpg",
+        "ancho": 399,
+        "alto": 201
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Seda Giorno – Línea Hilados",
+        "descripcion": "Un tejido beige grisáceo con trama visible, que recuerda al lino natural. Elegante y cálido, es ideal para frentes de placard, cabeceras y paneles de living.",
+        "estilos_recomendados": [
+          "Contemporáneo",
+          "Japandi",
+          "Clásico moderno",
+          "Minimalista"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Seda Notte",
+            "id": "hilados_seda-notte"
+          },
+          {
+            "modelo": "Castaño",
+            "id": "imperial_castano"
+          },
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Camellia",
+            "id": "blend_camellia"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "hilados_seda-notte",
+      "linea": "Hilados",
+      "modelo": "Seda Notte",
+      "codigo_faplac": "151",
+      "categoria_web": "Hilados",
+      "acabado": "Hilado",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "hilados_seda-notte.jpg",
+      "imagen": {
+        "archivo": "hilados_seda-notte.jpg",
+        "ruta": "imagenes/hilados_seda-notte.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img200.jpg",
+        "ancho": 398,
+        "alto": 199
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Seda Notte – Línea Hilados",
+        "descripcion": "Un tejido gris topo de trama fina, sobrio y sofisticado. Da textura y profundidad a placares y paneles de TV, y combina muy bien con maderas medias y oscuras.",
+        "estilos_recomendados": [
+          "Contemporáneo",
+          "Industrial cálido",
+          "Minimalista",
+          "Urbano"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Seda Giorno",
+            "id": "hilados_seda-giorno"
+          },
+          {
+            "modelo": "Carvalho Mezzo",
+            "id": "nature_carvalho-mezzo"
+          },
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Merlot",
+            "id": "blend_merlot"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "hilados_lino-blanco",
+      "linea": "Hilados",
+      "modelo": "Lino Blanco",
+      "codigo_faplac": "135",
+      "categoria_web": "Hilados",
+      "acabado": "Hilado",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "hilados_lino-blanco.jpg",
+      "imagen": {
+        "archivo": "hilados_lino-blanco.jpg",
+        "ruta": "imagenes/hilados_lino-blanco.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img207.jpg",
+        "ancho": 399,
+        "alto": 199
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Lino Blanco – Línea Hilados",
+        "descripcion": "Un blanco con textura de lino cepillado, que suma relieve y calidez a un color neutro. Ideal para placares, cocinas y muebles de living que buscan un blanco con más personalidad.",
+        "estilos_recomendados": [
+          "Nórdico",
+          "Minimalista",
+          "Costero",
+          "Contemporáneo"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Lino Negro",
+            "id": "hilados_lino-negro"
+          },
+          {
+            "modelo": "Pinot Gris",
+            "id": "blend_pinot-gris"
+          },
+          {
+            "modelo": "Gaudí",
+            "id": "nature_gaudi"
+          },
+          {
+            "modelo": "Grafito",
+            "id": "lisos_grafito"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "hilados_lino-negro",
+      "linea": "Hilados",
+      "modelo": "Lino Negro",
+      "codigo_faplac": "303",
+      "categoria_web": "Hilados",
+      "acabado": "Hilado",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "hilados_lino-negro.jpg",
+      "imagen": {
+        "archivo": "hilados_lino-negro.jpg",
+        "ruta": "imagenes/hilados_lino-negro.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img210.jpg",
+        "ancho": 397,
+        "alto": 201
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Lino Negro – Línea Hilados",
+        "descripcion": "Un negro con textura de lino cepillado que atrapa la luz con sutileza. Audaz y elegante, es ideal para frentes de cocina, placares y muebles de diseño con alto contraste.",
+        "estilos_recomendados": [
+          "Industrial",
+          "Contemporáneo",
+          "Minimalista",
+          "Urbano"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Lino Blanco",
+            "id": "hilados_lino-blanco"
+          },
+          {
+            "modelo": "Scotch",
+            "id": "blend_scotch"
+          },
+          {
+            "modelo": "Street",
+            "id": "urban-concept_street"
+          },
+          {
+            "modelo": "Ceniza",
+            "id": "lisos_ceniza"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "nordica_helsinki",
+      "linea": "Nórdica",
+      "modelo": "Helsinki",
+      "codigo_faplac": "089",
+      "categoria_web": "Maderados",
+      "acabado": "Nórdico",
+      "disponible_rh": true,
+      "nombre_archivo_sugerido": "nordica_helsinki.jpg",
+      "imagen": {
+        "archivo": "nordica_helsinki.jpg",
+        "ruta": "imagenes/nordica_helsinki.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img216.jpg",
+        "ancho": 398,
+        "alto": 200
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Helsinki – Línea Nórdica",
+        "descripcion": "Un roble blanqueado con grietas y nudos suaves, en acabado nórdico de relieve natural. Luminoso y rústico a la vez, se fabrica también en RH y es ideal para cocinas y placares.",
+        "estilos_recomendados": [
+          "Nórdico",
+          "Rústico moderno",
+          "Costero",
+          "Escandinavo"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Grafito",
+            "id": "lisos_grafito"
+          },
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Street",
+            "id": "urban-concept_street"
+          },
+          {
+            "modelo": "Negro",
+            "id": "lisos_negro"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "nordica_roble-escandinavo",
+      "linea": "Nórdica",
+      "modelo": "Roble Escandinavo",
+      "codigo_faplac": "098",
+      "categoria_web": "Maderados",
+      "acabado": "Nórdico",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "nordica_roble-escandinavo.jpg",
+      "imagen": {
+        "archivo": "nordica_roble-escandinavo.jpg",
+        "ruta": "imagenes/nordica_roble-escandinavo.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img222.jpg",
+        "ancho": 399,
+        "alto": 201
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Roble Escandinavo – Línea Nórdica",
+        "descripcion": "Un roble claro de tono beige natural con nudos y vetas visibles, en acabado nórdico. Cálido y relajado, es perfecto para revestimientos, mesas y muebles de dormitorio.",
+        "estilos_recomendados": [
+          "Nórdico",
+          "Escandinavo",
+          "Japandi",
+          "Rústico moderno"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Gris Caliza",
+            "id": "mesopotamia_gris-caliza"
+          },
+          {
+            "modelo": "Grafito",
+            "id": "lisos_grafito"
+          },
+          {
+            "modelo": "Lino Chiaro",
+            "id": "hilados_lino-chiaro"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "nordica_baltico",
+      "linea": "Nórdica",
+      "modelo": "Báltico",
+      "codigo_faplac": "097",
+      "categoria_web": "Maderados",
+      "acabado": "Nórdico",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "nordica_baltico.jpg",
+      "imagen": {
+        "archivo": "nordica_baltico.jpg",
+        "ruta": "imagenes/nordica_baltico.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img224.jpg",
+        "ancho": 399,
+        "alto": 201
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Báltico – Línea Nórdica",
+        "descripcion": "Un roble grisáceo con vetas marcadas y aspecto de madera envejecida, en acabado nórdico. Aporta un aire nórdico y sofisticado a placares, frentes y revestimientos.",
+        "estilos_recomendados": [
+          "Nórdico",
+          "Industrial cálido",
+          "Rústico moderno",
+          "Contemporáneo"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Negro",
+            "id": "lisos_negro"
+          },
+          {
+            "modelo": "Ceniza",
+            "id": "lisos_ceniza"
+          },
+          {
+            "modelo": "Seda Notte",
+            "id": "hilados_seda-notte"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "nordica_olmo-finlandes",
+      "linea": "Nórdica",
+      "modelo": "Olmo Finlandés",
+      "codigo_faplac": "096",
+      "categoria_web": "Maderados",
+      "acabado": "Nórdico",
+      "disponible_rh": true,
+      "nombre_archivo_sugerido": "nordica_olmo-finlandes.jpg",
+      "imagen": {
+        "archivo": "nordica_olmo-finlandes.jpg",
+        "ruta": "imagenes/nordica_olmo-finlandes.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img366.jpg",
+        "ancho": 739,
+        "alto": 1600
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Olmo Finlandés – Línea Nórdica",
+        "descripcion": "Un maderado de tono miel anaranjado con vetas suaves y acabado nórdico. Cálido y acogedor, está disponible en tablero RH y es un clásico para alacenas, cocinas y muebles de guardado.",
+        "estilos_recomendados": [
+          "Nórdico",
+          "Mid-century",
+          "Contemporáneo cálido",
+          "Clásico moderno"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Ceniza",
+            "id": "lisos_ceniza"
+          },
+          {
+            "modelo": "Grafito",
+            "id": "lisos_grafito"
+          },
+          {
+            "modelo": "Tuareg",
+            "id": "etnica_tuareg"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "nature_gaudi",
+      "linea": "Nature",
+      "modelo": "Gaudí",
+      "codigo_faplac": "027",
+      "categoria_web": "Maderados",
+      "acabado": "Nature",
+      "disponible_rh": true,
+      "nombre_archivo_sugerido": "nature_gaudi.jpg",
+      "imagen": {
+        "archivo": "nature_gaudi.jpg",
+        "ruta": "imagenes/nature_gaudi.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img236.jpg",
+        "ancho": 207,
+        "alto": 399
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Gaudí – Línea Nature",
+        "descripcion": "Un roble de tono gris tostado con vetas bien marcadas y acabado nature de relieve sincronizado. Natural y versátil, disponible en RH, rinde en mesadas, islas y muebles de cocina.",
+        "estilos_recomendados": [
+          "Rústico moderno",
+          "Nórdico",
+          "Contemporáneo",
+          "Industrial cálido"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Everest",
+            "id": "etnica_everest"
+          },
+          {
+            "modelo": "Grafito",
+            "id": "lisos_grafito"
+          },
+          {
+            "modelo": "Sahara",
+            "id": "etnica_sahara"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "nature_caju",
+      "linea": "Nature",
+      "modelo": "Cajú",
+      "codigo_faplac": "065",
+      "categoria_web": "Maderados",
+      "acabado": "Nature",
+      "disponible_rh": true,
+      "nombre_archivo_sugerido": "nature_caju.jpg",
+      "imagen": {
+        "archivo": "nature_caju.jpg",
+        "ruta": "imagenes/nature_caju.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img241.jpg",
+        "ancho": 207,
+        "alto": 399
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Cajú – Línea Nature",
+        "descripcion": "Un roble claro de tono beige dorado, con vetas y nudos suaves y acabado nature. Cálido y natural, disponible en RH, es ideal para cocinas, vanitorys y placares.",
+        "estilos_recomendados": [
+          "Nórdico",
+          "Rústico moderno",
+          "Japandi",
+          "Mediterráneo"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Ceniza",
+            "id": "lisos_ceniza"
+          },
+          {
+            "modelo": "Grafito",
+            "id": "lisos_grafito"
+          },
+          {
+            "modelo": "Sahara",
+            "id": "etnica_sahara"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "nature_venezia",
+      "linea": "Nature",
+      "modelo": "Venezia",
+      "codigo_faplac": "160",
+      "categoria_web": "Maderados",
+      "acabado": "Nature",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "nature_venezia.jpg",
+      "imagen": {
+        "archivo": "nature_venezia.jpg",
+        "ruta": "imagenes/nature_venezia.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img243.jpg",
+        "ancho": 539,
+        "alto": 1158
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Venezia – Línea Nature",
+        "descripcion": "Un maderado blanco grisáceo con vetas rectas muy sutiles, en acabado nature. Fresco y luminoso, aporta textura a espacios claros sin perder la sensación de amplitud.",
+        "estilos_recomendados": [
+          "Nórdico",
+          "Minimalista",
+          "Costero",
+          "Contemporáneo"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Grafito",
+            "id": "lisos_grafito"
+          },
+          {
+            "modelo": "Nogal Terracota",
+            "id": "nature_nogal-terracota"
+          },
+          {
+            "modelo": "Negro",
+            "id": "lisos_negro"
+          },
+          {
+            "modelo": "Seda Notte",
+            "id": "hilados_seda-notte"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "nature_teka-artico",
+      "linea": "Nature",
+      "modelo": "Teka Ártico",
+      "codigo_faplac": "047",
+      "categoria_web": "Maderados",
+      "acabado": "Nature",
+      "disponible_rh": true,
+      "nombre_archivo_sugerido": "nature_teka-artico.jpg",
+      "imagen": {
+        "archivo": "nature_teka-artico.jpg",
+        "ruta": "imagenes/nature_teka-artico.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img247.jpg",
+        "ancho": 207,
+        "alto": 399
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Teka Ártico – Línea Nature",
+        "descripcion": "Una teca blanqueada de tono marfil, con vetas finas y acabado nature. Suave y luminosa, está disponible en RH y es ideal para baños, dormitorios y cocinas claras.",
+        "estilos_recomendados": [
+          "Nórdico",
+          "Costero",
+          "Japandi",
+          "Minimalista"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Nogal Terracota",
+            "id": "nature_nogal-terracota"
+          },
+          {
+            "modelo": "Grafito",
+            "id": "lisos_grafito"
+          },
+          {
+            "modelo": "Lino Negro",
+            "id": "hilados_lino-negro"
+          },
+          {
+            "modelo": "Carvalho Mezzo",
+            "id": "nature_carvalho-mezzo"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "nature_nogal-terracota",
+      "linea": "Nature",
+      "modelo": "Nogal Terracota",
+      "codigo_faplac": "046",
+      "categoria_web": "Maderados",
+      "acabado": "Nature",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "nature_nogal-terracota.jpg",
+      "imagen": {
+        "archivo": "nature_nogal-terracota.jpg",
+        "ruta": "imagenes/nature_nogal-terracota.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img249.jpg",
+        "ancho": 207,
+        "alto": 399
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Nogal Terracota – Línea Nature",
+        "descripcion": "Un nogal oscuro con vetas onduladas muy expresivas y acabado nature. Rico y cálido, aporta presencia a cocinas, racks y revestimientos, sobre todo en contraste con blancos.",
+        "estilos_recomendados": [
+          "Mid-century",
+          "Contemporáneo",
+          "Clásico moderno",
+          "Rústico moderno"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Everest",
+            "id": "etnica_everest"
+          },
+          {
+            "modelo": "Teka Ártico",
+            "id": "nature_teka-artico"
+          },
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Ceniza",
+            "id": "lisos_ceniza"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "nature_carvalho-mezzo",
+      "linea": "Nature",
+      "modelo": "Carvalho Mezzo",
+      "codigo_faplac": "042",
+      "categoria_web": "Maderados",
+      "acabado": "Nature",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "nature_carvalho-mezzo.jpg",
+      "imagen": {
+        "archivo": "nature_carvalho-mezzo.jpg",
+        "ruta": "imagenes/nature_carvalho-mezzo.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img254.jpg",
+        "ancho": 589,
+        "alto": 1255
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Carvalho Mezzo – Línea Nature",
+        "descripcion": "Un roble de tono medio con vetas rectas y parejas, en acabado nature. Sobrio y elegante, es ideal para paneles de TV, placares y muebles de oficina de líneas limpias.",
+        "estilos_recomendados": [
+          "Contemporáneo",
+          "Minimalista",
+          "Mid-century",
+          "Corporativo"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Seda Notte",
+            "id": "hilados_seda-notte"
+          },
+          {
+            "modelo": "Grafito",
+            "id": "lisos_grafito"
+          },
+          {
+            "modelo": "Amberes",
+            "id": "urban-concept_amberes"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "nature_blanco-nature",
+      "linea": "Nature",
+      "modelo": "Blanco Nature",
+      "codigo_faplac": "135",
+      "categoria_web": "Unicolores",
+      "acabado": "Nature",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "nature_blanco-nature.jpg",
+      "imagen": {
+        "archivo": "nature_blanco-nature.jpg",
+        "ruta": "imagenes/nature_blanco-nature.jpg",
+        "disponible": false,
+        "origen": null,
+        "nota": "Figura en el índice del catálogo pero no tiene página ni foto. Falta la imagen."
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Blanco Nature – Línea Nature",
+        "descripcion": "Un blanco con acabado nature de relieve suave, que suma textura táctil a un color neutro. Ideal para placares y cocinas que buscan un blanco con más presencia que el liso tradicional.",
+        "estilos_recomendados": [
+          "Nórdico",
+          "Minimalista",
+          "Contemporáneo",
+          "Costero"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Nogal Terracota",
+            "id": "nature_nogal-terracota"
+          },
+          {
+            "modelo": "Gaudí",
+            "id": "nature_gaudi"
+          },
+          {
+            "modelo": "Cajú",
+            "id": "nature_caju"
+          },
+          {
+            "modelo": "Grafito",
+            "id": "lisos_grafito"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "clasicas_cedro",
+      "linea": "Clásicas",
+      "modelo": "Cedro",
+      "codigo_faplac": "064",
+      "categoria_web": "Maderados",
+      "acabado": "Woodtext",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "clasicas_cedro.jpg",
+      "imagen": {
+        "archivo": "clasicas_cedro.jpg",
+        "ruta": "imagenes/clasicas_cedro.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img261.jpg",
+        "ancho": 398,
+        "alto": 201
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Cedro – Línea Clásicas",
+        "descripcion": "Un maderado clásico de tono rojizo anaranjado con vetas suaves, en acabado woodtext. Cálido y tradicional, es un infaltable para placares, cocinas y muebles de estilo clásico.",
+        "estilos_recomendados": [
+          "Clásico",
+          "Tradicional",
+          "Rústico",
+          "Colonial"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Almendra",
+            "id": "lisos_almendra"
+          },
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Roble Dakar",
+            "id": "clasicas_roble-dakar"
+          },
+          {
+            "modelo": "Ceniza",
+            "id": "lisos_ceniza"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "clasicas_roble-dakar",
+      "linea": "Clásicas",
+      "modelo": "Roble Dakar",
+      "codigo_faplac": "031",
+      "categoria_web": "Maderados",
+      "acabado": "Woodtext",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "clasicas_roble-dakar.jpg",
+      "imagen": {
+        "archivo": "clasicas_roble-dakar.jpg",
+        "ruta": "imagenes/clasicas_roble-dakar.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img262.jpg",
+        "ancho": 399,
+        "alto": 399
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Roble Dakar – Línea Clásicas",
+        "descripcion": "Un roble muy oscuro, casi ébano, con vetas finas y acabado woodtext. Elegante y sobrio, genera contraste en cocinas, escritorios y muebles de living.",
+        "estilos_recomendados": [
+          "Clásico moderno",
+          "Contemporáneo",
+          "Corporativo",
+          "Masculino elegante"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Almendra",
+            "id": "lisos_almendra"
+          },
+          {
+            "modelo": "Ceniza",
+            "id": "lisos_ceniza"
+          },
+          {
+            "modelo": "Cedro",
+            "id": "clasicas_cedro"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "clasicas_roble-americano",
+      "linea": "Clásicas",
+      "modelo": "Roble Americano",
+      "codigo_faplac": "030",
+      "categoria_web": "Maderados",
+      "acabado": "Nature",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "clasicas_roble-americano.jpg",
+      "imagen": {
+        "archivo": "clasicas_roble-americano.jpg",
+        "ruta": "imagenes/clasicas_roble-americano.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img266.jpg",
+        "ancho": 398,
+        "alto": 399
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Roble Americano – Línea Clásicas",
+        "descripcion": "Un roble claro de tono dorado con vetas rectas y regulares, en acabado nature. Luminoso y atemporal, es ideal para alacenas, bajo mesadas y muebles de oficina.",
+        "estilos_recomendados": [
+          "Clásico",
+          "Nórdico",
+          "Contemporáneo",
+          "Mid-century"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Gris Humo",
+            "id": "lisos_gris-humo"
+          },
+          {
+            "modelo": "Grafito",
+            "id": "lisos_grafito"
+          },
+          {
+            "modelo": "Negro",
+            "id": "lisos_negro"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "lisos_blanco",
+      "linea": "Lisos",
+      "modelo": "Blanco",
+      "codigo_faplac": "135",
+      "categoria_web": "Unicolores",
+      "acabado": "Textura",
+      "disponible_rh": true,
+      "nombre_archivo_sugerido": "lisos_blanco.jpg",
+      "imagen": {
+        "archivo": "lisos_blanco.jpg",
+        "ruta": "imagenes/lisos_blanco.jpg",
+        "disponible": true,
+        "origen": "color_plano_generado",
+        "nota": "El PDF no trae foto de este unicolor; se generó una muestra con el color medido en la página del catálogo. Reemplazar por la foto oficial cuando se tenga.",
+        "ancho": 800,
+        "alto": 400
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Blanco – Línea Lisos",
+        "descripcion": "El blanco clásico con acabado textura, limpio y luminoso. Disponible en tablero RH, es la base más versátil para cocinas, baños, placares e interiores de muebles.",
+        "estilos_recomendados": [
+          "Minimalista",
+          "Nórdico",
+          "Contemporáneo",
+          "Clásico"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Scotch",
+            "id": "blend_scotch"
+          },
+          {
+            "modelo": "Gaudí",
+            "id": "nature_gaudi"
+          },
+          {
+            "modelo": "Cajú",
+            "id": "nature_caju"
+          },
+          {
+            "modelo": "Grafito",
+            "id": "lisos_grafito"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "lisos_gris-humo",
+      "linea": "Lisos",
+      "modelo": "Gris Humo",
+      "codigo_faplac": "108",
+      "categoria_web": "Unicolores",
+      "acabado": "Textura",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "lisos_gris-humo.jpg",
+      "imagen": {
+        "archivo": "lisos_gris-humo.jpg",
+        "ruta": "imagenes/lisos_gris-humo.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img279.jpg",
+        "ancho": 666,
+        "alto": 333
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Gris Humo – Línea Lisos",
+        "descripcion": "Un gris claro neutro con acabado textura, fresco y funcional. Aporta un tono moderno a cocinas y oficinas, y acompaña muy bien a maderas claras y medias.",
+        "estilos_recomendados": [
+          "Contemporáneo",
+          "Minimalista",
+          "Corporativo",
+          "Nórdico"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Roble Americano",
+            "id": "clasicas_roble-americano"
+          },
+          {
+            "modelo": "Scotch",
+            "id": "blend_scotch"
+          },
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Grafito",
+            "id": "lisos_grafito"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "lisos_almendra",
+      "linea": "Lisos",
+      "modelo": "Almendra",
+      "codigo_faplac": "180",
+      "categoria_web": "Unicolores",
+      "acabado": "Textura",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "lisos_almendra.jpg",
+      "imagen": {
+        "archivo": "lisos_almendra.jpg",
+        "ruta": "imagenes/lisos_almendra.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img280.jpg",
+        "ancho": 666,
+        "alto": 330
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Almendra – Línea Lisos",
+        "descripcion": "Un color crema suave con acabado textura, cálido y acogedor. Es ideal para cocinas y placares de estilo clásico, y combina muy bien con maderados rojizos y oscuros.",
+        "estilos_recomendados": [
+          "Clásico",
+          "Tradicional",
+          "Rústico",
+          "Provenzal"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Cedro",
+            "id": "clasicas_cedro"
+          },
+          {
+            "modelo": "Roble Dakar",
+            "id": "clasicas_roble-dakar"
+          },
+          {
+            "modelo": "Merlot",
+            "id": "blend_merlot"
+          },
+          {
+            "modelo": "Olmo Finlandés",
+            "id": "nordica_olmo-finlandes"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "lisos_ceniza",
+      "linea": "Lisos",
+      "modelo": "Ceniza",
+      "codigo_faplac": "105",
+      "categoria_web": "Unicolores",
+      "acabado": "Textura",
+      "disponible_rh": true,
+      "nombre_archivo_sugerido": "lisos_ceniza.jpg",
+      "imagen": {
+        "archivo": "lisos_ceniza.jpg",
+        "ruta": "imagenes/lisos_ceniza.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img281.jpg",
+        "ancho": 666,
+        "alto": 333
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Ceniza – Línea Lisos",
+        "descripcion": "Un blanco hueso grisáceo con acabado textura, más suave y cálido que el blanco puro. Disponible en RH, es ideal para cocinas y baños que buscan un neutro sereno.",
+        "estilos_recomendados": [
+          "Minimalista",
+          "Nórdico",
+          "Contemporáneo",
+          "Japandi"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Nogal Terracota",
+            "id": "nature_nogal-terracota"
+          },
+          {
+            "modelo": "Merlot",
+            "id": "blend_merlot"
+          },
+          {
+            "modelo": "Olmo Finlandés",
+            "id": "nordica_olmo-finlandes"
+          },
+          {
+            "modelo": "Cajú",
+            "id": "nature_caju"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "lisos_litio",
+      "linea": "Lisos",
+      "modelo": "Litio",
+      "codigo_faplac": "205",
+      "categoria_web": "Unicolores",
+      "acabado": "Textura",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "lisos_litio.jpg",
+      "imagen": {
+        "archivo": "lisos_litio.jpg",
+        "ruta": "imagenes/lisos_litio.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img282.jpg",
+        "ancho": 665,
+        "alto": 332
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Litio – Línea Lisos",
+        "descripcion": "Un beige grisáceo de tono greige, con acabado textura. Neutro y elegante, funciona como puente entre maderas y blancos en placares, cocinas y muebles de living.",
+        "estilos_recomendados": [
+          "Contemporáneo",
+          "Minimalista",
+          "Japandi",
+          "Clásico moderno"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Carvalho Mezzo",
+            "id": "nature_carvalho-mezzo"
+          },
+          {
+            "modelo": "Merlot",
+            "id": "blend_merlot"
+          },
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          },
+          {
+            "modelo": "Seda Giorno",
+            "id": "hilados_seda-giorno"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "lisos_aluminio",
+      "linea": "Lisos",
+      "modelo": "Aluminio",
+      "codigo_faplac": "202",
+      "categoria_web": "Unicolores",
+      "acabado": "Textura",
+      "disponible_rh": false,
+      "nombre_archivo_sugerido": "lisos_aluminio.jpg",
+      "imagen": {
+        "archivo": "lisos_aluminio.jpg",
+        "ruta": "imagenes/lisos_aluminio.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img291.jpg",
+        "ancho": 666,
+        "alto": 336
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Aluminio – Línea Lisos",
+        "descripcion": "Un gris metalizado con textura granulada que imita el aluminio. Moderno y técnico, es ideal para cocinas, oficinas y detalles de estilo industrial.",
+        "estilos_recomendados": [
+          "Industrial",
+          "High-tech",
+          "Contemporáneo",
+          "Corporativo"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Negro",
+            "id": "lisos_negro"
+          },
+          {
+            "modelo": "Roble Americano",
+            "id": "clasicas_roble-americano"
+          },
+          {
+            "modelo": "Amberes",
+            "id": "urban-concept_amberes"
+          },
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "lisos_grafito",
+      "linea": "Lisos",
+      "modelo": "Grafito",
+      "codigo_faplac": "107",
+      "categoria_web": "Unicolores",
+      "acabado": "Textura",
+      "disponible_rh": true,
+      "nombre_archivo_sugerido": "lisos_grafito.jpg",
+      "imagen": {
+        "archivo": "lisos_grafito.jpg",
+        "ruta": "imagenes/lisos_grafito.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img292.jpg",
+        "ancho": 666,
+        "alto": 331
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Grafito – Línea Lisos",
+        "descripcion": "Un gris oscuro profundo con acabado textura, sobrio y moderno. Disponible en RH, es el contraste ideal para maderados claros en cocinas y baños.",
+        "estilos_recomendados": [
+          "Industrial",
+          "Contemporáneo",
+          "Minimalista",
+          "Urbano"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Helsinki",
+            "id": "nordica_helsinki"
+          },
+          {
+            "modelo": "Cajú",
+            "id": "nature_caju"
+          },
+          {
+            "modelo": "Roble Americano",
+            "id": "clasicas_roble-americano"
+          },
+          {
+            "modelo": "Blanco",
+            "id": "lisos_blanco"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    },
+    {
+      "id": "lisos_negro",
+      "linea": "Lisos",
+      "modelo": "Negro",
+      "codigo_faplac": "303",
+      "categoria_web": "Unicolores",
+      "acabado": "Textura",
+      "disponible_rh": true,
+      "nombre_archivo_sugerido": "lisos_negro.jpg",
+      "imagen": {
+        "archivo": "lisos_negro.jpg",
+        "ruta": "imagenes/lisos_negro.jpg",
+        "disponible": true,
+        "origen": "catalogo_2026",
+        "foto_original": "img290.jpg",
+        "ancho": 666,
+        "alto": 336
+      },
+      "imagenes_extra": [],
+      "ficha": {
+        "titulo": "Negro – Línea Lisos",
+        "descripcion": "Un negro profundo con acabado textura, elegante y contundente. Disponible en RH, es ideal para cocinas modernas, frentes de alto contraste y detalles de diseño.",
+        "estilos_recomendados": [
+          "Minimalista",
+          "Industrial",
+          "Contemporáneo",
+          "Urbano"
+        ],
+        "combinaciones_sugeridas": [
+          {
+            "modelo": "Scotch",
+            "id": "blend_scotch"
+          },
+          {
+            "modelo": "Helsinki",
+            "id": "nordica_helsinki"
+          },
+          {
+            "modelo": "Roble Americano",
+            "id": "clasicas_roble-americano"
+          },
+          {
+            "modelo": "Street",
+            "id": "urban-concept_street"
+          }
+        ],
+        "origen_combinaciones": "propuesta_propia"
+      }
+    }
+  ]
+}

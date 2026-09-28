@@ -74,6 +74,7 @@ export interface Config {
     testimonios: Testimonio;
     materiales: Materiale;
     categoriasMaterial: CategoriasMaterial;
+    lineasMaterial: LineasMaterial;
     acabadosMaterial: AcabadosMaterial;
     consultas: Consulta;
     adjuntosConsultas: AdjuntosConsulta;
@@ -95,6 +96,7 @@ export interface Config {
     testimonios: TestimoniosSelect<false> | TestimoniosSelect<true>;
     materiales: MaterialesSelect<false> | MaterialesSelect<true>;
     categoriasMaterial: CategoriasMaterialSelect<false> | CategoriasMaterialSelect<true>;
+    lineasMaterial: LineasMaterialSelect<false> | LineasMaterialSelect<true>;
     acabadosMaterial: AcabadosMaterialSelect<false> | AcabadosMaterialSelect<true>;
     consultas: ConsultasSelect<false> | ConsultasSelect<true>;
     adjuntosConsultas: AdjuntosConsultasSelect<false> | AdjuntosConsultasSelect<true>;
@@ -1802,18 +1804,30 @@ export interface Materiale {
    * Solo si TRES D la confirmó, ej.: Faplac.
    */
   marca?: string | null;
+  /**
+   * Sección de /materiales donde aparece. Sin línea, no se muestra.
+   */
+  linea?: (number | null) | LineasMaterial;
   familia: number | CategoriasMaterial;
   tono: 'claro' | 'medio' | 'oscuro';
   acabado?: (number | null) | AcabadosMaterial;
   /**
-   * Cuadrada, ≥ 1200 × 1200 px, luz difusa y frontal.
+   * Cuadrada, ≥ 1200 × 1200 px, luz difusa y frontal. Sin textura se muestra "Imagen próximamente".
    */
-  imagenTextura: number | Media;
+  imagenTextura?: (number | null) | Media;
   imagenAmbiente?: (number | null) | Media;
   /**
-   * Una línea: qué evoca y dónde funciona (R-02). Ej.: "Veta suave, ideal para cocinas claras".
+   * Dos o tres oraciones: qué evoca y dónde funciona (R-02). Se lee sobre la textura, así que mejor corto.
    */
   descripcion?: string | null;
+  /**
+   * Ej.: Nórdico, Minimalista. Aparecen en la ficha.
+   */
+  estilos?: string[] | null;
+  /**
+   * Placas que quedan bien con esta. Aparecen en la ficha, en este orden.
+   */
+  combinaciones?: (number | Materiale)[] | null;
   /**
    * Color aproximado en formato #RRGGBB. Se usa mientras carga la imagen.
    */
@@ -1830,6 +1844,10 @@ export interface Materiale {
     | null;
   disponible?: boolean | null;
   /**
+   * Se fabrica también en tablero resistente a la humedad.
+   */
+  resistenteHumedad?: boolean | null;
+  /**
    * Aparece en el adelanto de materiales del home.
    */
   destacado?: boolean | null;
@@ -1838,6 +1856,27 @@ export interface Materiale {
    * Marcar si este contenido es de ejemplo y todavía no es real (docs/PLACEHOLDERS.md).
    */
   esPlaceholder?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * El orden de esta lista es el orden de las secciones en /materiales.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lineasMaterial".
+ */
+export interface LineasMaterial {
+  id: number;
+  _order?: string | null;
+  nombre: string;
+  /**
+   * Se completa solo al guardar. Minúsculas, sin tildes y con guiones. Si lo cambiás en algo publicado, se crea una redirección 301.
+   */
+  slug: string;
+  /**
+   * Una o dos líneas debajo del nombre: qué tiene de propio la línea.
+   */
+  bajada?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -2103,6 +2142,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'categoriasMaterial';
         value: number | CategoriasMaterial;
+      } | null)
+    | ({
+        relationTo: 'lineasMaterial';
+        value: number | LineasMaterial;
       } | null)
     | ({
         relationTo: 'acabadosMaterial';
@@ -2985,12 +3028,15 @@ export interface MaterialesSelect<T extends boolean = true> {
   slug?: T;
   codigo?: T;
   marca?: T;
+  linea?: T;
   familia?: T;
   tono?: T;
   acabado?: T;
   imagenTextura?: T;
   imagenAmbiente?: T;
   descripcion?: T;
+  estilos?: T;
+  combinaciones?: T;
   colorReferencia?: T;
   formato?: T;
   espesores?:
@@ -3000,6 +3046,7 @@ export interface MaterialesSelect<T extends boolean = true> {
         id?: T;
       };
   disponible?: T;
+  resistenteHumedad?: T;
   destacado?: T;
   notas?: T;
   esPlaceholder?: T;
@@ -3016,6 +3063,18 @@ export interface CategoriasMaterialSelect<T extends boolean = true> {
   slug?: T;
   descripcion?: T;
   imagen?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lineasMaterial_select".
+ */
+export interface LineasMaterialSelect<T extends boolean = true> {
+  _order?: T;
+  nombre?: T;
+  slug?: T;
+  bajada?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -4424,7 +4483,7 @@ export interface Contacto {
      */
     tipologia?: string | null;
     /**
-     * {nombre} se reemplaza por el nombre de la placa.
+     * {nombre} se reemplaza por el nombre de la placa y {linea} por su línea.
      */
     material?: string | null;
     obra?: string | null;
@@ -4775,6 +4834,7 @@ export interface Ajuste {
   plantillaCatalogo: {
     ctaConsulta: string;
     rotuloUsos: string;
+    rotuloCombinaciones: string;
   };
   textosFormulario?: {
     /**
@@ -5619,6 +5679,7 @@ export interface AjustesSelect<T extends boolean = true> {
     | {
         ctaConsulta?: T;
         rotuloUsos?: T;
+        rotuloCombinaciones?: T;
       };
   textosFormulario?:
     | T

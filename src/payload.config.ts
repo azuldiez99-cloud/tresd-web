@@ -12,6 +12,7 @@ import { isAdmin, isEditorOrAdmin } from './access'
 import { AcabadosMaterial } from './collections/AcabadosMaterial'
 import { AdjuntosConsultas } from './collections/AdjuntosConsultas'
 import { CategoriasMaterial } from './collections/CategoriasMaterial'
+import { LineasMaterial } from './collections/LineasMaterial'
 import { Consultas } from './collections/Consultas'
 import { Guias } from './collections/Guias'
 import { Materiales } from './collections/Materiales'
@@ -67,6 +68,7 @@ export default buildConfig({
     Testimonios,
     Materiales,
     CategoriasMaterial,
+    LineasMaterial,
     AcabadosMaterial,
     Consultas,
     AdjuntosConsultas,

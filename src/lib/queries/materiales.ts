@@ -36,6 +36,10 @@ export const getCatalogo = cacheado(
           slug: true,
           codigo: true,
           marca: true,
+          linea: true,
+          estilos: true,
+          resistenteHumedad: true,
+          combinaciones: true,
           familia: true,
           tono: true,
           acabado: true,
@@ -51,6 +55,9 @@ export const getCatalogo = cacheado(
         populate: {
           categoriasMaterial: { nombre: true, slug: true },
           acabadosMaterial: { nombre: true },
+          lineasMaterial: { nombre: true, slug: true },
+          // "Combina con": solo el slug; la ficha la resuelve con las placas ya cargadas.
+          materiales: { slug: true },
         },
       })
     ).docs,
@@ -58,22 +65,22 @@ export const getCatalogo = cacheado(
   ['materiales', 'media'],
 )
 
-/** Familias del filtro, en el orden de /admin. */
-export const getFamilias = cacheado(
+/** Líneas del catálogo (una sección de /materiales cada una), en el orden de /admin. */
+export const getLineas = cacheado(
   async () =>
     (
       await (
         await payload()
       ).find({
-        collection: 'categoriasMaterial',
+        collection: 'lineasMaterial',
         sort: '_order',
         depth: 0,
-        limit: 50,
-        select: { nombre: true, slug: true, descripcion: true },
+        limit: 100,
+        select: { nombre: true, slug: true, bajada: true },
       })
     ).docs,
-  'familias',
-  // Familias y acabados revalidan con el tag de materiales (src/collections/CategoriasMaterial.ts).
+  'lineas',
+  // Las líneas revalidan con el tag de materiales (src/collections/LineasMaterial.ts).
   ['materiales'],
 )
 

@@ -168,7 +168,7 @@ describe('FormularioObra (componente)', () => {
 
   it('cada campo tiene su label visible y las tipologías son casillas', () => {
     render(<FormularioObra {...props} />)
-    for (const rotulo of ['Empresa', 'Nombre y cargo', 'Teléfono o WhatsApp', 'Email'])
+    for (const rotulo of ['Empresa', 'Nombre y cargo', 'Teléfono', 'Email'])
       expect(screen.getByLabelText(rotulo)).toBeTruthy()
     expect(screen.getByRole('checkbox', { name: 'Cocinas' })).toBeTruthy()
     expect(screen.getByRole('radio', { name: 'En construcción' })).toBeTruthy()

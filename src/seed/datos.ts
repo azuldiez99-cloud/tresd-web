@@ -1,6 +1,6 @@
 import type { Proyecto } from '@/payload-types'
 
-import type { Dibujo, Placeholder, Veta } from './imagenes'
+import type { Dibujo, Placeholder } from './imagenes'
 
 type Ambiente = NonNullable<NonNullable<Proyecto['galeria']>[number]['ambiente']>
 
@@ -197,245 +197,92 @@ export type ClaveImagen = keyof typeof IMAGENES
 
 // ── Catálogo ──
 
+// Familias = categorías del catálogo Faplac (D-047). Las placas y los acabados salen de
+// `faplac-web/placas-faplac.json` (src/seed/faplac.ts).
 export const CATEGORIAS = [
   {
-    nombre: 'Maderas',
-    slug: 'maderas',
+    nombre: 'Maderados',
+    slug: 'maderados',
     descripcion: 'Vetas y tonos de madera para ambientes cálidos.',
   },
   {
-    nombre: 'Lisos',
-    slug: 'lisos',
+    nombre: 'Unicolores',
+    slug: 'unicolores',
     descripcion: 'Colores plenos, de blancos a oscuros, para líneas limpias.',
   },
   {
-    nombre: 'Texturados',
-    slug: 'texturados',
-    descripcion: 'Superficies con relieve que se ven y se sienten.',
+    nombre: 'Piedras',
+    slug: 'piedras',
+    descripcion: 'Superficies que evocan la piedra y el cemento.',
   },
   {
-    nombre: 'Especiales',
-    slug: 'especiales',
-    descripcion: 'Acabados brillantes, mates profundos y metalizados.',
+    nombre: 'Hilados',
+    slug: 'hilados',
+    descripcion: 'Texturas de lino y seda, suaves a la vista y al tacto.',
   },
 ]
 
-export const ACABADOS = ['Mate', 'Poro', 'Soft-touch', 'Brillo', 'Texturado']
+/** Líneas de Faplac: una sección de /materiales cada una, en este orden (D-048). Textos de la usuaria. */
+export const LINEAS = [
+  {
+    nombre: 'Imperial',
+    bajada:
+      'Lanzamiento 2026. Maderas, piedra y textil que reinterpretan la elegancia clásica con acabados contemporáneos.',
+  },
+  {
+    nombre: 'Mesopotamia',
+    bajada:
+      'Maderas autóctonas, verdes y tonos tierra inspirados en el paisaje del litoral argentino.',
+  },
+  {
+    nombre: 'Blend',
+    bajada: 'Maderados de acabado bark y vetas marcadas para ambientes cálidos y modernos.',
+  },
+  {
+    nombre: 'Étnica',
+    bajada: 'Unicolores en tonos de tierra, desierto y sabana, con acabados supermate y deep matt.',
+  },
+  {
+    nombre: 'Urban Concept',
+    bajada: 'Efectos piedra, cemento y mármol para interiores de espíritu urbano.',
+  },
+  {
+    nombre: 'Hilados',
+    bajada: 'Texturas de lino y seda que suman calidez y relieve a placares y frentes.',
+  },
+  {
+    nombre: 'Nórdica',
+    bajada: 'Robles y olmos de inspiración escandinava con acabado de relieve natural.',
+  },
+  {
+    nombre: 'Nature',
+    bajada: 'Maderas con relieve sincronizado a la veta: se ven y se sienten como madera real.',
+  },
+  { nombre: 'Clásicas', bajada: 'Maderados tradicionales que no pasan de moda.' },
+  {
+    nombre: 'Lisos',
+    bajada: 'Colores plenos con acabado textura: la base versátil de cualquier mueble.',
+  },
+]
 
-type PlacaSeed = {
-  nombre: string
-  familia: string
-  tono: 'claro' | 'medio' | 'oscuro'
-  acabado: string
-  veta: Veta
-  color: string
-  destacado?: boolean
-}
+/** Placas del catálogo destacadas en el adelanto del home (por slug; hasta 12). */
+export const PLACAS_DESTACADAS = [
+  'nordica-roble-escandinavo',
+  'imperial-castano',
+  'lisos-blanco',
+  'imperial-travertino',
+  'hilados-lino-chiaro',
+  'nature-carvalho-mezzo',
+  'lisos-grafito',
+  'blend-scotch',
+]
 
-// colorReferencia es dato de contenido (color aproximado de cada muestra de ejemplo), no estilo.
-export const PLACAS: PlacaSeed[] = [
-  {
-    nombre: 'Madera clara 01',
-    familia: 'maderas',
-    tono: 'claro',
-    acabado: 'Poro',
-    veta: 'madera',
-    color: '#d9c3a0',
-    destacado: true,
-  },
-  {
-    nombre: 'Madera clara 02',
-    familia: 'maderas',
-    tono: 'claro',
-    acabado: 'Poro',
-    veta: 'madera',
-    color: '#cfb48a',
-  },
-  {
-    nombre: 'Madera media 01',
-    familia: 'maderas',
-    tono: 'medio',
-    acabado: 'Poro',
-    veta: 'madera',
-    color: '#b08a5e',
-    destacado: true,
-  },
-  {
-    nombre: 'Madera media 02',
-    familia: 'maderas',
-    tono: 'medio',
-    acabado: 'Mate',
-    veta: 'madera',
-    color: '#9c7650',
-  },
-  {
-    nombre: 'Madera media 03',
-    familia: 'maderas',
-    tono: 'medio',
-    acabado: 'Poro',
-    veta: 'madera',
-    color: '#a6825c',
-  },
-  {
-    nombre: 'Madera oscura 01',
-    familia: 'maderas',
-    tono: 'oscuro',
-    acabado: 'Poro',
-    veta: 'madera',
-    color: '#6b4a33',
-    destacado: true,
-  },
-  {
-    nombre: 'Madera oscura 02',
-    familia: 'maderas',
-    tono: 'oscuro',
-    acabado: 'Mate',
-    veta: 'madera',
-    color: '#5a3d2b',
-  },
-  {
-    nombre: 'Madera oscura 03',
-    familia: 'maderas',
-    tono: 'oscuro',
-    acabado: 'Poro',
-    veta: 'madera',
-    color: '#4e3526',
-  },
-  {
-    nombre: 'Liso blanco 01',
-    familia: 'lisos',
-    tono: 'claro',
-    acabado: 'Mate',
-    veta: 'liso',
-    color: '#f2f0eb',
-    destacado: true,
-  },
-  {
-    nombre: 'Liso crema 01',
-    familia: 'lisos',
-    tono: 'claro',
-    acabado: 'Mate',
-    veta: 'liso',
-    color: '#eae3d6',
-  },
-  {
-    nombre: 'Liso gris 01',
-    familia: 'lisos',
-    tono: 'claro',
-    acabado: 'Mate',
-    veta: 'liso',
-    color: '#c9c7c2',
-  },
-  {
-    nombre: 'Liso gris 02',
-    familia: 'lisos',
-    tono: 'medio',
-    acabado: 'Mate',
-    veta: 'liso',
-    color: '#9a9893',
-    destacado: true,
-  },
-  {
-    nombre: 'Liso gris 03',
-    familia: 'lisos',
-    tono: 'oscuro',
-    acabado: 'Mate',
-    veta: 'liso',
-    color: '#5e5d5a',
-  },
-  {
-    nombre: 'Liso grafito 01',
-    familia: 'lisos',
-    tono: 'oscuro',
-    acabado: 'Soft-touch',
-    veta: 'liso',
-    color: '#3b3b3a',
-    destacado: true,
-  },
-  {
-    nombre: 'Liso negro 01',
-    familia: 'lisos',
-    tono: 'oscuro',
-    acabado: 'Mate',
-    veta: 'liso',
-    color: '#232323',
-  },
-  {
-    nombre: 'Liso verde 01',
-    familia: 'lisos',
-    tono: 'medio',
-    acabado: 'Mate',
-    veta: 'liso',
-    color: '#7c8a74',
-    destacado: true,
-  },
-  {
-    nombre: 'Texturado lino 01',
-    familia: 'texturados',
-    tono: 'claro',
-    acabado: 'Texturado',
-    veta: 'texturado',
-    color: '#d8d0c3',
-    destacado: true,
-  },
-  {
-    nombre: 'Texturado lino 02',
-    familia: 'texturados',
-    tono: 'medio',
-    acabado: 'Texturado',
-    veta: 'texturado',
-    color: '#b9ae9e',
-  },
-  {
-    nombre: 'Texturado piedra 01',
-    familia: 'texturados',
-    tono: 'medio',
-    acabado: 'Texturado',
-    veta: 'texturado',
-    color: '#a8a39b',
-    destacado: true,
-  },
-  {
-    nombre: 'Texturado piedra 02',
-    familia: 'texturados',
-    tono: 'oscuro',
-    acabado: 'Texturado',
-    veta: 'texturado',
-    color: '#6f6a63',
-  },
-  {
-    nombre: 'Texturado tela 01',
-    familia: 'texturados',
-    tono: 'claro',
-    acabado: 'Texturado',
-    veta: 'texturado',
-    color: '#c2b6a3',
-  },
-  {
-    nombre: 'Brillante blanco 01',
-    familia: 'especiales',
-    tono: 'claro',
-    acabado: 'Brillo',
-    veta: 'especial',
-    color: '#f5f4f0',
-  },
-  {
-    nombre: 'Mate profundo 01',
-    familia: 'especiales',
-    tono: 'oscuro',
-    acabado: 'Soft-touch',
-    veta: 'especial',
-    color: '#262626',
-    destacado: true,
-  },
-  {
-    nombre: 'Metalizado 01',
-    familia: 'especiales',
-    tono: 'medio',
-    acabado: 'Brillo',
-    veta: 'especial',
-    color: '#8e8c88',
-  },
+/** Placas que sugiere cada tipología ("Usala en…"): una madera clara, un blanco, un hilado y un oscuro. */
+export const PLACAS_SUGERIDAS = [
+  'nordica-roble-escandinavo',
+  'lisos-blanco',
+  'hilados-lino-chiaro',
+  'lisos-grafito',
 ]
 
 // ── Preguntas frecuentes: solo respuestas confirmadas por TRES D (PH-018, PH-027, PH-028, PH-029, PH-030) ──
@@ -704,7 +551,7 @@ export const GUIAS: GuiaSeed[] = [
           'Elegir bien no es solo elegir un color: también importan la familia, el espesor, los cantos y el lugar donde va a estar el mueble.',
           '## Mirá el color con la luz de tu casa',
           'Una textura en pantalla nunca se ve igual que la placa. Si podés, pedí una muestra y mirala de día y de noche, apoyada junto al piso, la mesada o la pared que la va a acompañar.',
-          'En el [catálogo de materiales](/materiales) podés filtrar por familia y tono hasta quedarte con dos o tres opciones. Después, la decisión se toma con la muestra en la mano.',
+          'En el [catálogo de materiales](/materiales) podés recorrer las placas línea por línea hasta quedarte con dos o tres opciones. Después, la decisión se toma con la muestra en la mano.',
           '## Maderas, lisos y texturados',
           'Las maderas suman calidez y disimulan mejor las marcas del uso diario. Los lisos claros agrandan los espacios chicos; los lisos oscuros son elegantes, pero muestran más las huellas y el polvo. Los texturados tienen relieve al tacto y lucen en los frentes que se ven de cerca.',
           'Una combinación que funciona en muchos espacios: la estructura en un liso claro y los frentes en una madera.',
@@ -927,7 +774,7 @@ export const SEO: SeoSeed[] = [
     slug: 'materiales',
     title: 'Catálogo de placas y melaminas',
     description:
-      'Explorá las placas de melamina Faplac con las que trabajamos: filtrá por familia y tono, mirá cada textura de cerca y consultanos por la que te guste.',
+      'Explorá las placas de melamina Faplac con las que trabajamos: recorré cada línea, mirá cada textura de cerca y consultanos por la que te guste.',
   },
   {
     coleccion: 'paginas',

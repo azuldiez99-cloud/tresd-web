@@ -256,12 +256,16 @@ Hablarle a quien decide compras de obra. Es también la página de la búsqueda 
 
 ## 8. Catálogo de materiales (`/materiales`)
 
+Reescrito el 2026-09-27 (D-048): el catálogo se recorre **por línea** del fabricante, sin búsqueda ni filtros.
+
 - **Para qué:** catálogo digital de placas, atractivo y útil para elegir. No una tabla.
-- **Barra de herramientas** (sticky bajo el header): búsqueda por nombre/código · filtros por **familia** (Maderas, Lisos, Texturados, Especiales) y **tono** (Claros, Medios, Oscuros) combinables · orden (destacados, nombre, tono) · contador de resultados · "Limpiar filtros".
-- **Grilla:** muestras cuadradas grandes (2 col mobile, 3 tablet, 4–5 desktop), nombre + familia en mono debajo; hover: leve zoom de la textura.
-- **Vista ampliada** (Dialog, URL `?placa=slug`): textura grande con zoom (pinch en mobile, lupa/arrastre en desktop), nombre, familia, tono, acabado, espesores, formato, imagen de ambiente si existe, "Consultar por este material" (WhatsApp con el nombre precargado), anterior/siguiente con teclado.
-- **Estados:** sin resultados (sugerir limpiar filtros), cargando (skeleton con `colorReferencia`), placeholder (badge "Ejemplo").
-- **Escala:** agregar placas desde el CMS no requiere código; debe seguir fluido con 200+ ítems.
+- **Una sección por línea** (orden y bajada en Catálogo → Líneas de placas): "LÍNEA" + nombre en cobre (H2) + bajada, y debajo la franja de texturas.
+- **Franja, desde 1024 px:** acordeón horizontal de ~620 px de alto, un panel por placa con la textura de fondo. Siempre hay uno abierto (≈ 42 % del ancho; el primero al cargar); los colapsados se reparten el resto, nunca menos de 56 px, y al pasar el mouse muestran el nombre en vertical. El abierto muestra nombre, carácter y acabado (+ "RH") sobre un velo liso. Hover o foco lo abren (450 ms); clic o Enter en el abierto abre la ficha. Flechas, Inicio y Fin recorren la franja.
+- **Franja, debajo de 1024 px:** carrusel con scroll-snap de tarjetas verticales (foto, nombre y acabado), con la siguiente asomando. Un toque abre la ficha.
+- **Columna de puntos** (desde 1024 px, fija a la derecha): uno por línea, resalta la visible, lleva a cada una y muestra su nombre al pasar el mouse.
+- **Ficha** (Dialog, URL `?placa=slug`): textura grande con lupa, línea y familia, carácter, datos (tono, acabado, código, marca, línea, RH, estilos), "Usala en…", "Consultar por esta placa" (WhatsApp con nombre y línea), "Combina con" en chips que abren esa placa, anterior/siguiente con teclado.
+- **Estados:** sin foto ("Imagen próximamente" sobre un bloque hueso), placeholder (badge "Ejemplo"), movimiento reducido (sin animación de ancho).
+- **Escala:** agregar placas o líneas desde el CMS no requiere código.
 
 ## 9. Nosotros (`/nosotros`)
 Titular + manifiesto breve (quiénes, qué hacen, cómo trabajan) → equipo/taller en fotos → valores como **hechos** (no íconos) → zona de trabajo → CTA.

@@ -32,6 +32,8 @@ export function muestraDesdePlaca(p: Placa): Muestra {
     [UI.ficha.espesores, textoEspesores(p.espesores)],
     [UI.ficha.codigo, p.codigo ?? null],
     [UI.ficha.marca, p.marca ?? null],
+    [UI.ficha.linea, nombreDe(p.linea)],
+    [UI.ficha.rh, p.resistenteHumedad ? UI.ficha.rhSi : null],
   ]
   return {
     id: p.id,

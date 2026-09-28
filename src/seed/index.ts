@@ -1,3 +1,6 @@
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
+
 import config from '@payload-config'
 import { getPayload, type CollectionSlug, type Payload } from 'payload'
 
@@ -5,12 +8,13 @@ import type { Home } from '@/payload-types'
 
 import { slugify } from '@/fields'
 import {
-  ACABADOS,
   CATEGORIAS,
   FAQ_COMUNES,
   GUIAS,
   IMAGENES,
-  PLACAS,
+  LINEAS,
+  PLACAS_DESTACADAS,
+  PLACAS_SUGERIDAS,
   PROYECTOS,
   SEO,
   SEO_HOME,
@@ -19,7 +23,14 @@ import {
   type ClaveImagen,
 } from './datos'
 import { cta, interno, richText, ruta } from './helpers'
-import { placeholderTecnico, texturaPlaca } from './imagenes'
+import {
+  CARPETA_FAPLAC,
+  colorYTono,
+  leerCatalogoFaplac,
+  tonoDeLaDescripcion,
+  type PlacaFaplac,
+} from './faplac'
+import { placeholderTecnico } from './imagenes'
 import { logosDeMarca } from './logos'
 
 /**
@@ -131,8 +142,10 @@ for (const c of CATEGORIAS) {
     : (await payload.create({ collection: 'categoriasMaterial', data: c, context })).id
 }
 
+const catalogo = await leerCatalogoFaplac()
+
 const acabados: Record<string, number> = {}
-for (const nombre of ACABADOS) {
+for (const nombre of new Set(catalogo.map((p) => p.acabado))) {
   const slug = slugify(nombre)
   const existente = await buscar('acabadosMaterial', 'slug', slug)
   acabados[nombre] = existente
@@ -140,56 +153,167 @@ for (const nombre of ACABADOS) {
     : (await payload.create({ collection: 'acabadosMaterial', data: { nombre, slug }, context })).id
 }
 
-const placas: Record<string, number> = {}
-for (const p of PLACAS) {
-  const slug = slugify(p.nombre)
-  const archivo = `seed-placa-${slug}.jpg`
-  const imagen =
-    (await buscar('media', 'filename', archivo))?.id ??
-    (
-      await payload.create({
-        collection: 'media',
-        data: {
-          alt: `Textura de ejemplo: ${p.nombre.toLowerCase()}`,
-          tipoOrigen: 'generada',
-          esPlaceholder: true,
-        },
-        file: await texturaPlaca(p.color, p.veta).then((data) => ({
-          data,
-          mimetype: 'image/jpeg',
-          name: archivo,
-          size: data.length,
-        })),
-        context,
-      })
-    ).id
-  const categoria = categorias[p.familia]
-  if (!categoria) throw new Error(`Familia inexistente: ${p.familia}`)
-  const data = {
-    nombre: p.nombre,
-    slug,
-    familia: categoria,
-    tono: p.tono,
-    acabado: acabados[p.acabado],
-    imagenTextura: imagen,
-    colorReferencia: p.color,
-    disponible: true,
-    destacado: Boolean(p.destacado),
-    esPlaceholder: true,
+/**
+ * Foto de la placa en la biblioteca. Si en `faplac-web/imagenes/` se reemplaza por la oficial con
+ * el mismo nombre (LEEME del catálogo), el próximo seed actualiza el archivo sin cambiar el id.
+ */
+async function subirFotoPlaca(p: PlacaFaplac, data: Buffer): Promise<number> {
+  const archivo = `faplac-${p.slug}.jpg`
+  const file = { data, mimetype: 'image/jpeg', name: archivo, size: data.length }
+  const { docs } = await payload.find({
+    collection: 'media',
+    where: { filename: { equals: archivo } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  })
+  const existente = docs[0]
+  if (existente) {
+    if (existente.filesize !== data.length)
+      await payload.update({ collection: 'media', id: existente.id, data: {}, file, context })
+    return existente.id
   }
-  const accion = decidir(await buscar('materiales', 'slug', slug), p.nombre)
-  if (typeof accion === 'number') placas[slug] = accion
-  else if (accion === 'crear')
-    placas[slug] = (await payload.create({ collection: 'materiales', data, context })).id
-  else {
-    const id = (await buscar('materiales', 'slug', slug))!.id
-    placas[slug] = (await payload.update({ collection: 'materiales', id, data, context })).id
+  const alt = p.imagen?.generada
+    ? `Muestra de color de la placa ${p.nombre}, línea ${p.linea} de Faplac`
+    : `Textura de la placa ${p.nombre}, línea ${p.linea} de Faplac`
+  return (
+    await payload.create({
+      collection: 'media',
+      // Foto del catálogo del fabricante (stock). Los unicolores sin foto: muestra de color generada.
+      data: { alt, tipoOrigen: p.imagen?.generada ? 'generada' : 'stock', esPlaceholder: false },
+      file,
+      context,
+    })
+  ).id
+}
+
+// Líneas (secciones de /materiales, D-048): se crean si faltan; los textos se editan en /admin.
+const lineas: Record<string, number> = {}
+for (const l of LINEAS) {
+  const slug = slugify(l.nombre)
+  const existente = await buscar('lineasMaterial', 'slug', slug)
+  lineas[l.nombre] = existente
+    ? existente.id
+    : (await payload.create({ collection: 'lineasMaterial', data: { ...l, slug }, context })).id
+}
+
+// El catálogo real es contenido real (esPlaceholder: false): se crea si falta y después se edita
+// en /admin; el seed solo refresca las fotos. Sin foto (Blanco Nature) se publica sin textura: la
+// página muestra "Imagen próximamente".
+const placas: Record<string, number> = {}
+const sinFoto: string[] = []
+for (const p of catalogo) {
+  const foto = p.imagen ? await readFile(path.join(CARPETA_FAPLAC, p.imagen.ruta)) : null
+  const imagen = foto ? await subirFotoPlaca(p, foto) : null
+  if (!foto) sinFoto.push(p.nombre)
+  const existente = await buscar('materiales', 'slug', p.slug)
+  if (existente) {
+    placas[p.slug] = existente.id
+    continue
+  }
+  const familia = categorias[slugify(p.familia)]
+  if (!familia) throw new Error(`Familia inexistente: ${p.familia}`)
+  const deLaFoto = foto ? await colorYTono(foto) : null
+  // Sin foto ni tono en la ficha no hay de dónde sacarlo: "medio" y se corrige en /admin.
+  const tono = tonoDeLaDescripcion(p.primeraOracion) ?? deLaFoto?.tono ?? 'medio'
+  const notas = !p.imagen
+    ? 'El catálogo Faplac 2026 no trae foto: cargar la textura cuando esté.'
+    : p.imagen.generada
+      ? 'Muestra de color generada a partir del catálogo Faplac 2026: reemplazar por la foto oficial.'
+      : 'Foto del catálogo Faplac 2026.'
+  placas[p.slug] = (
+    await payload.create({
+      collection: 'materiales',
+      data: {
+        nombre: p.nombre,
+        slug: p.slug,
+        codigo: p.codigo,
+        marca: 'Faplac',
+        linea: lineas[p.linea],
+        familia,
+        tono,
+        acabado: acabados[p.acabado],
+        imagenTextura: imagen,
+        descripcion: p.descripcion,
+        estilos: p.estilos,
+        colorReferencia: deLaFoto?.color,
+        disponible: true,
+        resistenteHumedad: p.resistenteHumedad,
+        destacado: PLACAS_DESTACADAS.includes(p.slug),
+        notas: `${notas} Color de referencia calculado de la foto; tono según la ficha o, si no lo dice, la foto.`,
+        esPlaceholder: false,
+      },
+      context,
+    })
+  ).id
+}
+if (sinFoto.length) log(`sin foto (se publican con "Imagen próximamente"): ${sinFoto.join(', ')}`)
+
+// Línea, estilos y "Combina con…" (este necesita todas las placas creadas): solo se completan si
+// están vacíos, así no pisan lo que se edite en /admin.
+let completadas = 0
+for (const p of catalogo) {
+  const id = placas[p.slug]
+  if (!id) continue
+  const actual = await payload.findByID({ collection: 'materiales', id, depth: 0 })
+  const combinaciones = p.combinaciones.map((s) => placas[s]).filter((c): c is number => !!c)
+  const data = {
+    ...(!actual.linea && lineas[p.linea] ? { linea: lineas[p.linea] } : {}),
+    ...(!actual.estilos?.length && p.estilos.length ? { estilos: p.estilos } : {}),
+    ...(!actual.combinaciones?.length && combinaciones.length ? { combinaciones } : {}),
+  }
+  if (!Object.keys(data).length) continue
+  await payload.update({ collection: 'materiales', id, data, context })
+  completadas++
+}
+if (completadas) log(`línea, estilos y "Combina con" completados en ${completadas} placas`)
+
+// Las placas de ejemplo (texturas generadas) quedan reemplazadas por el catálogo real.
+const { docs: ejemplo } = await payload.delete({
+  collection: 'materiales',
+  where: { and: [{ esPlaceholder: { equals: true } }, { slug: { not_in: Object.keys(placas) } }] },
+  context,
+  overrideAccess: true,
+})
+if (ejemplo.length) {
+  await payload.delete({
+    collection: 'media',
+    where: { filename: { like: 'seed-placa-' } },
+    context,
+    overrideAccess: true,
+  })
+  log(`placas de ejemplo borradas: ${ejemplo.length}`)
+}
+
+// Familias y acabados que ya no usa ninguna placa (los de ejemplo): fuera, para no dejar filtros vacíos.
+for (const [collection, campo, vigentes] of [
+  ['categoriasMaterial', 'familia', Object.values(categorias)],
+  ['acabadosMaterial', 'acabado', Object.values(acabados)],
+] as const) {
+  const { docs } = await payload.find({
+    collection,
+    where: { id: { not_in: vigentes } },
+    depth: 0,
+    limit: 100,
+    overrideAccess: true,
+  })
+  for (const d of docs) {
+    const { totalDocs } = await payload.count({
+      collection: 'materiales',
+      where: { [campo]: { equals: d.id } },
+      overrideAccess: true,
+    })
+    if (totalDocs === 0)
+      await payload.delete({ collection, id: d.id, context, overrideAccess: true })
+    else log(`"${d.nombre}" sigue en uso: no se borra`)
   }
 }
-log(`catálogo: ${CATEGORIAS.length} familias, ${ACABADOS.length} acabados, ${PLACAS.length} placas`)
+log(
+  `catálogo Faplac: ${CATEGORIAS.length} familias, ${Object.keys(acabados).length} acabados, ${Object.keys(placas).length} placas`,
+)
 
-const placasPor = (nombres: string[]): number[] =>
-  nombres.map((nombre) => placas[slugify(nombre)]).filter((id): id is number => Boolean(id))
+const placasPor = (slugs: string[]): number[] =>
+  slugs.map((s) => placas[s]).filter((id): id is number => Boolean(id))
 
 // ── Tipologías ──
 
@@ -202,12 +326,7 @@ for (const t of TIPOLOGIAS) {
     resumen: t.resumen,
     imagenPortada: m(t.portada),
     galeria: t.galeria.map(m),
-    materialesSugeridos: placasPor([
-      'Madera clara 01',
-      'Liso blanco 01',
-      'Texturado lino 01',
-      'Liso grafito 01',
-    ]),
+    materialesSugeridos: placasPor(PLACAS_SUGERIDAS),
     preguntasFrecuentes: FAQ_COMUNES,
     cta: cta(t.cta, { accion: 'presupuesto', idTracking: `tipologia-${t.slug}` }),
     esPlaceholder: true,
@@ -341,7 +460,7 @@ const PAGINAS = [
     titulo: 'Materiales',
     slug: 'materiales',
     bajada:
-      'Elegí la placa con tiempo: filtrá por familia y tono, mirá cada textura de cerca y consultanos por la que te guste.',
+      'Elegí la placa con tiempo: recorré el catálogo línea por línea, mirá cada textura de cerca y consultanos por la que te guste.',
     layout: [
       {
         blockType: 'ctaPresupuesto' as const,
@@ -598,7 +717,7 @@ const PAGINAS = [
         tema: 'crema' as const,
         titular: 'Placas Faplac, con muestras.',
         texto:
-          'Filtrá el catálogo por familia y tono, y pedinos las muestras para definir las terminaciones con tu cliente.',
+          'Recorré el catálogo línea por línea y pedinos las muestras para definir las terminaciones con tu cliente.',
         seleccion: 'destacados' as const,
         cta: cta('Explorá los materiales', { link: ruta('/materiales'), variante: 'secundario' }),
       },

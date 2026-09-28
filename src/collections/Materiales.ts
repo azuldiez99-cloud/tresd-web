@@ -41,6 +41,13 @@ export const Materiales: CollectionConfig = {
           label: 'Marca (opcional)',
           admin: { description: 'Solo si TRES D la confirmó, ej.: Faplac.' },
         },
+        {
+          name: 'linea',
+          type: 'relationship',
+          relationTo: 'lineasMaterial',
+          label: 'Línea',
+          admin: { description: 'Sección de /materiales donde aparece. Sin línea, no se muestra.' },
+        },
       ],
     },
     {
@@ -68,8 +75,10 @@ export const Materiales: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       label: 'Textura (imagen cuadrada)',
-      required: true,
-      admin: { description: 'Cuadrada, ≥ 1200 × 1200 px, luz difusa y frontal.' },
+      admin: {
+        description:
+          'Cuadrada, ≥ 1200 × 1200 px, luz difusa y frontal. Sin textura se muestra "Imagen próximamente".',
+      },
     },
     {
       name: 'imagenAmbiente',
@@ -79,12 +88,32 @@ export const Materiales: CollectionConfig = {
     },
     {
       name: 'descripcion',
-      type: 'text',
+      type: 'textarea',
       label: 'Carácter y uso',
-      maxLength: 140,
+      maxLength: 300,
       admin: {
         description:
-          'Una línea: qué evoca y dónde funciona (R-02). Ej.: "Veta suave, ideal para cocinas claras".',
+          'Dos o tres oraciones: qué evoca y dónde funciona (R-02). Se lee sobre la textura, así que mejor corto.',
+      },
+    },
+    {
+      name: 'estilos',
+      type: 'text',
+      hasMany: true,
+      maxRows: 6,
+      label: 'Estilos recomendados',
+      admin: { description: 'Ej.: Nórdico, Minimalista. Aparecen en la ficha.' },
+    },
+    {
+      name: 'combinaciones',
+      type: 'relationship',
+      relationTo: 'materiales',
+      hasMany: true,
+      maxRows: 6,
+      label: 'Combina con (opcional)',
+      filterOptions: ({ id }) => (id ? { id: { not_equals: id } } : true),
+      admin: {
+        description: 'Placas que quedan bien con esta. Aparecen en la ficha, en este orden.',
       },
     },
     {
@@ -118,6 +147,13 @@ export const Materiales: CollectionConfig = {
       type: 'row',
       fields: [
         { name: 'disponible', type: 'checkbox', label: 'Disponible', defaultValue: true },
+        {
+          name: 'resistenteHumedad',
+          type: 'checkbox',
+          label: 'También en RH',
+          defaultValue: false,
+          admin: { description: 'Se fabrica también en tablero resistente a la humedad.' },
+        },
         {
           name: 'destacado',
           type: 'checkbox',

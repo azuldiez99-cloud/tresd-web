@@ -1683,6 +1683,49 @@
     border: 0;
   }
 
+  /* Campos con rótulo: el label queda pegado a su control (el interlineado ya le da aire). */
+  .campo:has(> .campo-rotulo) {
+    gap: var(--space-1);
+  }
+
+  /* En dos columnas cada campo comparte filas (rótulo, ayuda, control, error) con su vecino: si
+   * uno tiene ayuda y el otro no, los controles quedan alineados igual. El row-gap del padre se
+   * repetiría entre esas filas aunque estén vacías, así que el espacio va en márgenes y padding
+   * (el margen negativo compensa el padding de la última fila). */
+  @media (min-width: 48rem) {
+    .formulario-grilla {
+      row-gap: 0;
+      margin-bottom: calc(-1 * var(--space-6));
+    }
+
+    .formulario-grilla > .campo {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      padding-bottom: var(--space-6);
+    }
+
+    .formulario-grilla > .campo > .campo-rotulo {
+      grid-row: 1;
+      margin-bottom: var(--space-1);
+    }
+
+    .formulario-grilla > .campo > .campo-ayuda {
+      grid-row: 2;
+      margin-bottom: var(--space-1);
+    }
+
+    .formulario-grilla > .campo > :not(.campo-rotulo, .campo-ayuda, .campo-error) {
+      grid-row: 3;
+      align-self: start;
+    }
+
+    .formulario-grilla > .campo > .campo-error {
+      grid-row: 4;
+      margin-top: var(--space-1);
+    }
+  }
+
   .campo-rotulo {
     font-weight: 500;
     color: var(--fg-heading);
@@ -2029,191 +2072,322 @@
     gap: var(--space-5);
   }
 
-  /* ── Catálogo de materiales (docs/06 §8): barra fija bajo el header, grilla y ficha con lupa. ── */
+  /* ── Catálogo de materiales por línea (docs/06 §8, D-048): una sección por línea con su franja de
+   * texturas. Mobile y tablet: carrusel con scroll-snap (la tarjeta siguiente asoma). Desde 1024 px:
+   * acordeón horizontal con un panel siempre abierto. ── */
+  .linea-seccion {
+    padding-block: var(--space-7);
+    scroll-margin-top: var(--header-h);
 
-  /* La barra queda pegada bajo el header (y sube cuando el header se compacta o se esconde; esas
-   * reglas van fuera de capas, al final). El fondo se extiende a todo el ancho sin mover el layout. */
-  .catalogo-barra {
-    position: sticky;
-    top: var(--header-h);
-    z-index: 30;
-    padding-block: var(--space-4);
-    background-color: var(--bg);
-    box-shadow: 0 0 0 100vmax var(--bg);
-    clip-path: inset(0 -100vmax);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .catalogo-fila {
-    display: flex;
-    gap: var(--space-3);
-  }
-
-  .catalogo-busqueda {
-    flex: 1;
-    max-width: 26rem;
-  }
-
-  .catalogo-filtros {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: var(--space-4) var(--space-6);
-    margin-top: var(--space-4);
-  }
-
-  .catalogo-faceta {
-    min-width: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  .catalogo-leyenda {
-    display: block;
-    margin-bottom: var(--space-2);
-    padding: 0;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.02em;
-    color: var(--fg-muted);
-  }
-
-  .catalogo-orden {
-    margin-left: auto;
-
-    & .input {
-      width: auto;
-      min-width: 11rem;
+    &:first-of-type {
+      padding-top: 0;
     }
   }
 
-  .catalogo-estado {
+  .acordeon {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-5);
-    margin-top: var(--space-3);
+    gap: var(--space-3);
+    margin-inline: calc(-1 * var(--margin-x));
+    padding-inline: var(--margin-x);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margin-x);
+    scrollbar-width: none;
   }
 
-  /* Con JS los filtros se aplican al tocarlos; el botón es para el formulario sin JS. */
-  .solo-sin-js {
+  .acordeon-panel {
+    flex: none;
+    width: min(72vw, 18rem);
+    scroll-snap-align: start;
+  }
+
+  .acordeon-boton {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+
+  .acordeon-textura {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-chip);
+    background-color: var(--muestra-color, var(--bg-surface));
+  }
+
+  /* Sin foto todavía: bloque color hueso con el aviso (Blanco Nature). */
+  .acordeon-proxima,
+  .lupa.lupa-proxima {
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+    background-color: color-mix(in srgb, var(--p-crema), var(--p-lino) 35%);
+    color: var(--fg-muted);
+    text-align: center;
+  }
+
+  .acordeon-proxima {
+    position: absolute;
+    inset: 0;
+  }
+
+  .lupa.lupa-proxima {
+    cursor: default;
+  }
+
+  .acordeon-rotulo,
+  .acordeon-info {
     display: none;
   }
 
-  @media (scripting: none) {
-    .solo-sin-js {
-      display: inline-flex;
-    }
-
-    .catalogo-abrir-filtros {
-      display: none;
-    }
+  .acordeon-pie {
+    display: block;
+    margin-top: var(--space-3);
   }
 
-  /* Mobile y tablet: los filtros se despliegan con el botón (sin JS quedan siempre a la vista) y
-   * nunca pasan del alto de la pantalla. */
-  @media (max-width: 63.99rem) and (scripting: enabled) {
-    .catalogo-filtros:not([data-abierto]) {
-      display: none;
-    }
-
-    .catalogo-filtros[data-abierto] {
-      max-height: calc(100dvh - var(--header-h) - 10rem);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-    }
-
-    /* El orden aparece con los filtros abiertos: cerrada, la barra fija ocupa dos líneas. */
-    .catalogo-barra:not(:has(.catalogo-filtros[data-abierto])) .catalogo-orden {
-      display: none;
-    }
+  .acordeon-pie-detalle,
+  .acordeon-detalle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
   }
 
-  /* Desktop: una sola fila (búsqueda, familias, tonos, orden), así la barra fija ocupa poco. Las
-   * leyendas quedan para lectores de pantalla: las opciones se explican solas. */
+  /* "RH": insignia de texto, sin relleno; hereda el color del renglón. */
+  .insignia-rh {
+    padding: 0 0.3em;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-control);
+    line-height: 1.4;
+  }
+
   @media (min-width: 64rem) {
-    .catalogo-barra {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-3) var(--space-6);
-      padding-block: var(--space-3);
+    .acordeon {
+      gap: 0.25rem;
+      height: clamp(30rem, 66vh, 38.75rem);
+      margin-inline: 0;
+      padding-inline: 0;
+      overflow: visible;
+      scroll-snap-type: none;
     }
 
-    .catalogo-fila {
-      flex: 0 1 17rem;
+    /* El abierto crece hasta ≈ 42 % del ancho (--abierto-crece lo calcula el componente según
+     * cuántas placas tiene la línea); los demás se reparten el resto, nunca por debajo de 56 px. */
+    .acordeon-panel {
+      width: auto;
+      min-width: 3.5rem;
+      flex: 1 1 0%;
+      transition: flex-grow 450ms var(--ease-out);
+
+      &[data-abierto] {
+        flex-grow: var(--abierto-crece, 3);
+      }
     }
 
-    .catalogo-abrir-filtros {
-      display: none;
-    }
-
-    .catalogo-filtros {
-      flex: 1;
-      align-items: center;
-      gap: var(--space-3) var(--space-6);
-      margin-top: 0;
-    }
-
-    .catalogo-leyenda {
-      position: absolute;
-      width: 1px;
-      height: 1px;
+    .acordeon-boton {
+      position: relative;
+      height: 100%;
       overflow: hidden;
-      clip-path: inset(50%);
+      border-radius: var(--radius-chip);
+      cursor: pointer;
+
+      &:focus-visible {
+        outline-offset: -4px;
+      }
+    }
+
+    .acordeon-textura {
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+      border: 0;
+      border-radius: 0;
+    }
+
+    /* El aviso va arriba: el centro lo ocupa el velo con el nombre. */
+    .acordeon-proxima {
+      place-items: start center;
+      padding-top: var(--space-6);
+    }
+
+    .acordeon-panel:not([data-abierto]) .acordeon-proxima {
+      color: transparent;
+    }
+
+    .acordeon-pie {
+      display: none;
+    }
+
+    /* Colapsado: solo textura; al pasar el mouse, el nombre en vertical, discreto. */
+    .acordeon-rotulo {
+      position: absolute;
+      bottom: var(--space-5);
+      left: 50%;
+      display: block;
+      padding: var(--space-2) 0.3rem;
+      background-color: rgb(30 28 26 / 0.55);
+      color: var(--p-sobre-oscuro);
       white-space: nowrap;
+      writing-mode: vertical-rl;
+      transform: translateX(-50%) rotate(180deg);
+      opacity: 0;
+      transition: opacity var(--dur-fast) var(--ease-out);
+      pointer-events: none;
     }
 
-    .catalogo-barra .opciones {
-      gap: var(--space-2);
+    .acordeon-panel:not([data-abierto]) .acordeon-boton:hover .acordeon-rotulo {
+      opacity: 1;
     }
 
-    .opcion-filtro {
-      padding-inline: var(--space-3);
+    /* Abierto: el texto centrado sobre un velo liso (se lee también sobre Travertino o Blanco). Aparece
+     * cuando el panel ya ganó ancho, para no verlo reacomodarse. */
+    .acordeon-info {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-5);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity var(--dur-base) var(--ease-out),
+        visibility 0s linear var(--dur-base);
+      pointer-events: none;
     }
 
-    .catalogo-estado {
-      flex-basis: 100%;
-      margin-top: 0;
+    .acordeon-panel[data-abierto] .acordeon-info {
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 200ms, 0s;
+    }
+
+    .acordeon-velo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-3);
+      width: min(24rem, 100%);
+      padding: var(--space-6) var(--space-5);
+      background-color: rgb(30 28 26 / 0.72);
+      color: var(--p-sobre-oscuro);
+      text-align: center;
+    }
+
+    .acordeon-nombre {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 0.8rem + 2vw, 3rem);
+      line-height: 1.05;
+    }
+
+    .acordeon-descripcion {
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+
+    .acordeon-detalle {
+      color: var(--p-sobre-oscuro-suave);
+    }
+
+    .acordeon-ver {
+      margin-top: var(--space-2);
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
     }
   }
 
-  /* Grilla: 2 / 3 / 4 / 5 columnas. Lo que está fuera de pantalla no se pinta hasta acercarse
-   * (content-visibility), así 200+ placas siguen fluidas. */
-  .catalogo-grilla {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6) var(--gutter);
-    margin-top: var(--space-7);
-  }
-
-  .catalogo-item {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 20rem;
-  }
-
-  @media (min-width: 48rem) {
-    .catalogo-grilla {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+  @media (prefers-reduced-motion: reduce) {
+    .acordeon-panel,
+    .acordeon-info,
+    .acordeon-rotulo {
+      transition: none;
     }
+
+    .acordeon-panel[data-abierto] .acordeon-info {
+      transition-delay: 0s;
+    }
+  }
+
+  /* Columna de puntos (desde 1024 px): uno por línea, a la derecha y fuera de la franja; solo
+   * mientras se recorre el catálogo. El nombre aparece al pasar el mouse o con el foco. */
+  .linea-nav {
+    display: none;
   }
 
   @media (min-width: 64rem) {
-    .catalogo-grilla {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: var(--space-7) var(--gutter);
-    }
-  }
+    .linea-nav {
+      position: fixed;
+      top: 50%;
+      right: calc(var(--margin-x) / 2 - 0.75rem);
+      z-index: 20;
+      display: block;
+      transform: translateY(-50%);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity var(--dur-base) var(--ease-out),
+        visibility 0s linear var(--dur-base);
 
-  @media (min-width: 80rem) {
-    .catalogo-grilla {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      &[data-visible] {
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0s;
+      }
     }
-  }
 
-  .catalogo-vacio {
-    padding-block: var(--space-9);
+    /* Área de toque de 24 × 24 px, solo el punto: el nombre flota a la izquierda sin tapar la franja. */
+    .linea-nav-enlace {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      color: var(--fg-heading);
+    }
+
+    .linea-nav-punto {
+      width: 0.5rem;
+      height: 0.5rem;
+      border: 1px solid var(--border-ui);
+      border-radius: 50%;
+      transition:
+        background-color var(--dur-fast) var(--ease-out),
+        transform var(--dur-fast) var(--ease-out);
+    }
+
+    .linea-nav-enlace:hover .linea-nav-punto {
+      border-color: var(--fg-heading);
+    }
+
+    .linea-nav-enlace[aria-current] .linea-nav-punto {
+      border-color: var(--accent);
+      background-color: var(--accent);
+      transform: scale(1.4);
+    }
+
+    .linea-nav-nombre {
+      position: absolute;
+      top: 50%;
+      right: calc(100% + var(--space-2));
+      padding: 0.125rem var(--space-2);
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translate(0.25rem, -50%);
+      pointer-events: none;
+      transition:
+        opacity var(--dur-fast) var(--ease-out),
+        transform var(--dur-fast) var(--ease-out);
+    }
+
+    .linea-nav-enlace:hover .linea-nav-nombre,
+    .linea-nav-enlace:focus-visible .linea-nav-nombre {
+      opacity: 1;
+      transform: translate(0, -50%);
+    }
   }
 
   /* Ficha de una placa: textura grande con lupa y los datos al lado desde 1024 px. */
@@ -2260,6 +2434,39 @@
         transition: none;
       }
     }
+  }
+
+  /* "Combina con…": chips con una muestra del color de cada placa; cada uno abre su ficha. */
+  .ficha-combina {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  .chip-placa {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.5rem;
+    padding: 0.375rem 0.75rem 0.375rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-chip);
+    color: var(--fg-heading);
+    font-size: 0.9375rem;
+    transition: border-color var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      border-color: var(--fg-heading);
+    }
+  }
+
+  .chip-placa-muestra {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background-color: var(--muestra-color, color-mix(in srgb, var(--p-crema), var(--p-lino) 35%));
   }
 
   .ficha-placa-pie {
@@ -2392,18 +2599,6 @@
  * Fuera de las capas: tiene que ganarle a la utilidad "grid" de la banda. */
 body:has([data-llamado-final]) .footer-llamado {
   display: none;
-}
-
-/* La barra del catálogo sigue al header: pegada bajo él, bajo su versión compacta o arriba de todo si
- * se escondió (header.tsx). Fuera de capas por la misma razón que el header transparente. */
-@media (min-width: 64rem) {
-  body:has(.header[data-compacto='true']) .catalogo-barra {
-    top: 4rem;
-  }
-}
-
-body:has(.header[data-oculto='true']) .catalogo-barra {
-  top: 0;
 }
 
 /* Los H2 de una guía ordenan un texto corrido, no abren una sección: escala intermedia entre la H2

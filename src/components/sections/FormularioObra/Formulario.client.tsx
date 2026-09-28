@@ -157,7 +157,7 @@ export function FormularioObra({
             />
           )}
         </Campo>
-        <Campo id="telefono" rotulo={F.telefono} ayuda={F.contactoAyuda} error={errores.telefono}>
+        <Campo id="telefono" rotulo={F.telefono} error={errores.telefono}>
           {(d) => (
             <input
               id="telefono"

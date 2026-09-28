@@ -23,6 +23,7 @@ export function placaDeCatalogo(
 ): PlacaCatalogo {
   const familia = doc(p.familia as Relacion)
   const acabado = doc(p.acabado as Relacion)
+  const linea = doc(p.linea as Relacion)
   const filas: [string, string | null | undefined][] = [
     [UI.ficha.tono, rotuloTono(p.tono)],
     [UI.ficha.acabado, acabado?.nombre],
@@ -30,6 +31,9 @@ export function placaDeCatalogo(
     [UI.ficha.espesores, textoEspesores(p.espesores)],
     [UI.ficha.codigo, p.codigo],
     [UI.ficha.marca, p.marca],
+    [UI.ficha.linea, linea?.nombre],
+    [UI.ficha.rh, p.resistenteHumedad ? UI.ficha.rhSi : null],
+    [UI.ficha.estilos, p.estilos?.length ? p.estilos.join(', ') : null],
   ]
   return {
     id: p.id,
@@ -38,6 +42,10 @@ export function placaDeCatalogo(
     codigo: p.codigo ?? null,
     familia:
       familia?.nombre && familia.slug ? { nombre: familia.nombre, slug: familia.slug } : null,
+    linea: linea?.nombre && linea.slug ? { nombre: linea.nombre, slug: linea.slug } : null,
+    acabado: acabado?.nombre ?? null,
+    rh: Boolean(p.resistenteHumedad),
+    estilos: (p.estilos ?? []).filter(Boolean),
     tono: p.tono,
     destacado: Boolean(p.destacado),
     descripcion: p.descripcion ?? null,
@@ -47,6 +55,9 @@ export function placaDeCatalogo(
     color: p.colorReferencia ?? null,
     esPlaceholder: Boolean(p.esPlaceholder),
     usos: usos.get(p.id) ?? [],
+    combinaciones: (p.combinaciones ?? [])
+      .map((c) => doc(c as Relacion)?.slug)
+      .filter((s): s is string => Boolean(s)),
   }
 }
 

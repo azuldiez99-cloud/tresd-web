@@ -2,125 +2,144 @@ import { expect, type Page, test } from '@playwright/test'
 
 import { analizarAxe } from '../helpers/axe'
 
-// Catálogo de materiales (Paso 3.4, docs/06 §8, docs/10).
+// Catálogo de materiales por línea (docs/06 §8, D-048, docs/10).
 
 const axe = (page: Page) => analizarAxe(page)
-
-const cantidad = async (page: Page) =>
-  Number((await page.getByRole('status').first().textContent())?.match(/\d+/)?.[0])
 
 test.describe('Materiales · desktop 1440', () => {
   test.use({ viewport: { width: 1440, height: 900 } })
 
-  test('filtros combinables con estado en la URL, atrás funciona, axe', async ({ page }) => {
+  test('una sección por línea con su franja; el primer panel abierto; axe', async ({ page }) => {
     await page.goto('/materiales')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Materiales')
-    const total = await cantidad(page)
-    expect(total).toBeGreaterThanOrEqual(24)
-
-    await page.getByRole('checkbox', { name: 'Maderas' }).check()
-    await expect(page).toHaveURL(/\?familia=maderas$/)
-    const maderas = await cantidad(page)
-    expect(maderas).toBeLessThan(total)
-
-    await page.getByRole('checkbox', { name: 'Oscuros' }).check()
-    await expect(page).toHaveURL(/\?familia=maderas&tono=oscuro$/)
-    await expect.poll(() => cantidad(page)).toBeLessThan(maderas)
-    // Cada tarjeta dice su familia: todas son maderas.
-    for (const texto of await page.locator('.catalogo-item').allTextContents())
-      expect(texto).toContain('Maderas')
+    await expect(page.getByRole('heading', { level: 2, name: 'Imperial' })).toBeVisible()
+    const imperial = page.locator('#linea-imperial')
+    await expect(imperial.locator('[aria-expanded="true"]')).toHaveCount(1)
+    await expect(imperial.locator('.acordeon-boton').first()).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
     expect((await axe(page)).violations).toEqual([])
-
-    await page.goBack()
-    await expect(page).toHaveURL(/\?familia=maderas$/)
-    await expect(page.getByRole('checkbox', { name: 'Oscuros' })).not.toBeChecked()
-    await expect.poll(() => cantidad(page)).toBe(maderas)
-
-    await page.getByRole('button', { name: 'Limpiar filtros' }).first().click()
-    await expect(page).toHaveURL(/\/materiales$/)
   })
 
-  test('búsqueda sin resultados: mensaje y limpiar', async ({ page }) => {
-    await page.goto('/materiales')
-    await page.getByRole('searchbox', { name: 'Buscar por nombre o código' }).fill('zzzz')
-    await expect(page.getByText('No encontramos placas con esos filtros.')).toBeVisible()
-    await expect(page).toHaveURL(/\?q=zzzz$/)
-    await page.getByRole('button', { name: 'Limpiar filtros' }).last().click()
-    await expect(page.locator('.catalogo-item').first()).toBeVisible()
+  test('Mesopotamia (10 placas): el abierto ≈ 42 % y los colapsados ≥ 56 px', async ({ page }) => {
+    await page.goto('/materiales#linea-mesopotamia')
+    const franja = page.locator('#linea-mesopotamia .acordeon')
+    const total = await franja.evaluate((e) => e.getBoundingClientRect().width)
+    const anchos = await franja
+      .locator('.acordeon-panel')
+      .evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width))
+    expect(anchos).toHaveLength(10)
+    expect(anchos[0]! / total).toBeGreaterThan(0.38)
+    for (const a of anchos.slice(1)) expect(a).toBeGreaterThanOrEqual(56)
   })
 
-  test('vista ampliada: ?placa= abre la ficha, flechas, lupa, WhatsApp, Esc y foco de vuelta; axe', async ({
+  test('hover y flechas abren el panel; Enter abre la ficha; Esc la cierra y el foco vuelve', async ({
     page,
   }) => {
     await page.goto('/materiales')
-    const tarjeta = page.locator('.catalogo-item a').nth(1)
-    const nombre = (await tarjeta.locator('span.text-small').textContent())!.replace(',', '').trim()
-    await tarjeta.focus()
+    const paneles = page.locator('#linea-imperial .acordeon-boton')
+    await paneles.nth(2).hover()
+    await expect(paneles.nth(2)).toHaveAttribute('aria-expanded', 'true')
+
+    await paneles.first().focus()
+    await page.keyboard.press('ArrowRight')
+    await expect(paneles.nth(1)).toBeFocused()
+    await expect(paneles.nth(1)).toHaveAttribute('aria-expanded', 'true')
+    const nombre = (await paneles.nth(1).getAttribute('aria-label'))!
+
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/\?placa=/)
     const ficha = page.locator('dialog[open]')
     await expect(ficha.getByRole('heading', { name: nombre })).toBeVisible()
-    await expect(ficha.getByRole('link', { name: /Consultá por este material/ })).toHaveAttribute(
+    await expect(ficha.getByText(/^Línea Imperial/)).toBeVisible()
+    await expect(ficha.getByRole('link', { name: /Consultar por esta placa/ })).toHaveAttribute(
       'href',
-      new RegExp(`wa\\.me/\\d+\\?text=.*${encodeURIComponent(nombre)}`),
+      new RegExp(`wa\\.me/\\d+\\?text=.*${encodeURIComponent(nombre)}.*Imperial`),
     )
     expect((await axe(page)).violations).toEqual([])
-
-    const lupa = ficha.getByRole('button', { name: 'Acercar la textura' })
-    await lupa.click()
-    await expect(ficha.getByRole('button', { name: 'Alejar la textura' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    )
-
-    const url = page.url()
-    await page.keyboard.press('ArrowRight')
-    await expect.poll(() => page.url()).not.toBe(url)
-    await expect(ficha.getByText(/^3 de \d+$/)).toBeVisible()
 
     await page.keyboard.press('Escape')
     await expect(page.locator('dialog[open]')).toHaveCount(0)
     await expect(page).toHaveURL(/\/materiales$/)
-    await expect(tarjeta).toBeFocused()
+    await expect(paneles.nth(1)).toBeFocused()
+  })
+
+  test('"Combina con": un chip abre esa placa y atrás vuelve a la anterior', async ({ page }) => {
+    await page.goto('/materiales?placa=imperial-bordeaux')
+    const ficha = page.locator('dialog[open]')
+    await ficha
+      .getByRole('list', { name: 'Combina con' })
+      .getByRole('link', { name: 'Castaño' })
+      .click()
+    await expect(page).toHaveURL(/\?placa=imperial-castano$/)
+    await expect(ficha.getByRole('heading', { level: 2 })).toHaveText('Castaño')
+    await page.goBack()
+    await expect(page).toHaveURL(/\?placa=imperial-bordeaux$/)
+  })
+
+  test('columna de puntos: marca la línea visible y un clic lleva a otra', async ({ page }) => {
+    await page.goto('/materiales')
+    const nav = page.getByRole('navigation', { name: 'Líneas del catálogo' })
+    await page.locator('#linea-imperial').scrollIntoViewIfNeeded()
+    await expect(nav.locator('[aria-current]')).toHaveText('Imperial')
+    await nav.getByRole('link', { name: 'Lisos' }).click()
+    await expect(nav.locator('[aria-current]')).toHaveText('Lisos')
+  })
+
+  test('sin foto (Blanco Nature): bloque con "Imagen próximamente" sin romper la franja', async ({
+    page,
+  }) => {
+    await page.goto('/materiales#linea-nature')
+    await expect(
+      page.locator('#linea-nature').getByText('Imagen próximamente', { exact: true }),
+    ).toHaveCount(1)
   })
 
   test('un link con ?placa= (el del home) abre la ficha al cargar', async ({ page }) => {
-    await page.goto('/materiales?placa=madera-clara-01')
+    await page.goto('/materiales?placa=nordica-roble-escandinavo')
     await expect(page.locator('dialog[open]').getByRole('heading', { level: 2 })).toHaveText(
-      'Madera clara 01',
+      'Roble Escandinavo',
     )
-  })
-
-  test('sin JavaScript: el formulario GET filtra en el servidor', async ({ browser }) => {
-    const ctx = await browser.newContext({ javaScriptEnabled: false })
-    const page = await ctx.newPage()
-    await page.goto('/materiales')
-    await page.getByRole('checkbox', { name: 'Lisos' }).check()
-    await page.getByRole('button', { name: 'Aplicar' }).click()
-    await expect(page).toHaveURL(/familia=lisos/)
-    for (const texto of await page.locator('.catalogo-item').allTextContents())
-      expect(texto).toContain('Lisos')
-    await ctx.close()
   })
 })
 
-test.describe('Materiales · mobile 360', () => {
-  test.use({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true })
+test.describe('Materiales · movimiento reducido', () => {
+  test.use({
+    viewport: { width: 1440, height: 900 },
+    contextOptions: { reducedMotion: 'reduce' },
+  })
 
-  test('2 columnas, filtros detrás del botón, sin scroll horizontal; axe', async ({ page }) => {
+  test('el ancho de los paneles cambia sin animación', async ({ page }) => {
     await page.goto('/materiales')
-    const [a, b] = await page
-      .locator('.catalogo-item')
-      .evaluateAll((els) => els.slice(0, 2).map((e) => e.getBoundingClientRect().top))
-    expect(a).toBe(b)
-    await expect(page.getByRole('checkbox', { name: 'Maderas' })).toBeHidden()
-    const boton = page.getByRole('button', { name: /^Filtros/ })
-    await boton.click()
-    await expect(boton).toHaveAttribute('aria-expanded', 'true')
-    await page.getByRole('checkbox', { name: 'Maderas' }).check()
-    await expect(boton).toContainText('(1)')
+    const duracion = await page
+      .locator('.acordeon-panel')
+      .first()
+      .evaluate((e) => getComputedStyle(e).transitionDuration)
+    expect(duracion).toBe('0s')
+  })
+})
+
+test.describe('Materiales · mobile 390', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+
+  test('carrusel con la tarjeta siguiente asomando; un toque abre la ficha; sin scroll horizontal; axe', async ({
+    page,
+  }) => {
+    await page.goto('/materiales')
+    const franja = page.locator('#linea-imperial .acordeon')
+    const [a, b] = await franja
+      .locator('.acordeon-panel')
+      .evaluateAll((els) => els.slice(0, 2).map((e) => e.getBoundingClientRect()))
+    expect(a!.top).toBe(b!.top)
+    expect(b!.left).toBeLessThan(390)
+    await expect(page.getByRole('navigation', { name: 'Líneas del catálogo' })).toBeHidden()
     const ancho = await page.evaluate(() => document.documentElement.scrollWidth)
-    expect(ancho).toBeLessThanOrEqual(360)
+    expect(ancho).toBeLessThanOrEqual(390)
     expect((await axe(page)).violations).toEqual([])
+
+    await franja.locator('.acordeon-boton').nth(1).tap()
+    await expect(page).toHaveURL(/\?placa=/)
+    await expect(page.locator('dialog[open]')).toBeVisible()
   })
 })

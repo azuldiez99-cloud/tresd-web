@@ -2,23 +2,22 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { EncabezadoPagina } from '@/components/paginas/EncabezadoPagina'
-import { Catalogo } from '@/components/paginas/materiales/Catalogo.client'
+import { CatalogoLineas } from '@/components/paginas/materiales/CatalogoLineas.client'
 import { placaDeCatalogo, usosPorPlaca } from '@/components/paginas/materiales/datos'
 import { RenderBlocks } from '@/components/sections/RenderBlocks'
 import { Container, Section } from '@/components/ui'
 import { mostrarAvisos } from '@/lib/ajustes'
+import { agruparPorLinea } from '@/lib/catalogo'
 import { datoVisible } from '@/lib/contacto'
 import { contextoDeSecciones } from '@/lib/contexto'
 import { getAjustes, getContacto } from '@/lib/queries/globales'
-import { getCatalogo, getFamilias, getUsosDePlacas } from '@/lib/queries/materiales'
+import { getCatalogo, getLineas, getUsosDePlacas } from '@/lib/queries/materiales'
 import { getPagina } from '@/lib/queries/paginas'
 import { buildMetadata } from '@/lib/seo/metadata'
 
 /** Título, bajada, cierre y SEO: la página del CMS con este slug. Las placas salen de la colección. */
 const SLUG = 'materiales'
 const RUTA = '/materiales'
-
-type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> }
 
 export async function generateMetadata(): Promise<Metadata> {
   const pagina = await getPagina(SLUG)
@@ -33,18 +32,17 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Catálogo de materiales (docs/06 §8). Se arma por pedido: el primer HTML ya viene filtrado según
- * la URL (sin JS, la barra es un formulario GET). Agregar una placa en /admin no requiere código.
+ * Catálogo de materiales por línea (docs/06 §8, D-048). Se arma por pedido: con `?placa=` el primer
+ * HTML ya trae la ficha abierta. Agregar una placa o una línea en /admin no requiere código.
  */
-export default async function Materiales({ searchParams }: Props) {
-  const [pagina, placas, familias, tipologias, ajustes, contacto] = await Promise.all([
+export default async function Materiales() {
+  const [pagina, placas, lineas, tipologias, ajustes, contacto] = await Promise.all([
     getPagina(SLUG),
     getCatalogo(),
-    getFamilias(),
+    getLineas(),
     getUsosDePlacas(),
     getAjustes(),
     getContacto(),
-    searchParams,
   ])
   if (!pagina || !ajustes.plantillaCatalogo) notFound()
 
@@ -57,13 +55,15 @@ export default async function Materiales({ searchParams }: Props) {
       <EncabezadoPagina titulo={pagina.titulo} bajada={pagina.bajada} />
       <Section tituloId={undefined} tema="crema" className="pt-0">
         <Container>
-          <Catalogo
-            placas={placas.map((p) => placaDeCatalogo(p, usos))}
-            familias={familias.map((f) => ({
-              slug: f.slug ?? String(f.id),
-              nombre: f.nombre,
-              descripcion: f.descripcion,
-            }))}
+          <CatalogoLineas
+            lineas={agruparPorLinea(
+              lineas.map((l) => ({
+                slug: l.slug ?? String(l.id),
+                nombre: l.nombre,
+                bajada: l.bajada,
+              })),
+              placas.map((p) => placaDeCatalogo(p, usos)),
+            )}
             whatsapp={
               numero
                 ? { numero: numero.texto, plantilla: contacto.mensajesWhatsApp?.material ?? null }

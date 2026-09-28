@@ -1,6 +1,6 @@
 'use client'
 
-import { type CSSProperties, type PointerEvent, useState } from 'react'
+import { type CSSProperties, type MouseEvent, type PointerEvent, useState } from 'react'
 
 import { EnlaceWhatsApp } from '@/components/layout/EnlaceWhatsApp'
 import { Media, PlaceholderBadge, Text } from '@/components/ui'
@@ -12,8 +12,13 @@ type Props = {
   placa: PlacaCatalogo
   /** wa.me con el nombre de la placa precargado (null si WhatsApp no está confirmado). */
   whatsapp: string | null
-  textos: { ctaConsulta: string; rotuloUsos: string }
+  textos: { ctaConsulta: string; rotuloUsos: string; rotuloCombinaciones: string }
   mostrarAvisos: boolean
+  /** Placas de "Combina con…", ya resueltas (las que no están publicadas no llegan). */
+  combinaciones?: PlacaCatalogo[]
+  /** URL que abre otra placa en esta misma vista (funciona también sin JS). */
+  hrefPlaca?: (slug: string) => string
+  onAbrir?: (e: MouseEvent<HTMLAnchorElement>, slug: string) => void
 }
 
 /**
@@ -32,7 +37,12 @@ function Lupa({ placa }: { placa: PlacaCatalogo }) {
     e.currentTarget.style.setProperty('--lupa-origen', `${x.toFixed(1)}% ${y.toFixed(1)}%`)
   }
 
-  if (!placa.textura) return <div className="lupa" aria-hidden="true" />
+  if (!placa.textura)
+    return (
+      <div className="lupa lupa-proxima">
+        <span className="text-medida">{UI.catalogo.imagenProxima}</span>
+      </div>
+    )
   return (
     <button
       type="button"
@@ -55,7 +65,15 @@ function Lupa({ placa }: { placa: PlacaCatalogo }) {
 }
 
 /** Vista ampliada de una placa: textura con lupa y ficha P-SHEET con la consulta por WhatsApp. */
-export function FichaPlaca({ placa, whatsapp, textos, mostrarAvisos }: Props) {
+export function FichaPlaca({
+  placa,
+  whatsapp,
+  textos,
+  mostrarAvisos,
+  combinaciones = [],
+  hrefPlaca,
+  onAbrir,
+}: Props) {
   return (
     <div className="ficha-placa">
       <div className="relative">
@@ -63,7 +81,13 @@ export function FichaPlaca({ placa, whatsapp, textos, mostrarAvisos }: Props) {
         {mostrarAvisos && placa.esPlaceholder && <PlaceholderBadge posicion="esquina" />}
       </div>
       <div>
-        {placa.familia && <p className="text-medida text-fg-muted">{placa.familia.nombre}</p>}
+        {(placa.linea || placa.familia) && (
+          <p className="text-medida text-fg-muted">
+            {[placa.linea && `${UI.catalogo.linea} ${placa.linea.nombre}`, placa.familia?.nombre]
+              .filter(Boolean)
+              .join(' · ')}
+          </p>
+        )}
         {placa.descripcion && (
           <Text tamano="lead" className="mt-3">
             {placa.descripcion}
@@ -93,6 +117,33 @@ export function FichaPlaca({ placa, whatsapp, textos, mostrarAvisos }: Props) {
         )}
         {whatsapp && (
           <EnlaceWhatsApp href={whatsapp} label={textos.ctaConsulta} primario className="mt-8" />
+        )}
+        {hrefPlaca && combinaciones.length > 0 && (
+          <div className="mt-10">
+            <p id="combina-rotulo" className="text-medida text-fg-muted">
+              {textos.rotuloCombinaciones}
+            </p>
+            <ul aria-labelledby="combina-rotulo" className="ficha-combina">
+              {combinaciones.map((c) => (
+                <li key={c.id}>
+                  <a
+                    href={hrefPlaca(c.slug)}
+                    className="chip-placa"
+                    onClick={(e) => onAbrir?.(e, c.slug)}
+                  >
+                    <span
+                      className="chip-placa-muestra"
+                      style={
+                        c.color ? ({ '--muestra-color': c.color } as CSSProperties) : undefined
+                      }
+                      aria-hidden="true"
+                    />
+                    {c.nombre}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
         {placa.ambiente && (
           <Media

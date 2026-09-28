@@ -89,7 +89,7 @@ Decisión preliminar: **"Fabricamos el mobiliario de tu proyecto."** + bajada co
 Motivo: tiene objeto concreto (mobiliario), pone la fabricación propia en el verbo y "tu proyecto" le habla igual a un particular que a una constructora. "Diseñamos, fabricamos e instalamos" queda como línea de apoyo (no tiene objeto). "Del diseño al espacio terminado" queda como titular de la sección Proceso.
 
 ### D-014 — Materiales: familia + tono como facetas separadas
-Estado: Vigente · Fecha: 2026-09-23 · Paso: 1.3
+Estado: Reemplazada por D-048 (familia y tono quedan como datos de la ficha, no como filtros) · Fecha: 2026-09-23 · Paso: 1.3
 Contexto: el brief propone como categorías Maderas, Lisos, Texturados, Oscuros, Claros, Especiales; "Oscuros/Claros" se superponen con las demás (una madera puede ser oscura).
 Decisión: dos filtros combinables: **familia** (Maderas · Lisos · Texturados · Especiales, editable) y **tono** (Claro · Medio · Oscuro, fijo).
 
@@ -294,7 +294,7 @@ Alternativas descartadas: filtrar en el cliente sobre una página estática (sin
 Consecuencias: `/proyectos` no es estática (cada pedido arma el HTML con datos cacheados). El video del caso (docs/11 §3) todavía no se muestra: el campo existe y se conecta con el material real.
 
 ### D-035 — Catálogo de materiales: estado en la URL sin librería y grilla por tandas
-Estado: Propuesta · Fecha: 2026-09-26 · Paso: 3.4 · Ajusta: docs/03 §3.1 (`nuqs`), docs/04 §9, docs/05 (ajustes), docs/06 §8
+Estado: Reemplazada por D-048 (se mantiene `?placa=` sin librería) · Fecha: 2026-09-26 · Paso: 3.4 · Ajusta: docs/03 §3.1 (`nuqs`), docs/04 §9, docs/05 (ajustes), docs/06 §8
 Contexto: el catálogo necesita búsqueda y filtros combinables con el estado en la URL (compartible, con el botón atrás funcionando), una vista ampliada por `?placa=` y seguir fluido con 200+ placas. docs/03 y docs/04 preveían `nuqs` para el estado en la URL; no estaba instalado.
 Decisión:
 - **Sin `nuqs`**: Next 16 sincroniza `history.pushState/replaceState` con `useSearchParams`, así que la URL es el estado sin dependencia nueva. Filtros, orden y ficha abierta suman una entrada al historial (atrás deshace); lo que se escribe en la búsqueda y el paso entre placas la reemplazan. Parseo y escritura de la URL son funciones puras (`src/lib/catalogo.ts`) que usan el servidor y el navegador.
@@ -421,6 +421,32 @@ Contexto: el Paso 5.3 pide evaluar productos y tienda B2C. TRES D fabrica a medi
 Decisión: **no se activa la tienda**. Si TRES D define piezas estándar, el primer paso es una **línea estándar sin pago online** (listado + ficha sobre la colección `productos`, precio "desde" y consulta con el producto precargado), que mide la demanda sin sumar logística, pagos ni obligaciones de venta online. La tienda con pago se evalúa solo si esa línea demuestra demanda. Criterios para reabrir y comparación completa en `docs/EVALUACION-TIENDA.md`.
 Alternativas descartadas: construir ya el carrito con Mercado Pago (sin productos ni operación que lo sostenga, y con riesgo de posicionar a TRES D como mueblería online); borrar la colección `productos` (cuesta poco mantenerla oculta y acorta el paso B).
 Consecuencias: el flag `mostrarProductos` sigue apagado. Si se avanza con la venta online, antes hay que revisar con el contador las obligaciones (botón de arrepentimiento, Data Fiscal, términos) y mostrar los datos del titular donde corresponda (docs/06 §12).
+
+### D-047 — Catálogo real Faplac: familias de Faplac, línea y RH, carga por seed
+Estado: Propuesta · Fecha: 2026-09-27 · Paso: 5.2 · Ajusta: D-014 (nombres de las familias)
+Contexto: la usuaria entregó `faplac-web/` (57 placas del Catálogo Faplac 2026 con foto, línea, código, categoría, acabado, RH y una ficha descriptiva) y pidió poblar `/materiales` con esas imágenes.
+Decisión:
+- **Familias = categorías de Faplac** (Maderados · Unicolores · Piedras · Hilados) y **acabados = los de Faplac** (Supermate, Nature, Bark…). Las familias y acabados de ejemplo que ya no usa ninguna placa se borran para no dejar filtros vacíos. El tono sigue siendo faceta aparte (D-014).
+- **Campos nuevos** en Placas: `linea` y `resistenteHumedad` ("También en RH"), visibles en la ficha del catálogo y del home. Migración `20260927_235913_catalogo_faplac`. Filtros por línea y RH quedan para después.
+- **Carga por seed** (`src/seed/faplac.ts`): clave `id` del JSON (slug `imperial-castano`, nunca `codigo_faplac`, que se repite). Nombre = modelo (no hay repetidos). Descripción = primera oración de la ficha (≤ 140). Tono: el que nombra la ficha ("roble claro", "tono medio"); si no lo nombra, por la luminosidad L* de la foto. Color de referencia = promedio de la foto.
+- **Contenido real** (`esPlaceholder: false`): se crea si falta y después se edita en /admin; el seed solo refresca la foto si el archivo de `faplac-web/imagenes/` cambió (mismo nombre, LEEME del catálogo). Fotos como `stock`; los 7 unicolores sin foto en el PDF, como `generada`, con nota interna para reemplazarlos.
+- **Blanco Nature** (sin foto) no se publica. Las 24 placas de ejemplo se borran. Destacadas del home y sugeridas por tipología: elección editorial por slug en `src/seed/datos.ts`.
+Alternativas descartadas: mapear las categorías de Faplac a las familias de ejemplo (Maderas/Lisos/Texturados/Especiales: "Piedras" e "Hilados" no encajan y el cliente busca con los nombres del fabricante); texto largo de la ficha en la descripción (el campo es una línea, R-02); un script de importación aparte (el seed ya es el camino de carga y es idempotente).
+Consecuencias: PH-037 (permiso para usar las fotos de Faplac) sigue abierto y bloquea producción. Las fotos son chicas (≈ 400 × 200 px): alcanzan para tarjetas; para la vista ampliada conviene reemplazarlas por las oficiales de 1200 × 1200 con el mismo nombre. Estilos recomendados y la muestra extra de Imperial no se cargan (no hay campos).
+Nota 2026-09-27 (Paso 5.2b): **"Combina con…"** en la ficha. Relación `combinaciones` (Placas → Placas, hasta 6, en orden) y rótulo en Ajustes → Catálogo de materiales (migración `20260928_004946_combina_con`). Miniaturas con nombre debajo del botón de WhatsApp (la consulta sigue primero); cada una abre esa placa en la misma vista (`?placa=`, suma entrada al historial: atrás vuelve). El catálogo manda solo los slugs y la ficha los resuelve con las placas ya cargadas: sin consultas extra, y una placa no disponible no aparece. El seed las completa desde `combinaciones_sugeridas` solo si el campo está vacío. No se distingue en pantalla si la combinación es oficial de Faplac (Imperial) o propuesta del taller: el rótulo es neutral y no se atribuye a Faplac.
+
+### D-048 — Catálogo por línea: acordeón horizontal de texturas, líneas en el CMS
+Estado: Vigente (confirmada por la usuaria) · Fecha: 2026-09-27 · Paso: 5.2c · Reemplaza: D-035, D-014
+Contexto: la usuaria pidió `/materiales` como un "acordeón horizontal de texturas" por línea (patrón de interacción de un catálogo de referencia, sin su código ni estética), con los datos de `faplac-web/`. Se le propusieron tres cambios y los aceptó, junto con reemplazar la grilla con filtros (opción A).
+Decisión:
+- **Datos en Payload**, no en `public/placas/` ni en un JSON: colección **Líneas de placas** (`lineasMaterial`: nombre, bajada, orden) cargada por el seed con los textos de la usuaria; en Placas, `linea` pasa de texto a relación, se suman `estilos` (texto múltiple) y la descripción completa (máx. 300); la textura deja de ser obligatoria (Blanco Nature se publica con "Imagen próximamente").
+- **Acordeón desde 1024 px, carrusel debajo** (y no desde 768): en tablet, los 10 paneles de Mesopotamia quedaban en ~45 px. Una sola lista de `<button>` para los dos layouts; el cambio es de CSS. El panel abierto crece por `flex-grow` (calculado según cuántas placas tiene la línea para llegar a ≈ 42 %) con transición de 450 ms; con movimiento reducido, sin transición.
+- **Ficha existente extendida** (lupa, `?placa=`, atrás, foco): línea y familia arriba, estilos en los datos, "Combina con" en chips con el color de cada placa, WhatsApp "Hola, quiero consultar por la placa {nombre} – Línea {linea}" (editable en Contacto) y botón "Consultar por esta placa" (Ajustes).
+- **Columna de puntos** con IntersectionObserver (franja en el centro de la pantalla) y anclas nativas (el scroll suave y su versión reducida ya los da el CSS global). El área de toque es solo el punto: el nombre flota sin tapar la franja.
+- **Velo** liso (sin gradiente) detrás del texto del panel abierto, con contraste AA también sobre texturas claras.
+- Migración `20260928_010841_lineas_de_placas` (une el cambio de `linea` y los nuevos valores por defecto; se generó en dos pasos para evitar la pregunta interactiva de drizzle).
+Alternativas descartadas: copiar las fotos a `public/` y leer un JSON (dos fuentes de verdad, sin optimización de imágenes, contra la regla 3 de CLAUDE.md); una ficha nueva (duplicaba lupa, URL y foco); mantener la grilla con filtros como segunda vista (opción B, descartada por la usuaria).
+Consecuencias: sin búsqueda ni filtros por familia, tono, línea o RH. Las fotos de ~400 × 200 px se ven blandas en el panel abierto (≈ 600 × 620): se resuelve reemplazándolas por las de 1200 px con el mismo nombre (`pnpm seed`). Los paneles de la primera línea cargan con prioridad y el resto en diferido.
 
 ### D-013 — Hosting
 Estado: Propuesta (abierta: la usuaria decide más adelante, ver nota) · Paso: 4.7

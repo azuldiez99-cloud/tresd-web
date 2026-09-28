@@ -1,9 +1,27 @@
 import * as migration_20260927_214349_inicial from './20260927_214349_inicial';
+import * as migration_20260927_235913_catalogo_faplac from './20260927_235913_catalogo_faplac';
+import * as migration_20260928_004946_combina_con from './20260928_004946_combina_con';
+import * as migration_20260928_010841_lineas_de_placas from './20260928_010841_lineas_de_placas';
 
 export const migrations = [
   {
     up: migration_20260927_214349_inicial.up,
     down: migration_20260927_214349_inicial.down,
-    name: '20260927_214349_inicial'
+    name: '20260927_214349_inicial',
+  },
+  {
+    up: migration_20260927_235913_catalogo_faplac.up,
+    down: migration_20260927_235913_catalogo_faplac.down,
+    name: '20260927_235913_catalogo_faplac',
+  },
+  {
+    up: migration_20260928_004946_combina_con.up,
+    down: migration_20260928_004946_combina_con.down,
+    name: '20260928_004946_combina_con',
+  },
+  {
+    up: migration_20260928_010841_lineas_de_placas.up,
+    down: migration_20260928_010841_lineas_de_placas.down,
+    name: '20260928_010841_lineas_de_placas',
   },
 ];

@@ -17,11 +17,16 @@ export type TextosFormulario = {
   error: string | null
 }
 
-/** Campo con label visible, ayuda y error asociados por aria-describedby. */
+/**
+ * Campo con label visible, ayuda y error asociados por aria-describedby. La nota es una ayuda
+ * corta que va en el mismo rótulo, al lado (ya forma parte del nombre accesible); conserva el id
+ * `${id}-ayuda` para que otros campos puedan referirla.
+ */
 export function Campo({
   id,
   rotulo,
   opcional,
+  nota,
   ayuda,
   error,
   children,
@@ -29,6 +34,7 @@ export function Campo({
   id: string
   rotulo: string
   opcional?: boolean
+  nota?: string
   ayuda?: string
   error?: string
   children: (describe: string | undefined) => ReactNode
@@ -39,6 +45,12 @@ export function Campo({
       <label htmlFor={id} className="campo-rotulo">
         {rotulo}
         {opcional && <span className="text-fg-muted"> {F.opcional}</span>}
+        {nota && (
+          <span id={`${id}-ayuda`} className="text-fg-muted">
+            {' '}
+            {nota}
+          </span>
+        )}
       </label>
       {ayuda && (
         <p id={`${id}-ayuda`} className="campo-ayuda">
@@ -56,7 +68,7 @@ export function Campo({
 }
 
 /**
- * El email comparte la ayuda y el error de contacto del teléfono ("dejanos al menos uno de los
+ * El email comparte la nota y el error de contacto del teléfono ("dejanos al menos uno de los
  * dos"): quien llega al email con el lector de pantalla también los escucha.
  */
 export function describeEmail(propio: string | undefined, errorContacto?: string): string {

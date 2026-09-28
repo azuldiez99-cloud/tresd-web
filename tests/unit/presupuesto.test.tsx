@@ -296,7 +296,7 @@ describe('FormularioPresupuesto (componente)', () => {
     await vi.dynamicImportSettled()
     fireEvent.click(screen.getByRole('checkbox', { name: 'Otra consulta' }))
     fireEvent.change(screen.getByLabelText('Nombre'), { target: { value: 'Laura' } })
-    fireEvent.change(screen.getByLabelText('Teléfono o WhatsApp'), { target: { value: '299' } })
+    fireEvent.change(screen.getByLabelText('Teléfono'), { target: { value: '299' } })
     fireEvent.change(screen.getByLabelText('Localidad'), { target: { value: 'Plottier' } })
     fireEvent.click(screen.getByRole('checkbox', { name: /Acepto que TRES D/ }))
     fireEvent.submit(screen.getByRole('button', { name: 'Enviar consulta' }).closest('form')!)

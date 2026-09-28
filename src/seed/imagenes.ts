@@ -163,34 +163,3 @@ export async function placeholderTecnico(p: Placeholder): Promise<Buffer> {
 </svg>`
   return sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer()
 }
-
-export type Veta = 'madera' | 'liso' | 'texturado' | 'especial'
-
-/** Textura cuadrada de placa: color base + patrón según la familia. */
-export async function texturaPlaca(hex: string, veta: Veta, lado = 1200): Promise<Buffer> {
-  const lineas: string[] = []
-  if (veta === 'madera') {
-    for (let i = 0; i < 70; i++) {
-      const y = (i / 70) * lado + ((i * 37) % 11)
-      const onda = 6 + ((i * 13) % 9)
-      lineas.push(
-        `<path d="M0 ${y} C ${lado * 0.3} ${y - onda}, ${lado * 0.6} ${y + onda}, ${lado} ${y - onda / 2}" stroke="black" stroke-opacity="${0.04 + ((i * 7) % 5) / 100}" stroke-width="${1 + (i % 3)}" fill="none"/>`,
-      )
-    }
-  } else if (veta === 'texturado') {
-    for (let i = 0; i < lado; i += 6) {
-      lineas.push(
-        `<line x1="0" y1="${i}" x2="${lado}" y2="${i}" stroke="black" stroke-opacity="0.05"/>`,
-      )
-      lineas.push(
-        `<line x1="${i}" y1="0" x2="${i}" y2="${lado}" stroke="white" stroke-opacity="0.05"/>`,
-      )
-    }
-  } else if (veta === 'especial') {
-    lineas.push(
-      `<rect width="${lado}" height="${lado}" fill="white" fill-opacity="0.06"/><line x1="0" y1="${lado}" x2="${lado}" y2="0" stroke="white" stroke-opacity="0.12" stroke-width="${lado * 0.2}"/>`,
-    )
-  }
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${lado}" height="${lado}"><rect width="100%" height="100%" fill="${hex}"/>${lineas.join('')}</svg>`
-  return sharp(Buffer.from(svg)).jpeg({ quality: 82 }).toBuffer()
-}

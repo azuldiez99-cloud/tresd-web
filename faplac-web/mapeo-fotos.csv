@@ -1,0 +1,64 @@
+foto_original,archivo_nuevo,linea,modelo_o_motivo
+img59.jpg,imagenes/imperial_bordeaux.jpg,Imperial,Bordeaux
+img45.jpg,imagenes/muestras/imperial_bordeaux_muestra.jpg,Imperial,Bordeaux (muestra)
+img61.jpg,imagenes/imperial_beige-imperial.jpg,Imperial,Beige Imperial
+img46.jpg,imagenes/muestras/imperial_beige-imperial_muestra.jpg,Imperial,Beige Imperial (muestra)
+img66.jpg,imagenes/imperial_travertino.jpg,Imperial,Travertino
+img47.jpg,imagenes/muestras/imperial_travertino_muestra.jpg,Imperial,Travertino (muestra)
+img68.jpg,imagenes/imperial_kisa.jpg,Imperial,Kisa
+img49.jpg,imagenes/muestras/imperial_kisa_muestra.jpg,Imperial,Kisa (muestra)
+img72.jpg,imagenes/imperial_castano.jpg,Imperial,Castaño
+img48.jpg,imagenes/muestras/imperial_castano_muestra.jpg,Imperial,Castaño (muestra)
+img74.jpg,imagenes/imperial_sandalo.jpg,Imperial,Sándalo
+img50.jpg,imagenes/muestras/imperial_sandalo_muestra.jpg,Imperial,Sándalo (muestra)
+img82.jpg,imagenes/mesopotamia_yute.jpg,Mesopotamia,Yute
+img88.jpg,imagenes/mesopotamia_petiribi.jpg,Mesopotamia,Petiribí
+img95.jpg,imagenes/mesopotamia_kiri.jpg,Mesopotamia,Kiri
+img98.jpg,imagenes/mesopotamia_paraiso.jpg,Mesopotamia,Paraíso
+img117.jpg,imagenes/blend_pinot-gris.jpg,Blend,Pinot Gris
+img122.jpg,imagenes/blend_camellia.jpg,Blend,Camellia
+img124.jpg,imagenes/blend_merlot.jpg,Blend,Merlot
+img130.jpg,imagenes/blend_scotch.jpg,Blend,Scotch
+img133.jpg,imagenes/blend_sauco.jpg,Blend,Sauco
+img141.jpg,imagenes/etnica_safari.jpg,Étnica,Safari
+img149.jpg,imagenes/etnica_tuareg.jpg,Étnica,Tuareg
+img151.jpg,imagenes/etnica_sahara.jpg,Étnica,Sahara
+img161.jpg,imagenes/etnica_tribal.jpg,Étnica,Tribal
+img159.jpg,imagenes/etnica_everest.jpg,Étnica,Everest
+img167.jpg,imagenes/etnica_himalaya.jpg,Étnica,Himalaya
+img174.jpg,imagenes/urban-concept_amberes.jpg,Urban Concept,Amberes
+img179.jpg,imagenes/urban-concept_home.jpg,Urban Concept,Home
+img182.jpg,imagenes/urban-concept_street.jpg,Urban Concept,Street
+img191.jpg,imagenes/hilados_lino-chiaro.jpg,Hilados,Lino Chiaro
+img198.jpg,imagenes/hilados_seda-giorno.jpg,Hilados,Seda Giorno
+img200.jpg,imagenes/hilados_seda-notte.jpg,Hilados,Seda Notte
+img207.jpg,imagenes/hilados_lino-blanco.jpg,Hilados,Lino Blanco
+img210.jpg,imagenes/hilados_lino-negro.jpg,Hilados,Lino Negro
+img216.jpg,imagenes/nordica_helsinki.jpg,Nórdica,Helsinki
+img222.jpg,imagenes/nordica_roble-escandinavo.jpg,Nórdica,Roble Escandinavo
+img224.jpg,imagenes/nordica_baltico.jpg,Nórdica,Báltico
+img366.jpg,imagenes/nordica_olmo-finlandes.jpg,Nórdica,Olmo Finlandés
+img236.jpg,imagenes/nature_gaudi.jpg,Nature,Gaudí
+img241.jpg,imagenes/nature_caju.jpg,Nature,Cajú
+img243.jpg,imagenes/nature_venezia.jpg,Nature,Venezia
+img247.jpg,imagenes/nature_teka-artico.jpg,Nature,Teka Ártico
+img249.jpg,imagenes/nature_nogal-terracota.jpg,Nature,Nogal Terracota
+img254.jpg,imagenes/nature_carvalho-mezzo.jpg,Nature,Carvalho Mezzo
+img261.jpg,imagenes/clasicas_cedro.jpg,Clásicas,Cedro
+img262.jpg,imagenes/clasicas_roble-dakar.jpg,Clásicas,Roble Dakar
+img266.jpg,imagenes/clasicas_roble-americano.jpg,Clásicas,Roble Americano
+img279.jpg,imagenes/lisos_gris-humo.jpg,Lisos,Gris Humo
+img280.jpg,imagenes/lisos_almendra.jpg,Lisos,Almendra
+img281.jpg,imagenes/lisos_ceniza.jpg,Lisos,Ceniza
+img282.jpg,imagenes/lisos_litio.jpg,Lisos,Litio
+img291.jpg,imagenes/lisos_aluminio.jpg,Lisos,Aluminio
+img292.jpg,imagenes/lisos_grafito.jpg,Lisos,Grafito
+img290.jpg,imagenes/lisos_negro.jpg,Lisos,Negro
+img190.jpg,descartadas/img190.jpg,-,Fondo de la portada de Línea Hilados (textil gris similar a Seda Notte). No es una placa individual.
+img208.jpg,descartadas/img208.jpg,-,Textil marrón topo que no coincide con ningún diseño del catálogo 2026. Sin identificar.
+img349.jpg,descartadas/img349.jpg,-,Duplicado más chico de la muestra de Bordeaux (portada de la última página).
+img350.jpg,descartadas/img350.jpg,-,Duplicado más chico de la muestra de Beige Imperial.
+img351.jpg,descartadas/img351.jpg,-,Duplicado más chico de la muestra de Travertino.
+img352.jpg,descartadas/img352.jpg,-,Duplicado más chico de la muestra de Castaño.
+img353.jpg,descartadas/img353.jpg,-,Duplicado más chico de la muestra de Kisa.
+img354.jpg,descartadas/img354.jpg,-,Duplicado más chico de la muestra de Sándalo.

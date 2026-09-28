@@ -19,7 +19,7 @@ El menú de la izquierda tiene cinco grupos:
 | Grupo | Qué hay | Para qué |
 |---|---|---|
 | **Contenido** | Home, Páginas, Tipologías, Proyectos, Guías, Testimonios | Lo que se lee en el sitio |
-| **Catálogo** | Placas, Familias de placas, Acabados | El catálogo de `/materiales` |
+| **Catálogo** | Placas, Líneas de placas, Familias de placas, Acabados | El catálogo de `/materiales` |
 | **Consultas** | Consultas, Adjuntos de consultas | Los pedidos de presupuesto que llegan por el sitio |
 | **Biblioteca** | Todas las fotos y archivos | Subir y ordenar imágenes |
 | **Configuración** | Contacto, Navegación, Footer, Ajustes, Redirecciones, Usuarios | Datos y textos que se repiten en todo el sitio |
@@ -96,17 +96,25 @@ Buenas fotos para el sitio:
 1. **Catálogo → Placas → Crear nuevo**.
 2. Datos de la placa:
    - **Nombre** tal como lo dice la marca, más **Código** y **Marca** si los tenés.
-   - **Familia** (Maderas, Lisos…), **Tono** (claro, medio, oscuro) y **Acabado**.
+   - **Línea**: la sección de `/materiales` donde aparece. Sin línea, la placa no se muestra.
+   - **Familia** (Maderados, Unicolores, Piedras, Hilados), **Tono** (claro, medio, oscuro) y **Acabado**.
 3. Imágenes:
-   - **Textura (imagen cuadrada)**: la muestra de cerca, de 1200 px o más.
+   - **Textura (imagen cuadrada)**: la muestra de cerca, de 1200 px o más. Si todavía no la tenés, la placa se muestra con "Imagen próximamente".
    - **Imagen de ambiente**: opcional.
 4. Otros datos:
-   - **Carácter y uso**: una línea sobre dónde queda bien.
+   - **Carácter y uso**: dos o tres oraciones sobre qué evoca y dónde queda bien. Se lee sobre la textura, así que mejor corto.
+   - **Estilos recomendados**: escribí cada uno y Enter (Nórdico, Minimalista…).
+   - **Combina con**: hasta 6 placas que quedan bien con esta. Aparecen en su ficha, en ese orden, y cada una abre la suya.
    - **Espesores** y **Formato**.
-   - **Disponible**: si la desmarcás, deja de mostrarse.
+   - **Disponible**: si la desmarcás, deja de mostrarse (y tampoco aparece en el "Combina con" de otras).
+   - **También en RH**: si se fabrica también en tablero resistente a la humedad.
    - **Destacada**: aparece primero y en el adelanto del home.
 5. **Guardar**. Aparece en `/materiales` con sus filtros; no hace falta nada más.
 6. Las familias y los acabados se editan en su propia sección del Catálogo.
+
+### Líneas de placas (secciones de `/materiales`)
+
+**Catálogo → Líneas de placas**. Cada línea (Imperial, Nórdica…) es una sección de `/materiales` con su **Nombre** y su **Bajada** (una o dos líneas). El orden de la lista es el orden de la página: arrastralas para cambiarlo. Una línea sin placas no aparece.
 
 ### Tipologías (cocinas, placares, baños…)
 

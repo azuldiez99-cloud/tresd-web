@@ -394,7 +394,7 @@ export const Ajustes: GlobalConfig = {
                   name: 'ctaConsulta',
                   type: 'text',
                   label: 'Botón de consulta por WhatsApp',
-                  defaultValue: 'Consultá por este material',
+                  defaultValue: 'Consultar por esta placa',
                   required: true,
                 },
                 {
@@ -402,6 +402,13 @@ export const Ajustes: GlobalConfig = {
                   type: 'text',
                   label: 'Rótulo de las tipologías que la sugieren',
                   defaultValue: 'Usala en',
+                  required: true,
+                },
+                {
+                  name: 'rotuloCombinaciones',
+                  type: 'text',
+                  label: 'Rótulo de las placas que combinan',
+                  defaultValue: 'Combina con',
                   required: true,
                 },
               ],
