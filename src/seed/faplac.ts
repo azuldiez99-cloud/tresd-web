@@ -102,3 +102,15 @@ export async function colorYTono(archivo: Buffer): Promise<{ color: string; tono
   const hex = `#${[r, g, b].map((v) => v!.toString(16).padStart(2, '0')).join('')}`
   return { color: hex, tono: l >= 72 ? 'claro' : l <= 42 ? 'oscuro' : 'medio' }
 }
+
+/**
+ * Orden del muestrario del home (Paso 5.2d): `faplac-web/muestrario.json`, dos listas de `id` del
+ * catálogo en el orden exacto en que se muestran. Devuelve slugs; los que no existan se saltean al
+ * cargarlos.
+ */
+export async function leerMuestrario(): Promise<{ fila1: string[]; fila2: string[] }> {
+  const json = JSON.parse(await readFile(path.join(CARPETA_FAPLAC, 'muestrario.json'), 'utf8'))
+  const slugs = (lista: unknown) =>
+    Array.isArray(lista) ? lista.filter((id) => typeof id === 'string').map(slugify) : []
+  return { fila1: slugs(json.fila_1), fila2: slugs(json.fila_2) }
+}

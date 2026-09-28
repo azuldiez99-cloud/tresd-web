@@ -102,3 +102,32 @@ export const getUsosDePlacas = cacheado(
   'usos-placas',
   ['tipologias'],
 )
+
+/** Placas disponibles con lo que necesita el muestrario del home: foto, código, línea y RH. */
+export const getPlacasMuestrario = cacheado(
+  async () =>
+    (
+      await (
+        await payload()
+      ).find({
+        collection: 'materiales',
+        where: { disponible: { not_equals: false } },
+        sort: '_order',
+        depth: 1,
+        limit: 1000,
+        pagination: false,
+        select: {
+          nombre: true,
+          slug: true,
+          codigo: true,
+          linea: true,
+          resistenteHumedad: true,
+          imagenTextura: true,
+          colorReferencia: true,
+        },
+        populate: { lineasMaterial: { nombre: true } },
+      })
+    ).docs,
+  'placas-muestrario',
+  ['materiales', 'media'],
+)

@@ -27,6 +27,7 @@ import {
   CARPETA_FAPLAC,
   colorYTono,
   leerCatalogoFaplac,
+  leerMuestrario,
   tonoDeLaDescripcion,
   type PlacaFaplac,
 } from './faplac'
@@ -314,6 +315,27 @@ log(
 
 const placasPor = (slugs: string[]): number[] =>
   slugs.map((s) => placas[s]).filter((id): id is number => Boolean(id))
+
+// Muestrario animado (Paso 5.2d): filas en el orden de faplac-web/muestrario.json. Los números del
+// titular y de la línea de datos se completan con el catálogo publicado.
+const ORDEN_MUESTRARIO = await leerMuestrario()
+type BloqueMuestrario = Extract<NonNullable<Home['layout']>[number], { blockType: 'muestrario' }>
+const muestrario = (
+  tema: BloqueMuestrario['tema'],
+  textos: { titular: string; texto: string } = {
+    titular: 'Más de {decena} diseños para tu mueble',
+    texto: 'Maderas, piedras, textiles y lisos de Faplac. Elegí el que mejor va con tu espacio.',
+  },
+): BloqueMuestrario => ({
+  blockType: 'muestrario',
+  tema,
+  eyebrow: 'Materiales',
+  ...textos,
+  fila1: placasPor(ORDEN_MUESTRARIO.fila1),
+  fila2: placasPor(ORDEN_MUESTRARIO.fila2),
+  datos: '{total} diseños · {lineas} líneas · {rh} resistentes a la humedad',
+  cta: cta('Explorá los materiales', { link: ruta('/materiales') }),
+})
 
 // ── Tipologías ──
 
@@ -615,14 +637,10 @@ const PAGINAS = [
           },
         ],
       },
-      {
-        blockType: 'materialesAdelanto' as const,
-        tema: 'lino' as const,
+      muestrario('lino', {
         titular: 'Placas Faplac, con muestras.',
         texto: 'Elegí las terminaciones con muestras en la mano, antes de fabricar.',
-        seleccion: 'destacados' as const,
-        cta: cta('Explorá los materiales', { link: ruta('/materiales'), variante: 'secundario' }),
-      },
+      }),
       {
         blockType: 'formularioObra' as const,
         tema: 'crema' as const,
@@ -712,15 +730,11 @@ const PAGINAS = [
           },
         ],
       },
-      {
-        blockType: 'materialesAdelanto' as const,
-        tema: 'crema' as const,
+      muestrario('crema', {
         titular: 'Placas Faplac, con muestras.',
         texto:
           'Recorré el catálogo línea por línea y pedinos las muestras para definir las terminaciones con tu cliente.',
-        seleccion: 'destacados' as const,
-        cta: cta('Explorá los materiales', { link: ruta('/materiales'), variante: 'secundario' }),
-      },
+      }),
       {
         blockType: 'queFabricamos' as const,
         tema: 'carbon' as const,
@@ -1109,15 +1123,7 @@ if (FORZAR_GLOBALES || !home.layout?.length) {
       variante: 'mosaico',
       cta: cta('Mirá qué fabricamos', { link: ruta('/muebles-a-medida'), variante: 'secundario' }),
     },
-    {
-      blockType: 'materialesAdelanto',
-      tema: 'lino',
-      titular: 'Placas para elegir con nosotros.',
-      texto:
-        'Trabajamos con placas Faplac en maderas, lisos y texturas. Tenemos muestras para que las veas en persona.',
-      seleccion: 'destacados',
-      cta: cta('Explorá los materiales', { link: ruta('/materiales'), variante: 'secundario' }),
-    },
+    muestrario('lino'),
     {
       blockType: 'fabricacion',
       tema: 'nogal',
@@ -1465,6 +1471,21 @@ if (empresa && rotulos.join('|') === EMPRESA_ANTERIOR.join('|')) {
     context,
   })
   log('Footer: Arquitectos y Guías sumados a la columna Empresa')
+}
+
+// Paso 5.2d: el adelanto de materiales del home pasa a ser el muestrario animado. Solo si la sección
+// sigue con el titular del seed; si alguien la editó en /admin, no se toca.
+const homeMateriales = await payload.findGlobal({ slug: 'home', depth: 0 })
+let muestrarioNuevo = false
+const layoutMuestrario = (homeMateriales.layout ?? []).map((b) => {
+  if (b.blockType !== 'materialesAdelanto' || b.titular !== 'Placas para elegir con nosotros.')
+    return b
+  muestrarioNuevo = true
+  return { ...muestrario(b.tema ?? 'lino'), idAncla: b.idAncla, oculto: b.oculto }
+})
+if (muestrarioNuevo) {
+  await payload.updateGlobal({ slug: 'home', data: { layout: layoutMuestrario }, context })
+  log('Home: Materiales pasa a ser el muestrario animado')
 }
 
 // SEO (Paso 1.7): título del home y privacidad fuera de los buscadores, si no se cargaron.

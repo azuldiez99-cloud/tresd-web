@@ -59,9 +59,12 @@ export function agruparPorLinea(
     .filter((l) => l.placas.length > 0)
 }
 
-/** La placa abierta en la ficha: `?placa=<slug>` (el home y los proyectos enlazan así). */
+/**
+ * La placa abierta en la ficha: `?placa=<slug>` (el home y los proyectos enlazan así). También
+ * acepta el `id` del catálogo Faplac (`imperial_bordeaux` → `imperial-bordeaux`).
+ */
 export function placaDeLaUrl(params: { get(clave: string): string | null }): string | null {
-  return params.get('placa')?.trim() || null
+  return params.get('placa')?.trim().toLowerCase().replaceAll('_', '-') || null
 }
 
 /** URL de la página con una placa abierta, o sin ninguna. */

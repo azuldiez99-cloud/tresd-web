@@ -40,6 +40,13 @@ export const UI = {
     rhSi: 'También en tablero RH',
     estilos: 'Estilos recomendados',
   },
+  // Muestrario animado del home (Paso 5.2d).
+  muestrario: {
+    fila: (n: number) => `Muestras de placas, fila ${n}`,
+    linea: (linea: string) => `Línea ${linea}`,
+    verPlaca: (modelo: string, linea: string | null) =>
+      linea ? `Ver placa ${modelo}, línea ${linea}` : `Ver placa ${modelo}`,
+  },
   // Rótulos de la ficha de un proyecto.
   proyecto: {
     tipo: 'Tipo',

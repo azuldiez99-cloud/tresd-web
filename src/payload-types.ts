@@ -732,6 +732,79 @@ export interface Pagina {
              * La sección no se muestra, pero no se borra.
              */
             oculto?: boolean | null;
+            eyebrow?: string | null;
+            /**
+             * Se completan solos con el catálogo publicado: {total} diseños, {decena} el total redondeado hacia abajo a la decena, {lineas} líneas y {rh} resistentes a la humedad.
+             */
+            titular: string;
+            texto?: string | null;
+            /**
+             * En el orden en que aparecen. Las placas sin foto o no disponibles no se muestran. Si las dos filas quedan vacías, se reparten las placas del catálogo.
+             */
+            fila1?: (number | Materiale)[] | null;
+            /**
+             * En el orden en que aparecen. Las placas sin foto o no disponibles no se muestran. Si las dos filas quedan vacías, se reparten las placas del catálogo.
+             */
+            fila2?: (number | Materiale)[] | null;
+            /**
+             * Se completan solos con el catálogo publicado: {total} diseños, {decena} el total redondeado hacia abajo a la decena, {lineas} líneas y {rh} resistentes a la humedad.
+             */
+            datos?: string | null;
+            cta?: {
+              /**
+               * Verbo + objeto, en voseo, máx. 4 palabras. Ej.: "Pedí tu presupuesto".
+               */
+              label?: string | null;
+              accion?: ('link' | 'presupuesto' | 'whatsapp') | null;
+              variante?: ('primario' | 'secundario') | null;
+              link?: {
+                tipo?: ('interno' | 'ruta' | 'externo') | null;
+                nuevaPestana?: boolean | null;
+                documento?:
+                  | ({
+                      relationTo: 'paginas';
+                      value: number | Pagina;
+                    } | null)
+                  | ({
+                      relationTo: 'tipologias';
+                      value: number | Tipologia;
+                    } | null)
+                  | ({
+                      relationTo: 'proyectos';
+                      value: number | Proyecto;
+                    } | null)
+                  | ({
+                      relationTo: 'guias';
+                      value: number | Guia;
+                    } | null);
+                /**
+                 * Ruta del sitio, p. ej. /constructoras, /presupuesto o /#proceso.
+                 */
+                ruta?: string | null;
+                url?: string | null;
+              };
+              /**
+               * Nombre para identificar el clic en analytics, p. ej. hero-presupuesto.
+               */
+              idTracking?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'muestrario';
+          }
+        | {
+            /**
+             * No repitas el mismo fondo en dos secciones seguidas.
+             */
+            tema: 'crema' | 'lino' | 'carbon' | 'nogal' | 'cobre';
+            /**
+             * Para links del tipo /#proceso. Minúsculas y guiones.
+             */
+            idAncla?: string | null;
+            /**
+             * La sección no se muestra, pero no se borra.
+             */
+            oculto?: boolean | null;
             titular: string;
             /**
              * Qué conviene contar y qué pasa después de enviar.
@@ -2502,6 +2575,38 @@ export interface PaginasSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        muestrario?:
+          | T
+          | {
+              tema?: T;
+              idAncla?: T;
+              oculto?: T;
+              eyebrow?: T;
+              titular?: T;
+              texto?: T;
+              fila1?: T;
+              fila2?: T;
+              datos?: T;
+              cta?:
+                | T
+                | {
+                    label?: T;
+                    accion?: T;
+                    variante?: T;
+                    link?:
+                      | T
+                      | {
+                          tipo?: T;
+                          nuevaPestana?: T;
+                          documento?: T;
+                          ruta?: T;
+                          url?: T;
+                        };
+                    idTracking?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
         formularioObra?:
           | T
           | {
@@ -3794,6 +3899,79 @@ export interface Home {
              * La sección no se muestra, pero no se borra.
              */
             oculto?: boolean | null;
+            eyebrow?: string | null;
+            /**
+             * Se completan solos con el catálogo publicado: {total} diseños, {decena} el total redondeado hacia abajo a la decena, {lineas} líneas y {rh} resistentes a la humedad.
+             */
+            titular: string;
+            texto?: string | null;
+            /**
+             * En el orden en que aparecen. Las placas sin foto o no disponibles no se muestran. Si las dos filas quedan vacías, se reparten las placas del catálogo.
+             */
+            fila1?: (number | Materiale)[] | null;
+            /**
+             * En el orden en que aparecen. Las placas sin foto o no disponibles no se muestran. Si las dos filas quedan vacías, se reparten las placas del catálogo.
+             */
+            fila2?: (number | Materiale)[] | null;
+            /**
+             * Se completan solos con el catálogo publicado: {total} diseños, {decena} el total redondeado hacia abajo a la decena, {lineas} líneas y {rh} resistentes a la humedad.
+             */
+            datos?: string | null;
+            cta?: {
+              /**
+               * Verbo + objeto, en voseo, máx. 4 palabras. Ej.: "Pedí tu presupuesto".
+               */
+              label?: string | null;
+              accion?: ('link' | 'presupuesto' | 'whatsapp') | null;
+              variante?: ('primario' | 'secundario') | null;
+              link?: {
+                tipo?: ('interno' | 'ruta' | 'externo') | null;
+                nuevaPestana?: boolean | null;
+                documento?:
+                  | ({
+                      relationTo: 'paginas';
+                      value: number | Pagina;
+                    } | null)
+                  | ({
+                      relationTo: 'tipologias';
+                      value: number | Tipologia;
+                    } | null)
+                  | ({
+                      relationTo: 'proyectos';
+                      value: number | Proyecto;
+                    } | null)
+                  | ({
+                      relationTo: 'guias';
+                      value: number | Guia;
+                    } | null);
+                /**
+                 * Ruta del sitio, p. ej. /constructoras, /presupuesto o /#proceso.
+                 */
+                ruta?: string | null;
+                url?: string | null;
+              };
+              /**
+               * Nombre para identificar el clic en analytics, p. ej. hero-presupuesto.
+               */
+              idTracking?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'muestrario';
+          }
+        | {
+            /**
+             * No repitas el mismo fondo en dos secciones seguidas.
+             */
+            tema: 'crema' | 'lino' | 'carbon' | 'nogal' | 'cobre';
+            /**
+             * Para links del tipo /#proceso. Minúsculas y guiones.
+             */
+            idAncla?: string | null;
+            /**
+             * La sección no se muestra, pero no se borra.
+             */
+            oculto?: boolean | null;
             titular: string;
             texto?: string | null;
             seleccion?: ('destacados' | 'manual') | null;
@@ -5068,6 +5246,38 @@ export interface HomeSelect<T extends boolean = true> {
                         };
                   };
               variante?: T;
+              cta?:
+                | T
+                | {
+                    label?: T;
+                    accion?: T;
+                    variante?: T;
+                    link?:
+                      | T
+                      | {
+                          tipo?: T;
+                          nuevaPestana?: T;
+                          documento?: T;
+                          ruta?: T;
+                          url?: T;
+                        };
+                    idTracking?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        muestrario?:
+          | T
+          | {
+              tema?: T;
+              idAncla?: T;
+              oculto?: T;
+              eyebrow?: T;
+              titular?: T;
+              texto?: T;
+              fila1?: T;
+              fila2?: T;
+              datos?: T;
               cta?:
                 | T
                 | {

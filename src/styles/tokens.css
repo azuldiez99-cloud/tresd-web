@@ -270,3 +270,12 @@
    * Sin unidad: se usa para dividir dentro de calc(). */
   --parallax-recorrido: 0.08;
 }
+
+/* ── Muestrario animado del home (Paso 5.2d). Exclusivos de esas fichas: la sombra es la única del
+ * sitio fuera de los controles flotantes y no se usa en otra parte (pedido de la usuaria). El rótulo
+ * va siempre sobre lino, como la etiqueta de una muestra física, sea cual sea el tema de la sección. ── */
+:root {
+  --muestra-sombra: 0 1px 2px rgb(30 28 26 / 0.1), 0 2px 6px rgb(30 28 26 / 0.06);
+  --muestra-rotulo-bg: color-mix(in srgb, var(--p-lino) 90%, transparent);
+  --muestra-rotulo-fg: var(--p-tinta);
+}

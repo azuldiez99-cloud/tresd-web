@@ -108,9 +108,17 @@ Buenas fotos para el sitio:
    - **Espesores** y **Formato**.
    - **Disponible**: si la desmarcás, deja de mostrarse (y tampoco aparece en el "Combina con" de otras).
    - **También en RH**: si se fabrica también en tablero resistente a la humedad.
-   - **Destacada**: aparece primero y en el adelanto del home.
+   - **Destacada**: aparece primero en el catálogo.
 5. **Guardar**. Aparece en `/materiales` con sus filtros; no hace falta nada más.
 6. Las familias y los acabados se editan en su propia sección del Catálogo.
+
+### Muestrario de placas del home
+
+Es la sección **Muestrario de placas** del home (también está en Constructoras y Arquitectos): dos filas de muestras que se mueven cuando el mouse entra en la sección (en el celular, solas).
+
+- **Fila 1** y **Fila 2**: las placas de cada fila, **en el orden en que aparecen**. Arrastralas para reordenarlas. Conviene alternar maderas, lisos, piedras y textiles, y tonos claros y oscuros. Una placa sin foto o no disponible no se muestra.
+- **Titular** y **Línea de datos**: los números se completan solos con el catálogo publicado. Escribí `{total}` (diseños), `{decena}` (el total redondeado hacia abajo: 57 → 50), `{lineas}` y `{rh}` (resistentes a la humedad). Por ejemplo: "Más de {decena} diseños para tu mueble".
+- El orden inicial salió de `faplac-web/muestrario.json`.
 
 ### Líneas de placas (secciones de `/materiales`)
 
