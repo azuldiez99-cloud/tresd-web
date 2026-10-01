@@ -31,11 +31,22 @@ type Props = {
  * Catálogo por línea (docs/06 §8, D-048): una sección por línea con su franja de texturas, la
  * columna de puntos y la ficha. La placa abierta vive en la URL (`?placa=`): se comparte, el home
  * enlaza así y el botón atrás la cierra (abrir y saltar a una combinación suman una entrada al
- * historial; las flechas de la ficha, no).
+ * historial; las flechas de la ficha, no). Lee la URL, así que va dentro de un `<Suspense>` cuyo
+ * fallback es `CatalogoLineasVista` con `slug={null}`: el HTML estático trae todas las líneas.
  */
-export function CatalogoLineas({ lineas, whatsapp, textos, mostrarAvisos, ruta }: Props) {
-  const params = useSearchParams()
-  const slug = placaDeLaUrl(params)
+export function CatalogoLineas(props: Props) {
+  return <CatalogoLineasVista {...props} slug={placaDeLaUrl(useSearchParams())} />
+}
+
+/** El catálogo con la placa `slug` abierta (null: ninguna), sin leer la URL. */
+export function CatalogoLineasVista({
+  lineas,
+  whatsapp,
+  textos,
+  mostrarAvisos,
+  ruta,
+  slug,
+}: Props & { slug: string | null }) {
   const todas = useMemo(() => lineas.flatMap((l) => l.placas), [lineas])
   const porSlug = useMemo(() => new Map(todas.map((p) => [p.slug, p])), [todas])
 

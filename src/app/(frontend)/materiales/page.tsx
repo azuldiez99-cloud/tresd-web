@@ -1,8 +1,12 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 
 import { EncabezadoPagina } from '@/components/paginas/EncabezadoPagina'
-import { CatalogoLineas } from '@/components/paginas/materiales/CatalogoLineas.client'
+import {
+  CatalogoLineas,
+  CatalogoLineasVista,
+} from '@/components/paginas/materiales/CatalogoLineas.client'
 import { placaDeCatalogo, usosPorPlaca } from '@/components/paginas/materiales/datos'
 import { RenderBlocks } from '@/components/sections/RenderBlocks'
 import { Container, Section } from '@/components/ui'
@@ -32,8 +36,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Catálogo de materiales por línea (docs/06 §8, D-048). Se arma por pedido: con `?placa=` el primer
- * HTML ya trae la ficha abierta. Agregar una placa o una línea en /admin no requiere código.
+ * Catálogo de materiales por línea (docs/06 §8, D-048). Página estática: `?placa=` abre la ficha al
+ * hidratar (ver el `<Suspense>`). Agregar una placa o una línea en /admin no requiere código.
  */
 export default async function Materiales() {
   const [pagina, placas, lineas, tipologias, ajustes, contacto] = await Promise.all([
@@ -49,30 +53,32 @@ export default async function Materiales() {
   const usos = usosPorPlaca(tipologias)
   const numero = datoVisible(contacto.whatsapp, mostrarAvisos(ajustes))
   const contexto = { ...contextoDeSecciones(ajustes, contacto), ruta: RUTA }
+  const catalogo = {
+    lineas: agruparPorLinea(
+      lineas.map((l) => ({
+        slug: l.slug ?? String(l.id),
+        nombre: l.nombre,
+        bajada: l.bajada,
+      })),
+      placas.map((p) => placaDeCatalogo(p, usos)),
+    ),
+    whatsapp: numero
+      ? { numero: numero.texto, plantilla: contacto.mensajesWhatsApp?.material ?? null }
+      : null,
+    textos: ajustes.plantillaCatalogo,
+    mostrarAvisos: contexto.mostrarAvisos,
+    ruta: RUTA,
+  }
 
   return (
     <>
       <EncabezadoPagina titulo={pagina.titulo} bajada={pagina.bajada} />
       <Section tituloId={undefined} tema="crema" className="pt-0">
         <Container>
-          <CatalogoLineas
-            lineas={agruparPorLinea(
-              lineas.map((l) => ({
-                slug: l.slug ?? String(l.id),
-                nombre: l.nombre,
-                bajada: l.bajada,
-              })),
-              placas.map((p) => placaDeCatalogo(p, usos)),
-            )}
-            whatsapp={
-              numero
-                ? { numero: numero.texto, plantilla: contacto.mensajesWhatsApp?.material ?? null }
-                : null
-            }
-            textos={ajustes.plantillaCatalogo}
-            mostrarAvisos={contexto.mostrarAvisos}
-            ruta={RUTA}
-          />
+          {/* `?placa=` se lee en el cliente; el HTML estático trae el catálogo con la ficha cerrada. */}
+          <Suspense fallback={<CatalogoLineasVista {...catalogo} slug={null} />}>
+            <CatalogoLineas {...catalogo} />
+          </Suspense>
         </Container>
       </Section>
       <RenderBlocks bloques={pagina.layout} contexto={contexto} />
