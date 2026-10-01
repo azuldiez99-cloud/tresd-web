@@ -136,3 +136,18 @@ export function whatsappDeTipologia(
   const plantilla = tipologia.mensajeWhatsApp?.trim() || contacto.mensajesWhatsApp?.tipologia
   return buildWhatsAppUrl(numero.texto, plantilla, { tipologia: tipologia.nombre.toLowerCase() })
 }
+
+/** Plantillas de WhatsApp de Contacto que puede usar una página (docs/09 §3). */
+export type MensajeWhatsApp = Exclude<keyof NonNullable<Contacto['mensajesWhatsApp']>, 'tipologia'>
+
+/** WhatsApp con un mensaje de Contacto (p. ej. "Servicio de taller"); el general si está vacío. */
+export function whatsappConMensaje(
+  contacto: Contacto,
+  mostrarAvisos: boolean,
+  mensaje: MensajeWhatsApp,
+): string | null {
+  const numero = datoVisible(contacto.whatsapp, mostrarAvisos)
+  if (!numero) return null
+  const mensajes = contacto.mensajesWhatsApp
+  return buildWhatsAppUrl(numero.texto, mensajes?.[mensaje]?.trim() || mensajes?.general)
+}

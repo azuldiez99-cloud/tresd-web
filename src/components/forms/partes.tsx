@@ -7,7 +7,7 @@ import { EnlaceWhatsApp } from '@/components/layout/EnlaceWhatsApp'
 import { CAMPO_TRAMPA, CAMPOS_UTM } from '@/lib/forms/comun'
 import { UI } from '@/lib/ui-strings'
 
-// Piezas compartidas por los formularios de presupuesto y de obra (docs/09 §4, docs/04 §7).
+// Piezas compartidas por los formularios de presupuesto, obra y taller (docs/09 §4, docs/04 §7).
 
 const F = UI.formulario
 
@@ -68,11 +68,14 @@ export function Campo({
 }
 
 /**
- * El email comparte la nota y el error de contacto del teléfono ("dejanos al menos uno de los
- * dos"): quien llega al email con el lector de pantalla también los escucha.
+ * El email comparte el error de contacto del teléfono ("dejanos un teléfono o un email"): quien
+ * llega al email con el lector de pantalla también lo escucha.
  */
-export function describeEmail(propio: string | undefined, errorContacto?: string): string {
-  return [propio, 'telefono-ayuda', errorContacto && 'telefono-error'].filter(Boolean).join(' ')
+export function describeEmail(
+  propio: string | undefined,
+  errorContacto?: string,
+): string | undefined {
+  return [propio, errorContacto && 'telefono-error'].filter(Boolean).join(' ') || undefined
 }
 
 const sinSuscripcion = () => () => {}

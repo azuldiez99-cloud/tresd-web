@@ -11,6 +11,7 @@ export const RUTAS_ESTATICAS: { ruta: string; prioridad: number }[] = [
   { ruta: '/muebles-a-medida', prioridad: 0.9 },
   { ruta: '/constructoras', prioridad: 0.9 },
   { ruta: '/arquitectos', prioridad: 0.8 },
+  { ruta: '/servicio-de-taller', prioridad: 0.8 },
   { ruta: '/proyectos', prioridad: 0.8 },
   { ruta: '/materiales', prioridad: 0.8 },
   { ruta: '/fabricacion', prioridad: 0.7 },

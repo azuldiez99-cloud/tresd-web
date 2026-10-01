@@ -2,7 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { isEditorOrAdmin, publishedOrLoggedIn } from '@/access'
 import { bloquesPaginas } from '@/blocks'
-import { esPlaceholder, slug } from '@/fields'
+import { cta, esPlaceholder, slug } from '@/fields'
 import { redirigirSlugAnterior } from '@/hooks/redirigirSlug'
 import { revalidarColeccion } from '@/hooks/revalidate'
 
@@ -40,6 +40,24 @@ export const Paginas: CollectionConfig = {
       label: 'Bajada',
       maxLength: 240,
       admin: { description: 'Una o dos frases debajo del título (H1) de la página.' },
+    },
+    {
+      // D-050: el servicio de taller abre con "Enviá tu despiece" y WhatsApp.
+      type: 'collapsible',
+      label: 'Botones del encabezado (opcional)',
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          ...cta('ctaEncabezado', 'Botón'),
+          admin: { description: 'Debajo de la bajada. Sin texto, no se muestra.' },
+        },
+        {
+          name: 'whatsappEncabezado',
+          type: 'checkbox',
+          label: 'Mostrar WhatsApp al lado del botón',
+          defaultValue: false,
+        },
+      ],
     },
     { name: 'layout', type: 'blocks', label: 'Secciones', blocks: bloquesPaginas },
     esPlaceholder,

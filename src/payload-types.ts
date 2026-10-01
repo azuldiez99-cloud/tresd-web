@@ -170,6 +170,48 @@ export interface Pagina {
    * Una o dos frases debajo del título (H1) de la página.
    */
   bajada?: string | null;
+  /**
+   * Debajo de la bajada. Sin texto, no se muestra.
+   */
+  ctaEncabezado?: {
+    /**
+     * Verbo + objeto, en voseo, máx. 4 palabras. Ej.: "Pedí tu presupuesto".
+     */
+    label?: string | null;
+    accion?: ('link' | 'presupuesto' | 'whatsapp') | null;
+    variante?: ('primario' | 'secundario') | null;
+    link?: {
+      tipo?: ('interno' | 'ruta' | 'externo') | null;
+      nuevaPestana?: boolean | null;
+      documento?:
+        | ({
+            relationTo: 'paginas';
+            value: number | Pagina;
+          } | null)
+        | ({
+            relationTo: 'tipologias';
+            value: number | Tipologia;
+          } | null)
+        | ({
+            relationTo: 'proyectos';
+            value: number | Proyecto;
+          } | null)
+        | ({
+            relationTo: 'guias';
+            value: number | Guia;
+          } | null);
+      /**
+       * Ruta del sitio, p. ej. /constructoras, /presupuesto o /#proceso.
+       */
+      ruta?: string | null;
+      url?: string | null;
+    };
+    /**
+     * Nombre para identificar el clic en analytics, p. ej. hero-presupuesto.
+     */
+    idTracking?: string | null;
+  };
+  whatsappEncabezado?: boolean | null;
   layout?:
     | (
         | {
@@ -828,10 +870,86 @@ export interface Pagina {
              */
             oculto?: boolean | null;
             titular: string;
+            /**
+             * Qué conviene mandar y qué pasa después de enviar.
+             */
+            texto?: string | null;
+            /**
+             * Reemplaza al texto general de Ajustes → Formularios, que habla de la medición sin costo.
+             */
+            queSigue?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'formularioTaller';
+          }
+        | {
+            /**
+             * No repitas el mismo fondo en dos secciones seguidas.
+             */
+            tema: 'crema' | 'lino' | 'carbon' | 'nogal' | 'cobre';
+            /**
+             * Para links del tipo /#proceso. Minúsculas y guiones.
+             */
+            idAncla?: string | null;
+            /**
+             * La sección no se muestra, pero no se borra.
+             */
+            oculto?: boolean | null;
+            titular: string;
+            texto?: string | null;
+            /**
+             * En orden. La numeración la pone el sitio.
+             */
+            items?:
+              | {
+                  titulo: string;
+                  detalle?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Una tabla chica para que se vea cómo armar el despiece. Las columnas son fijas: pieza, medidas, cantidad y canto.
+             */
+            ejemplo?: {
+              /**
+               * Ej.: "Ejemplo: bajo mesada de 60 cm".
+               */
+              titulo?: string | null;
+              filas?:
+                | {
+                    pieza: string;
+                    /**
+                     * Ej.: 720 × 560
+                     */
+                    medidas: string;
+                    cantidad: number;
+                    canto?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'despiece';
+          }
+        | {
+            /**
+             * No repitas el mismo fondo en dos secciones seguidas.
+             */
+            tema: 'crema' | 'lino' | 'carbon' | 'nogal' | 'cobre';
+            /**
+             * Para links del tipo /#proceso. Minúsculas y guiones.
+             */
+            idAncla?: string | null;
+            /**
+             * La sección no se muestra, pero no se borra.
+             */
+            oculto?: boolean | null;
+            titular: string;
             texto?: string | null;
             video?: (number | null) | Media;
             /**
-             * Cada una con foto real de la pieza o del proceso (corte, CNC, canteado, armado, instalación). Nada de íconos ni fotos de stock.
+             * Cada una con foto real de la pieza o del proceso (corte, CNC, pegado de canto, armado, instalación). Nada de íconos ni fotos de stock.
              */
             capacidades?:
               | {
@@ -878,6 +996,53 @@ export interface Pagina {
                * Nombre para identificar el clic en analytics, p. ej. hero-presupuesto.
                */
               idTracking?: string | null;
+            };
+            /**
+             * Línea de texto con link debajo del botón.
+             */
+            acceso?: {
+              /**
+               * Ej.: "¿Sos carpintero?"
+               */
+              texto?: string | null;
+              cta?: {
+                /**
+                 * Verbo + objeto, en voseo, máx. 4 palabras. Ej.: "Pedí tu presupuesto".
+                 */
+                label?: string | null;
+                accion?: ('link' | 'presupuesto' | 'whatsapp') | null;
+                variante?: ('primario' | 'secundario') | null;
+                link?: {
+                  tipo?: ('interno' | 'ruta' | 'externo') | null;
+                  nuevaPestana?: boolean | null;
+                  documento?:
+                    | ({
+                        relationTo: 'paginas';
+                        value: number | Pagina;
+                      } | null)
+                    | ({
+                        relationTo: 'tipologias';
+                        value: number | Tipologia;
+                      } | null)
+                    | ({
+                        relationTo: 'proyectos';
+                        value: number | Proyecto;
+                      } | null)
+                    | ({
+                        relationTo: 'guias';
+                        value: number | Guia;
+                      } | null);
+                  /**
+                   * Ruta del sitio, p. ej. /constructoras, /presupuesto o /#proceso.
+                   */
+                  ruta?: string | null;
+                  url?: string | null;
+                };
+                /**
+                 * Nombre para identificar el clic en analytics, p. ej. hero-presupuesto.
+                 */
+                idTracking?: string | null;
+              };
             };
             id?: string | null;
             blockName?: string | null;
@@ -1080,91 +1245,6 @@ export interface Pagina {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
-}
-/**
- * Subí originales grandes (≥ 2560 px de ancho para pantalla completa, ≥ 1600 px para el resto). El sitio genera los tamaños.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  /**
-   * Qué se ve en la imagen, en una frase concreta ("Cocina en melamina roble con isla y alacenas hasta el techo"). Si es decorativa, escribí "decorativa".
-   */
-  alt: string;
-  /**
-   * Obligatorio. Las imágenes que no son foto real nunca se presentan como foto de una obra (docs/11 §4).
-   */
-  tipoOrigen: 'foto-real' | 'generada' | 'render' | 'stock' | 'grafica';
-  caption?: string | null;
-  credito?: string | null;
-  /**
-   * Marcar si este contenido es de ejemplo y todavía no es real (docs/PLACEHOLDERS.md).
-   */
-  esPlaceholder?: boolean | null;
-  blurDataURL?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-  sizes?: {
-    w480?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    w768?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    w1080?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    w1440?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    w1920?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    w2560?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-  };
 }
 /**
  * Cada tipología tiene su página en /muebles-a-medida/<slug>. Arrastrá para ordenar.
@@ -1464,6 +1544,91 @@ export interface Tipologia {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Subí originales grandes (≥ 2560 px de ancho para pantalla completa, ≥ 1600 px para el resto). El sitio genera los tamaños.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * Qué se ve en la imagen, en una frase concreta ("Cocina en melamina roble con isla y alacenas hasta el techo"). Si es decorativa, escribí "decorativa".
+   */
+  alt: string;
+  /**
+   * Obligatorio. Las imágenes que no son foto real nunca se presentan como foto de una obra (docs/11 §4).
+   */
+  tipoOrigen: 'foto-real' | 'generada' | 'render' | 'stock' | 'grafica';
+  caption?: string | null;
+  credito?: string | null;
+  /**
+   * Marcar si este contenido es de ejemplo y todavía no es real (docs/PLACEHOLDERS.md).
+   */
+  esPlaceholder?: boolean | null;
+  blurDataURL?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    w480?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    w768?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    w1080?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    w1440?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    w1920?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    w2560?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2015,7 +2180,7 @@ export interface Testimonio {
  */
 export interface Consulta {
   id: number;
-  tipo: 'particular' | 'profesional' | 'obra' | 'otra';
+  tipo: 'particular' | 'profesional' | 'obra' | 'taller' | 'otra';
   estado: 'nueva' | 'en-curso' | 'presupuestada' | 'cerrada';
   nombre: string;
   empresa?: string | null;
@@ -2030,6 +2195,15 @@ export interface Consulta {
     etapa?: ('proyecto' | 'construccion' | 'terminacion') | null;
     plazoEstimado?: string | null;
     tipologiasPorUnidad?: string | null;
+  };
+  taller?: {
+    placas?: (number | Materiale)[] | null;
+    cantidadPlacas?: number | null;
+    pegadoDeCanto?: boolean | null;
+    perforado?: boolean | null;
+    mecanizado?: boolean | null;
+    entrega?: ('retiro' | 'envio') | null;
+    plazo?: string | null;
   };
   adjuntos?: (number | AdjuntosConsulta)[] | null;
   /**
@@ -2298,6 +2472,24 @@ export interface PaginasSelect<T extends boolean = true> {
   titulo?: T;
   slug?: T;
   bajada?: T;
+  ctaEncabezado?:
+    | T
+    | {
+        label?: T;
+        accion?: T;
+        variante?: T;
+        link?:
+          | T
+          | {
+              tipo?: T;
+              nuevaPestana?: T;
+              documento?: T;
+              ruta?: T;
+              url?: T;
+            };
+        idTracking?: T;
+      };
+  whatsappEncabezado?: T;
   layout?:
     | T
     | {
@@ -2618,6 +2810,50 @@ export interface PaginasSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        formularioTaller?:
+          | T
+          | {
+              tema?: T;
+              idAncla?: T;
+              oculto?: T;
+              titular?: T;
+              texto?: T;
+              queSigue?: T;
+              id?: T;
+              blockName?: T;
+            };
+        despiece?:
+          | T
+          | {
+              tema?: T;
+              idAncla?: T;
+              oculto?: T;
+              titular?: T;
+              texto?: T;
+              items?:
+                | T
+                | {
+                    titulo?: T;
+                    detalle?: T;
+                    id?: T;
+                  };
+              ejemplo?:
+                | T
+                | {
+                    titulo?: T;
+                    filas?:
+                      | T
+                      | {
+                          pieza?: T;
+                          medidas?: T;
+                          cantidad?: T;
+                          canto?: T;
+                          id?: T;
+                        };
+                  };
+              id?: T;
+              blockName?: T;
+            };
         fabricacion?:
           | T
           | {
@@ -2651,6 +2887,28 @@ export interface PaginasSelect<T extends boolean = true> {
                           url?: T;
                         };
                     idTracking?: T;
+                  };
+              acceso?:
+                | T
+                | {
+                    texto?: T;
+                    cta?:
+                      | T
+                      | {
+                          label?: T;
+                          accion?: T;
+                          variante?: T;
+                          link?:
+                            | T
+                            | {
+                                tipo?: T;
+                                nuevaPestana?: T;
+                                documento?: T;
+                                ruta?: T;
+                                url?: T;
+                              };
+                          idTracking?: T;
+                        };
                   };
               id?: T;
               blockName?: T;
@@ -3217,6 +3475,17 @@ export interface ConsultasSelect<T extends boolean = true> {
         plazoEstimado?: T;
         tipologiasPorUnidad?: T;
       };
+  taller?:
+    | T
+    | {
+        placas?: T;
+        cantidadPlacas?: T;
+        pegadoDeCanto?: T;
+        perforado?: T;
+        mecanizado?: T;
+        entrega?: T;
+        plazo?: T;
+      };
   adjuntos?: T;
   notasInternas?: T;
   origen?: T;
@@ -3663,7 +3932,7 @@ export interface Home {
             oculto?: boolean | null;
             titular: string;
             /**
-             * Particulares, arquitectos y estudios, constructoras, empresas.
+             * Particulares, arquitectos y estudios, constructoras, empresas, carpinteros y profesionales.
              */
             items?:
               | {
@@ -4035,7 +4304,7 @@ export interface Home {
             texto?: string | null;
             video?: (number | null) | Media;
             /**
-             * Cada una con foto real de la pieza o del proceso (corte, CNC, canteado, armado, instalación). Nada de íconos ni fotos de stock.
+             * Cada una con foto real de la pieza o del proceso (corte, CNC, pegado de canto, armado, instalación). Nada de íconos ni fotos de stock.
              */
             capacidades?:
               | {
@@ -4082,6 +4351,53 @@ export interface Home {
                * Nombre para identificar el clic en analytics, p. ej. hero-presupuesto.
                */
               idTracking?: string | null;
+            };
+            /**
+             * Línea de texto con link debajo del botón.
+             */
+            acceso?: {
+              /**
+               * Ej.: "¿Sos carpintero?"
+               */
+              texto?: string | null;
+              cta?: {
+                /**
+                 * Verbo + objeto, en voseo, máx. 4 palabras. Ej.: "Pedí tu presupuesto".
+                 */
+                label?: string | null;
+                accion?: ('link' | 'presupuesto' | 'whatsapp') | null;
+                variante?: ('primario' | 'secundario') | null;
+                link?: {
+                  tipo?: ('interno' | 'ruta' | 'externo') | null;
+                  nuevaPestana?: boolean | null;
+                  documento?:
+                    | ({
+                        relationTo: 'paginas';
+                        value: number | Pagina;
+                      } | null)
+                    | ({
+                        relationTo: 'tipologias';
+                        value: number | Tipologia;
+                      } | null)
+                    | ({
+                        relationTo: 'proyectos';
+                        value: number | Proyecto;
+                      } | null)
+                    | ({
+                        relationTo: 'guias';
+                        value: number | Guia;
+                      } | null);
+                  /**
+                   * Ruta del sitio, p. ej. /constructoras, /presupuesto o /#proceso.
+                   */
+                  ruta?: string | null;
+                  url?: string | null;
+                };
+                /**
+                 * Nombre para identificar el clic en analytics, p. ej. hero-presupuesto.
+                 */
+                idTracking?: string | null;
+              };
             };
             id?: string | null;
             blockName?: string | null;
@@ -4665,6 +4981,7 @@ export interface Contacto {
      */
     material?: string | null;
     obra?: string | null;
+    taller?: string | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -5013,6 +5330,10 @@ export interface Ajuste {
     ctaConsulta: string;
     rotuloUsos: string;
     rotuloCombinaciones: string;
+    /**
+     * Abre el formulario de /servicio-de-taller con la placa elegida. Vacío: no se muestra.
+     */
+    ctaCorte?: string | null;
   };
   textosFormulario?: {
     /**
@@ -5362,6 +5683,28 @@ export interface HomeSelect<T extends boolean = true> {
                         };
                     idTracking?: T;
                   };
+              acceso?:
+                | T
+                | {
+                    texto?: T;
+                    cta?:
+                      | T
+                      | {
+                          label?: T;
+                          accion?: T;
+                          variante?: T;
+                          link?:
+                            | T
+                            | {
+                                tipo?: T;
+                                nuevaPestana?: T;
+                                documento?: T;
+                                ruta?: T;
+                                url?: T;
+                              };
+                          idTracking?: T;
+                        };
+                  };
               id?: T;
               blockName?: T;
             };
@@ -5687,6 +6030,7 @@ export interface ContactoSelect<T extends boolean = true> {
         tipologia?: T;
         material?: T;
         obra?: T;
+        taller?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -5890,6 +6234,7 @@ export interface AjustesSelect<T extends boolean = true> {
         ctaConsulta?: T;
         rotuloUsos?: T;
         rotuloCombinaciones?: T;
+        ctaCorte?: T;
       };
   textosFormulario?:
     | T

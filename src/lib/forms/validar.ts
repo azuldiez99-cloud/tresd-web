@@ -1,6 +1,7 @@
 import { adjuntosValidos, archivosDelFormulario, erroresPorCampo } from './comun'
 import { esquemaObra, leerFormularioObra } from './obra'
 import { esquemaPresupuesto, leerFormularioPresupuesto } from './presupuesto'
+import { esquemaTaller, leerFormularioTaller } from './taller'
 import { UI } from '@/lib/ui-strings'
 
 /**
@@ -20,5 +21,10 @@ export function validarObra(fd: FormData): Record<string, string> {
 
 export function validarPresupuesto(fd: FormData): Record<string, string> {
   const r = esquemaPresupuesto.safeParse(leerFormularioPresupuesto(fd))
+  return validar(r.success ? {} : erroresPorCampo(r.error), fd)
+}
+
+export function validarTaller(fd: FormData): Record<string, string> {
+  const r = esquemaTaller.safeParse(leerFormularioTaller(fd))
   return validar(r.success ? {} : erroresPorCampo(r.error), fd)
 }

@@ -25,6 +25,10 @@ const nextConfig: NextConfig = {
   experimental: { globalNotFound: true },
   // CLAUDE.md lo mantiene el proyecto: que `next dev` no le agregue su bloque de reglas (D-023).
   agentRules: false,
+  // `pnpm dev` abierto desde un celular u otra computadora de la red local (http://192.168.x.x:3000):
+  // sin esto, Next responde 403 a los scripts y la página queda sin JS (sin muestrario animado, sin
+  // acordeón ni menú). Solo afecta al servidor de desarrollo.
+  allowedDevOrigins: ['192.168.*.*', '10.*.*.*', 'manicotti-cackle-concise.ngrok-free.dev'],
   // Metadata siempre en el <head> del HTML inicial, para cualquier agente (no solo los bots de la
   // lista de Next): buscadores e IA que no ejecutan JS la leen igual. Sale de consultas cacheadas,
   // así que no demora la respuesta (D-029).

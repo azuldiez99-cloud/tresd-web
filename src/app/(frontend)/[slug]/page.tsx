@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { EncabezadoPagina } from '@/components/paginas/EncabezadoPagina'
+import { AccionesEncabezado, EncabezadoPagina } from '@/components/paginas/EncabezadoPagina'
 import { RenderBlocks } from '@/components/sections/RenderBlocks'
 import { mostrarAvisos } from '@/lib/ajustes'
 import { contextoDeSecciones } from '@/lib/contexto'
+import { resolverCta } from '@/lib/links'
 import { getAjustes, getContacto } from '@/lib/queries/globales'
 import { getPagina, getSlugsDePaginas } from '@/lib/queries/paginas'
 import { rutaPublica } from '@/lib/rutas'
@@ -17,6 +18,7 @@ const SLUGS_RESERVADOS = [
   'muebles-a-medida',
   'constructoras',
   'arquitectos',
+  'servicio-de-taller',
   'proyectos',
   'materiales',
   'presupuesto',
@@ -63,17 +65,22 @@ export default async function Pagina({ params }: Props) {
   ])
   if (!pagina) notFound()
 
+  const contexto = { ...contextoDeSecciones(ajustes, contacto), ruta: rutaPublica('paginas', slug) }
+
   return (
     <>
       <EncabezadoPagina
         titulo={pagina.titulo}
         bajada={pagina.bajada}
         ejemplo={Boolean(pagina.esPlaceholder) && mostrarAvisos(ajustes)}
+        acciones={
+          <AccionesEncabezado
+            cta={resolverCta(pagina.ctaEncabezado, contexto.whatsapp)}
+            whatsapp={pagina.whatsappEncabezado ? contexto.whatsapp : null}
+          />
+        }
       />
-      <RenderBlocks
-        bloques={pagina.layout}
-        contexto={{ ...contextoDeSecciones(ajustes, contacto), ruta: rutaPublica('paginas', slug) }}
-      />
+      <RenderBlocks bloques={pagina.layout} contexto={contexto} />
     </>
   )
 }

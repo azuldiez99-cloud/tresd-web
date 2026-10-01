@@ -10,7 +10,11 @@ const serverSchema = z.object({
     .string()
     .startsWith('postgres', 'DATABASE_URL tiene que ser una URL de PostgreSQL'),
   PAYLOAD_SECRET: z.string().min(32, 'PAYLOAD_SECRET tiene que tener al menos 32 caracteres'),
-  NEXT_PUBLIC_SITE_URL: z.url().default('http://localhost:3000'),
+  // Sin barra final: se le concatenan rutas y Payload la compara con el Origin de cada pedido.
+  NEXT_PUBLIC_SITE_URL: z
+    .url()
+    .default('http://localhost:3000')
+    .transform((url) => url.replace(/\/+$/, '')),
   // Solo el deploy de producción con el dominio final lo pone en true (docs/08 §1, Paso 4.7).
   // Cualquier otro entorno (local, preview, staging) queda fuera de los buscadores.
   INDEXAR_SITIO: z

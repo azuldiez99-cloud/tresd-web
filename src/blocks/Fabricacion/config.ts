@@ -24,7 +24,7 @@ export const Fabricacion: Block = {
       maxRows: 8,
       admin: {
         description:
-          'Cada una con foto real de la pieza o del proceso (corte, CNC, canteado, armado, instalación). Nada de íconos ni fotos de stock.',
+          'Cada una con foto real de la pieza o del proceso (corte, CNC, pegado de canto, armado, instalación). Nada de íconos ni fotos de stock.',
       },
       fields: [
         { name: 'nombre', type: 'text', label: 'Nombre', required: true, maxLength: 32 },
@@ -33,5 +33,22 @@ export const Fabricacion: Block = {
       ],
     },
     cta('cta', 'Link'),
+    {
+      // D-050: "¿Sos carpintero? Usá nuestro taller", como el acceso B2B del hero.
+      name: 'acceso',
+      type: 'group',
+      label: 'Acceso secundario (opcional)',
+      admin: { description: 'Línea de texto con link debajo del botón.' },
+      fields: [
+        {
+          name: 'texto',
+          type: 'text',
+          label: 'Texto',
+          maxLength: 40,
+          admin: { description: 'Ej.: "¿Sos carpintero?"' },
+        },
+        cta('cta', 'Link'),
+      ],
+    },
   ],
 }

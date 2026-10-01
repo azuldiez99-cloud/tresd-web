@@ -131,3 +131,24 @@ export const getPlacasMuestrario = cacheado(
   'placas-muestrario',
   ['materiales', 'media'],
 )
+
+/** Placas disponibles para el formulario del servicio de taller (D-050): nombre, slug y línea. */
+export const getPlacasParaPedido = cacheado(
+  async () =>
+    (
+      await (
+        await payload()
+      ).find({
+        collection: 'materiales',
+        where: { disponible: { not_equals: false } },
+        sort: '_order',
+        depth: 1,
+        limit: 1000,
+        pagination: false,
+        select: { nombre: true, slug: true, linea: true },
+        populate: { lineasMaterial: { nombre: true } },
+      })
+    ).docs,
+  'placas-pedido',
+  ['materiales'],
+)

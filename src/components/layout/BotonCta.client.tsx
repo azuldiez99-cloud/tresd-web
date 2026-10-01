@@ -6,9 +6,14 @@ import { Button } from '@/components/ui'
 import { IconoWhatsApp } from '@/components/ui/iconos'
 import type { CtaResuelto } from '@/lib/links'
 
-/** En /constructoras el CTA del header lleva al formulario B2B de la misma página (docs/09 §2). */
-const RUTA_B2B = '/constructoras'
-const ANCLA_B2B = '#cotizar'
+/**
+ * Páginas con formulario propio: ahí el CTA del header lleva a ese formulario, no a /presupuesto
+ * (docs/09 §2): el B2B de /constructoras y el del servicio de taller (D-050).
+ */
+const FORMULARIOS_PROPIOS: Record<string, string> = {
+  '/constructoras': '#cotizar',
+  '/servicio-de-taller': '#pedir',
+}
 
 /** `/presupuesto?origen=<ruta actual>`: el formulario sabe desde dónde se pidió (docs/09 §2). */
 export function hrefPresupuesto(base: string, ruta: string): string {
@@ -23,7 +28,7 @@ type BotonCtaProps = {
   cta: CtaResuelto
   /** Texto alternativo para mobile (el header usa "Presupuesto"). */
   labelMobile?: string
-  /** Solo el CTA del header apunta a #cotizar dentro de /constructoras. */
+  /** Solo el CTA del header (y el del menú mobile) lleva al formulario propio de la página. */
   anclaEnB2B?: boolean
   anchoCompleto?: boolean
   /** Flecha → que se desplaza 4 px en hover (links que llevan a otra página). */
@@ -44,8 +49,8 @@ export function BotonCta({
   const href =
     cta.accion !== 'presupuesto'
       ? cta.href
-      : anclaEnB2B && ruta === RUTA_B2B
-        ? ANCLA_B2B
+      : anclaEnB2B && FORMULARIOS_PROPIOS[ruta]
+        ? FORMULARIOS_PROPIOS[ruta]
         : hrefPresupuesto(cta.href, ruta)
 
   return (

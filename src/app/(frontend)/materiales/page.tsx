@@ -17,11 +17,14 @@ import { contextoDeSecciones } from '@/lib/contexto'
 import { getAjustes, getContacto } from '@/lib/queries/globales'
 import { getCatalogo, getLineas, getUsosDePlacas } from '@/lib/queries/materiales'
 import { getPagina } from '@/lib/queries/paginas'
+import { rutaPublica } from '@/lib/rutas'
 import { buildMetadata } from '@/lib/seo/metadata'
 
 /** Título, bajada, cierre y SEO: la página del CMS con este slug. Las placas salen de la colección. */
 const SLUG = 'materiales'
 const RUTA = '/materiales'
+/** "Pedir corte en este material" (D-050) lleva al formulario de esta página, si existe. */
+const SLUG_TALLER = 'servicio-de-taller'
 
 export async function generateMetadata(): Promise<Metadata> {
   const pagina = await getPagina(SLUG)
@@ -40,8 +43,9 @@ export async function generateMetadata(): Promise<Metadata> {
  * hidratar (ver el `<Suspense>`). Agregar una placa o una línea en /admin no requiere código.
  */
 export default async function Materiales() {
-  const [pagina, placas, lineas, tipologias, ajustes, contacto] = await Promise.all([
+  const [pagina, taller, placas, lineas, tipologias, ajustes, contacto] = await Promise.all([
     getPagina(SLUG),
+    getPagina(SLUG_TALLER),
     getCatalogo(),
     getLineas(),
     getUsosDePlacas(),
@@ -68,6 +72,7 @@ export default async function Materiales() {
     textos: ajustes.plantillaCatalogo,
     mostrarAvisos: contexto.mostrarAvisos,
     ruta: RUTA,
+    rutaTaller: taller ? rutaPublica('paginas', taller.slug) : null,
   }
 
   return (

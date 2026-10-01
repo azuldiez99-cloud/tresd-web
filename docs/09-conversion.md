@@ -29,10 +29,11 @@ Cada página interna repite el ciclo en miniatura: qué es → ejemplos → prue
 | **Alternativo directo** | "Escribinos por WhatsApp" / ícono WhatsApp + "WhatsApp" | `wa.me` con mensaje precargado | Botón secundario o link con ícono |
 | **Exploración** | "Mirá los proyectos" · "Mirá qué fabricamos" · "Conocé TRES D" · "Conocé el taller" · "Explorá los materiales" | páginas internas | Link/botón secundario |
 | **B2B** | "Cotizá tu obra" | `/constructoras` desde fuera de la landing · `#cotizar` dentro de ella | Primario en páginas B2B |
+| **Taller** | "Enviá tu despiece" | `#pedir` dentro de `/servicio-de-taller` (D-050) | Primario en la página del servicio de taller |
 
 Reglas:
 - **Un solo CTA primario visible por pantalla.** Máximo 2 CTAs por sección (primario + secundario).
-- El CTA del header es siempre "Pedí tu presupuesto" (en `/constructoras` apunta a `#cotizar`).
+- El CTA del header es siempre "Pedí tu presupuesto" (en `/constructoras` apunta a `#cotizar`; en `/servicio-de-taller`, a `#pedir`).
 - Textos de CTA: **imperativo con voseo** + objeto, ≤ 4 palabras (D-018). Sin "Enviar", "Click acá", "Más info", "Ver más".
 - Todos los textos de CTA salen del CMS; esta tabla define los valores del seed.
 
@@ -49,10 +50,11 @@ Reglas:
 | Home · Servicios · Arquitectos | Consultá tu proyecto | Exploración | `/arquitectos` (Paso 5.6) |
 | Home · Servicios · Constructoras | Cotizá tu obra | Exploración | `/constructoras` |
 | Home · Servicios · Empresas | Equipá tu oficina | Exploración | `/muebles-a-medida/oficinas` |
+| Home · Servicios · Carpinteros y profesionales | Conocé el servicio de taller | Exploración | `/servicio-de-taller` (D-050) |
 | Home · Experiencia | Mirá los proyectos | Exploración | `/proyectos` |
 | Home · Qué fabricamos | Nombre de cada tipología (la tarjeta entera es link) · Mirá qué fabricamos | Exploración | `/muebles-a-medida/<slug>` · `/muebles-a-medida` |
 | Home · Materiales | Explorá los materiales | Exploración | `/materiales` |
-| Home · Fabricación | Conocé el taller | Exploración | `/fabricacion` |
+| Home · Fabricación | Conocé el taller · "¿Sos carpintero?" + **Usá nuestro taller** | Exploración + secundario (link) | `/fabricacion` · `/servicio-de-taller` |
 | Home · Proceso | — (sin CTA; la sección siguiente cierra) | — | — |
 | Home · Proyecto destacado | Mirá el caso completo · Cotizá una obra similar | Exploración + B2B | `/proyectos/<slug>` · `/constructoras#cotizar` |
 | Home · CTA final | Pedí tu presupuesto · Escribinos por WhatsApp | Primario + directo | `/presupuesto?origen=/` · `wa.me` General |
@@ -61,9 +63,10 @@ Reglas:
 | Tipología | Cotizá tu {tipología} · WhatsApp | Primario contextual + directo | `/presupuesto?tipologia=<slug>&origen=<ruta>` · `wa.me` mensaje Tipología |
 | Tipología (materiales sugeridos) | Explorá los materiales | Exploración | `/materiales` |
 | `/constructoras` | Cotizá tu obra | Primario B2B | `#cotizar` |
+| `/servicio-de-taller` | Enviá tu despiece · WhatsApp | Primario + directo | `#pedir` (se guarda como tipo `taller`) · `wa.me` mensaje Servicio de taller |
 | `/arquitectos` | Consultá tu proyecto · WhatsApp | Primario + directo | `/presupuesto?origen=/arquitectos` (se guarda como tipo `profesional`) · `wa.me` General |
 | `/proyectos/<slug>` | Cotizá una obra similar (multi-unidad) · Pedí tu presupuesto (resto) | Primario | `/constructoras#cotizar` · `/presupuesto?origen=<ruta>` |
-| `/materiales` vista ampliada | Consultá por este material | Directo | `wa.me` mensaje Material |
+| `/materiales` vista ampliada | Consultar por esta placa · Pedir corte en este material | Directo + link | `wa.me` mensaje Material · `/servicio-de-taller?placa=<slug>#pedir` |
 | `/fabricacion`, `/nosotros` | Pedí tu presupuesto | Primario | `/presupuesto?origen=<ruta>` |
 | Formularios (botón de envío) | Enviar consulta | — | server action |
 | Footer | Pedí tu presupuesto · WhatsApp | Primario + directo | `/presupuesto?origen=<ruta>` · `wa.me` General |
@@ -80,6 +83,7 @@ Reglas:
   - Tipología: "Hola TRES D, quiero consultar por {tipología} a medida."
   - Material: "Hola TRES D, quiero consultar por el material {nombre}."
   - Obra: "Hola TRES D, quiero cotizar mobiliario para una obra de {n} unidades."
+  - Servicio de taller: "Hola TRES D, quiero consultar por el servicio de taller." (D-050)
 - **Botón flotante**: solo en mobile y tablet, aparece después del hero, discreto (círculo 52 px, fondo carbón o cobre, ícono crema), no tapa CTAs ni el pie; `aria-label="Escribir por WhatsApp"`. Se oculta cuando el footer o un formulario están en pantalla. En desktop, WhatsApp vive en header/CTA/contacto, sin flotante.
 - Medir clic (`whatsapp_click` con `contexto`).
 
@@ -105,6 +109,9 @@ Columna lateral (desktop) o bloque debajo (mobile): qué pasa después (3 pasos 
 
 ### 4.2 Formulario B2B (`/constructoras#cotizar`)
 Campos: Empresa · Nombre y cargo · Teléfono · Email · Localidad de la obra · Cantidad de unidades · Tipologías por unidad (cocina, placares, vanitory…) · Etapa de la obra (proyecto / en construcción / terminación) · Fecha estimada de instalación · Adjuntar planos · Mensaje.
+
+### 4.4 Formulario del servicio de taller (`/servicio-de-taller#pedir`, D-050)
+Tercer formulario del sitio: el general pregunta por tipologías y promete medición, que no aplican a un despiece. Campos: Despiece o lista de corte (adjunto: PDF, imagen, DWG, DXF, Excel o CSV) · Placas del catálogo (una o varias, hasta 6; "Pedir corte en este material" llega con la placa elegida por `?placa=`) · Cantidad estimada de placas · ¿Para cuándo lo necesitás? · Además del corte (pegado de canto, perforado, mecanizado CNC) · Retiro o envío · Mensaje · Nombre · Taller o empresa · Teléfono · Email · Localidad · Consentimiento. Solo nombre, un medio de contacto y el consentimiento son obligatorios. El "qué sigue" del éxito es del bloque (no habla de medición). Se guarda en Consultas con tipo `taller`.
 
 ### 4.3 Reglas comunes
 - Técnicas en `docs/04` §7 y `docs/05` §6.

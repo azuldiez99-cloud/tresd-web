@@ -1,7 +1,8 @@
 import { BotonCta } from '@/components/layout/BotonCta.client'
 import { Reveal } from '@/components/motion'
 import { Carril, Container, Heading, Index, Media, Section, Text } from '@/components/ui'
-import { resolverCta } from '@/lib/links'
+import { TextLink } from '@/components/ui/TextLink'
+import { type CtaResuelto, resolverCta } from '@/lib/links'
 import { mediaDesdeCMS, type MediaData } from '@/lib/media'
 
 import type { Bloque, ContextoSeccion } from '../types'
@@ -27,6 +28,23 @@ function Rotulo({ capacidad, numero }: { capacidad: Capacidad; numero: number })
   )
 }
 
+/** Línea con link debajo del botón (D-050): "¿Sos carpintero? Usá nuestro taller". */
+function Acceso({ texto, cta }: { texto: string | null; cta: CtaResuelto }) {
+  return (
+    <p className="mt-5 text-small text-fg">
+      {texto && <>{texto} </>}
+      <TextLink
+        href={cta.href}
+        nuevaPestana={cta.nuevaPestana}
+        className="font-medium"
+        data-tracking={cta.idTracking}
+      >
+        {cta.label}
+      </TextLink>
+    </p>
+  )
+}
+
 type FabricacionProps = { bloque: Bloque<'fabricacion'>; contexto: ContextoSeccion }
 
 /**
@@ -43,6 +61,8 @@ export function Fabricacion({ bloque, contexto }: FabricacionProps) {
   })
   const video = mediaDesdeCMS(bloque.video)
   const cta = resolverCta(bloque.cta, contexto.whatsapp)
+  const acceso = resolverCta(bloque.acceso?.cta, contexto.whatsapp)
+  const textoAcceso = bloque.acceso?.texto ?? null
   const aviso = contexto.mostrarAvisos
 
   return (
@@ -61,9 +81,10 @@ export function Fabricacion({ bloque, contexto }: FabricacionProps) {
           </Reveal>
           {/* El link va antes del índice: si la pantalla es baja, lo que queda afuera es el final
               del índice, no la acción. */}
-          {cta && (
+          {(cta || acceso) && (
             <div className="mt-8 hidden lg:block">
-              <BotonCta cta={cta} />
+              {cta && <BotonCta cta={cta} />}
+              {acceso && <Acceso texto={textoAcceso} cta={acceso} />}
             </div>
           )}
           <div className="hidden lg:block">
@@ -120,9 +141,10 @@ export function Fabricacion({ bloque, contexto }: FabricacionProps) {
             </li>
           ))}
         </Carril>
-        {cta && (
+        {(cta || acceso) && (
           <Container className="mt-10">
-            <BotonCta cta={cta} />
+            {cta && <BotonCta cta={cta} />}
+            {acceso && <Acceso texto={textoAcceso} cta={acceso} />}
           </Container>
         )}
       </div>

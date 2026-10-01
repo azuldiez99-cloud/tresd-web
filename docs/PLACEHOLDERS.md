@@ -12,7 +12,7 @@
 
 ## Qué falta pedirle a TRES D (resumen para copiar)
 
-> Actualizado el 2026-09-27, con todo lo que no dependía de datos ya construido (guías, `/arquitectos`, migraciones). Las respuestas ya recibidas están en el registro.
+> Actualizado el 2026-10-01 (servicio de taller, D-050). Las respuestas ya recibidas están en el registro.
 
 **P1 — sin esto no se publica**
 1. WhatsApp: ¿es el mismo número que el teléfono (299 595-8060)? (PH-002)
@@ -31,13 +31,15 @@
 12. Año de inicio, quiénes están al frente (con foto si aceptan) y 2–3 frases de cómo empezaron (PH-011, PH-025, PH-038).
 13. Obras: ¿hacen unidad modelo antes de producir? ¿Entregan cronograma de producción e instalación? (PH-045)
 14. Horarios de atención, si hay atención al público (PH-006).
+15. Servicio de taller: plazos de presupuesto y de fabricación; espesores de canto y si las medidas del despiece van con el canto incluido; formatos de archivo del despiece; retiro en el taller y envío (zona y costo) (PH-048 a PH-051).
 
 **P3 — puede esperar**
-15. Revisar las 3 guías de `/guias` (medidas y recomendaciones) (PH-046).
-16. Otras redes (Facebook, LinkedIn) y perfil de Google Business (PH-008, PH-009).
-17. Testimonios reales con permiso y logos de clientes autorizados (PH-017, PH-036).
-18. Superficie del taller, si usan optimizador de corte y cantidad de proyectos o unidades (PH-026, PH-032, PH-012).
-19. Video del taller o del caso, si existe (PH-039).
+16. Revisar las 3 guías de `/guias` (medidas y recomendaciones) (PH-046).
+17. Otras redes (Facebook, LinkedIn) y perfil de Google Business (PH-008, PH-009).
+18. Testimonios reales con permiso y logos de clientes autorizados (PH-017, PH-036).
+19. Superficie del taller, si usan optimizador de corte y cantidad de proyectos o unidades (PH-026, PH-032, PH-012).
+20. Video del taller o del caso, si existe (PH-039).
+21. Servicio de taller: precios, si quieren publicar alguna referencia (PH-047).
 
 **Decisiones de la usuaria (no de TRES D):** dominio (PH-010), hosting (PH-040, D-013), cuentas de email transaccional, anti-spam, analytics y Search Console (PH-041). Si en algún momento quieren vender piezas estándar: `docs/EVALUACION-TIENDA.md`.
 
@@ -68,6 +70,9 @@
 | Instagram | @tresdamoblamientos | Usuaria · 2026-09-24 (PH-007) |
 | Alquiler temporario (Airbnb) | No se ofrece por ahora | Usuaria · 2026-09-24 |
 | Capacidad en metros lineales/año | Existe, pero **no se publica** (docs/01 §3.6) | Paso 0.2 |
+| Servicio de taller | Corte, pegado de canto, mecanizado CNC y perforado múltiple para carpinteros y profesionales que mandan su despiece; CNC y perforadora múltiple operativas | Usuaria · 2026-10-01 (D-050) |
+| Material del servicio de taller | Solo placas del catálogo de TRES D | Usuaria · 2026-10-01 |
+| Pedido mínimo del servicio de taller | No hay | Usuaria · 2026-10-01 |
 
 ### Textos confirmados
 
@@ -118,7 +123,7 @@
 
 | ID | Dato | Dónde se usa | Estado | Prio | Lo aporta | Valor | Notas |
 |---|---|---|---|---|---|---|---|
-| PH-015 | Maquinaria operativa + fotos/video del taller | Fabricación, `/fabricacion` | PARCIAL | P2 | TRES D | Máquinas: ver "Datos confirmados" | Maquinaria OK (usuaria, 2026-09-24). Faltan fotos: sin fotos reales, la sección no usa imágenes generadas de máquinas (docs/11 §4.5) |
+| PH-015 | Maquinaria operativa + fotos/video del taller | Fabricación, `/fabricacion`, `/servicio-de-taller` | PARCIAL | P2 | TRES D | Máquinas: ver "Datos confirmados" | Maquinaria OK (usuaria, 2026-09-24). Faltan fotos: sin fotos reales, la sección no usa imágenes generadas de máquinas (docs/11 §4.5) |
 | PH-027 | Instalación: equipo propio o tercerizado | Proceso paso 04, `/constructoras`, FAQ | OK | P2 | TRES D | Equipo propio | Usuaria, 2026-09-24. Copy: "la instala nuestro equipo" |
 | PH-019 | Plazos típicos (B2C por tipología; B2B por etapa/unidad) | Proceso, `/constructoras`, FAQ | PH | P2 | TRES D | — | Rangos, no promesas exactas |
 | PH-018 | Garantía ofrecida | Confianza, FAQ | PARCIAL | P2 | TRES D | Texto en "Textos confirmados" | Alcance y exclusiones OK (usuaria, 2026-09-24). No indica duración: se remite a la garantía legal y a cada presupuesto. No se inventa un plazo |
@@ -130,6 +135,11 @@
 | PH-032 | Optimizador de corte / cómputo por tipología en obras | `/constructoras` | PARCIAL | P3 | TRES D | Cómputo por tipología: sí | Usuaria, 2026-09-24: cómputo del mobiliario por tipo de unidad, sin detalle de materiales. Falta: optimizador de corte |
 | PH-031 | Muestras de material | Arquitectos, `/materiales` | OK | P3 | TRES D | Sí | Usuaria, 2026-09-24. Habilita "Pedí muestras" |
 | PH-033 | Herrajes que usan | Detalle de terminaciones, arquitectos | OK | P3 | TRES D | Häfele · Grupo Euro | Usuaria, 2026-09-24 |
+| PH-047 | Servicio de taller: precios (por placa, por corte, por metro de canto, por perforación…) | `/servicio-de-taller` (FAQ futura), respuestas por WhatsApp | PH | P3 | TRES D | — | Paso 5.7 (D-050). La página no muestra precios: se presupuesta cada despiece. Si deciden publicar una referencia, se suma desde /admin |
+| PH-048 | Servicio de taller: plazos de presupuesto y de fabricación | `/servicio-de-taller` (Proceso, "qué sigue" del formulario) | PH | P2 | TRES D | — | Paso 5.7. El texto no promete plazos. Rangos, no promesas exactas |
+| PH-049 | Servicio de taller: espesores de canto que pegan (y si las medidas del despiece van con el canto incluido) | `/servicio-de-taller` (Qué necesitamos de vos, despiece de ejemplo) | PH | P2 | TRES D | — | Paso 5.7. El despiece de ejemplo solo dice qué lados llevan canto. La segunda pregunta define cómo tiene que medir el carpintero |
+| PH-050 | Servicio de taller: formatos de archivo del despiece con los que trabajan | `/servicio-de-taller` (ítem "El archivo": "(a definir por TRES D)"), ayuda del adjunto | PH | P2 | TRES D | El formulario acepta PDF, JPG, PNG, DWG, DXF, Excel y CSV | Paso 5.7. Al confirmar: reemplazar el texto del ítem en /admin y, si hace falta, ajustar la lista de adjuntos (desarrollo) |
+| PH-051 | Servicio de taller: retiro y envío (dónde se retira, zona y costo del envío) | `/servicio-de-taller` (paso 4 del Proceso, opción del formulario) | PH | P2 | TRES D | Opciones "Retiro en el taller" y "Envío" en el formulario | Paso 5.7. El texto no afirma zona ni costo del envío. Si no hacen envíos, se saca la opción (desarrollo) y se ajusta el paso 4 en /admin |
 
 ### E. Proyectos, fotos y prueba social
 

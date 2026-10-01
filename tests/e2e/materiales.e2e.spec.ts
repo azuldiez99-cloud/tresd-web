@@ -123,22 +123,29 @@ test.describe('Materiales · movimiento reducido', () => {
 test.describe('Materiales · mobile 390', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
 
-  test('carrusel con la tarjeta siguiente asomando; un toque abre la ficha; sin scroll horizontal; axe', async ({
+  test('acordeón vertical: bandas apiladas, el primer toque abre la banda y el segundo la ficha; sin scroll horizontal; axe', async ({
     page,
   }) => {
     await page.goto('/materiales')
     const franja = page.locator('#linea-imperial .acordeon')
-    const [a, b] = await franja
+    const cajas = await franja
       .locator('.acordeon-panel')
-      .evaluateAll((els) => els.slice(0, 2).map((e) => e.getBoundingClientRect()))
-    expect(a!.top).toBe(b!.top)
-    expect(b!.left).toBeLessThan(390)
+      .evaluateAll((els) => els.map((e) => e.getBoundingClientRect()))
+    // Apiladas a todo el ancho: la primera abierta (320 px) y las demás cerradas (56 px).
+    expect(cajas[1]!.left).toBe(cajas[0]!.left)
+    expect(cajas[1]!.top).toBeGreaterThan(cajas[0]!.top)
+    expect(Math.round(cajas[0]!.height)).toBe(320)
+    expect(Math.round(cajas[1]!.height)).toBe(56)
     await expect(page.getByRole('navigation', { name: 'Líneas del catálogo' })).toBeHidden()
     const ancho = await page.evaluate(() => document.documentElement.scrollWidth)
     expect(ancho).toBeLessThanOrEqual(390)
     expect((await axe(page)).violations).toEqual([])
 
-    await franja.locator('.acordeon-boton').nth(1).tap()
+    const segunda = franja.locator('.acordeon-boton').nth(1)
+    await segunda.tap()
+    await expect(segunda).toHaveAttribute('aria-expanded', 'true')
+    await expect(page).toHaveURL(/\/materiales$/)
+    await segunda.tap()
     await expect(page).toHaveURL(/\?placa=/)
     await expect(page.locator('dialog[open]')).toBeVisible()
   })

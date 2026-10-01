@@ -1,6 +1,6 @@
 import type { z } from 'zod'
 
-// Piezas comunes de los dos formularios del sitio (docs/09 §4): presupuesto y obra.
+// Piezas comunes de los formularios del sitio (docs/09 §4): presupuesto, obra y taller (D-050).
 
 /** Lo que la persona escribió, para devolverlo si hay errores (no se pierde nada). */
 export type Valores = Record<string, string | string[]>
@@ -48,7 +48,8 @@ export const primerNombre = (nombre: string) => nombre.trim().split(/\s+/)[0] ??
 export const ADJUNTOS = {
   maximo: 5,
   bytes: 10 * 1024 * 1024,
-  extensiones: ['.pdf', '.jpg', '.jpeg', '.png', '.dwg'],
+  // Planos y fotos; DXF, Excel y CSV para los despieces del servicio de taller (D-050).
+  extensiones: ['.pdf', '.jpg', '.jpeg', '.png', '.dwg', '.dxf', '.xls', '.xlsx', '.csv'],
 } as const
 
 export const ACEPTA_ADJUNTOS = ADJUNTOS.extensiones.join(',')

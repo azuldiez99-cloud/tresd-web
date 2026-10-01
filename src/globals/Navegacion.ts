@@ -26,7 +26,7 @@ export const Navegacion: GlobalConfig = {
           type: 'array',
           label: 'Submenú (opcional)',
           fields: [
-            { name: 'label', type: 'text', label: 'Texto', required: true, maxLength: 32 },
+            { name: 'label', type: 'text', label: 'Texto', required: true, maxLength: 40 },
             link('link', 'Destino'),
           ],
         },

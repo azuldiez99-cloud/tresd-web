@@ -12,6 +12,7 @@ const RUTAS = [
   '/muebles-a-medida/cocinas',
   '/constructoras',
   '/arquitectos',
+  '/servicio-de-taller',
   '/proyectos',
   '/proyectos/edificio-85-departamentos',
   '/materiales',

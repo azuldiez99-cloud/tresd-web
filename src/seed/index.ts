@@ -337,6 +337,16 @@ const muestrario = (
   cta: cta('Explorá los materiales', { link: ruta('/materiales') }),
 })
 
+// Servicio de taller (Paso 5.7, D-050): la línea "¿Sos carpintero?" del bloque Fabricación propia.
+const accesoTaller = {
+  texto: '¿Sos carpintero?',
+  cta: cta('Usá nuestro taller', {
+    link: ruta('/servicio-de-taller'),
+    variante: 'secundario',
+    idTracking: 'fabricacion-taller',
+  }),
+}
+
 // ── Tipologías ──
 
 const tipologias: Record<string, number> = {}
@@ -755,6 +765,124 @@ const PAGINAS = [
     ],
   },
   {
+    // Servicio de taller (/servicio-de-taller, Paso 5.7, D-050): para carpinteros y profesionales
+    // que tienen su despiece. Confirmado: CNC y perforadora múltiple, placas del catálogo y sin pedido
+    // mínimo (usuaria, 2026-10-01). Precios, plazos, espesores de canto, formatos de archivo y
+    // retiro o envío no se afirman hasta tenerlos (PH-047 a PH-051).
+    titulo: 'Corte de placas a medida, pegado de canto y perforado',
+    slug: 'servicio-de-taller',
+    bajada:
+      'Nuestro taller, a disposición de tu proyecto. Mandanos tu despiece y te entregamos las piezas listas para armar.',
+    ctaEncabezado: cta('Enviá tu despiece', {
+      link: ruta('/servicio-de-taller#pedir'),
+      idTracking: 'taller-despiece',
+    }),
+    whatsappEncabezado: true,
+    layout: [
+      {
+        blockType: 'fabricacion' as const,
+        tema: 'nogal' as const,
+        titular: 'Lo que hacemos con tu despiece.',
+        texto:
+          'Cortamos tus placas de melamina con la misma maquinaria con la que fabricamos nuestros muebles, en nuestro taller de Plottier.',
+        capacidades: [
+          {
+            nombre: 'Corte a medida',
+            frase: 'Cada pieza, cortada a escuadra en la seccionadora según tu lista.',
+            imagen: m('tallerCorte'),
+          },
+          {
+            nombre: 'Pegado de canto',
+            frase: 'La pegadora de cantos cierra los lados que nos indiques.',
+            imagen: m('tallerCantos'),
+          },
+          {
+            nombre: 'Mecanizado CNC',
+            frase: 'Ranuras, rebajes y formas que una sierra no resuelve.',
+            imagen: m('tallerCnc'),
+          },
+          {
+            nombre: 'Perforado múltiple',
+            frase: 'Perforaciones para bisagras, correderas y uniones, todas a la misma medida.',
+            imagen: m('tallerPerforado'),
+          },
+        ],
+        cta: cta('Conocé el taller', { link: ruta('/fabricacion'), variante: 'secundario' }),
+      },
+      {
+        blockType: 'proceso' as const,
+        tema: 'crema' as const,
+        titular: 'Cómo funciona.',
+        pasos: [
+          {
+            titulo: 'Enviá tu despiece',
+            frase:
+              'Con las medidas, la placa y los lados con canto. Por el formulario o por WhatsApp.',
+            imagen: m('tallerDespiece'),
+          },
+          {
+            titulo: 'Revisamos y presupuestamos',
+            frase: 'Si algo no cierra, te avisamos antes de cortar.',
+            imagen: m('tallerPlacas'),
+          },
+          {
+            titulo: 'Fabricamos en el taller',
+            frase: 'Cortamos, pegamos el canto, mecanizamos y perforamos cada pieza.',
+            imagen: m('tallerCorte'),
+          },
+          {
+            titulo: 'Retirás o te lo enviamos',
+            frase: 'Las piezas, listas para armar.',
+            imagen: m('tallerPiezas'),
+          },
+        ],
+      },
+      {
+        blockType: 'despiece' as const,
+        tema: 'lino' as const,
+        titular: 'Qué necesitamos de vos.',
+        texto: 'Con estos datos revisamos tu despiece y te pasamos el presupuesto.',
+        items: [
+          {
+            titulo: 'Las medidas',
+            detalle: 'Largo y ancho de cada pieza, en milímetros, y cuántas de cada una.',
+          },
+          { titulo: 'La placa', detalle: 'Elegida de nuestro catálogo de placas Faplac.' },
+          { titulo: 'El canto', detalle: 'Qué lados de cada pieza llevan canto.' },
+          {
+            titulo: 'Las perforaciones',
+            detalle: 'Dónde van, o un plano con la posición de cada una.',
+          },
+          // PH-050: los formatos con los que trabaja TRES D.
+          { titulo: 'El archivo', detalle: 'Formatos que trabajamos: (a definir por TRES D).' },
+        ],
+        ejemplo: {
+          titulo: 'Ejemplo: bajo mesada de 60 cm',
+          filas: [
+            { pieza: 'Lateral', medidas: '720 × 560', cantidad: 2, canto: '1 lado largo' },
+            { pieza: 'Base', medidas: '564 × 560', cantidad: 1, canto: '1 lado largo' },
+            { pieza: 'Estante', medidas: '564 × 520', cantidad: 1, canto: '1 lado largo' },
+            { pieza: 'Puerta', medidas: '716 × 297', cantidad: 2, canto: '4 lados' },
+          ],
+        },
+      },
+      muestrario('crema', {
+        titular: 'Trabajamos con las placas de nuestro catálogo.',
+        texto:
+          'Elegí la placa para tu despiece entre más de {decena} diseños de Faplac. Si querés verla en persona, tenemos muestras.',
+      }),
+      {
+        blockType: 'formularioTaller' as const,
+        tema: 'lino' as const,
+        idAncla: 'pedir',
+        titular: 'Enviá tu despiece',
+        texto: 'Adjuntá tu lista de corte y contanos qué placa usás. No hay pedido mínimo.',
+        queSigue:
+          'Revisamos tu despiece y te respondemos con el presupuesto. Si algo no cierra, te avisamos antes de cortar.',
+      },
+    ],
+  },
+  {
     // Nosotros (/nosotros, Paso 3.5, docs/06 §9): manifiesto, hechos, taller y zona. Solo lo
     // confirmado (docs/01 §3.3); año de inicio, equipo y sus fotos siguen en PH-011, PH-025 y PH-038.
     titulo: 'Diseñamos, fabricamos e instalamos.',
@@ -872,6 +1000,7 @@ const PAGINAS = [
           },
         ],
         cta: cta('Mirá lo que fabricamos', { link: ruta('/proyectos'), variante: 'secundario' }),
+        acceso: accesoTaller,
       },
       {
         blockType: 'textoRico' as const,
@@ -969,7 +1098,7 @@ const PAGINAS = [
           '## Quién es responsable de tus datos',
           'El responsable de la base de datos es Emanuel Fabián Diez (CUIT 23-39458948-9), titular de TRES D Amoblamientos, con taller en Plottier, Neuquén. Para cualquier pedido sobre tus datos, escribinos por los canales de la página de [contacto](/contacto).',
           '## Qué datos juntamos',
-          'Solo los que nos das en los formularios de [presupuesto](/presupuesto) y de obras: nombre, teléfono o WhatsApp, email, localidad, qué mueble necesitás, lo que nos cuentes en el mensaje y los planos o fotos que adjuntes. Si es una obra, también la empresa, tu cargo, la cantidad de unidades, la etapa y la fecha estimada.',
+          'Solo los que nos das en los formularios de [presupuesto](/presupuesto), de obras y del [servicio de taller](/servicio-de-taller): nombre, teléfono o WhatsApp, email, localidad, qué mueble necesitás, lo que nos cuentes en el mensaje y los planos, fotos o despieces que adjuntes. Si es una obra, también la empresa, tu cargo, la cantidad de unidades, la etapa y la fecha estimada. Si es un pedido de taller, también tu taller o empresa, las placas, la cantidad, lo que necesitás además del corte, si lo retirás o te lo enviamos y para cuándo.',
           'Junto con la consulta guardamos desde qué página del sitio la enviaste y, si llegaste desde una campaña, su identificación. Este sitio no usa cookies de seguimiento ni herramientas de analítica.',
           '## Para qué los usamos',
           'Para responder tu consulta, preparar el presupuesto y, si avanzamos, coordinar la medición, la fabricación y la instalación. No los vendemos ni los cedemos a nadie para publicidad.',
@@ -1009,6 +1138,22 @@ const pag = (slug: string): number => {
   return id
 }
 log(`${PAGINAS.length} páginas`)
+
+// Servicio de taller (D-050): el 5.º ítem de Servicios del home y su link en el menú y el footer.
+const servicioTaller = () => ({
+  titulo: 'Carpinteros y profesionales',
+  frase: 'Cortamos, pegamos el canto y perforamos tu despiece.',
+  imagen: m('tallerCorte'),
+  cta: cta('Conocé el servicio de taller', {
+    link: interno('paginas', pag('servicio-de-taller')),
+    variante: 'secundario',
+  }),
+})
+const linkTaller = (label: string) => ({
+  label,
+  link: interno('paginas', pag('servicio-de-taller')),
+})
+const SUBMENU_TALLER = '¿Tenés tu despiece? Servicio de taller'
 
 // ── Globals (solo si están vacíos, salvo --globales) ──
 
@@ -1099,6 +1244,7 @@ if (FORZAR_GLOBALES || !home.layout?.length) {
             variante: 'secundario',
           }),
         },
+        servicioTaller(),
       ],
     },
     {
@@ -1165,6 +1311,7 @@ if (FORZAR_GLOBALES || !home.layout?.length) {
         link: interno('paginas', pag('fabricacion')),
         variante: 'secundario',
       }),
+      acceso: accesoTaller,
     },
     {
       blockType: 'proceso',
@@ -1287,6 +1434,7 @@ if (FORZAR_GLOBALES || !navegacion.items?.length) {
             })),
             { label: 'Ver todo', link: ruta('/muebles-a-medida') },
             { label: '¿Es para una obra? Constructoras', link: ruta('/constructoras') },
+            linkTaller(SUBMENU_TALLER),
           ],
         },
         { label: 'Constructoras', link: ruta('/constructoras') },
@@ -1326,6 +1474,7 @@ if (FORZAR_GLOBALES || !footer.columnas?.length) {
           links: [
             { label: 'Constructoras', link: ruta('/constructoras') },
             { label: 'Arquitectos', link: interno('paginas', pag('arquitectos')) },
+            linkTaller('Servicio de taller'),
             { label: 'Proyectos', link: ruta('/proyectos') },
             { label: 'Materiales', link: ruta('/materiales') },
             { label: 'Fabricación', link: interno('paginas', pag('fabricacion')) },
@@ -1486,6 +1635,119 @@ const layoutMuestrario = (homeMateriales.layout ?? []).map((b) => {
 if (muestrarioNuevo) {
   await payload.updateGlobal({ slug: 'home', data: { layout: layoutMuestrario }, context })
   log('Home: Materiales pasa a ser el muestrario animado')
+}
+
+// Paso 5.7 (D-050): el servicio de taller en bases ya cargadas. Cada cambio, solo si esa parte sigue
+// como la dejó el seed; lo editado en /admin no se toca.
+const SERVICIOS_ANTERIOR = [
+  'Particulares',
+  'Arquitectos y estudios',
+  'Constructoras y desarrolladoras',
+  'Empresas',
+]
+const FABRICACION_HOME = 'Lo que ves instalado, primero se fabrica en nuestro taller.'
+const homeTaller = await payload.findGlobal({ slug: 'home', depth: 0 })
+const cambiosHome: string[] = []
+const layoutTaller = (homeTaller.layout ?? []).map((b) => {
+  if (
+    b.blockType === 'servicios' &&
+    (b.items ?? []).map((i) => i.titulo).join('|') === SERVICIOS_ANTERIOR.join('|')
+  ) {
+    cambiosHome.push('5.º ítem de Servicios')
+    return { ...b, items: [...(b.items ?? []), servicioTaller()] }
+  }
+  if (b.blockType === 'fabricacion' && b.titular === FABRICACION_HOME && !b.acceso?.cta?.label) {
+    cambiosHome.push('acceso en Fabricación propia')
+    return { ...b, acceso: accesoTaller }
+  }
+  return b
+})
+if (cambiosHome.length) {
+  await payload.updateGlobal({ slug: 'home', data: { layout: layoutTaller }, context })
+  log(`Home: servicio de taller (${cambiosHome.join(' y ')})`)
+}
+
+const SUBMENU_ANTERIOR = [
+  ...TIPOLOGIAS.map((t) => t.nombre),
+  'Ver todo',
+  '¿Es para una obra? Constructoras',
+]
+const navTaller = await payload.findGlobal({ slug: 'navegacion', depth: 0 })
+const muebles = navTaller.items?.find((i) => i.label === 'Muebles a medida')
+if (muebles && (muebles.hijos ?? []).map((h) => h.label).join('|') === SUBMENU_ANTERIOR.join('|')) {
+  await payload.updateGlobal({
+    slug: 'navegacion',
+    data: {
+      items: (navTaller.items ?? []).map((i) =>
+        i.id !== muebles.id ? i : { ...i, hijos: [...(i.hijos ?? []), linkTaller(SUBMENU_TALLER)] },
+      ),
+    },
+    context,
+  })
+  log('Navegación: servicio de taller en el submenú de Muebles a medida')
+}
+
+const EMPRESA_CON_GUIAS = [
+  'Constructoras',
+  'Arquitectos',
+  'Proyectos',
+  'Materiales',
+  'Fabricación',
+  'Nosotros',
+  'Guías',
+]
+const footerTaller = await payload.findGlobal({ slug: 'footer', depth: 0 })
+const empresaTaller = footerTaller.columnas?.find((c) => c.titulo === 'Empresa')
+if (
+  empresaTaller &&
+  (empresaTaller.links ?? []).map((l) => l.label).join('|') === EMPRESA_CON_GUIAS.join('|')
+) {
+  const links = empresaTaller.links ?? []
+  await payload.updateGlobal({
+    slug: 'footer',
+    data: {
+      columnas: (footerTaller.columnas ?? []).map((c) =>
+        c.id !== empresaTaller.id
+          ? c
+          : {
+              ...c,
+              links: [...links.slice(0, 2), linkTaller('Servicio de taller'), ...links.slice(2)],
+            },
+      ),
+    },
+    context,
+  })
+  log('Footer: servicio de taller en la columna Empresa')
+}
+
+// Textos nuevos de globals ya cargados (D-050): se completan solo si están vacíos.
+const contactoTaller = await payload.findGlobal({ slug: 'contacto', depth: 0 })
+if (!contactoTaller.mensajesWhatsApp?.taller) {
+  await payload.updateGlobal({
+    slug: 'contacto',
+    data: {
+      mensajesWhatsApp: {
+        ...contactoTaller.mensajesWhatsApp,
+        taller: 'Hola TRES D, quiero consultar por el servicio de taller.',
+      },
+    },
+    context,
+  })
+  log('Contacto: mensaje de WhatsApp del servicio de taller completado')
+}
+const ajustesTaller = await payload.findGlobal({ slug: 'ajustes', depth: 0 })
+if (ajustesTaller.plantillaCatalogo && !ajustesTaller.plantillaCatalogo.ctaCorte) {
+  await payload.updateGlobal({
+    slug: 'ajustes',
+    data: {
+      plantillaCatalogo: {
+        ...ajustesTaller.plantillaCatalogo,
+        ctaCorte: 'Pedir corte en este material',
+      },
+    },
+    context,
+  })
+  log('Ajustes: link "Pedir corte en este material" completado')
 }
 
 // SEO (Paso 1.7): título del home y privacidad fuera de los buscadores, si no se cargaron.

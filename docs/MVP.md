@@ -45,6 +45,12 @@ Después:
 
 > Si la base ya tenía contenido de antes, `pnpm seed` solo completa lo que falta y no pisa lo que editaste.
 
+### Verlo desde el celular u otra computadora (misma Wi-Fi)
+
+Con `pnpm dev` corriendo, abrí **http://<IP de la Mac>:3000** (la IP sale de `ipconfig getifaddr en0`, por ejemplo `192.168.100.12`). `next.config.ts` ya permite las direcciones `192.168.x.x` y `10.x.x.x` (`allowedDevOrigins`): sin eso, Next responde 403 a los scripts y la página se ve pero no funciona nada animado ni interactivo. `/admin` también funciona desde esa dirección: en desarrollo, el panel acepta la sesión desde `localhost` y desde las IP de red de la Mac (`src/lib/origenes.ts`).
+
+**Por un túnel (ngrok):** poné la URL del túnel en `NEXT_PUBLIC_SITE_URL` de **`.env.local`** (le gana a `.env`) y agregá su dominio a `allowedDevOrigins` en `next.config.ts`. Si la URL de `NEXT_PUBLIC_SITE_URL` no coincide con la dirección desde la que se usa el panel, los guardados de `/admin` responden 403.
+
 ## 4. Qué probar
 
 ### Recorrido del sitio

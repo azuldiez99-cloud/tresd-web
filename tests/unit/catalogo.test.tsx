@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { CatalogoLineas } from '@/components/paginas/materiales/CatalogoLineas.client'
@@ -33,9 +33,6 @@ vi.mock('next/navigation', async () => {
   }
 })
 
-/** Ancho de pantalla simulado: acordeón (≥ 1024 px) o carrusel. */
-let escritorio = true
-
 beforeAll(() => {
   for (const metodo of ['pushState', 'replaceState'] as const) {
     const original = window.history[metodo].bind(window.history)
@@ -51,17 +48,13 @@ beforeAll(() => {
     this.removeAttribute('open')
     this.dispatchEvent(new Event('close'))
   }
-  window.matchMedia = ((q: string) => ({ matches: escritorio, media: q })) as typeof matchMedia
   window.IntersectionObserver = class {
     observe() {}
     disconnect() {}
   } as unknown as typeof IntersectionObserver
 })
 
-beforeEach(() => {
-  escritorio = true
-  window.history.replaceState(null, '', '/materiales')
-})
+beforeEach(() => window.history.replaceState(null, '', '/materiales'))
 afterEach(cleanup)
 
 const IMPERIAL = { slug: 'imperial', nombre: 'Imperial' }
@@ -226,10 +219,17 @@ describe('TexturaAccordion', () => {
     expect(paneles()[1]!.getAttribute('aria-expanded')).toBe('true')
   })
 
-  it('carrusel (menos de 1024 px): un toque abre la ficha directo', () => {
-    escritorio = false
+  it('toque que enfoca el botón antes del clic (Android): abre el panel, no la ficha; el segundo, la ficha', () => {
     const { paneles, onAbrir } = renderizar()
-    fireEvent.click(paneles()[1]!)
+    const castano = paneles()[1]!
+    fireEvent.pointerDown(castano, { pointerType: 'touch' })
+    act(() => castano.focus())
+    expect(castano.getAttribute('aria-expanded')).toBe('false')
+    fireEvent.click(castano)
+    expect(onAbrir).not.toHaveBeenCalled()
+    expect(castano.getAttribute('aria-expanded')).toBe('true')
+    fireEvent.pointerDown(castano, { pointerType: 'touch' })
+    fireEvent.click(castano)
     expect(onAbrir).toHaveBeenCalledWith('castano')
   })
 })

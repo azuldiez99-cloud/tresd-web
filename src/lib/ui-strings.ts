@@ -78,6 +78,13 @@ export const UI = {
     acercar: 'Acercar la textura',
     alejar: 'Alejar la textura',
   },
+  // Despiece de ejemplo del servicio de taller (D-050): columnas fijas de la tabla.
+  despiece: {
+    pieza: 'Pieza',
+    medidas: 'Medidas (mm)',
+    cantidad: 'Cantidad',
+    canto: 'Canto',
+  },
   // Visor ampliado de la galería de un proyecto.
   visor: {
     ampliar: 'Ampliar',
@@ -129,7 +136,7 @@ export const UI = {
     fecha: 'Fecha estimada de instalación',
     fechaAyuda: 'Aproximada, por ejemplo: marzo de 2027.',
     adjuntos: 'Planos o fotos',
-    adjuntosAyuda: 'PDF, JPG, PNG o DWG. Hasta 5 archivos de 10 MB.',
+    adjuntosAyuda: 'PDF, JPG, PNG, DWG, DXF, Excel o CSV. Hasta 5 archivos de 10 MB.',
     mensaje: 'Mensaje',
     opcional: '(opcional)',
     consentimiento: 'Acepto que TRES D use estos datos para responder mi consulta, según la',
@@ -147,6 +154,21 @@ export const UI = {
     mensajeProyecto: 'Contanos brevemente tu proyecto',
     mensajeAyuda: 'Medidas aproximadas, materiales que te gustan, para cuándo lo necesitás.',
     preferisWhatsApp: '¿Preferís WhatsApp?',
+    // Formulario del servicio de taller (D-050).
+    despiece: 'Despiece o lista de corte',
+    placas: 'Placas del catálogo',
+    placa: (n: number) => `Placa ${n}`,
+    elegirPlaca: 'Elegí una placa',
+    otrasPlacas: 'Otras placas',
+    sumarPlaca: 'Sumar otra placa',
+    quitarPlaca: (n: number) => `Quitar la placa ${n}`,
+    cantidadPlacas: 'Cantidad estimada de placas',
+    trabajos: 'Además del corte',
+    entrega: 'Retiro o envío',
+    plazo: '¿Para cuándo lo necesitás?',
+    plazoAyuda: 'Aproximado, por ejemplo: en dos semanas.',
+    taller: 'Taller o empresa',
+    mensajeTallerAyuda: 'Si no tenés el archivo a mano, podés escribir la lista acá.',
     escribinos: 'Escribinos por acá',
     errores: {
       empresa: 'Contanos el nombre de la empresa.',
@@ -154,8 +176,11 @@ export const UI = {
       contacto: 'Dejanos un teléfono o un email para responderte.',
       email: 'Revisá el email: parece incompleto.',
       unidades: 'Indicá cuántas unidades tiene la obra (un número).',
+      cantidadPlacas: 'Indicá la cantidad de placas con un número.',
+      placas: 'Elegí las placas de la lista.',
       consentimiento: 'Necesitamos tu conformidad para responderte.',
-      archivos: 'Revisá los adjuntos: hasta 5 archivos PDF, JPG, PNG o DWG de 10 MB cada uno.',
+      archivos:
+        'Revisá los adjuntos: hasta 5 archivos PDF, JPG, PNG, DWG, DXF, Excel o CSV de 10 MB cada uno.',
       adjuntoIlegible:
         'No pudimos abrir «{archivo}». Volvé a adjuntarlo o mandalo por WhatsApp; el resto de lo que escribiste quedó.',
       limite:

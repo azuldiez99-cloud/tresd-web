@@ -411,6 +411,17 @@ export const Ajustes: GlobalConfig = {
                   defaultValue: 'Combina con',
                   required: true,
                 },
+                {
+                  name: 'ctaCorte',
+                  type: 'text',
+                  label: 'Link al servicio de taller',
+                  defaultValue: 'Pedir corte en este material',
+                  maxLength: 40,
+                  admin: {
+                    description:
+                      'Abre el formulario de /servicio-de-taller con la placa elegida. Vacío: no se muestra.',
+                  },
+                },
               ],
             },
           ],

@@ -20,7 +20,12 @@ import {
   type Utm,
   type Valores,
 } from './comun'
-import { AdjuntoIlegible, guardarConsultaObra, guardarConsultaPresupuesto } from './guardar'
+import {
+  AdjuntoIlegible,
+  guardarConsultaObra,
+  guardarConsultaPresupuesto,
+  guardarConsultaTaller,
+} from './guardar'
 import { registrarEnvio } from './limite'
 import { esquemaObra, type EstadoFormulario as EstadoObra, leerFormularioObra } from './obra'
 import {
@@ -28,6 +33,7 @@ import {
   type EstadoPresupuesto,
   leerFormularioPresupuesto,
 } from './presupuesto'
+import { esquemaTaller, type EstadoTaller, leerFormularioTaller } from './taller'
 import { notaDeVerificacion, verificarTurnstile } from './turnstile'
 
 type Guardar<D> = (
@@ -42,7 +48,7 @@ type Guardar<D> = (
 ) => Promise<unknown>
 
 /**
- * Recorrido común de los dos formularios (docs/05 §6): trampa → validación → verificación
+ * Recorrido común de los formularios (docs/05 §6): trampa → validación → verificación
  * anti-spam → límite de envíos → guardado (los emails salen del hook de Consultas). Funciona sin
  * JS: el formulario lo llama con un POST normal y la página vuelve con este estado.
  */
@@ -121,4 +127,12 @@ export async function enviarPresupuesto(
   fd: FormData,
 ): Promise<EstadoPresupuesto> {
   return procesar(fd, leerFormularioPresupuesto(fd), esquemaPresupuesto, guardarConsultaPresupuesto)
+}
+
+/** Formulario del servicio de taller (`/servicio-de-taller#pedir`, D-050). */
+export async function enviarConsultaTaller(
+  _anterior: EstadoTaller,
+  fd: FormData,
+): Promise<EstadoTaller> {
+  return procesar(fd, leerFormularioTaller(fd), esquemaTaller, guardarConsultaTaller)
 }

@@ -1,6 +1,7 @@
 import type { CollectionAfterChangeHook } from 'payload'
 
 import { datoVisible } from '@/lib/contacto'
+import { TRABAJOS_TALLER } from '@/lib/forms/opciones'
 import { type DatosConsulta, emailAcuse, emailNotificacion } from '@/lib/emails/consulta'
 import { getEnv } from '@/lib/env'
 import { buildWhatsAppUrl } from '@/lib/whatsapp'
@@ -16,6 +17,24 @@ async function necesidades(
   if (doc.otroMueble) nombres.push('Otro mueble')
   if (doc.tipo === 'otra') nombres.push('Otra consulta')
   return nombres
+}
+
+/** Pedido de taller (D-050) para el email: nombres de las placas y lo que pide además del corte. */
+async function pedidoDeTaller(
+  doc: Consulta,
+  buscar: (ids: number[]) => Promise<string[]>,
+): Promise<DatosConsulta['taller']> {
+  const t = doc.taller
+  if (doc.tipo !== 'taller' || !t) return null
+  const ids = (t.placas ?? []).map((p) => (typeof p === 'object' ? p.id : p))
+  const marcados = { canto: t.pegadoDeCanto, perforado: t.perforado, cnc: t.mecanizado }
+  return {
+    placas: ids.length ? await buscar(ids) : [],
+    cantidadPlacas: t.cantidadPlacas,
+    trabajos: TRABAJOS_TALLER.filter((x) => marcados[x.value]).map((x) => x.label),
+    entrega: t.entrega,
+    plazo: t.plazo,
+  }
 }
 
 /**
@@ -54,6 +73,19 @@ export const notificarConsulta: CollectionAfterChangeHook<Consulta> = async ({
       }),
       mensaje: doc.mensaje,
       obra: doc.tipo === 'obra' ? doc.obra : null,
+      taller: await pedidoDeTaller(doc, async (ids) => {
+        const { docs } = await payload.find({
+          collection: 'materiales',
+          where: { id: { in: ids } },
+          depth: 0,
+          limit: ids.length,
+          select: { nombre: true },
+          req,
+        })
+        // En el orden del pedido.
+        const nombres = new Map(docs.map((p) => [p.id, p.nombre]))
+        return ids.flatMap((id) => nombres.get(id) ?? [])
+      }),
       adjuntos: (doc.adjuntos ?? []).length,
       origen: doc.origen,
       utm: doc.utm,

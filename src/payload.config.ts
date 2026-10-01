@@ -29,6 +29,7 @@ import { Footer } from './globals/Footer'
 import { Home } from './globals/Home'
 import { Navegacion } from './globals/Navegacion'
 import { getEnv } from './lib/env'
+import { origenesDelPanel } from './lib/origenes'
 import { rutaPublica } from './lib/rutas'
 
 const filename = fileURLToPath(import.meta.url)
@@ -80,6 +81,8 @@ export default buildConfig({
   editor: lexicalEditor(),
   secret: env.PAYLOAD_SECRET,
   serverURL: env.NEXT_PUBLIC_SITE_URL,
+  // Desde dónde /admin acepta la sesión: en desarrollo, también localhost y la red local.
+  csrf: origenesDelPanel(env.NEXT_PUBLIC_SITE_URL),
   upload: { limits: { fileSize: 15 * 1024 * 1024 } },
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),

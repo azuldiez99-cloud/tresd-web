@@ -3,9 +3,11 @@ import type { Block } from 'payload'
 import { Cita } from './Cita/config'
 import { Contacto } from './Contacto/config'
 import { CtaPresupuesto } from './CtaPresupuesto/config'
+import { Despiece } from './Despiece/config'
 import { Experiencia } from './Experiencia/config'
 import { Fabricacion } from './Fabricacion/config'
 import { FormularioObra } from './FormularioObra/config'
+import { FormularioTaller } from './FormularioTaller/config'
 import { Galeria } from './Galeria/config'
 import { Hero } from './Hero/config'
 import { ImagenCompleta } from './ImagenCompleta/config'
@@ -33,7 +35,7 @@ export const bloquesGenericos: Block[] = [
   PreguntasFrecuentes,
 ]
 
-/** Páginas del CMS (hub de tipologías, constructoras, nosotros, fabricación…): genéricos + secciones del home, el formulario de obra y la zona de trabajo. */
+/** Páginas del CMS (hub de tipologías, constructoras, nosotros, fabricación…): genéricos + secciones del home, los formularios de obra y de taller, el despiece y la zona de trabajo. */
 export const bloquesPaginas: Block[] = [
   ...bloquesGenericos,
   // Nombre corto en la base solo acá: dentro de las versiones de páginas los enums del bloque pasan
@@ -45,6 +47,8 @@ export const bloquesPaginas: Block[] = [
   MaterialesAdelanto,
   Muestrario,
   FormularioObra,
+  FormularioTaller,
+  Despiece,
   Fabricacion,
   ZonaTrabajo,
   Contacto,

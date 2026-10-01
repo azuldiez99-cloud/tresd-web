@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { isAdmin, isEditorOrAdmin } from '@/access'
 import { notificarConsulta } from '@/hooks/notificarConsulta'
 import { ETAPAS_OBRA } from '@/lib/forms/obra'
+import { ENTREGAS_TALLER } from '@/lib/forms/opciones'
 
 // Consultas de los formularios (docs/05 §3 y §6). El sitio las crea desde un server action con
 // overrideAccess (Paso 3.6): la API pública no puede crear ni leer consultas.
@@ -40,6 +41,7 @@ export const Consultas: CollectionConfig = {
             { label: 'Particular', value: 'particular' },
             { label: 'Profesional / estudio', value: 'profesional' },
             { label: 'Obra (constructora)', value: 'obra' },
+            { label: 'Servicio de taller', value: 'taller' },
             { label: 'Otra consulta', value: 'otra' },
           ],
         },
@@ -79,13 +81,14 @@ export const Consultas: CollectionConfig = {
       relationTo: 'tipologias',
       hasMany: true,
       label: 'Qué necesita',
+      admin: { condition: (data) => data?.tipo !== 'taller' },
     },
     {
       name: 'otroMueble',
       type: 'checkbox',
       label: 'Pidió otro mueble (no está en la lista)',
       defaultValue: false,
-      admin: { condition: (data) => data?.tipo !== 'obra' },
+      admin: { condition: (data) => data?.tipo !== 'obra' && data?.tipo !== 'taller' },
     },
     { name: 'mensaje', type: 'textarea', label: 'Mensaje' },
     {
@@ -111,11 +114,58 @@ export const Consultas: CollectionConfig = {
       ],
     },
     {
+      // Servicio de taller (Paso 5.7, D-050): corte, pegado de canto, CNC y perforado de un despiece.
+      name: 'taller',
+      type: 'group',
+      label: 'Pedido de taller',
+      admin: { condition: (data) => data?.tipo === 'taller' },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'placas',
+              type: 'relationship',
+              relationTo: 'materiales',
+              hasMany: true,
+              label: 'Placas',
+            },
+            {
+              name: 'cantidadPlacas',
+              type: 'number',
+              label: 'Cantidad estimada de placas',
+              min: 1,
+            },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            { name: 'pegadoDeCanto', type: 'checkbox', label: 'Con pegado de canto' },
+            { name: 'perforado', type: 'checkbox', label: 'Con perforado' },
+            { name: 'mecanizado', type: 'checkbox', label: 'Con mecanizado CNC' },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'entrega',
+              type: 'select',
+              label: 'Retiro o envío',
+              options: [...ENTREGAS_TALLER],
+            },
+            { name: 'plazo', type: 'text', label: 'Para cuándo lo necesita' },
+          ],
+        },
+      ],
+    },
+    {
       name: 'adjuntos',
       type: 'relationship',
       relationTo: 'adjuntosConsultas',
       hasMany: true,
-      label: 'Planos o fotos adjuntos',
+      label: 'Adjuntos (planos, fotos o despiece)',
     },
     {
       name: 'notasInternas',

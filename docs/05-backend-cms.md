@@ -72,13 +72,13 @@ Campos:
 `nombre`, `slug`. Reemplaza la lista `ajustes.acabadosMaterial` del plan original: como colección, el acabado es un selector real en la ficha de la placa y TRES D puede sumar acabados sin código.
 
 ### `adjuntosConsultas` · *Consultas*
-Upload privado (solo editor/admin lo leen), carpeta `adjuntos-consultas/` fuera de git. PDF, JPG, PNG, DWG; máx. 10 MB por archivo (hook).
+Upload privado (solo editor/admin lo leen), carpeta `adjuntos-consultas/` fuera de git. PDF, JPG, PNG, DWG, y DXF, Excel y CSV para los despieces (D-050); máx. 10 MB por archivo (hook).
 
 ### `testimonios` · *Contenido*
 `texto`, `autor`, `rol/empresa`, `proyecto` (rel), `autorizado` (**obligatorio `true` para mostrarse**). Si no hay testimonios autorizados, la sección no existe en el sitio. **Nunca** se crean testimonios de ejemplo en el seed.
 
 ### `consultas` · *Consultas* (formularios)
-Campos: `tipo` (`particular` | `profesional` | `obra` | `otra`), `nombre`, `email`, `telefono`, `localidad`, `tipologias` (rel, múltiple), `mensaje`, `unidades` (obra), `etapaObra` (obra), `plazoEstimado`, `adjuntos` (upload a colección privada `adjuntosConsultas`, PDF/JPG/PNG/DWG, máx. 10 MB c/u), `origen` (ruta de la página), `utm` (grupo), `estado` (`nueva` | `en-curso` | `presupuestada` | `cerrada`), `notasInternas`, `consentimiento` (boolean + fecha).
+Campos: `tipo` (`particular` | `profesional` | `obra` | `taller` | `otra`), `nombre`, `email`, `telefono`, `localidad`, `tipologias` (rel, múltiple), `mensaje`, `unidades` (obra), `etapaObra` (obra), `plazoEstimado`, `adjuntos` (upload a colección privada `adjuntosConsultas`, PDF/JPG/PNG/DWG, máx. 10 MB c/u), `origen` (ruta de la página), `utm` (grupo), `estado` (`nueva` | `en-curso` | `presupuestada` | `cerrada`), `notasInternas`, `consentimiento` (boolean + fecha).
 Acceso: **create solo desde el server action** (no por REST público); read/update `editor+`. Retención: documentar en política de privacidad.
 
 ### `productos` · *Tienda* (Fase 5, oculta)
@@ -157,6 +157,8 @@ Emails: adaptador `@payloadcms/email-resend` con dominio verificado; plantillas 
 **Implementado (Paso 3.2, formulario de obra):** `src/lib/forms/`: esquema zod compartido (`obra.ts`, también valida en el navegador), server action `enviarConsultaObra` (`acciones.ts`, funciona sin JS), guardado con `overrideAccess` (`guardar.ts`: adjuntos primero en `adjuntosConsultas`; si uno no se puede leer, se borran los ya subidos y el error vuelve al campo del adjunto), honeypot (campo `sitio_web`) y límite de 5 envíos válidos cada 10 minutos por IP (`limite.ts`, en memoria del proceso; no se aplica en `next dev`). 
 
 **Implementado (Paso 3.6, D-037):** `/presupuesto` sobre la misma base (`presupuesto.ts`, recorrido común en `acciones.ts`, piezas compartidas en `comun.ts` y `src/components/forms/`). Turnstile (`turnstile.ts`) se activa con `TURNSTILE_SITE_KEY`/`TURNSTILE_SECRET_KEY`: token rechazado → no se guarda; sin token (sin JS) o sin respuesta de Cloudflare → se guarda con nota interna. Emails en el hook `src/hooks/notificarConsulta.ts` (plantillas en `src/lib/emails/consulta.ts`): notificación a `CONTACT_NOTIFY_EMAIL` y acuse opcional (Ajustes → Formularios). Sin adaptador, Payload los escribe en la consola: el adaptador de Resend se instala en el Paso 4.7 con la cuenta y el dominio (PH-041). Consultas suma `otroMueble`; Ajustes suma el asunto del acuse y los títulos de la columna de `/presupuesto`.
+
+**Implementado (Paso 5.7, D-050):** tercer formulario, el del servicio de taller (`taller.ts`, acción `enviarConsultaTaller`, `guardarConsultaTaller`). Consultas suma el tipo `taller` y el grupo `taller` (placas del catálogo —relación múltiple con `materiales`, solo las publicadas—, cantidad estimada, pegado de canto, perforado, mecanizado CNC, retiro o envío y plazo); `tipologias` y `otroMueble` no se muestran en ese tipo. El email de aviso lista las placas por nombre. Bloques nuevos de Páginas: `despiece` (lista numerada + despiece de ejemplo en tabla) y `formularioTaller` (con su propio "qué sigue"). Páginas suma "Botones del encabezado" (un CTA y WhatsApp, opcionales); Fabricación propia, el acceso secundario; Contacto, el mensaje de WhatsApp "Servicio de taller"; Ajustes → Catálogo, "Pedir corte en este material". Migración `20261001_034237_servicio_de_taller`.
 
 ---
 

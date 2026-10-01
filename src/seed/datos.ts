@@ -191,6 +191,25 @@ export const IMAGENES = {
     'Imagen de ejemplo: revisión de cantos y terminación',
     true,
   ),
+  // Servicio de taller (Paso 5.7, D-050).
+  tallerDespiece: img(
+    'seed-taller-despiece.png',
+    'taller',
+    'TALLER',
+    'DESPIECE',
+    [3, 2],
+    'Imagen de ejemplo: despiece con la lista de corte',
+    true,
+  ),
+  tallerPiezas: img(
+    'seed-taller-piezas.png',
+    'taller',
+    'TALLER',
+    'PIEZAS LISTAS',
+    [3, 2],
+    'Imagen de ejemplo: piezas cortadas y con canto, listas para retirar',
+    true,
+  ),
 } satisfies Record<string, Placeholder>
 
 export type ClaveImagen = keyof typeof IMAGENES
@@ -809,6 +828,14 @@ export const SEO: SeoSeed[] = [
     title: 'Muebles a medida para arquitectos',
     description:
       'Fabricamos tu diseño con el detalle que especificaste: placas Faplac, herrajes Häfele y Grupo Euro, render antes de fabricar y taller propio en Plottier.',
+  },
+  {
+    // D-050: "canteado" solo acá (es como se busca); en la página, "pegado de canto".
+    coleccion: 'paginas',
+    slug: 'servicio-de-taller',
+    title: 'Corte de melamina a medida en Neuquén',
+    description:
+      'Corte y canteado de placas de melamina a medida, mecanizado CNC y perforado para carpinteros y profesionales en nuestro taller de Plottier. Sin pedido mínimo.',
   },
   {
     coleccion: 'paginas',

@@ -12,13 +12,20 @@ type Props = {
   placa: PlacaCatalogo
   /** wa.me con el nombre de la placa precargado (null si WhatsApp no está confirmado). */
   whatsapp: string | null
-  textos: { ctaConsulta: string; rotuloUsos: string; rotuloCombinaciones: string }
+  textos: {
+    ctaConsulta: string
+    rotuloUsos: string
+    rotuloCombinaciones: string
+    ctaCorte?: string | null
+  }
   mostrarAvisos: boolean
   /** Placas de "Combina con…", ya resueltas (las que no están publicadas no llegan). */
   combinaciones?: PlacaCatalogo[]
   /** URL que abre otra placa en esta misma vista (funciona también sin JS). */
   hrefPlaca?: (slug: string) => string
   onAbrir?: (e: MouseEvent<HTMLAnchorElement>, slug: string) => void
+  /** Formulario del servicio de taller con esta placa elegida (D-050); null si no se ofrece. */
+  hrefCorte?: string | null
 }
 
 /**
@@ -73,6 +80,7 @@ export function FichaPlaca({
   combinaciones = [],
   hrefPlaca,
   onAbrir,
+  hrefCorte = null,
 }: Props) {
   return (
     <div className="ficha-placa">
@@ -117,6 +125,14 @@ export function FichaPlaca({
         )}
         {whatsapp && (
           <EnlaceWhatsApp href={whatsapp} label={textos.ctaConsulta} primario className="mt-8" />
+        )}
+        {hrefCorte && textos.ctaCorte && (
+          <p className={whatsapp ? 'mt-5' : 'mt-8'}>
+            <TextLink href={hrefCorte} className="font-medium">
+              {textos.ctaCorte}
+              <span aria-hidden="true"> →</span>
+            </TextLink>
+          </p>
         )}
         {hrefPlaca && combinaciones.length > 0 && (
           <div className="mt-10">

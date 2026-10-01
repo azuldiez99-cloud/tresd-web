@@ -1,10 +1,12 @@
 import { Fragment, type ReactNode } from 'react'
 
 import { Contacto } from './Contacto'
+import { Despiece } from './Despiece'
 import { CtaPresupuesto } from './CtaPresupuesto'
 import { Experiencia } from './Experiencia'
 import { Fabricacion } from './Fabricacion'
 import { FormularioObraSeccion } from './FormularioObra'
+import { FormularioTallerSeccion } from './FormularioTaller'
 import { Cita, Galeria, ImagenCompleta, PreguntasFrecuentes, Split, TextoRico } from './Genericos'
 import { Hero } from './Hero'
 import { MaterialesAdelanto } from './MaterialesAdelanto'
@@ -34,6 +36,10 @@ const SECCIONES: Renderizadores = {
   formularioObra: (bloque, contexto) => (
     <FormularioObraSeccion bloque={bloque} contexto={contexto} />
   ),
+  formularioTaller: (bloque, contexto) => (
+    <FormularioTallerSeccion bloque={bloque} contexto={contexto} />
+  ),
+  despiece: (bloque, contexto) => <Despiece bloque={bloque} contexto={contexto} />,
   proceso: (bloque, contexto) => <Proceso bloque={bloque} contexto={contexto} />,
   ctaPresupuesto: (bloque, contexto) => <CtaPresupuesto bloque={bloque} contexto={contexto} />,
   contacto: (bloque, contexto) => <Contacto bloque={bloque} contexto={contexto} />,

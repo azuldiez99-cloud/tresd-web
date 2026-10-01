@@ -1296,7 +1296,6 @@
     }
   }
 
-
   /* ── Fabricación propia (P-STICKY, docs/06 §4.7): desde 1024 px la columna del texto queda fija
    * mientras pasan las capacidades; en mobile y tablet, tira horizontal. ── */
   .capacidad-tira {
@@ -1603,6 +1602,92 @@
       font-variant-numeric: tabular-nums;
       color: var(--fg-heading);
       text-align: right;
+    }
+  }
+
+  /* ── Qué necesitamos (servicio de taller, D-050): lista numerada y un despiece de ejemplo como
+   * la hoja que arma un carpintero (P-SHEET): hairlines, rótulos en mono y medidas tabulares. ── */
+  .despiece-lista {
+    margin-top: var(--space-8);
+    border-top: 1px solid var(--border);
+
+    & > li {
+      display: grid;
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: var(--space-3);
+      align-items: baseline;
+      padding-block: var(--space-4);
+      border-bottom: 1px solid var(--border);
+    }
+  }
+
+  .despiece-hoja {
+    padding: var(--space-5) var(--space-4);
+    border: 1px solid var(--border);
+    background-color: var(--bg-surface);
+    overflow-x: auto;
+
+    & table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    & caption {
+      padding-bottom: var(--space-4);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-align: left;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+
+    & thead th {
+      padding: 0 var(--space-3) var(--space-2) 0;
+      border-bottom: 1px solid var(--fg-heading);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-align: left;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      white-space: nowrap;
+    }
+
+    & tbody th,
+    & tbody td {
+      padding: var(--space-3) var(--space-3) var(--space-3) 0;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: baseline;
+    }
+
+    & tbody th {
+      font-weight: 500;
+      color: var(--fg-heading);
+    }
+
+    & tr > :last-child {
+      padding-right: 0;
+    }
+  }
+
+  .despiece-medida {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-heading);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 48rem) {
+    .despiece-hoja {
+      padding: var(--space-7) var(--space-6);
+
+      & table {
+        font-size: 1rem;
+      }
     }
   }
 
@@ -2223,8 +2308,8 @@
   }
 
   /* ── Catálogo de materiales por línea (docs/06 §8, D-048): una sección por línea con su franja de
-   * texturas. Mobile y tablet: carrusel con scroll-snap (la tarjeta siguiente asoma). Desde 1024 px:
-   * acordeón horizontal con un panel siempre abierto. ── */
+   * texturas y un panel siempre abierto. Mobile y tablet: acordeón vertical (bandas a todo el ancho;
+   * un toque abre la banda). Desde 1024 px: acordeón horizontal. ── */
   .linea-seccion {
     padding-block: var(--space-7);
     scroll-margin-top: var(--header-h);
@@ -2234,37 +2319,43 @@
     }
   }
 
+  /* Base (menos de 1024 px): bandas apiladas de 56 px con la textura y el nombre; la abierta crece a
+   * 320 px y muestra nombre, acabado y "Ver ficha" sobre el velo (el carácter queda para la ficha:
+   * en el ancho de un teléfono taparía la placa). */
   .acordeon {
     display: flex;
-    gap: var(--space-3);
-    margin-inline: calc(-1 * var(--margin-x));
-    padding-inline: var(--margin-x);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--margin-x);
-    scrollbar-width: none;
+    flex-direction: column;
+    gap: 0.25rem;
   }
 
   .acordeon-panel {
-    flex: none;
-    width: min(72vw, 18rem);
-    scroll-snap-align: start;
+    height: 3.5rem;
+    transition: height 450ms var(--ease-out);
+
+    &[data-abierto] {
+      height: 20rem;
+    }
   }
 
   .acordeon-boton {
+    position: relative;
     display: block;
     width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-chip);
     text-align: left;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline-offset: -4px;
+    }
   }
 
   .acordeon-textura {
-    position: relative;
+    position: absolute;
+    inset: 0;
     display: block;
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-chip);
     background-color: var(--muestra-color, var(--bg-surface));
   }
 
@@ -2282,27 +2373,89 @@
   .acordeon-proxima {
     position: absolute;
     inset: 0;
+    /* A la derecha y arriba: a la izquierda va el nombre y abajo, el velo. */
+    place-items: start end;
+    padding: var(--space-4);
+  }
+
+  .acordeon-panel:not([data-abierto]) .acordeon-proxima {
+    align-items: center;
   }
 
   .lupa.lupa-proxima {
     cursor: default;
   }
 
-  .acordeon-rotulo,
+  /* Nombre de la banda cerrada: siempre visible (en un teléfono no hay hover). */
+  .acordeon-rotulo {
+    position: absolute;
+    top: 50%;
+    left: var(--space-3);
+    padding: 0.125rem var(--space-2);
+    background-color: rgb(30 28 26 / 0.55);
+    color: var(--p-sobre-oscuro);
+    white-space: nowrap;
+    transform: translateY(-50%);
+    transition: opacity var(--dur-fast) var(--ease-out);
+    pointer-events: none;
+  }
+
+  .acordeon-panel[data-abierto] .acordeon-rotulo {
+    opacity: 0;
+  }
+
+  /* Velo de la abierta: un bloque liso (sin gradiente) que se lee también sobre texturas claras.
+   * Aparece cuando el panel ya creció, para no verlo reacomodarse. */
   .acordeon-info {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    padding: var(--space-3);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      visibility 0s linear var(--dur-base);
+    pointer-events: none;
+  }
+
+  .acordeon-panel[data-abierto] .acordeon-info {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 200ms, 0s;
+  }
+
+  .acordeon-velo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    max-width: 100%;
+    padding: var(--space-4);
+    background-color: rgb(30 28 26 / 0.72);
+    color: var(--p-sobre-oscuro);
+  }
+
+  .acordeon-nombre {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    line-height: 1.1;
+  }
+
+  .acordeon-descripcion {
     display: none;
   }
 
-  .acordeon-pie {
-    display: block;
-    margin-top: var(--space-3);
-  }
-
-  .acordeon-pie-detalle,
   .acordeon-detalle {
     display: flex;
     align-items: center;
     gap: var(--space-2);
+    color: var(--p-sobre-oscuro-suave);
+  }
+
+  .acordeon-ver {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
   }
 
   /* "RH": insignia de texto, sin relleno; hereda el color del renglón. */
@@ -2315,48 +2468,25 @@
 
   @media (min-width: 64rem) {
     .acordeon {
-      gap: 0.25rem;
+      flex-direction: row;
       height: clamp(30rem, 66vh, 38.75rem);
-      margin-inline: 0;
-      padding-inline: 0;
-      overflow: visible;
-      scroll-snap-type: none;
     }
 
     /* El abierto crece hasta ≈ 42 % del ancho (--abierto-crece lo calcula el componente según
      * cuántas placas tiene la línea); los demás se reparten el resto, nunca por debajo de 56 px. */
     .acordeon-panel {
-      width: auto;
+      height: auto;
       min-width: 3.5rem;
       flex: 1 1 0%;
       transition: flex-grow 450ms var(--ease-out);
 
       &[data-abierto] {
+        height: auto;
         flex-grow: var(--abierto-crece, 3);
       }
     }
 
-    .acordeon-boton {
-      position: relative;
-      height: 100%;
-      overflow: hidden;
-      border-radius: var(--radius-chip);
-      cursor: pointer;
-
-      &:focus-visible {
-        outline-offset: -4px;
-      }
-    }
-
-    .acordeon-textura {
-      position: absolute;
-      inset: 0;
-      aspect-ratio: auto;
-      border: 0;
-      border-radius: 0;
-    }
-
-    /* El aviso va arriba: el centro lo ocupa el velo con el nombre. */
+    /* El aviso va arriba y al centro: el medio lo ocupa el velo con el nombre. */
     .acordeon-proxima {
       place-items: start center;
       padding-top: var(--space-6);
@@ -2366,85 +2496,49 @@
       color: transparent;
     }
 
-    .acordeon-pie {
-      display: none;
-    }
-
-    /* Colapsado: solo textura; al pasar el mouse, el nombre en vertical, discreto. */
+    /* Cerrado: solo textura; al pasar el mouse, el nombre en vertical, discreto. */
     .acordeon-rotulo {
-      position: absolute;
+      top: auto;
       bottom: var(--space-5);
       left: 50%;
-      display: block;
       padding: var(--space-2) 0.3rem;
-      background-color: rgb(30 28 26 / 0.55);
-      color: var(--p-sobre-oscuro);
-      white-space: nowrap;
       writing-mode: vertical-rl;
       transform: translateX(-50%) rotate(180deg);
       opacity: 0;
-      transition: opacity var(--dur-fast) var(--ease-out);
-      pointer-events: none;
     }
 
     .acordeon-panel:not([data-abierto]) .acordeon-boton:hover .acordeon-rotulo {
       opacity: 1;
     }
 
-    /* Abierto: el texto centrado sobre un velo liso (se lee también sobre Travertino o Blanco). Aparece
-     * cuando el panel ya ganó ancho, para no verlo reacomodarse. */
     .acordeon-info {
-      position: absolute;
       inset: 0;
-      display: flex;
       align-items: center;
       justify-content: center;
       padding: var(--space-5);
-      opacity: 0;
-      visibility: hidden;
-      transition:
-        opacity var(--dur-base) var(--ease-out),
-        visibility 0s linear var(--dur-base);
-      pointer-events: none;
-    }
-
-    .acordeon-panel[data-abierto] .acordeon-info {
-      opacity: 1;
-      visibility: visible;
-      transition-delay: 200ms, 0s;
     }
 
     .acordeon-velo {
-      display: flex;
-      flex-direction: column;
       align-items: center;
       gap: var(--space-3);
       width: min(24rem, 100%);
       padding: var(--space-6) var(--space-5);
-      background-color: rgb(30 28 26 / 0.72);
-      color: var(--p-sobre-oscuro);
       text-align: center;
     }
 
     .acordeon-nombre {
-      font-family: var(--font-display);
       font-size: clamp(2rem, 0.8rem + 2vw, 3rem);
       line-height: 1.05;
     }
 
     .acordeon-descripcion {
+      display: block;
       font-size: 0.9375rem;
       line-height: 1.55;
     }
 
-    .acordeon-detalle {
-      color: var(--p-sobre-oscuro-suave);
-    }
-
     .acordeon-ver {
       margin-top: var(--space-2);
-      text-decoration: underline;
-      text-underline-offset: 0.3em;
     }
   }
 

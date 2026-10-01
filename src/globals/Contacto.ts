@@ -171,6 +171,12 @@ export const Contacto: GlobalConfig = {
                   label: 'Obra (constructoras)',
                   defaultValue: 'Hola TRES D, quiero cotizar mobiliario para una obra.',
                 },
+                {
+                  name: 'taller',
+                  type: 'textarea',
+                  label: 'Servicio de taller',
+                  defaultValue: 'Hola TRES D, quiero consultar por el servicio de taller.',
+                },
               ],
             },
           ],

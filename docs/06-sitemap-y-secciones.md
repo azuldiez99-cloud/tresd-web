@@ -24,6 +24,7 @@ Inicio (/)
 │   └── Proyectos personalizados (/muebles-a-medida/proyectos-personalizados)
 ├── Constructoras y desarrolladoras (/constructoras) ─ landing B2B, formulario #cotizar
 ├── Arquitectos y estudios (/arquitectos) ─ landing profesional, cierre en /presupuesto (Paso 5.6, D-044)
+├── Servicio de taller (/servicio-de-taller) ─ corte, canto y perforado para carpinteros, formulario #pedir (Paso 5.7, D-050)
 ├── Proyectos (/proyectos) ─ filtro ?tipo= (canonical a /proyectos)
 │   └── [Proyecto] (/proyectos/[slug]) ─ incluye el caso de 85 departamentos
 ├── Materiales (/materiales) ─ vista ampliada ?placa= (canonical a /materiales)
@@ -57,6 +58,7 @@ Cada ruta tiene **una** intención. La columna "Búsqueda objetivo" es la famili
 | `/muebles-a-medida/oficinas` | Oficinas y locales | Búsqueda transaccional (B2B chico) | "muebles de oficina a medida", "mobiliario para locales comerciales" | Cotizá tu oficina | Sí | Sí | Service, BreadcrumbList, FAQPage* | ★★ |
 | `/muebles-a-medida/proyectos-personalizados` | Proyectos personalizados | Búsqueda transaccional (cola larga) | "mueble a medida especial", "carpintería en melamina a medida" (lo que no entra en otra tipología) | Cotizá tu proyecto | Sí | Sí | Service, BreadcrumbList | ★★ |
 | `/constructoras` | Constructoras y desarrolladoras | B2B: búsqueda + conversión | "amoblamiento de departamentos", "mobiliario para obras / edificios", "amoblamientos para constructoras" | Cotizá tu obra (#cotizar) | Sí | — | Service, BreadcrumbList | ★★★ |
+| `/servicio-de-taller` | Servicio de taller | B2B profesional: búsqueda + conversión | "corte de melamina a medida", "corte y canteado de placas", "servicio de CNC para carpinteros" ("canteado" solo en la descripción; en la página, "pegado de canto", D-050) | Enviá tu despiece (#pedir, la consulta llega como "Servicio de taller") | Sí (no si es de ejemplo) | — | Service | ★★ |
 | `/arquitectos` | Arquitectos y estudios | B2B profesional: búsqueda + conversión | "muebles a medida para arquitectos", "carpintería para estudios de arquitectura" | Consultá tu proyecto (`/presupuesto?origen=/arquitectos`, la consulta llega como "Profesional / estudio") | Sí (no si es de ejemplo) | — | Service | ★★ |
 | `/proyectos` | Proyectos | Prueba / navegación | "trabajos de TRES D" (marca), apoyo de todas las tipologías | Pedí tu presupuesto | Sí | — | ItemList | ★★★ |
 | `/proyectos/[slug]` | Proyecto / caso | Prueba | Nombre del proyecto; el caso multi-unidad apoya a `/constructoras` | Cotizá una obra similar (multi-unidad) / Pedí tu presupuesto | Sí (no si `esPlaceholder`) | Sí | CreativeWork/ImageGallery, BreadcrumbList | ★★★ |
@@ -111,8 +113,8 @@ graph TD
 ### 1.4 Navegación
 
 **Header (D-021)** — de izquierda a derecha: logo (→ `/`) · **Muebles a medida ▾** · **Constructoras** · **Proyectos** · **Materiales** · **Fabricación** · **Contacto** · CTA **Pedí tu presupuesto**. Seis ítems + CTA.
-- Submenú de "Muebles a medida": las 7 tipologías en el orden del árbol + "Ver todo" (→ hub) + un acceso "¿Es para una obra? → Constructoras". Desktop: panel con imagen que cambia al pasar (§3). Mobile: lista simple.
-- En `/constructoras`, el CTA del header apunta a `#cotizar` (docs/09 §2).
+- Submenú de "Muebles a medida": las 7 tipologías en el orden del árbol + "Ver todo" (→ hub) + un acceso "¿Es para una obra? → Constructoras" + otro "¿Tenés tu despiece? → Servicio de taller" (D-050). Desktop: panel con imagen que cambia al pasar (§3). Mobile: lista simple.
+- En `/constructoras`, el CTA del header apunta a `#cotizar`, y en `/servicio-de-taller`, a `#pedir` (docs/09 §2).
 - Menú mobile: los seis ítems + **Nosotros**, y al pie teléfono, WhatsApp y el CTA.
 
 **Footer** — ver §12.
@@ -128,7 +130,8 @@ graph TD
 | `/constructoras` | Header, hero del home (D-017), submenú, hub, caso 85, `/fabricacion`, `/muebles-a-medida/oficinas` | Caso 85, `/fabricacion`, cocinas, placares, baños, `/materiales` |
 | Caso 85 departamentos | Home (Proyecto destacado), `/proyectos`, `/constructoras`, cocinas, placares, baños | `/constructoras#cotizar`, tipologías del alcance |
 | `/materiales` | Header, home, cada tipología (materiales sugeridos), `/constructoras` | Tipologías donde se usa cada placa, WhatsApp |
-| `/fabricacion` | Header, home, `/nosotros`, `/constructoras` | `/constructoras`, `/proyectos`, `/presupuesto` |
+| `/fabricacion` | Header, home, `/nosotros`, `/constructoras`, `/servicio-de-taller` | `/constructoras`, `/proyectos`, `/presupuesto`, `/servicio-de-taller` |
+| `/servicio-de-taller` | Home (Servicios y Fabricación propia), submenú, footer, `/fabricacion`, ficha de cada placa ("Pedir corte en este material") | `/fabricacion`, `/materiales`, WhatsApp |
 | `/nosotros` | Footer, menú mobile, home (Quiénes somos) | `/fabricacion`, `/proyectos`, `/contacto` |
 | `/contacto` | Header, footer, 404 | `/presupuesto`, WhatsApp, Google Maps |
 
@@ -189,8 +192,8 @@ Reglas: nunca dos secciones seguidas con el mismo patrón o el mismo fondo; cada
 - **No:** años o números sin confirmar; íconos para los puntos.
 
 ### 4.3 Servicios (por tipo de cliente)
-- **Para qué:** que cada visitante se reconozca y encuentre su camino (particular, arquitecto, constructora, empresa).
-- **Contenido:** 4 ítems: título + frase + link. Cada uno con una imagen asociada.
+- **Para qué:** que cada visitante se reconozca y encuentre su camino (particular, arquitecto, constructora, empresa, carpintero).
+- **Contenido:** 4–5 ítems: título + frase + link. Cada uno con una imagen asociada. El 5.º, "Carpinteros y profesionales", lleva a `/servicio-de-taller` (D-050).
 - **Composición:** `P-INDEX`: lista a gran escala (títulos en Fraunces, número en mono). Desktop: al hacer hover/foco en un ítem, la imagen asociada aparece en una columna fija a la derecha. Mobile: cada ítem con su miniatura; tap lleva a la página.
 - **No:** cuatro cards iguales con ícono.
 
@@ -217,6 +220,7 @@ Reglas: nunca dos secciones seguidas con el mismo patrón o el mismo fondo; cada
 - **Frase:** "Lo que ves instalado, primero se fabrica en nuestro taller."
 - **Contenido:** placas, corte en seccionadora, CNC, canteado, perforado, armado (maquinaria confirmada; fotos reales en PH-015), herramientas, trabajadores, preparación, instalación (5–6 capacidades con imagen cada una). Video corto del taller si existe.
 - **Composición:** `P-STICKY`: titular y frase fijos a la izquierda; a la derecha las capacidades se suceden con imagen grande y línea de cota con el nombre en mono. Mobile: frase arriba, capacidades como `P-STRIP`.
+- **Acceso secundario (D-050):** debajo del link, la línea "¿Sos carpintero? Usá nuestro taller" → `/servicio-de-taller` (campo opcional del bloque, también en `/fabricacion`).
 - **No:** íconos de engranajes; fotos de stock de fábricas genéricas.
 
 ### 4.8 Proceso
@@ -250,6 +254,19 @@ Estructura: breadcrumbs → hero de tipología (titular con keyword natural, p. 
 
 Hablarle a quien decide compras de obra. Es también la página de la búsqueda "mobiliario para obras / amoblamiento de departamentos" (D-020): H1 "Mobiliario para obras de múltiples unidades" → bajada "Nos hacemos cargo del mobiliario de tu obra." → qué resolvemos (cocinas, placares, vanitorys, en serie con un mismo estándar) → capacidad (fabricación propia, planificación por etapas, instalación por unidad) → caso de estudio → cómo trabajamos con obras (relevamiento, prototipo/unidad modelo, producción, cronograma de instalación, posventa) → materiales → formulario B2B (`#cotizar`) con campos de obra.
 
+## 6b. Servicio de taller (`/servicio-de-taller`)
+
+Paso 5.7, D-050. Para carpinteros y profesionales que tienen su despiece y no tienen maquinaria. Mensaje: "Nuestro taller, a disposición de tu proyecto". Refuerza la fabricación propia sin parecer una maderera ni un corralón. En el texto visible se dice "pegado de canto" (y "pegadora de cantos" para la máquina), nunca "canteado". Página del CMS con la plantilla de las landings (`Service`).
+
+1. **Encabezado:** H1 "Corte de placas a medida, pegado de canto y perforado" → bajada → "Enviá tu despiece" (`#pedir`) + WhatsApp con el mensaje "Servicio de taller" (Contacto).
+2. **Qué hacemos** (bloque Fabricación propia, nogal): corte a medida, pegado de canto, mecanizado CNC y perforado múltiple, cada una con foto del taller (de ejemplo hasta PH-015) → "Conocé el taller".
+3. **Cómo funciona** (Proceso): enviás tu despiece → revisamos y presupuestamos → fabricamos → retirás o te lo enviamos.
+4. **Qué necesitamos de vos** (bloque Despiece, `P-SHEET`): lista numerada de lo que hay que mandar (medidas, placa del catálogo, canto por lado, perforaciones, formatos de archivo) y, al lado, un despiece de ejemplo en tabla (pieza, medidas en mono, cantidad, canto). Mobile: la lista y la tabla debajo.
+5. **Elegí la placa** (muestrario) → `/materiales`.
+6. **Formulario `#pedir`** (docs/09 §4.4): cierra la página (el footer no repite el llamado).
+
+Lo no confirmado (precios, plazos, espesores de canto, formatos, retiro o envío: PH-047 a PH-051) no se afirma. "Sin pedido mínimo" y "placas del catálogo" están confirmados.
+
 ## 7. Proyectos
 
 - `/proyectos`: filtro por tipo (todos, viviendas, multi-unidad, oficinas, comerciales) con estado en URL; listado editorial alternando tamaños (no grilla uniforme).
@@ -262,9 +279,9 @@ Reescrito el 2026-09-27 (D-048): el catálogo se recorre **por línea** del fabr
 - **Para qué:** catálogo digital de placas, atractivo y útil para elegir. No una tabla.
 - **Una sección por línea** (orden y bajada en Catálogo → Líneas de placas): "LÍNEA" + nombre en cobre (H2) + bajada, y debajo la franja de texturas.
 - **Franja, desde 1024 px:** acordeón horizontal de ~620 px de alto, un panel por placa con la textura de fondo. Siempre hay uno abierto (≈ 42 % del ancho; el primero al cargar); los colapsados se reparten el resto, nunca menos de 56 px, y al pasar el mouse muestran el nombre en vertical. El abierto muestra nombre, carácter y acabado (+ "RH") sobre un velo liso. Hover o foco lo abren (450 ms); clic o Enter en el abierto abre la ficha. Flechas, Inicio y Fin recorren la franja.
-- **Franja, debajo de 1024 px:** carrusel con scroll-snap de tarjetas verticales (foto, nombre y acabado), con la siguiente asomando. Un toque abre la ficha.
+- **Franja, debajo de 1024 px:** acordeón vertical (2026-09-30). Bandas a todo el ancho de 56 px con la textura y el nombre siempre visible; la abierta (la primera al cargar) crece a 320 px con nombre, acabado (+ "RH") y "Ver ficha" sobre el velo, sin el carácter (taparía la placa). Un toque abre la banda; otro, en la abierta, la ficha.
 - **Columna de puntos** (desde 1024 px, fija a la derecha): uno por línea, resalta la visible, lleva a cada una y muestra su nombre al pasar el mouse.
-- **Ficha** (Dialog, URL `?placa=slug`): textura grande con lupa, línea y familia, carácter, datos (tono, acabado, código, marca, línea, RH, estilos), "Usala en…", "Consultar por esta placa" (WhatsApp con nombre y línea), "Combina con" en chips que abren esa placa, anterior/siguiente con teclado.
+- **Ficha** (Dialog, URL `?placa=slug`): textura grande con lupa, línea y familia, carácter, datos (tono, acabado, código, marca, línea, RH, estilos), "Usala en…", "Consultar por esta placa" (WhatsApp con nombre y línea), "Pedir corte en este material" (→ `/servicio-de-taller?placa=slug#pedir`, con la placa elegida; D-050), "Combina con" en chips que abren esa placa, anterior/siguiente con teclado.
 - **Estados:** sin foto ("Imagen próximamente" sobre un bloque hueso), placeholder (badge "Ejemplo"), movimiento reducido (sin animación de ancho).
 - **Escala:** agregar placas o líneas desde el CMS no requiere código.
 
@@ -277,12 +294,13 @@ Versión extendida de la sección del home: recorrido por el taller en etapas (p
 ## 11. Presupuesto y contacto
 - `/presupuesto`: el **único formulario general** (D-022). Incluye la opción "Otra consulta" para lo que no sea un pedido de presupuesto. Campos en `docs/09` §4.1.
 - `/contacto`: sin formulario propio. Datos NAP, zona de trabajo con la lista de localidades (PH-005), horarios si hay atención al público, mapa liviano (imagen que abre Google Maps), WhatsApp, teléfono, email, Instagram y botón "Pedí tu presupuesto".
-- `/constructoras#cotizar`: formulario B2B (docs/09 §4.2), el único otro formulario del sitio.
+- `/constructoras#cotizar`: formulario B2B (docs/09 §4.2).
+- `/servicio-de-taller#pedir`: formulario del servicio de taller (docs/09 §4.4, D-050), el tercero del sitio.
 
 ## 12. Footer
 
 - **Bloque superior:** frase + CTA "Pedí tu presupuesto" + WhatsApp.
-- **Columnas:** TRES D AMOBLAMIENTOS (wordmark + frase corta) · **Muebles a medida** (las 7 tipologías) · **Empresa** (Constructoras, Proyectos, Materiales, Fabricación, Nosotros; Productos solo si está activo) · **Contacto** (WhatsApp, teléfono, email, taller en Plottier, zona "Neuquén y Río Negro" → `/contacto`, Instagram, horarios si hay).
+- **Columnas:** TRES D AMOBLAMIENTOS (wordmark + frase corta) · **Muebles a medida** (las 7 tipologías) · **Empresa** (Constructoras, Arquitectos, Servicio de taller, Proyectos, Materiales, Fabricación, Nosotros, Guías; Productos solo si está activo) · **Contacto** (WhatsApp, teléfono, email, taller en Plottier, zona "Neuquén y Río Negro" → `/contacto`, Instagram, horarios si hay).
 - **Base:** © año TRES D AMOBLAMIENTOS · Política de privacidad. Titular y CUIT (PH-020) van **solo en la política de privacidad**, no en el footer: es una persona humana y se evita exponer el dato en cada página. Confirmar con el contador de TRES D si alguna obligación fiscal exige mostrarlo en el sitio (y revisarlo sí o sí si se activa la tienda, Fase 5).
 - Todo desde los globals `footer`, `navegacion` y `contacto`.
 

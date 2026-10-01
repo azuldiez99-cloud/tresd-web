@@ -4,6 +4,8 @@
  * texto plano. Todo lo que escribió la persona se escapa.
  */
 
+import { ENTREGAS_TALLER } from '@/lib/forms/opciones'
+
 export type Email = { asunto: string; texto: string; html: string }
 
 export type DatosConsulta = {
@@ -21,6 +23,14 @@ export type DatosConsulta = {
     etapa?: string | null
     plazoEstimado?: string | null
   } | null
+  /** Servicio de taller (D-050): las placas ya con su nombre. */
+  taller?: {
+    placas: string[]
+    cantidadPlacas?: number | null
+    trabajos: string[]
+    entrega?: string | null
+    plazo?: string | null
+  } | null
   adjuntos: number
   origen?: string | null
   utm?: Record<string, string | null | undefined> | null
@@ -31,8 +41,13 @@ const TIPOS: Record<string, string> = {
   particular: 'Pedido de presupuesto',
   profesional: 'Profesional / estudio',
   obra: 'Obra',
+  taller: 'Servicio de taller',
   otra: 'Otra consulta',
 }
+
+const ENTREGAS: Record<string, string> = Object.fromEntries(
+  ENTREGAS_TALLER.map((e) => [e.value, e.label]),
+)
 
 const ETAPAS: Record<string, string> = {
   proyecto: 'Proyecto',
@@ -70,6 +85,11 @@ function filas(c: DatosConsulta): [string, string][] {
     ['Unidades', c.obra?.unidades],
     ['Etapa de la obra', c.obra?.etapa ? (ETAPAS[c.obra.etapa] ?? c.obra.etapa) : null],
     ['Fecha estimada', c.obra?.plazoEstimado],
+    ['Placas', c.taller?.placas.join(', ')],
+    ['Cantidad de placas', c.taller?.cantidadPlacas],
+    ['Además del corte', c.taller?.trabajos.join(', ')],
+    ['Retiro o envío', c.taller?.entrega ? (ENTREGAS[c.taller.entrega] ?? c.taller.entrega) : null],
+    ['Para cuándo', c.taller?.plazo],
     ['Mensaje', c.mensaje],
     ['Adjuntos', c.adjuntos ? `${c.adjuntos} (en el panel)` : null],
     ['Página de origen', c.origen],

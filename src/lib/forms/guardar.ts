@@ -4,6 +4,7 @@ import { getPayload, type Payload } from 'payload'
 import type { Utm } from './comun'
 import type { DatosObra } from './obra'
 import { type DatosPresupuesto, OTRO_MUEBLE, tipoDeConsulta } from './presupuesto'
+import type { DatosTaller } from './taller'
 
 type Tipologia = { id: number; nombre: string }
 
@@ -110,6 +111,53 @@ export async function guardarConsultaPresupuesto(
       tipologias: elegidas(c.tipologias, datos.necesidades).map((t) => t.id),
       otroMueble: datos.necesidades.includes(OTRO_MUEBLE),
       mensaje: datos.mensaje || undefined,
+      adjuntos,
+    },
+  })
+}
+
+/**
+ * Guarda un pedido del servicio de taller (D-050). Las placas se guardan solo si siguen publicadas
+ * en el catálogo: un id viejo o inventado no llega a la consulta.
+ */
+export async function guardarConsultaTaller(datos: DatosTaller, archivos: File[], c: Contexto) {
+  const payload = await getPayload({ config })
+  const ids = datos.placas.map(Number)
+  const placas = ids.length
+    ? (
+        await payload.find({
+          collection: 'materiales',
+          where: { and: [{ id: { in: ids } }, { disponible: { not_equals: false } }] },
+          depth: 0,
+          limit: ids.length,
+          select: { slug: true },
+        })
+      ).docs.map((p) => p.id)
+    : []
+  const adjuntos = await guardarAdjuntos(payload, archivos)
+  const trabajos = new Set(datos.trabajos)
+  return payload.create({
+    collection: 'consultas',
+    overrideAccess: true,
+    data: {
+      ...comunes(c),
+      tipo: 'taller',
+      nombre: datos.nombre,
+      empresa: datos.empresa || undefined,
+      telefono: datos.telefono || undefined,
+      email: datos.email || undefined,
+      localidad: datos.localidad || undefined,
+      mensaje: datos.mensaje || undefined,
+      taller: {
+        // En el orden en que las eligió.
+        placas: ids.filter((id) => placas.includes(id)),
+        cantidadPlacas: datos.cantidadPlacas === '' ? undefined : datos.cantidadPlacas,
+        pegadoDeCanto: trabajos.has('canto'),
+        perforado: trabajos.has('perforado'),
+        mecanizado: trabajos.has('cnc'),
+        entrega: datos.entrega || undefined,
+        plazo: datos.plazo || undefined,
+      },
       adjuntos,
     },
   })

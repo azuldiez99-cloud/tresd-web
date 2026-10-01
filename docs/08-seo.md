@@ -63,6 +63,7 @@ Helper único `buildMetadata({ ruta, meta, titulo, descripcion, imagen, noindex,
 | colores de melamina, melaminas Faplac | `/materiales` | tipologías |
 | mobiliario para obras, amoblamiento de departamentos, amoblamientos para constructoras | `/constructoras` | caso 85 departamentos, `/fabricacion` |
 | muebles a medida para arquitectos, carpintería para estudios | `/arquitectos` (Paso 5.6) | `/materiales`, `/fabricacion` |
+| corte de melamina a medida, corte y canteado de placas, servicio de CNC para carpinteros | `/servicio-de-taller` (Paso 5.7, D-050; "canteado" solo en la descripción) | `/materiales`, `/fabricacion` |
 
 Mapa completo de rutas e intención (con duplicados resueltos): `docs/06` §1.2.
 | medidas de placard / cocina, cómo elegir melamina (informacional) | `/guias/[slug]` (Paso 5.4) | la tipología relacionada |
@@ -86,7 +87,7 @@ Componente `JsonLd` + funciones en `src/lib/seo/schemas.ts`. **Nunca** incluir d
 | `HomeAndConstructionBusiness` (subtipo de `LocalBusiness`) | home y `/contacto` | `name`, `image`, `telephone`, `email`, `address` (`PostalAddress`), `geo`, `areaServed`, `openingHoursSpecification`, `url`, `hasMap`, `priceRange` solo si se define |
 | `WebSite` | home | `name`, `url` |
 | `BreadcrumbList` | páginas de 2.º nivel o más | |
-| `Service` | cada tipología, `/constructoras`, `/arquitectos` | `serviceType`, `provider` → Organization, `areaServed` |
+| `Service` | cada tipología, `/constructoras`, `/arquitectos`, `/servicio-de-taller` | `serviceType`, `provider` → Organization, `areaServed` |
 | `FAQPage` | páginas con FAQ **reales** | (Google limita el rich result, pero el marcado sigue siendo válido y útil para buscadores de IA) |
 | `CreativeWork` / `ImageGallery` | proyectos | `name`, `image`, `dateCreated`, `locationCreated` |
 | `Article` | cada guía real (Paso 5.4) | `headline`, `author`/`publisher` → Organization, `datePublished`, `dateModified` (fecha de revisión), `image` |

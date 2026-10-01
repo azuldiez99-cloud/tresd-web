@@ -135,11 +135,24 @@ Es la sección **Muestrario de placas** del home (también está en Constructora
 
 Los títulos de las secciones que comparten todas las tipologías ("Qué resolvemos", "Cómo trabajamos"…) están en **Ajustes → Páginas de tipología**.
 
-### Páginas (Nosotros, Fabricación, Contacto, Constructoras, Arquitectos, legales…)
+### Páginas (Nosotros, Fabricación, Contacto, Constructoras, Arquitectos, Servicio de taller, legales…)
 
 - **Contenido → Páginas**. Cada página tiene **Título**, **Bajada** y sus secciones, que se agregan como en el home.
+- **Botones del encabezado** (opcional): un botón y WhatsApp debajo de la bajada. Lo usa el Servicio de taller ("Enviá tu despiece").
 - **Una página nueva se publica sola** en `tu-dominio/su-slug`. El **Slug** es la parte de la URL y se completa solo; ver "Cambiar una URL".
 - La **Política de privacidad** es una página más. Si cambian los datos que piden los formularios o se agrega Google Analytics, **hay que actualizarla**.
+
+### Servicio de taller (/servicio-de-taller)
+
+Es la página para carpinteros y profesionales que mandan su despiece. Se edita en **Contenido → Páginas → Corte de placas a medida, pegado de canto y perforado**. Tiene, en orden:
+
+- **Fabricación propia**: las cuatro cosas que hace el taller (corte, pegado de canto, CNC y perforado), cada una con su foto. Las que vienen cargadas son **de ejemplo**: reemplazalas por fotos de la máquina trabajando.
+- **Proceso**: los cuatro pasos, de "Enviá tu despiece" a "Retirás o te lo enviamos".
+- **Qué necesitamos (lista y despiece)**: la lista de lo que hay que mandar y una tabla con un despiece de ejemplo. Cada fila de la tabla tiene pieza, medidas, cantidad y canto. En "El archivo", reemplazá "(a definir por TRES D)" por los formatos con los que trabajan.
+- **Muestrario de placas**, con el link al catálogo.
+- **Formulario de taller**: el titular, el texto y lo que se lee después de enviar ("Qué sigue").
+
+En el texto de la página se dice **"pegado de canto"**, no "canteado". "Canteado" va solo en la descripción de la pestaña SEO, porque es como lo busca la gente en Google. Mientras la página siga marcada como **Contenido de ejemplo**, Google no la indexa: destildalo cuando tengan las fotos y los datos.
 
 ### Guías (/guias)
 
@@ -164,7 +177,7 @@ En la misma pantalla están también:
 
 - la **zona de trabajo**, con las localidades por provincia; es la lista que se ve en Nosotros y en Contacto;
 - las **redes**;
-- los **mensajes de WhatsApp**, el texto con el que se abre la conversación, uno por contexto: general, obra, tipología y placa.
+- los **mensajes de WhatsApp**, el texto con el que se abre la conversación, uno por contexto: general, obra, tipología, placa y servicio de taller.
 
 ### Menú y footer
 
@@ -188,9 +201,9 @@ Si cambiás el **Slug** de algo ya publicado, el sistema crea **solo** una redir
 
 ### Consultas que llegan por el sitio
 
-- **Consultas** reúne cada pedido de `/presupuesto` y del formulario de obras de `/constructoras`. Cada uno trae:
+- **Consultas** reúne cada pedido de `/presupuesto`, del formulario de obras de `/constructoras` y del servicio de taller (tipo **Servicio de taller**, con las placas, la cantidad, si lleva canto, perforado o CNC, la entrega y el plazo). Cada uno trae:
   - los datos de la persona y qué necesita;
-  - los adjuntos (planos o fotos);
+  - los adjuntos (planos, fotos o el despiece);
   - desde qué página llegó y de qué campaña.
 - Usá el **Estado** (Nueva, En curso, Presupuestada, Cerrada) y las **Notas internas** para el seguimiento; filtrá la lista por estado o tipo.
 - Cada consulta nueva también llega por email, en cuanto esté configurado el envío (Paso 4.7).
@@ -200,7 +213,7 @@ Si cambiás el **Slug** de algo ya publicado, el sistema crea **solo** una redir
 
 **Configuración → Ajustes** tiene, por pestañas:
 
-- los textos que comparten las tipologías, los proyectos, las guías y la ficha de una placa;
+- los textos que comparten las tipologías, los proyectos, las guías y la ficha de una placa (entre ellos, "Pedir corte en este material");
 - la **página no encontrada** (404);
 - los **formularios**;
 - el **aviso de imágenes ilustrativas**;

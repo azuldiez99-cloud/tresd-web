@@ -8,9 +8,6 @@ import { UI } from '@/lib/ui-strings'
 
 const C = UI.catalogo
 
-/** Desde acá la franja es acordeón; debajo, carrusel (en tablet, 10 paneles quedarían en ~45 px). */
-const ESCRITORIO = '(min-width: 64rem)'
-
 /** Parte del ancho que ocupa el panel abierto; el resto se reparte en partes iguales. */
 const ANCHO_ABIERTO = 0.42
 
@@ -24,19 +21,28 @@ type Props = {
 }
 
 /**
- * Franja de texturas de una línea (D-048). Desde 1024 px, acordeón horizontal: siempre hay un panel
- * abierto (el primero al cargar); el mouse o el foco lo cambian y un clic en el abierto abre la
- * ficha. Debajo, carrusel con scroll-snap y un toque abre la ficha. Una sola lista de botones para
- * los dos: el cambio es de CSS. Flechas, Inicio y Fin recorren la franja (un solo punto de tab).
+ * Franja de texturas de una línea (D-048). Siempre hay un panel abierto (el primero al cargar).
+ * Desde 1024 px, acordeón horizontal: el mouse o el foco lo cambian y un clic en el abierto abre la
+ * ficha. Debajo, acordeón vertical (bandas a todo el ancho): un toque abre la banda y otro, en la
+ * abierta, la ficha. Una sola lista de botones para los dos: el cambio es de CSS. Flechas, Inicio y
+ * Fin recorren la franja (un solo punto de tab).
  */
 export function TexturaAccordion({ placas, etiqueta, prioridad = false, onAbrir }: Props) {
   const [abierto, setAbierto] = useState(0)
   const botones = useRef<(HTMLButtonElement | null)[]>([])
+  // Un toque le da el foco al botón antes del clic: ese foco no abre el panel (lo abre el clic), si
+  // no el primer toque iría directo a la ficha. El foco con el teclado sí lo abre.
+  const tocando = useRef(false)
 
+  // Sin hover (toque), el primer toque abre el panel; en el abierto, la ficha.
   const alHacerClic = (i: number, slug: string) => {
-    // En el acordeón, un toque (sin hover) primero abre el panel; en el carrusel, directo a la ficha.
-    if (window.matchMedia(ESCRITORIO).matches && i !== abierto) setAbierto(i)
+    tocando.current = false
+    if (i !== abierto) setAbierto(i)
     else onAbrir(slug)
+  }
+
+  const alEnfocar = (i: number) => {
+    if (!tocando.current) setAbierto(i)
   }
 
   const alPasar = (e: PointerEvent, i: number) => {
@@ -84,7 +90,13 @@ export function TexturaAccordion({ placas, etiqueta, prioridad = false, onAbrir 
                 .join(' ')}
               tabIndex={esAbierto ? 0 : -1}
               onClick={() => alHacerClic(i, p.slug)}
-              onFocus={() => setAbierto(i)}
+              onFocus={() => alEnfocar(i)}
+              onPointerDown={() => {
+                tocando.current = true
+              }}
+              onPointerCancel={() => {
+                tocando.current = false
+              }}
               onPointerEnter={(e) => alPasar(e, i)}
             >
               <span
@@ -95,8 +107,8 @@ export function TexturaAccordion({ placas, etiqueta, prioridad = false, onAbrir 
                   <Media
                     media={{ ...p.textura, alt: '' }}
                     llenar
-                    // El mismo archivo sirve al panel abierto (≈ 42 % del ancho) y a la tarjeta.
-                    sizes="(min-width: 64rem) 42vw, 72vw"
+                    // Abierto: ≈ 42 % del ancho en el acordeón horizontal, todo el ancho en el vertical.
+                    sizes="(min-width: 64rem) 42vw, 100vw"
                     priority={prioridad}
                     mostrarAviso={false}
                   />
@@ -105,12 +117,12 @@ export function TexturaAccordion({ placas, etiqueta, prioridad = false, onAbrir 
                 )}
               </span>
 
-              {/* Colapsado, al pasar el mouse: el nombre en vertical. */}
+              {/* Cerrado: el nombre. Horizontal, en vertical y solo con el mouse encima. */}
               <span className="acordeon-rotulo text-medida" aria-hidden="true">
                 {p.nombre}
               </span>
 
-              {/* Abierto (acordeón): nombre, carácter y detalle sobre un velo. */}
+              {/* Abierto: nombre, carácter (solo en el horizontal) y detalle sobre un velo. */}
               <span className="acordeon-info">
                 <span className="acordeon-velo">
                   <span className="acordeon-nombre" aria-hidden="true">
@@ -135,15 +147,6 @@ export function TexturaAccordion({ placas, etiqueta, prioridad = false, onAbrir 
                   <span className="acordeon-ver text-medida" aria-hidden="true">
                     {C.verFicha} →
                   </span>
-                </span>
-              </span>
-
-              {/* Carrusel: nombre y acabado debajo de la foto. */}
-              <span className="acordeon-pie" aria-hidden="true">
-                <span className="block text-small text-fg-heading">{p.nombre}</span>
-                <span className="acordeon-pie-detalle text-medida text-fg-muted">
-                  {p.acabado}
-                  {p.rh && <span className="insignia-rh">{C.rh}</span>}
                 </span>
               </span>
             </button>

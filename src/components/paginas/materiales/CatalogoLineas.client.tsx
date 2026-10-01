@@ -16,6 +16,8 @@ export type TextosCatalogo = {
   ctaConsulta: string
   rotuloUsos: string
   rotuloCombinaciones: string
+  /** "Pedir corte en este material" (D-050); vacío o sin la página del taller, no se muestra. */
+  ctaCorte?: string | null
 }
 
 type Props = {
@@ -25,6 +27,8 @@ type Props = {
   textos: TextosCatalogo
   mostrarAvisos: boolean
   ruta: string
+  /** Ruta del servicio de taller, si está publicado (null: la ficha no ofrece el corte). */
+  rutaTaller?: string | null
 }
 
 /**
@@ -45,6 +49,7 @@ export function CatalogoLineasVista({
   textos,
   mostrarAvisos,
   ruta,
+  rutaTaller = null,
   slug,
 }: Props & { slug: string | null }) {
   const todas = useMemo(() => lineas.flatMap((l) => l.placas), [lineas])
@@ -119,6 +124,11 @@ export function CatalogoLineasVista({
                 .filter((p): p is PlacaCatalogo => Boolean(p))}
               hrefPlaca={(s) => urlDePlaca(ruta, s)}
               onAbrir={abrirDesdeLink}
+              hrefCorte={
+                rutaTaller && textos.ctaCorte
+                  ? `${rutaTaller}?placa=${encodeURIComponent(mostrada.slug)}#pedir`
+                  : null
+              }
             />
             {todas.length > 1 && indice >= 0 && (
               <div className="ficha-placa-pie">
